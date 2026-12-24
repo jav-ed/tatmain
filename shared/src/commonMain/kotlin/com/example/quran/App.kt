@@ -143,7 +143,8 @@ fun App(
         // A screen that is drawn over a background of its own (the home's sky) can say its brightness instead of the theme's, for as long as it is shown.
         val barsClaims = remember { SystemBarsClaims() }
         val barsAreOverDark = barsClaims.isDark ?: colors.isDark
-        LaunchedEffect(barsAreOverDark) { platform.onThemeBrightness(barsAreOverDark) }
+        val navigationIsOverDark = barsClaims.navigationIsDark ?: colors.isDark
+        LaunchedEffect(barsAreOverDark, navigationIsOverDark) { platform.onThemeBrightness(barsAreOverDark, navigationIsOverDark) }
 
         QuranTheme(theme, typography) {
             CompositionLocalProvider(LocalLayoutDirection provides layoutDirection, LocalSystemReducesMotion provides platform.systemReducesMotion(), LocalHapticFeedback provides rememberGatedHaptics(settings.touchFeedback), LocalSystemBarsClaims provides barsClaims, LocalBackdropBlur provides platform.blursBackdrop) {

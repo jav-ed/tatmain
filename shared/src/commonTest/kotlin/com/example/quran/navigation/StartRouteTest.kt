@@ -20,7 +20,10 @@ class StartRouteTest {
 
     @Test
     fun theCreditsOpenOneLevelOfTheirTreeAtATimeWithTheWayBackUnderneath() {
-        val hub = listOf(HomePage, MainMenu, SettingsPage, Credits)
+        val thanks = listOf(HomePage, MainMenu, SettingsPage, Credits)
+        assertEquals(thanks + CreditGiverPage("download:Tanzil"), parseStartRoute("credits:giver:download:Tanzil"))
+        val hub = thanks + CreditSourcesPage
+        assertEquals(hub, parseStartRoute("credits:sources"))
         assertEquals(hub + CreditCategoryPage("fonts"), parseStartRoute("credits:fonts"))
         // A reciter is reached through the recitations, a photograph through the photographs and its reciter.
         assertEquals(hub + CreditCategoryPage("recitations") + CreditReciterPage("ar.husary"), parseStartRoute("credits:reciter:ar.husary"))

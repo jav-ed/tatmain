@@ -59,7 +59,6 @@ import com.example.quran.feature.settings.SettingsTopic
 import com.example.quran.feature.settings.SettingsTopicScreen
 import com.example.quran.feature.settings.about.PrivacyScreen
 import com.example.quran.feature.settings.about.contact.ContactScreen
-import com.example.quran.feature.settings.about.credits.CreditsScreen
 import com.example.quran.feature.settings.reading.ReadingSettingsScreen
 import com.example.quran.feature.settings.reading.TextSample
 import com.example.quran.feature.textcheck.TextCheckScreen
@@ -229,7 +228,24 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
     }
     entry<Credits> {
         with(wiring.value) {
-            CreditsScreen(
+            com.example.quran.feature.settings.about.credits.ThanksScreen(
+                state.translationChoices,
+                onGiver = { open(com.example.quran.navigation.CreditGiverPage(it)) },
+                onReciters = { open(com.example.quran.navigation.CreditCategoryPage("recitations")) },
+                onSources = { open(com.example.quran.navigation.CreditSourcesPage) },
+                onBack = { back() },
+            )
+        }
+    }
+    entry<com.example.quran.navigation.CreditGiverPage> { route ->
+        with(wiring.value) {
+            com.example.quran.feature.settings.about.credits.GiverScreen(state.translationChoices, route.giverId,
+                onKind = { open(com.example.quran.navigation.CreditCategoryPage(it)) }, onBack = { back() })
+        }
+    }
+    entry<com.example.quran.navigation.CreditSourcesPage> {
+        with(wiring.value) {
+            com.example.quran.feature.settings.about.credits.kinds.SourcesScreen(
                 state.translationChoices,
                 arabicName = (state.text as? QuranTextState.Available)?.quran?.let { BrandName.arabic(it.arabic) },
                 onOpenAyah = { open(Reader(it.surah, it.ayah)) },
@@ -240,13 +256,13 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
     }
     entry<com.example.quran.navigation.CreditCategoryPage> { route ->
         with(wiring.value) {
-            com.example.quran.feature.settings.about.credits.CreditCategoryScreen(state.translationChoices, route.categoryId,
+            com.example.quran.feature.settings.about.credits.kinds.CreditCategoryScreen(state.translationChoices, route.categoryId,
                 onReciter = { open(com.example.quran.navigation.CreditReciterPage(it)) }, onBack = { back() })
         }
     }
     entry<com.example.quran.navigation.CreditReciterPage> { route ->
         with(wiring.value) {
-            com.example.quran.feature.settings.about.credits.CreditReciterScreen(state.translationChoices, route.reciterId,
+            com.example.quran.feature.settings.about.credits.people.CreditReciterScreen(state.translationChoices, route.reciterId,
                 onPhotograph = { open(com.example.quran.navigation.PhotoCreditPage(it.reciterId, it.file)) }, onBack = { back() })
         }
     }
@@ -258,7 +274,7 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
     }
     entry<com.example.quran.navigation.PhotoCreditPage> { route ->
         with(wiring.value) {
-            com.example.quran.feature.settings.about.credits.PhotoCreditScreen(route.reciterId, route.file,
+            com.example.quran.feature.settings.about.credits.people.PhotoCreditScreen(route.reciterId, route.file,
                 onGallery = { open(com.example.quran.navigation.ReciterPortraitsPage(route.reciterId)) }, onBack = { back() })
         }
     }

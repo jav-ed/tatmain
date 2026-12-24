@@ -33,5 +33,8 @@ fun CreditsLoading(onBack: () -> Unit) {
     PageScaffold(title = CREDITS_TITLE, onBack = onBack) { LoadingBanner("Gathering the sources") }
 }
 
-/** The title of the hub and of the page that waits for it. */
-const val CREDITS_TITLE = "Sources and credits"
+/** The title of the thanks page, of the row in Settings that opens it and of the page that waits for it. */
+const val CREDITS_TITLE = "Thanks"
+
+/** The page of every source by kind, and the row that opens it. */
+const val SOURCES_TITLE = "Sources and licences"

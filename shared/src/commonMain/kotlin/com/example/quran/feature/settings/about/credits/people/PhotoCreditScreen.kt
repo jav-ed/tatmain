@@ -1,5 +1,7 @@
-package com.example.quran.feature.settings.about.credits
+package com.example.quran.feature.settings.about.credits.people
 
+import com.example.quran.feature.settings.about.credits.CreditsLoading
+import com.example.quran.core.credits.thanks
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,7 +30,7 @@ fun PhotoCreditScreen(reciterId: String, file: String, onGallery: () -> Unit, on
         val bitmap = rememberPortraitBitmap(credit)
         if (bitmap != null) Image(bitmap, "Photograph of ${reciter.name}, by ${credit.author}", Modifier.fillMaxWidth().aspectRatio((bitmap.width.toFloat() / bitmap.height).coerceIn(0.8f, 1.6f)), contentScale = ContentScale.Fit)
         NameText("Photograph by ${credit.author}", typography.body)
-        NameText("Thank you, ${credit.author}.", typography.body)
+        NameText(credit.thanks, typography.body, noWidow = true)
         NameText(credit.changes, typography.caption, color = QuranTheme.colors.textSecondary)
         if (credit.licenceUrl.isEmpty()) NameText(credit.licence, typography.body)
         // Older Commons grants use HTTP; LinkText opens the same deed over HTTPS. Keep the imported credit unchanged.

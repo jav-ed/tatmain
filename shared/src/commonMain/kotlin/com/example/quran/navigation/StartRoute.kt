@@ -30,7 +30,8 @@ import com.example.quran.feature.settings.SettingsTopic
  *   settings:home | settings:home:picture | settings:home:up (right, left, down)   the settings of the home, its starting picture, the choice of one slide, over the settings page
  *   settings          the page that holds all the reading choices, over the settings page
  *   textcheck | credits | privacy | contact | backup | downloads | reciters   those pages, over the settings page, where the reader finds them
- *   credits:<kind> | credits:reciter:<id> | credits:photo:<id>:<file>   one kind of the credits (text, recitations, photographs, adhan, fonts, prayer, software), the credits of one reciter, the credit of one photograph, each over the page above it in the credit tree
+ *   credits:sources | credits:giver:<provider id>   every source by kind, what one giver gave (credits:giver:download:Tanzil), over the thanks page
+ *   credits:<kind> | credits:reciter:<id> | credits:photo:<id>:<file>   one kind of the credits (text, recitations, readings, photographs, adhan, fonts, prayer, software), the credits of one reciter, the credit of one photograph, each over the page above it in the credit tree
  *   downloads:translations   the list of one kind of download, with the downloads page underneath (the kinds are the labels of AssetKind in lower case)
  *   reciter:<id>     the page of one reciter by its id (for example reciter:ar.husary), with the reciters underneath
  *   reciter:<id>:juz the juz downloads of that voice, over its reciter page
@@ -43,14 +44,18 @@ fun parseStartRoute(text: String): List<Route> = if (text == "home") listOf(Home
 // exist is an error on the page itself, where the tree knows the kinds (this parser has no data).
 private fun creditsStack(text: String, parts: List<String>): List<Route> {
     val hub = listOf(MainMenu, SettingsPage, Credits)
+    // The id of a provider has a colon of its own (download:Tanzil), so everything after "giver" is the id.
+    if (parts.size >= 3 && parts[1] == "giver") return hub + CreditGiverPage(parts.drop(2).joinToString(":"))
+    val kinds = hub + CreditSourcesPage
     return when {
-        parts.size == 2 && parts[1] != "reciter" && parts[1] != "photo" -> hub + CreditCategoryPage(parts[1])
-        parts.size == 3 && parts[1] == "reciter" -> hub + CreditCategoryPage("recitations") + CreditReciterPage(Reciters.byId(parts[2]).id)
+        parts.size == 2 && parts[1] == "sources" -> kinds
+        parts.size == 2 && parts[1] != "reciter" && parts[1] != "photo" && parts[1] != "giver" -> kinds + CreditCategoryPage(parts[1])
+        parts.size == 3 && parts[1] == "reciter" -> kinds + CreditCategoryPage("recitations") + CreditReciterPage(Reciters.byId(parts[2]).id)
         parts.size == 4 && parts[1] == "photo" -> {
             val reciter = Reciters.byId(parts[2])
-            hub + CreditCategoryPage("photographs") + CreditReciterPage(reciter.id) + PhotoCreditPage(reciter.id, parts[3])
+            kinds + CreditCategoryPage("photographs") + CreditReciterPage(reciter.id) + PhotoCreditPage(reciter.id, parts[3])
         }
-        else -> error("A credits route is credits:<kind>, credits:reciter:<id> or credits:photo:<id>:<file>, this one is not: $text")
+        else -> error("A credits route is credits:sources, credits:giver:<id>, credits:<kind>, credits:reciter:<id> or credits:photo:<id>:<file>, this one is not: $text")
     }
 }
 
@@ -125,7 +130,7 @@ private fun parseAboveHome(text: String): List<Route> {
         val surah = requireNotNull(parts[1].toIntOrNull()) { "Surah in start route '$text' is not a number" }
         return listOf(MainMenu, SurahList, SurahFactsPage(surah))
     }
-    require(parts.size == 3 && parts[0] == "reader") { "Start route must be home, menu, list, welcome, news, saved, notes, collections, goal, prayer, prayer:settings, prayer:place, prayer:method, prayer:month, prayer:call, calendar, calendar:days, calendar:settings, calendar:convert, calendar:notices, settings, settings:topics, settings:home, settings:home:picture, settings:home:<direction>, textcheck, credits, privacy, backup, downloads, downloads:<kind>, reciters, reciter:<id>, facts:<surah> or reader:<surah>:<ayah>, got '$text'" }
+    require(parts.size == 3 && parts[0] == "reader") { "Start route must be home, menu, list, welcome, news, saved, notes, collections, goal, prayer, prayer:settings, prayer:place, prayer:method, prayer:month, prayer:call, calendar, calendar:days, calendar:settings, calendar:convert, calendar:notices, settings, settings:topics, settings:home, settings:home:picture, settings:home:<direction>, textcheck, credits, privacy, contact, backup, downloads, downloads:<kind>, reciters, reciter:<id>, facts:<surah> or reader:<surah>:<ayah>, got '$text'" }
     val surah = requireNotNull(parts[1].toIntOrNull()) { "Surah in start route '$text' is not a number" }
     val ayahs = parts[2].split("-")
     require(ayahs.size in 1..2) { "Ayah in start route '$text' is not a number or a range like 34-40" }

@@ -27,7 +27,7 @@ enum class ContactReason(val title: String, val summary: String, val subjectPart
         get() = when (this) {
             Ask -> LucideIcons.MessageCircle
             Mistake -> LucideIcons.CircleAlert
-            // The icon of the Sources and credits row in Settings, so the two read as the same place.
+            // The icon of the Thanks row in Settings, so the two read as the same place.
             Source -> LucideIcons.ScrollText
         }
 }

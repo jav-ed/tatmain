@@ -10,7 +10,7 @@ This file owns how the app thanks the ones whose work it carries, and **who gets
 2. **Everyone else gets a plain thank you**: "Thank you, X." No JazakAllahu khairan, no du'a, no Ar-Rahman. This covers code hosts (GitHub), companies (Google, Tarteel as a company), and anyone whose standing we do not know.
 3. **"Them", never "him" or "her".** An institution is a team, and the app does not guess about one person. A person (a font designer, a reciter) is thanked plainly unless the owner says otherwise, because the app does not know a person's faith or standing.
 4. **One function says it, one flag decides it.** `thanksWords(names, islamicInstitution)` in `core/download/model/DataProvider.kt` is the only place the words exist. The flag is `DataProvider.islamicInstitution`, and it has **no default on purpose**: whoever adds a provider has to answer it. A pack's thanks (`DownloadPack.thanks()`) follows the flag of the pack's provider, so a pack from a provider that is not an Islamic institution can never carry a du'a, even if the pack names a reciter too. When a second provider gave a few files of the pack (`alsoFrom`), it is thanked by the same rule after the first; when both are Islamic institutions they are named in one thanks with one du'a, because the same words twice in a row read like a stutter.
-5. **Where it shows:** after a download in the install sheet, and on the credits page under the source (the [look of it](../Thanks/target_Spec.md): the thanks leads each block, in the size of the text). Both call the same function, so they cannot say different things. The line to everyone at the top of the credits page is a plain "Thank you", because it also reaches people and companies.
+5. **Where it shows:** after a download in the install sheet, and on the credits page under the source (the [look of it](../Thanks/target_Spec.md): the thanks leads each block, in the size of the text). Both call the same function, so they cannot say different things. The thanks page says the du'a once for all its givers, who are Islamic institutions; the line to everyone on "Sources and licences" is a plain "Thank you", because it also reaches people and companies.
 6. **Quranic things are credited and thanked, plain Latin fonts are not** (owner, 2026-10-11). The Quran text, the translations, the recitations, the Arabic fonts and the Indo-Pak fonts get a place on the credits page with the source address and a thank you. Latin fonts for the interface get none on that page, their notices are kept in the licence files instead (see Fonts (Quran_Resources, `Project_Manag/Docs/Internal/Categories/Fonts/quranic_Register.md`)).
 7. **A credit says where we get it from, nothing more** (owner, 2026-12-02): no sentence on whose a recording is or what permission a source holds ("each recording belongs to its reciter"). We are not the ones who decide that.
 
@@ -45,9 +45,10 @@ A recitation is by a reciter, a person, and comes from the Islamic Network, an I
 ## How to add a provider
 
 1. Add the entry in `DataProvider` and **answer `islamicInstitution`** (the compiler asks for it).
-2. Add the row to the table above with the reason.
-3. The explicit test in `InstallWordsTest` (`theDuaFollowsTheProviderOfThePackAndTheListOfIslamicProvidersIsOnPurpose`) lists which providers are Islamic institutions. Add the new one there, so a change of the flag is always a decision that someone sees in the diff.
-4. If the owner has not answered for this provider, set it to `false` and ask. A plain thank you is never wrong, a du'a for someone it was not meant for is.
+2. An Islamic institution also gets its few words in `core/credits/tree/Givers.kt`, or the thanks page stops.
+3. Add the row to the table above with the reason.
+4. The explicit test in `InstallWordsTest` (`theDuaFollowsTheProviderOfThePackAndTheListOfIslamicProvidersIsOnPurpose`) lists which providers are Islamic institutions. Add the new one there, so a change of the flag is always a decision that someone sees in the diff.
+5. If the owner has not answered for this provider, set it to `false` and ask. A plain thank you is never wrong, a du'a for someone it was not meant for is.
 
 ## Where it connects
 

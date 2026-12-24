@@ -86,7 +86,7 @@ class DownloadsFlowTest : FlowTest() {
     @Test
     fun aPlatformThatCannotDownloadHasNoDownloadsInItsSettings() = runApp(newStore()) {
         openSettingsFromAllSurahs()
-        assertShown("Sources and credits")
+        assertShown("Thanks")
         assertMissing("Downloads")
     }
 

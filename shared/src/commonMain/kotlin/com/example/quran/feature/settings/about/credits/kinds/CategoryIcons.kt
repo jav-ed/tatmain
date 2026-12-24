@@ -1,4 +1,4 @@
-package com.example.quran.feature.settings.about.credits
+package com.example.quran.feature.settings.about.credits.kinds
 
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.quran.core.design.icons.LucideIcons
@@ -10,6 +10,7 @@ fun hasQuranMark(categoryId: String): Boolean = categoryId == "text"
 fun categoryIcon(categoryId: String): ImageVector = when (categoryId) {
     "text" -> error("The credits kind 'text' has the Quran mark and no icon: ask hasQuranMark first.")
     "recitations" -> LucideIcons.MicVocal
+    "readings" -> LucideIcons.Languages
     "photographs" -> LucideIcons.Image
     "adhan" -> LucideIcons.BellRing
     "fonts" -> LucideIcons.Type

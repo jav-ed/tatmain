@@ -11,18 +11,49 @@
 | Place | Its job | The reader's question |
 | --- | --- | --- |
 | **The sheet after a download** | The moment of gratitude. Short, warm, one thing to read. | "Whose work did I just take?" |
-| **The credits page** | The complete, honest record. Grouped by what was taken, one block per source. | "Who made what is in this app?" |
+| **The thanks page** | The people first, then the complete, honest record behind them. | "Who made what is in this app?" |
 | **The reciter page** | The answer for one voice, near the face. | "Whose voice is this, and whose photograph?" |
 
 Each answers its own question at the top. None of them makes the reader look for it.
 
-## The credits page
+## The thanks page
 
-### Order and groups
+### People first (owner, 2026-12-24)
 
-**Since 2026-10-30 the page is a tree** ([the plan](credits_Tree.md)): what is written here about the deep card is the **hub**, the groups below are the seven **kinds** that open from it (each on its own page, a list of reciters where the kind is a list of people), and the anatomy of a source block is unchanged.
+The first page is **Thanks**: the people who made a whole work available, before the reciters and before any kind of thing. It has little text, because it works like a good file tree: the names carry the page, and each opens what stands behind it.
 
-The page title, then **the deep card of the page** (changed 2026-10-22, [the record](../Design/Navigation/credits_Privacy_Page.md)): the Arabic word of the name as imported, the name, and the one line of thanks to everyone in the serif of the entries; under it what the name means and "Read the ayah". Then **seven groups by what was taken**: the Quran text, the recitations, the pictures of the reciters, the pictures of the home, the fonts, the prayer times (the calculation and the list of cities) and the software. Each group has a hairline above it and a heading in the gold label style (`PageSection`), which a screen reader hears as a heading. Blocks inside a group are set apart by room (32 dp), not by lines, and a group has 48 dp above its hairline, so the page reads as groups of people and not as rules.
+1. **The thanks on the evening sky**, over our painted olive tree: "JazakAllahu khairan" large, "to the people who made this work available." small under it (one sentence and one heading for a screen reader), and the du'a on the paper where the picture ends. Once is enough, because everyone listed is an Islamic institution.
+2. **The givers**, one row each: the name in the large serif and a few words on what they gave, set apart by room and not by lines. Their order is typed in `core/credits/tree/Givers.kt`, beginning with Tanzil. A provider with the du'a that has no row there stops the page.
+3. After some room: one quiet row for the reciters (three small faces, the default voice first, never a voice that is not offered), and one for **Sources and licences**.
+4. **The meadow** under the same tree, which ends the page.
+
+A **giver's page** stands under the leaves of the tree: the name, the thanks and what they gave, each thing in one sentence with its translators and its address. The terms, versions and notices stand whole under Sources and licences. A long list (the reciters, readings in many languages) is a row that opens its kind. **A credit with a condition is never shown in part:** the permission for the Indo-Pak letters of QuranWBW asks for every name, so a row opens the whole of it, and QUD's licence asks for its own words, so its credit stands there whole.
+
+### The olive tree (owner, 2026-12-24)
+
+We rest in the shade of a tree others planted: the picture says what the page is for, so the page needs few words. A plain list of rows was built first and looked like a settings page beside the home.
+
+- **One painting, in the app.** It is our own landscape "Olive tree" of the home, bundled by `Code/Development/Design/Home_Landscapes/thanks_art.py` (about 137 KB, agreed by the owner), so the page is whole without a connection.
+- **One place for the drawing:** `feature/settings/about/credits/olive/`. `OliveTree.kt` draws the crown, the meadow, the veil behind the words and the fade into the paper of the theme; `OlivePage.kt` is the page around it. On dark paper the same evening is later and darker.
+- **Words on the sky** keep 4.5 to 1 or more, through the veil. The tree mirrors where lines run from right to left, so the words keep the open sky, and it grows with the page up to a limit on a wide window.
+- **"Back" stays in reach:** light on the sky, then on a plain bar with the title once the picture has gone. The words on the sky fade out before they reach it. The tree lags a little behind the scrolling, and not at all where the reader removed animations.
+- **The navigation bar stays readable:** the rows end on a strip of paper with a soft edge behind it, which gives way when the meadow comes, so the meadow still reaches the edge of the screen.
+
+| Look weighed | Why not, or why |
+| --- | --- |
+| An olive branch drawn beside the names | Charming, but its leaves crowd the words |
+| Only lettering, each name as large as it can stand | Strong, but it shouts, and a long name is small beside a short one |
+| The names inside the painting | Hard to read over the leaves |
+| **The painting opens and closes the page** | The words have the sky, the names have the paper. **Chosen** |
+
+**Sources and licences** is the complete record by kind, eight of them. It opens with the plain "Thank you to everyone whose work is in this app.", which also reaches people and companies, and ends with what the name Tatmain means.
+
+| Order weighed | Why not, or why |
+| --- | --- |
+| By kind of thing (the page until 2026-12-24) | The people disappear behind words such as "Fonts", and the page opened with our own name |
+| By part of the reader's day (read, listen, pray) | A giver such as the Islamic Network stands there two or three times, so more text |
+| The faces of the reciters | Strong to look at, but the ones who made the whole work available disappear behind them |
+| **By giver** | Each name once, with a few words. **Chosen** |
 
 ### One source block (the anatomy)
 
@@ -38,7 +69,7 @@ In this order, always:
 ### The words
 
 - **The thanks** comes from `thanksWords` and nowhere else. An Islamic institution gets the du'a, everyone else a plain "Thank you, X." A person is thanked plainly. The King Fahd Glorious Quran Printing Complex (an Islamic institution by the owner's table, but not a provider yet) is said with the flag set in the code and a comment that points at the table.
-- **The line to everyone** at the top is a plain "Thank you to everyone whose work is in this app.", because it also reaches people and companies, and the du'a is only for Islamic institutions. (The page said "JazakAllahu khairan to everyone" before, which was the du'a words for everyone. The owner decides if he wants it back, see [to decide](../../Live_Working/Owner_Checks/to_Decide.md).)
+- **The line to everyone** opens Sources and licences and is a plain "Thank you to everyone whose work is in this app.", because it also reaches people and companies, and the du'a is only for Islamic institutions.
 - **No status of ours** on a page for the reader. "For development only until we have asked" is a fact of the project, not of the reader, and it lives in the register (Quran_Resources, `Project_Manag/Docs/External/Permissions/register.md`) where the release gate is. The page says the plain fact: "This site states no terms for its recordings."
 - **No claim a licence does not give.** Nothing is added to what the sources say.
 
@@ -49,6 +80,12 @@ A credit is shown **with the photograph it is for**: a 64 dp portrait (the same 
 ## The reciter page
 
 At the **top**, in the details under the face and above the 114 surahs: where the voice comes from (the same sentence as the sheet says, with the extra source for Muaiqly's four ayat) and, when there is a picture, "Photograph by X, licence." The end of the list says nothing more.
+
+### What keeps the text short
+
+- **A source is thanked once on a page**, with the first thing it gave there. The same sentence never stands over every block.
+- **A page opens on what its row promised.** "The reciters" begins with the reciters; the source of the ayah times stands under them, and the translations read aloud are a kind of their own.
+- **A name is never broken in the middle.** On a narrow phone the names on the thanks page are a little smaller, so the longest still stands on one line at the largest text.
 
 ## The sheet
 

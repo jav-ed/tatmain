@@ -43,7 +43,7 @@ The owner's rule for complex tasks: weigh the options per part, and the directio
 | | Option | For | Against |
 | --- | --- | --- | --- |
 | a | A prompt next to each credit: "Is this yours?" or "Want this taken down?" (the first version) | Fast for a maker | It says we took first and ask later, and it puts "yours" next to every name (owner, 2026-10-30) |
-| b | One general page "Contact us" in Settings, About, beside Sources and credits and Privacy. Its third reason, "About a source or credit", is worded for a correction as well as for a request | Neutral, the usual place, one address for everything | One step from the credit |
+| b | One general page "Contact us" in Settings, About, beside Thanks and Privacy. Its third reason, "About a source or credit", is worded for a correction as well as for a request | Neutral, the usual place, one address for everything | One step from the credit |
 | c | A plain "Contact us" row at the end of the credits hub, with the same words as in Settings and nothing about taking down | Where a maker lands | Still a pointer from the credits; it can be added later if letters show that makers do not find the page |
 | d | The Privacy page says how to write to us and what that sends | Where a careful person looks for who is behind the app | None |
 | e | The address outside the app: the contact line of our own traffic (the `User-Agent` of the file fetcher and of the streaming connection, which shows in a provider's log), the developer contact of the store listing (the stores require one), the website, the README, a `security.txt` on our hosting | Reaches the people who never open the app, among them a provider whose log shows our requests | The store and the website do not exist yet; `security.txt` is only for those who look at the server |
@@ -94,7 +94,7 @@ The owner's rule for complex tasks: weigh the options per part, and the directio
 
 ```text
 Settings > About
-├─ Sources and credits          unchanged: nothing about taking anything down
+├─ Thanks                       unchanged: nothing about taking anything down
 ├─ Check Arabic (Quran)
 ├─ Privacy                      a part "When you write to us"
 └─ Contact us                   the page: three reasons, the address, Copy

@@ -21,7 +21,7 @@ import com.example.quran.feature.reader.share.ImageSharer
  * recomposition.
  *
  * [onThemeBrightness] is told whenever the chosen theme is dark or light, so a platform can match what it draws itself: on Android the status and navigation bar icons must stay
- * readable on the theme's background. [systemIsDark] is the system's light or dark setting, which only a reader who follows the system is affected by; it is a parameter so a check
+ * readable on the theme's background, or on the picture a page has at that edge (the two edges are told apart). [systemIsDark] is the system's light or dark setting, which only a reader who follows the system is affected by; it is a parameter so a check
  * can say what the system would be. [systemReducesMotion] says whether the device asks for less motion (the setting that removes animations), see
  * [LocalSystemReducesMotion].
  *
@@ -39,7 +39,7 @@ import com.example.quran.feature.reader.share.ImageSharer
  * [duasFile] is the text of the duas file this build ships (Project_Manag/Docs/Dua/plan.md); with none the app has no duas section. [secondPlayer] plays a passage of a dua beside the recitation (Project_Manag/Docs/Dua/Redesign/listening_To_A_Dua.md); with none the page of a dua offers no Listen. [calendarNotices] follows saved calendar choices on a supported platform; with none its page is not offered. [noticeNavigation] queues typed notification destinations until the app is Ready, so an existing reader entry can stay on the back stack.
  */
 class PlatformServices(
-    val onThemeBrightness: (isDark: Boolean) -> Unit = {},
+    val onThemeBrightness: (isDark: Boolean, navigationIsDark: Boolean) -> Unit = { _, _ -> },
     /** The app-wide choice for platform windows. A screen can override the bar brightness independently. */
     val onThemeMode: (ThemeMode) -> Unit = {},
     /** The reader's themes for the next start, so the platform's own splash already wears them: the one chosen, or the light and dark pair the phone picks from. */

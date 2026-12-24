@@ -57,8 +57,8 @@ class AppFlowTest : FlowTest() {
     @Test
     fun theSettingsLeadToTheCreditsAndBack() = runApp(newStore()) {
         openSettingsFromAllSurahs()
-        onNodeWithText("Sources and credits").performScrollTo().performClick()
-        assertShown("What is in the app")
+        onNodeWithText("Thanks").performScrollTo().performClick()
+        assertShown("Tanzil")
         onNodeWithContentDescription("Back").performClick()
         assertShown("All reading settings")
     }
@@ -66,7 +66,8 @@ class AppFlowTest : FlowTest() {
     @Test
     fun theCreditsCarryTheNoticesOfTheIconsTheAppUses() = runApp(newStore()) {
         openSettingsFromAllSurahs()
-        onNodeWithText("Sources and credits").performScrollTo().performClick()
+        onNodeWithText("Thanks").performScrollTo().performClick()
+        onNodeWithText("Sources and licences").performScrollTo().performClick()
         onNodeWithText("Software and icons").performScrollTo().performClick()
 
         onNodeWithText("Icons from Lucide").performScrollTo()
@@ -260,7 +261,7 @@ class AppFlowTest : FlowTest() {
             onNodeWithText("Privacy").performScrollTo().performClick()
             assertShown("What leaves your phone")
             onNodeWithContentDescription("Back").performClick()
-            assertShown("Sources and credits")
+            assertShown("Thanks")
         }
     }
 

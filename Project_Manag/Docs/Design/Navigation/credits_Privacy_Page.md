@@ -1,6 +1,6 @@
 # The credits and privacy pages (N11, 2026-10-22)
 
-*The two longest pages of the settings: "Sources and credits" (route `credits`) and "Privacy" (route `privacy`). The versions drawn, the direction and what to know when building ([Navigation N11](linker_Navigation.md)); the owner's spec of the credits is in [the thanks spec](../../Thanks/target_Spec.md).*
+*The design pass of 2026-10-22 over the credits and "Privacy" (route `privacy`). The first page of the credits is "Thanks" since 2026-12-24 ([the spec](../../Thanks/target_Spec.md)); the source blocks and the privacy page keep what is written here. The versions drawn, the direction and what to know when building ([Navigation N11](linker_Navigation.md)); the owner's spec of the credits is in [the thanks spec](../../Thanks/target_Spec.md).*
 
 ## Versions drawn
 

@@ -48,7 +48,7 @@ A library, a tool, a font, an asset pack or an effect is admitted only if all of
 1. **Both platforms.** It runs on Android and iOS from our shared code (and on desktop, which our tests use). Android-only or iOS-only is out.
 2. **Judgeable here.** iOS cannot be built on this machine. If a library's iOS behaviour rests on things we cannot watch, it needs an iOS check item in Deferred in [Open issues](../../Live_Working/open_Issues.md) and a way to switch it off.
 3. **Alive.** A release or push within a year, and the open issues read with `gh issue list`, looking for our targets (Android, iOS) and for our version of Compose.
-4. **Licence.** Permissive (MIT, ISC, Apache-2.0, BSD). The notice goes on the Sources and credits page. Repo-wide "no licence" or non-commercial files are out.
+4. **Licence.** Permissive (MIT, ISC, Apache-2.0, BSD). The notice goes on the Sources and licences page. Repo-wide "no licence" or non-commercial files are out.
 5. **Cost and need.** Binary size, number of generated files, build time. The app carries only what a screen uses, so a whole library for a few items is refused. If we can own it in a few small files, we own it.
 6. **No second widget set.** Nothing that pulls in Material 3 or an own look for buttons and sheets.
 7. **Motion budget.** It respects the reduce motion setting, and the frame times on the real phone were measured (Q13) before it goes into a scrolling screen.

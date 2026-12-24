@@ -77,7 +77,7 @@ fun CalendarScreen(control: CalendarControl, onOpenDays: () -> Unit, onOpenConve
     var placed by remember { mutableStateOf(false) }
     val underSky by remember { derivedStateOf { scroll.value < skyHeight * SKY_LEFT } }
     val overSky = view is MonthView.Shown && underSky
-    if (placed && overSky) SystemBarsFor(isDark = true)
+    if (placed && overSky) SystemBarsFor(isDark = true, navigationIsDark = QuranTheme.colors.isDark)
 
     Box(Modifier.fillMaxSize().background(QuranTheme.colors.background).onPlaced { placed = true }) {
         // The page ends above the navigation bar like every other page: three buttons drawn over the list made both unreadable.

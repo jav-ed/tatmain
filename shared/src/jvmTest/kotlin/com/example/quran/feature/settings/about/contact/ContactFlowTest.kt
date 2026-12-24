@@ -77,7 +77,7 @@ class ContactFlowTest : FlowTest() {
             assertShown("No email app opened")
 
             onNodeWithContentDescription("Back").performClick()
-            assertShown("Sources and credits")
+            assertShown("Thanks")
         }
     }
 }

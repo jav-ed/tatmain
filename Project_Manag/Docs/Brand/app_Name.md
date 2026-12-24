@@ -5,7 +5,7 @@
 ## The Arabic word
 
 - The word is the eleventh word of 13:28 in the imported Uthmani text (the third word is the same one with a *wa* in front). It is shown with its vowels and the ending it has in the ayah, because taking anything off would change the text ([Quran text boundary](../Decisions/quran_Text_Boundary.md)).
-- It is **never typed in the code or the docs.** `BrandName.arabic` in `core/model/BrandName.kt` cuts it out of the loaded text of 13:28 and stops the app if the word at that place does not carry the three letters of its root. `BrandNameTest` compares it with the imported file. The credits page shows it under "Tatmain" with the sentence that says where it comes from, and a "Read the ayah" button that opens 13:28 in the reader, so the meaning is read in the reader's own translation and not in our words.
+- It is **never typed in the code or the docs.** `BrandName.arabic` in `core/model/BrandName.kt` cuts it out of the loaded text of 13:28 and stops the app if the word at that place does not carry the three letters of its root. `BrandNameTest` compares it with the imported file. The foot of "Sources and licences" shows it with "Tatmain" with the sentence that says where it comes from, and a "Read the ayah" button that opens 13:28 in the reader, so the meaning is read in the reader's own translation and not in our words.
 - Our words around it are always distinct from the ayah and its published translations.
 
 ## What the name means to us

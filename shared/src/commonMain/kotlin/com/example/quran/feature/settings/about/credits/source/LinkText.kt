@@ -17,6 +17,8 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextDirection
+import com.example.quran.core.credits.AYAH_TIMES_CREDIT
+import com.example.quran.core.credits.CreditEntry
 import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.IconSize
@@ -67,3 +69,6 @@ internal fun InspectableLink(address: String, label: String) {
 }
 
 private fun webAddress(address: String) = "https://$address"
+
+/** The attribution and the destination belong to the credit record. Only the visible link of an address too long to read is shortened, on every page that shows the credit. */
+internal fun linkLabelOf(entry: CreditEntry): String? = if (entry.id == AYAH_TIMES_CREDIT) "Read the licence" else null

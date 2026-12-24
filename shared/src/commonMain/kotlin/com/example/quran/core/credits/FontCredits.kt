@@ -24,7 +24,7 @@ internal fun fontCredits() = CreditSection("fonts", "The fonts", listOf(
     ),
     CreditEntry(
         // Every name below and the sentence about the permission are a condition of it (Quran_Resources: Project_Manag/Docs/External/Permissions/Granted/quran_Wbw.md), copied from the README of the package: never shorten them.
-        id = "font:alquran-neo", name = "AlQuran Neo font and its Indo-Pak text", providerId = "quranwbw",
+        id = INDO_PAK_CREDIT, name = "AlQuran Neo font and its Indo-Pak text", providerId = "quranwbw",
         facts = listOf(
             "The Indo-Pak text of the Quran (Madinah version, IndoPak v5.4) with the font made for it, by Ayman Siddiqui and R. Siddiqua of QuranWBW.com.",
             "Prior permission was obtained to use the original, unmodified Quran text and font, restricted to displaying the Quran text only.",
@@ -37,3 +37,5 @@ internal fun fontCredits() = CreditSection("fonts", "The fonts", listOf(
         notice = CreditNotice("It may not be sold, changed or given on without these credits."), address = "quranwbw.com",
     ),
 ))
+
+internal const val INDO_PAK_CREDIT = "font:alquran-neo"

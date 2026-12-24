@@ -21,7 +21,9 @@ shared/src/commonMain/.../core/credits/
   PictureCredits.kt       # attribution from the imported picture manifest
   tree/                   # 2026-10-30: the hub, its kinds and one credit per reciter, built from the files above (credits_Tree.md)
 shared/src/commonMain/.../feature/settings/about/
-  credits/                 # 2026-10-30: the hub (CreditsScreen, NameSection), the kind page, the reciter page, the photograph's credit, the tree state
+  credits/                 # the thanks page, the page of one giver, the tree state
+    kinds/                 # Sources and licences (SourcesScreen, NameSection) and the page of one kind
+    people/                # the credits of one reciter and of one photograph
     source/                # the source block (SourceBlock, CreditGroup), LicenceText, LinkText and the translator table
   Privacy*.kt              # the privacy page, unrelated to the credits
 desktopApp/src/main/.../credits/

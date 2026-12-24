@@ -1,5 +1,7 @@
-package com.example.quran.feature.settings.about.credits
+package com.example.quran.feature.settings.about.credits.people
 
+import com.example.quran.feature.settings.about.credits.rememberCreditTree
+import com.example.quran.feature.settings.about.credits.CreditsLoading
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row

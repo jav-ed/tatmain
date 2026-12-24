@@ -1,14 +1,14 @@
-# The shared inventory must retain the existing expandable notices and their distinct actions.
-route: credits
+# The notices of the sources open and close, each with its own words. The page of the prayer times stands over Sources and licences, so one Back leads to the software.
+route: credits:prayer
 shot: credits_start.png
 tap: Read the Adhan license
 wait: 500
 see: Hide the Adhan license
-swipe: up
-wait: 500
 shot: adhan_notice.png
 tap: Hide the Adhan license
 wait: 500
+tap: Back
+tap: Software and icons
 tap: Read the licenses
 wait: 500
 see: Hide the licenses

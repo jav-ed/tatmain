@@ -44,11 +44,20 @@ enum class DataProvider(val displayName: String, val address: String, val gave: 
 fun thanksWords(names: List<String>, islamicInstitution: Boolean): String {
     val who = names.joinedWithAnd()
     return if (islamicInstitution) {
-        "JazakAllahu khairan, $who. May Ar-Rahman accept from them and reward them in this life and the next."
+        "JazakAllahu khairan, $who. $DUA_FOR_THEM"
     } else {
         "Thank you, $who."
     }
 }
+
+/** The two parts of [THANKS_TO_ALL_GIVERS], which the thanks page sets in two sizes. They stand first, because a value is made in the order of the file. */
+const val THANKS_LARGE = "JazakAllahu khairan"
+const val TO_ALL_GIVERS = "to the people who made this work available."
+
+/** The one thanks the thanks page opens with, said once for all its givers, who are Islamic institutions (core/credits/tree/Givers.kt). A screen reader hears it as one sentence. */
+const val THANKS_TO_ALL_GIVERS = "$THANKS_LARGE $TO_ALL_GIVERS"
+
+const val DUA_FOR_THEM = "May Ar-Rahman accept from them and reward them in this life and the next."
 
 /** Names the way we say them: "A", "A and B", "A, B and C". An empty list is broken data, so this stops. */
 fun List<String>.joinedWithAnd(): String {

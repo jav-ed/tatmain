@@ -248,7 +248,7 @@ The Madani edition of the Quran comes from the [Tanzil Project](https://tanzil.n
 
 We are grateful to the translators who have made the meanings of the Quran accessible in so many languages, and to [MP3Quran](https://www.mp3quran.net/eng) and [Al Quran Cloud](https://alquran.cloud/) for sharing the recitations.
 
-You can find the individual credits for translations, recitations, fonts and photographs under **Settings → Sources and credits** in Tatmain.
+You can find the individual credits for translations, recitations, fonts and photographs under **Settings → Thanks** in Tatmain.
 
 <details>
 <summary>Artwork and photograph credits</summary>

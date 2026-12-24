@@ -5,14 +5,14 @@ The app carries other people's work and says so, plainly and with thanks. This f
 **Where the app thanks today** (found in the code on 2026-10-11):
 
 - the **sheet after a download** (`InstallWords`, `PackPhases` with the phase `PackJustInstalled`, `WholeSheet`): the provider, what was taken, the thanks line, and the du'a only for an Islamic institution;
-- the **credits page** ("Sources and credits", `CreditsScreen`): one section per source, the licence, the thanks, a link;
+- the **thanks page** ("Thanks", `ThanksScreen`): the people who made the work available, a page for each, and every source with its licence behind "Sources and licences";
 - the **reciter's page**: a source line under the voice, with the extra source where one pack came from elsewhere (EveryAyah);
 - the **Privacy page** says where data goes (the downloads).
 
 **The rule for the words** is not here: it is [Thanks and du'a](../Brand/thanks_And_Dua.md) (du'a only to an Islamic institution, a plain "Thank you" to everyone else, who is who). This folder is about how all of that **looks and behaves**.
 
 - [Provider and asset inventory](credit_Inventory.md): SD7 structure, source ownership, internal Latin-font licensing and reusable metadata without device choices or Quran text.
-- [The credits as a tree](credits_Tree.md): the owner's plan of 2026-10-30 for a hub, a list and one page per item (options, the tree, the checks, the four building blocks and their tasks). Open it before touching the shape of the credits pages.
+- [The credits as a tree](credits_Tree.md): the levels behind the thanks page: the givers, the kinds, one page per reciter and photograph (options, the tree, the checks). Open it before touching the shape of the credits pages.
 
 ## State on 2026-10-11 (evening)
 

@@ -55,9 +55,9 @@ class CreditsThanksFlowTest : FlowTest() {
     @Test
     fun theQuranComplexOfTheFontsIsThankedWithTheDuaAndTheAuthorOfAmiriPlainly() = runApp(newStore(), startRoutes = parseStartRoute("credits:fonts"), ready = "Fonts") {
         // An Islamic institution by the owner's table (Project_Manag/Docs/Brand/thanks_And_Dua.md), so it gets the du'a, and the people behind the rest do not. The Uthmanic Hafs font and the
-        // Indo-Pak font are by the same institution, so its sentence stands twice (the last font is scrolled to, so both are on the page when they are counted).
+        // Indo-Pak font are by the same institution, and it is thanked once for both (the last font is scrolled to, so both are on the page when the sentence is counted).
         scrollTo("Hafs Nastaleeq font")
-        onAllNodes(hasText("JazakAllahu khairan, King Fahd Glorious Quran Printing Complex. May Ar-Rahman accept from them and reward them in this life and the next.")).assertCountEquals(2)
+        onAllNodes(hasText("JazakAllahu khairan, King Fahd Glorious Quran Printing Complex. May Ar-Rahman accept from them and reward them in this life and the next.")).assertCountEquals(1)
         scrollTo("Thank you, Khaled Hosny and the Amiri Project Authors.")
     }
 
@@ -76,10 +76,10 @@ class CreditsThanksFlowTest : FlowTest() {
     }
 
     @Test
-    fun theHubTheReciterPageAndTheSourcesAreHeadingsForAScreenReader() {
+    fun theGiverPageTheReciterPageAndTheSourcesAreHeadingsForAScreenReader() {
         val heading = SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading)
-        runApp(newStore(), startRoutes = parseStartRoute("credits"), ready = "Sources and credits") {
-            onNode(hasText("What is in the app") and heading).performScrollTo()
+        runApp(newStore(), startRoutes = parseStartRoute("credits:giver:download:Tanzil"), ready = "Translations") {
+            for (text in listOf("Tanzil", "Translations")) onNode(hasText(text) and heading).performScrollTo()
         }
         runApp(newStore(), startRoutes = parseStartRoute("credits:reciter:${Reciters.Shuraim.id}"), ready = "Credits") {
             // "The photograph" or "The photographs", by how many the reciter has.
@@ -88,6 +88,17 @@ class CreditsThanksFlowTest : FlowTest() {
         runApp(newStore(), startRoutes = parseStartRoute("credits:software"), ready = "Software and icons") {
             scrollTo(hasText("Icons from Lucide") and heading)
         }
+    }
+
+    /** Benefit 6: the owner's order of 2026-12-24 (the givers before the reciters), and a tap on a name that opens that name. */
+    @Test
+    fun theThanksPageNamesTheGiversFirstAndATapOpensWhatOneGave() = runApp(newStore(), startRoutes = parseStartRoute("credits"), ready = "MP3Quran.net") {
+        // Ready is a name and not the title: the page that waits for the pictures has the same title.
+        val top = { text: String -> onNodeWithText(text).fetchSemanticsNode().positionInRoot.y }
+        check(top("Tanzil") < top("MP3Quran.net") && top("MP3Quran.net") < top("The reciters")) { "The givers stand before the reciters" }
+        onNodeWithText("Tanzil").performScrollTo().performClick()
+        assertShown(DataProvider.Tanzil.thanks())
+        onNodeWithText("Translations").performScrollTo()
     }
 
     @Test

@@ -132,7 +132,15 @@ data class PhotoCreditPage(val reciterId: String, val file: String) : Route
 @Serializable
 data class DownloadKindPage(val kind: AssetKind) : Route
 
-/** Where the text, the translations and the fonts come from. */
+/** One of those who made a whole work available (Tanzil, MP3Quran.net ...), by the id of the credit provider: what they gave. */
+@Serializable
+data class CreditGiverPage(val giverId: String) : Route
+
+/** Every source by kind, with the licences. */
+@Serializable
+data object CreditSourcesPage : Route
+
+/** The thanks page: the people who made the work available, and the way to every source. */
 @Serializable
 data object Credits : Route
 

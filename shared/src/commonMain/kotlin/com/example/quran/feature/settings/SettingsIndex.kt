@@ -1,5 +1,6 @@
 package com.example.quran.feature.settings
 
+import com.example.quran.feature.settings.about.credits.CREDITS_TITLE
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.signature.WelcomeScene
@@ -89,7 +90,7 @@ internal fun settingsIndex(
         SettingsGroup("About", listOf(
             SettingsItem("The name Tatmain", "Replay welcome · ${settings.welcomeScene.label}", LucideIcons.PlayFilled, links.openSignature,
                 "animation meaning introduction " + WelcomeScene.entries.joinToString(" ") { it.label }),
-            SettingsItem("Sources and credits", "Where everything in the app comes from", LucideIcons.ScrollText, links.openCredits, "licences licenses"),
+            SettingsItem(CREDITS_TITLE, "The people behind the work, and every source", LucideIcons.ScrollText, links.openCredits, "sources credits licences licenses"),
             SettingsItem("Check Arabic (Quran)", "Checks that every surah and ayah is there and in its place. It does not compare the letters.", LucideIcons.FileCheck, links.openTextCheck, "verify text"),
             SettingsItem("Privacy", "What stays on your phone and what leaves it", LucideIcons.ShieldCheck, links.openPrivacy, "data"),
             SettingsItem("Contact us", "Questions, mistakes and anything about a source", LucideIcons.Mail, links.openContact, "email help"),

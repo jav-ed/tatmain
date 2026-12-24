@@ -168,7 +168,7 @@ class RecitersFlowTest : FlowTest() {
     }
 
     @Test
-    fun theSettingsOpenTheReciters() = runApp(newStore(), startRoutes = parseStartRoute("settings:topics"), ready = "Sources and credits", player = player, downloads = support) {
+    fun theSettingsOpenTheReciters() = runApp(newStore(), startRoutes = parseStartRoute("settings:topics"), ready = "Thanks", player = player, downloads = support) {
         onNodeWithText("Reciter").performScrollTo().performClick()
         assertShown("Your reciter")
         assertDescribed("Search ${Reciters.all.size} voices")

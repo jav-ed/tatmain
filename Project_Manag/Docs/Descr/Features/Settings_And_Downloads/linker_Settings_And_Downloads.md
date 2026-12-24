@@ -14,7 +14,7 @@ Choices and downloads must be easy to find and easy to understand. The owner ask
   - SD4 Downloads manager: Built
   - SD5 First run: Partly
 - [Credits, text check, mistakes and privacy](sources_And_Privacy.md): The pages that say where things come from, prove the text, take a report and state what leaves the phone.
-  - SD7 Sources and credits: Built
+  - SD7 Thanks, sources and licences: Built
   - SD8 Text verification: Built
   - SD9 Report a mistake: Built
   - SD10 Privacy: Partly

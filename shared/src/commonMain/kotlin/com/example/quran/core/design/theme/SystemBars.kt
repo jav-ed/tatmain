@@ -13,14 +13,17 @@ import androidx.compose.runtime.staticCompositionLocalOf
  */
 @Stable
 class SystemBarsClaims {
-    internal class Claim(val isDark: Boolean)
+    internal class Claim(val isDark: Boolean, val navigationIsDark: Boolean)
 
     private val claims = mutableStateListOf<Claim>()
 
-    /** Whether the background under the bars is dark, or null when no screen has one of its own and the theme decides. */
+    /** Whether the background under the status bar is dark, or null when no screen has one of its own and the theme decides. */
     val isDark: Boolean? get() = claims.lastOrNull()?.isDark
 
-    internal fun claim(isDark: Boolean): Claim = Claim(isDark).also { claims += it }
+    /** The same for the navigation bar at the lower edge. */
+    val navigationIsDark: Boolean? get() = claims.lastOrNull()?.navigationIsDark
+
+    internal fun claim(isDark: Boolean, navigationIsDark: Boolean): Claim = Claim(isDark, navigationIsDark).also { claims += it }
 
     internal fun release(claim: Claim) { claims -= claim }
 }
@@ -28,12 +31,15 @@ class SystemBarsClaims {
 /** The claims of the running app. [com.example.quran.App] provides them and tells the platform; a preview or a test without the app has some of its own that nobody reads. */
 val LocalSystemBarsClaims = staticCompositionLocalOf { SystemBarsClaims() }
 
-/** While this is in the composition the system bars are set for a screen whose own background is dark ([isDark]) or bright. It takes its claim back when it leaves. */
+/**
+ * While this is in the composition the system bars are set for a screen whose own background is dark ([isDark]) or bright. It takes its claim back when it leaves. A page with a picture only
+ * at its top says the lower edge apart ([navigationIsDark]): light buttons for a dark sky were lost on the light paper below it.
+ */
 @Composable
-fun SystemBarsFor(isDark: Boolean) {
+fun SystemBarsFor(isDark: Boolean, navigationIsDark: Boolean = isDark) {
     val claims = LocalSystemBarsClaims.current
-    DisposableEffect(claims, isDark) {
-        val claim = claims.claim(isDark)
+    DisposableEffect(claims, isDark, navigationIsDark) {
+        val claim = claims.claim(isDark, navigationIsDark)
         onDispose { claims.release(claim) }
     }
 }

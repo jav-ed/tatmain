@@ -17,7 +17,7 @@ internal fun textCredits(translations: List<TranslationChoice>) = CreditSection(
         address = DataProvider.Tanzil.address,
     ),
     CreditEntry(
-        id = "text:translations", name = "Translations", providerId = null,
+        id = "text:translations", name = "Translations", providerId = DataProvider.Tanzil.creditId,
         facts = listOf("The translations in this app come from the Tanzil Project. They are provided for non-commercial use, and each one belongs to its translator and publisher."),
         notice = CreditNotice("Terms: ${License.TanzilTranslation.short}.", License.TanzilTranslation.long, moreLabel = "Read the terms", lessLabel = "Hide the terms"),
         address = "${DataProvider.Tanzil.address}/trans", translations = translations.filterNot { it.fromQuranEnc },

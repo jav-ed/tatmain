@@ -1,5 +1,7 @@
 package com.example.quran.core.credits
 
+import com.example.quran.core.download.model.thanksWords
+import com.example.quran.core.download.model.thanks
 import com.example.quran.core.audio.PictureCredit
 import com.example.quran.core.download.model.DataProvider
 
@@ -8,6 +10,9 @@ internal fun PictureCredit.photographerId(): String = "photographer:$author"
 
 /** A face taken from the Presidency of the two Holy Mosques is thanked as that institution, with the du'a (Brand/thanks_And_Dua.md), never as a plain photographer. */
 internal val PictureCredit.fromTwoHolyMosques: Boolean get() = isFace && author.substringBefore(',') == DataProvider.TwoHolyMosques.displayName
+
+/** The thanks for one picture, on the page of that picture. */
+val PictureCredit.thanks: String get() = if (fromTwoHolyMosques) DataProvider.TwoHolyMosques.thanks() else thanksWords(listOf(author), islamicInstitution = false)
 
 internal fun PictureCredit.creditProviderId(): String = if (fromTwoHolyMosques) DataProvider.TwoHolyMosques.creditId else photographerId()
 

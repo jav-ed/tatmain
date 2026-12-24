@@ -1,21 +1,18 @@
-route: credits
+# The photographs of one reciter, reached from the kind "Photographs", and the credit of one of them, which stays after a restore.
+route: credits:photographs
 size: 375x667
 clock: settled
 downloads: instant
-tap: Browse photographs
-see: Photograph credits
+shot: credit-reciters.png
 tap: Maher Al-Muaiqly
-see: Photograph 4
-shot: credit-images.png
-tap: Photograph 2
+see: The photographs
+tap: Photograph by وليد أيوب
 see: Photograph by وليد أيوب
 see: CC BY-SA 3.0
 restore: local
 see: Photograph by وليد أيوب
+shot: credit-images.png
 tap: Back
-see: Photograph 4
+see: The photographs
 tap: Back
-see: Photograph credits
-shot: credit-reciters.png
-tap: Back
-see: Browse photographs
+see: Photographs

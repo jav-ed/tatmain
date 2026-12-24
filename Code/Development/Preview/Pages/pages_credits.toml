@@ -1,15 +1,30 @@
-# The credits and privacy pages (N11, 2026-10-22), for pages.py: "Sources and credits" and "Privacy". Since 2026-10-30 the credits are a tree (Project_Manag/Docs/Thanks/credits_Tree.md): the hub, one page for each kind,
+# The credits and privacy pages (N11, 2026-10-22), for pages.py: "Thanks" and "Privacy". The credits are a tree (Project_Manag/Docs/Thanks/credits_Tree.md): the givers, one page for each, every source by kind,
 # the page of one reciter. The hub and the kinds are short pages now; "text" has the longest block of the app (the translators), so it is the tall one. Privacy is still one tall picture. At 320 wide and at 900 for the
 # checks of a narrow phone and a wide window.
 # pages.py pages_credits.toml Scratch/Screenshots/credits before --trim
 # pages.py pages_credits.toml Scratch/Screenshots/credits after --trim --only credits,recitations,photographs,reciter,reciter_mark,fonts --themes light
 common = ["now: 2026-10-21T13:10:00Z"]
 
-# The hub: the thank you card, the seven kinds, what the name means.
+# The thanks page, two givers (a few things, a long list), and every source by kind with what the name means.
 [[page]]
 name = "credits"
 height = 1300
 lines = ["route: credits"]
+
+[[page]]
+name = "giver"
+height = 1800
+lines = ["route: credits:giver:download:Tanzil"]
+
+[[page]]
+name = "giver_long"
+height = 900
+lines = ["route: credits:giver:download:MP3Quran"]
+
+[[page]]
+name = "sources"
+height = 1300
+lines = ["route: credits:sources"]
 
 # A kind that is a list of people, with its search (the recitations), the reciters that have photographs, and kinds of source blocks.
 [[page]]

@@ -1,5 +1,8 @@
-package com.example.quran.feature.settings.about.credits
+package com.example.quran.feature.settings.about.credits.kinds
 
+import com.example.quran.feature.settings.about.credits.people.ReciterCreditRow
+import com.example.quran.feature.settings.about.credits.rememberCreditTree
+import com.example.quran.feature.settings.about.credits.CreditsLoading
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
@@ -10,7 +13,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.example.quran.core.credits.AYAH_TIMES_CREDIT
 import com.example.quran.core.credits.tree.CreditPart
 import com.example.quran.core.credits.tree.ReciterCredit
 import com.example.quran.core.design.components.controls.HairlineDivider
@@ -24,9 +26,10 @@ import com.example.quran.core.model.TranslationChoice
 import com.example.quran.feature.settings.about.credits.source.LinkText
 import com.example.quran.feature.settings.about.credits.source.SourceBlock
 import com.example.quran.feature.settings.about.credits.source.TranslatorList
+import com.example.quran.feature.settings.about.credits.source.linkLabelOf
 
 /**
- * One kind of the credits (the Quran text, the recitations, the photographs ...), the second level of the tree (Project_Manag/Docs/Thanks/credits_Tree.md). A kind shows its parts in the order the
+ * One kind of the credits (the Quran text, the recitations, the photographs ...), a level under [SourcesScreen] in the tree (Project_Manag/Docs/Thanks/credits_Tree.md). A kind shows its parts in the order the
  * tree gives: the source blocks on the page itself, a list of reciters with a row each that opens that reciter's credits. A list long enough to get lost in ([SEARCH_FROM] rows and more) has a search.
  * A page is a lazy list, so the hundred reciters are not all built at once.
  */
@@ -60,8 +63,7 @@ private fun LazyListScope.blockItems(index: Int, part: CreditPart.Blocks) {
         Column(Modifier.padding(bottom = Spacing.xxl)) {
             SourceBlock(
                 entry.name, block.thanks, entry.facts, entry.notice, entry.address,
-                // The attribution and destination belong to the credit record. Only shorten the visible link.
-                linkLabel = if (entry.id == AYAH_TIMES_CREDIT) "Read the licence" else null,
+                linkLabel = linkLabelOf(entry),
             ) {
                 if (entry.translations.isNotEmpty()) TranslatorList(entry.translations)
             }

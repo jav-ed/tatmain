@@ -121,7 +121,7 @@ open class FlowTest {
         if (downloads != null && textInstalled) ReadingText.install(downloads.store)
         val platform = PlatformServices(
             appIcons = appIcons,
-            onThemeBrightness = onThemeBrightness,
+            onThemeBrightness = { isDark, _ -> onThemeBrightness(isDark) },
             onThemeMode = onThemeMode,
             systemIsDark = { systemDark },
             systemReducesMotion = { reducedMotion },

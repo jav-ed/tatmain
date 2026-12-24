@@ -48,7 +48,7 @@ enum class License(val short: String, val long: String, val address: String) {
     ReciterFaces(
         // We name where each face comes from and take one out on request (owner, 2026-12-02); none of them carries a licence.
         "Each face names the page it comes from, and is taken out when its owner asks",
-        "These faces are taken from the reciter's own account, his mosque's page or the Bayaan app, and none of them carries a licence. Each one names its source in Sources and credits, and is delivered from our own server, cut to a square around the face. A reciter, his family or the owner of a picture who asks gets it taken out.",
+        "These faces are taken from the reciter's own account, his mosque's page or the Bayaan app, and none of them carries a licence. Each one names its source under Thanks, and is delivered from our own server, cut to a square around the face. A reciter, his family or the owner of a picture who asks gets it taken out.",
         "assets.tatmain.javedab.com",
     ),
     PlayerArtwork(
@@ -62,7 +62,7 @@ enum class License(val short: String, val long: String, val address: String) {
         "assets.tatmain.javedab.com",
     ),
     Photographs(
-        "Each photograph keeps its own source, author and licence in Sources and credits",
+        "Each photograph keeps its own source, author and licence under Thanks",
         "These reviewed photographs are delivered from our own service. Each photograph retains its original licence and photographer credit. The picture's credits describe resizing, cropping or format conversion, and link to its original source and exact licence. No endorsement is implied.",
         "commons.wikimedia.org",
     ),

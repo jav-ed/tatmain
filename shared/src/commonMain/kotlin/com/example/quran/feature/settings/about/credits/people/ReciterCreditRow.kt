@@ -1,4 +1,4 @@
-package com.example.quran.feature.settings.about.credits
+package com.example.quran.feature.settings.about.credits.people
 
 import androidx.compose.runtime.Composable
 import com.example.quran.core.credits.tree.ReciterCredit
