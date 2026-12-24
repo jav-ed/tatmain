@@ -83,6 +83,7 @@ import com.example.quran.feature.player.PlayerBarHost
 import com.example.quran.core.design.marks.ReciterPortrait
 import com.example.quran.feature.player.PlayerFollowsReciter
 import com.example.quran.feature.player.PlayerFollowsSettings
+import com.example.quran.feature.player.PlayerRemembers
 import com.example.quran.navigation.NavigationRequest
 import com.example.quran.navigation.NavigationRequests
 import com.example.quran.navigation.Route
@@ -187,6 +188,7 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
         FollowPosition(playerState, player::followPosition)
         PlayerFollowsReciter(state.settings.reciter, state.metadata, player)
         PlayerFollowsSettings(state.settings, state.metadata, player)
+        PlayerRemembers(state.settings.reciter, state.metadata, player)
         NoticesFollowChoices(viewModel, platform, state.downloads)
         val adhanChoices by viewModel.call.state.collectAsState()
         val savedAdhanChoices by viewModel.call.saved.collectAsState()
@@ -255,7 +257,8 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
             )
             if (platform.feedbackVersion != null) {
                 HomeNotice(
-                    eligible = onHome && slide == null && !playerShown && !loaderShown && link == null,
+                    // A recitation that only rests does not hold a notice back: for someone who listens every day the notice would never come.
+                    eligible = onHome && slide == null && (!playerShown || playerState is PlayerState.Resting) && !loaderShown && link == null,
                     latest = { platform.updatePreview ?: platform.githubVersion?.let { viewModel.availableUpdate(it, platform.today()) } },
                     markShown = viewModel.updates::markShown,
                     claim = { viewModel.feedback.claim(platform.today(), onHome = true) },

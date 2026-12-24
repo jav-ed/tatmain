@@ -48,6 +48,7 @@ class SettingsStore(internal val dataStore: DataStore<Preferences>) {
     val feedback = com.example.quran.core.contact.FeedbackStore(dataStore)
     val translationSizes = com.example.quran.core.settings.translation.TranslationSizeStore(dataStore)
     val loudness = com.example.quran.core.audio.loudness.LoudnessStore(dataStore)
+    val listening = com.example.quran.core.audio.resting.ListeningStore(dataStore)
     val downloads = com.example.quran.core.download.policy.DownloadSettingsStore(dataStore)
 
     /** The asks about missing downloads the reader declined with "Not now", kept in this same file under a key of their own. */

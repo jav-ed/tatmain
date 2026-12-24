@@ -49,6 +49,8 @@ class Setup(
     val settings: ReadingSettings,
     /** The last position saved before the start, so the app resumes there. */
     val position: AyahRef?,
+    /** Where a recitation of the last visit stopped, which then waits in the player bar. */
+    val listening: AyahRef?,
     /** The history of places saved before the start, newest first. */
     val places: List<AyahRef>,
     /** What was searched lately, saved before the start (feature N8), newest first. */
@@ -122,7 +124,7 @@ class Setup(
 class SeededGoal(val ayahsPerDay: Int, val startIndex: Int, val marks: Map<Int, Int>)
 
 /** The names that set up the run, as written on a line of the script (`theme: Dark`). */
-val SETUP_NAMES = setOf("text", "loader", "size", "density", "fontScale", "direction", "reduceMotion", "blur", "statusBar", "splash", "emblems", "savedDuas", "route", "position", "theme", "layout", "font", "arabicSize", "translationSize", "translation", "background", "animate", "follow", "lightTheme", "darkTheme", "systemDark", "reciter", "audio", "autoScroll", "explanations", "focus", "places", "searches", "moreTranslations", "highlights", "saved", "notes", "collections", "goal", "goalStart", "goalMarks", "downloads", "downloaded", "downloadNetwork", "wifiOnly", "clock", "celebration", "touchFeedback", "interfaceFont", "translationFont", "prayer", "now", "locate", "calendar", "calendarNotices", "call", "callAsk", "callOn", "callReminder", "home", "duas")
+val SETUP_NAMES = setOf("text", "loader", "size", "density", "fontScale", "direction", "reduceMotion", "blur", "statusBar", "splash", "emblems", "savedDuas", "route", "position", "listening", "theme", "layout", "font", "arabicSize", "translationSize", "translation", "background", "animate", "follow", "lightTheme", "darkTheme", "systemDark", "reciter", "audio", "autoScroll", "explanations", "focus", "places", "searches", "moreTranslations", "highlights", "saved", "notes", "collections", "goal", "goalStart", "goalMarks", "downloads", "downloaded", "downloadNetwork", "wifiOnly", "clock", "celebration", "touchFeedback", "interfaceFont", "translationFont", "prayer", "now", "locate", "calendar", "calendarNotices", "call", "callAsk", "callOn", "callReminder", "home", "duas")
 
 /** Builds the setup from the lines whose name is a setup name. Anything that does not fit stops the run. */
 fun parseSetup(values: Map<String, String>): Setup {
@@ -161,6 +163,7 @@ fun parseSetup(values: Map<String, String>): Setup {
         route = values["route"],
         settings = settings,
         position = values["position"]?.let(::parsePosition),
+        listening = values["listening"]?.let(::parsePosition),
         places = values["places"]?.split(",")?.map { parsePosition(it.trim()) } ?: emptyList(),
         searches = values["searches"]?.split("|")?.map { it.trim() } ?: emptyList(),
         highlights = values["highlights"]?.split(",")?.associate { entry ->

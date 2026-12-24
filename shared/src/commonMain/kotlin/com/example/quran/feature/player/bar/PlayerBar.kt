@@ -29,6 +29,7 @@ import com.example.quran.feature.player.readerPlace
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.audio.PlayerState
+import com.example.quran.core.audio.spoken.Heard
 import com.example.quran.core.design.marks.LanguageMark
 import com.example.quran.core.audio.Reciter
 import com.example.quran.core.design.glass.frostedBehind
@@ -92,22 +93,31 @@ fun PlayerBar(
         Box(Modifier.widthIn(max = Spacing.readingColumn).fillMaxWidth().padding(horizontal = Spacing.m, vertical = Spacing.s).selectorAnchor(seek)) {
             Row(
                 modifier = Modifier.fillMaxWidth().clip(card).frostedBehind(picture).background(palette.fill)
-                    .then(if (state is PlayerState.Playing) Modifier.openPlayerOnPull(onOpen) else Modifier)
+                    .then(if (state is PlayerState.Playing || state is PlayerState.Resting) Modifier.openPlayerOnPull(onOpen) else Modifier)
                     .border(HAIRLINE, Brush.verticalGradient(listOf(palette.edgeTop, palette.edge)), card)
                     .padding(horizontal = Spacing.s, vertical = Spacing.xs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 // The portrait and words are one button. Pause remains an independent control.
-                val open = if (state is PlayerState.Playing) {
+                val place = when (state) {
+                    is PlayerState.Playing -> state.readerPlace()
+                    is PlayerState.Resting -> state.ayah
+                    else -> null
+                }
+                val open = if (place != null) {
                     val label = if (onOpenReader == null) OPEN_MENU else "Open in the reader"
                     Modifier.clickable(role = Role.Button, onClickLabel = label) {
-                        if (onOpenReader != null) onOpenReader(state.readerPlace()) else onOpen()
+                        if (onOpenReader != null) onOpenReader(place) else onOpen()
                     }.semantics {
                         if (onOpenReader != null) customActions = listOf(CustomAccessibilityAction(OPEN_MENU) { onOpen(); true })
                     }
                 } else Modifier
                 Row(Modifier.weight(1f).then(open), verticalAlignment = Alignment.CenterVertically) {
-                    if (state is PlayerState.Playing) state.heard.aloneVoice?.let { LanguageMark(it.sign, READER_MARK, round = true) } ?: reciterMark(state.reciter)
+                    when (state) {
+                        is PlayerState.Playing -> VoiceMark(state.heard, state.reciter, reciterMark)
+                        is PlayerState.Resting -> VoiceMark(state.heard, state.reciter, reciterMark)
+                        else -> Unit
+                    }
                     Column(Modifier.weight(1f).then(if (seek != null) Modifier.slideSeek(seek) else Modifier).padding(horizontal = Spacing.s, vertical = Spacing.xs)) {
                         when (state) {
                             is PlayerState.Playing -> {
@@ -115,10 +125,12 @@ fun PlayerBar(
                                 QuranText(surahName, typography.compactEntry.copy(textDirection = TextDirection.ContentOrLtr), color = palette.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 val place = if (state.following) "Ayah ${state.ayah.ayah} of ${state.ayahCount}" else "Whole surah"
                                 val parts = listOfNotNull(place, "Loading audio".takeIf { state.isBuffering && state.isPlaying }, state.span?.span?.title, state.voiceName)
-                                // At large text each part takes its own line: one wrapped line would end on the dot between two parts.
-                                val large = isLargeText()
-                                val line = parts.joinToString(if (large) "\n" else " · ")
-                                QuranText(line, typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = palette.quiet, maxLines = if (large) parts.size + 1 else 2, overflow = TextOverflow.Ellipsis)
+                                BarParts(parts, palette)
+                            }
+                            // It looks like the same recitation paused, because that is what it is to the listener.
+                            is PlayerState.Resting -> {
+                                QuranText(surahName, typography.compactEntry.copy(textDirection = TextDirection.ContentOrLtr), color = palette.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                BarParts(listOfNotNull("Ayah ${state.ayah.ayah} of ${state.ayahCount}", state.span?.title, state.voiceName), palette)
                             }
                             is PlayerState.Preparing -> {
                                 // The light of the app's waiting crosses the words while nothing can be heard yet, and a try that is repeated says so: a wait is never unexplained.
@@ -143,6 +155,7 @@ fun PlayerBar(
                     is PlayerState.Playing -> SymbolButton(if (state.isPlaying) "Pause" else "Play", onToggle) {
                         RingPlayButton(state.isPlaying, { seek?.fraction() ?: state.progress }, palette)
                     }
+                    is PlayerState.Resting -> SymbolButton("Play", onToggle) { RingPlayButton(false, { state.progress }, palette) }
                     // Only a problem needs the way out here: a playing recitation is stopped from the full player.
                     is PlayerState.Problem -> Unit
                     is PlayerState.Preparing -> IconSymbolButton(LucideIcons.X, "Cancel the recitation", onClose, tint = palette.quiet)
@@ -152,6 +165,18 @@ fun PlayerBar(
             if (seek != null) SlideSeekLens(seek, selector.background)
         }
     }
+}
+
+@Composable
+private fun VoiceMark(heard: Heard, reciter: Reciter, reciterMark: @Composable (Reciter) -> Unit) {
+    heard.aloneVoice?.let { LanguageMark(it.sign, READER_MARK, round = true) } ?: reciterMark(reciter)
+}
+
+// At large text each part takes its own line: one wrapped line would end on the dot between two parts.
+@Composable
+private fun BarParts(parts: List<String>, palette: BarPalette) {
+    val large = isLargeText()
+    QuranText(parts.joinToString(if (large) "\n" else " · "), QuranTheme.typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = palette.quiet, maxLines = if (large) parts.size + 1 else 2, overflow = TextOverflow.Ellipsis)
 }
 
 // Where the player sheet has its ayah slider (Transport), the bar can be slid: a recitation that marks its ayat and plays a surah, with more than one ayah to go to.

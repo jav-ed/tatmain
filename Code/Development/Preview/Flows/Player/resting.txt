@@ -1,0 +1,15 @@
+# The recitation of the last visit waits in the bar: on Home, on a page of the theme, in the reader, then playing. Give a route: (home, menu, reader:36:4), and theme:, fontScale: or direction: if needed.
+size: 360x780
+density: 2
+home: picture=Dunes;movement=None;hint=seen
+now: 2026-12-24T09:30:00Z
+clock: settled
+position: 36:4
+listening: 2:243
+wait: 900
+see: Play
+shot: 1_resting.png
+tap: Play
+wait: 900
+see: Pause
+shot: 2_playing.png

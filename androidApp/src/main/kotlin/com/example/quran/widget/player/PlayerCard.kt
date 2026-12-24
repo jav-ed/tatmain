@@ -5,6 +5,7 @@ import com.example.quran.adhan.AdhanStatus
 import com.example.quran.core.audio.PlayerState
 import com.example.quran.core.audio.Reciter
 import com.example.quran.core.audio.Reciters
+import com.example.quran.core.audio.resting.resting
 import com.example.quran.core.audio.spoken.TranslationVoice
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
@@ -48,6 +49,10 @@ internal data class PlayerCard(
             return PlayerCard(reciter, surah, ref, Command.Play, ref.ayah > 1, ref.ayah < surah.ayahCount)
         }
 
+        // A recitation that waits, with the steps it can take inside what was played.
+        private fun resting(state: PlayerState.Resting, metadata: QuranMetadata) = start(state.reciter, metadata, state.ayah)
+            .copy(reading = state.heard.aloneVoice, previous = state.movedBy(-1) != state, next = state.movedBy(1) != state)
+
         fun example(metadata: QuranMetadata, position: AyahRef?) =
             start(Reciters.byId(DEFAULT_RECITER_ID), metadata, position ?: AyahRef(36, 37))
 
@@ -56,8 +61,9 @@ internal data class PlayerCard(
             val card = when (state) {
                 PlayerState.Idle -> {
                     val saved = app.settingsStore.load()
-                    start(saved.settings.reciter, metadata, saved.lastPosition ?: AyahRef(1, 1)).copy(reading = saved.settings.playMode.heard.aloneVoice)
+                    resting(metadata.resting(app.restingPlace(saved), saved.settings.reciter).copy(heard = saved.settings.playMode.heard), metadata)
                 }
+                is PlayerState.Resting -> resting(state, metadata)
                 is PlayerState.Playing -> PlayerCard(
                     state.reciter, metadata.surah(state.ayah.surah), state.ayah,
                     if (state.isPlaying) Command.Pause else Command.Play,

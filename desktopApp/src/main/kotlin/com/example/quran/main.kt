@@ -64,7 +64,7 @@ fun main(args: Array<String>) {
     val fetcher = PacedFileFetcher(KtorFileFetcher(), RequestPace())
     val qudTimes = QudTimesStore(dataFolder.absolutePath, fetcher)
     val library = QudAudioLibrary(FolderAudioLibrary(audioFolder), qudTimes)
-    val player = PlaybackController(JLayerAudioEngine(), library)
+    val player = PlaybackController(JLayerAudioEngine(), library, memory = com.example.quran.core.audio.resting.ListeningMemory(settingsStore.listening))
     // The second player, for a passage of a dua heard beside the recitation (Project_Manag/Docs/Dua/Redesign/listening_To_A_Dua.md): a decoder of its own over the same folder. Its coordination runs on the window's thread.
     val secondPlayer = SecondPlayer(player, PlaybackController(JLayerAudioEngine(), library), CoroutineScope(SupervisorJob() + Dispatchers.Main))
     val startRoutes = args.firstOrNull()?.let(::parseStartRoute)

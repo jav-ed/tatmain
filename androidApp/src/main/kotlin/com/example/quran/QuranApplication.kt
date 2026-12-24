@@ -6,6 +6,7 @@ import com.example.quran.audio.ExoPlayerAudioEngine
 import com.example.quran.audio.createExoPlayer
 import com.example.quran.core.audio.PlaybackController
 import com.example.quran.core.audio.SecondPlayer
+import com.example.quran.core.audio.resting.ListeningMemory
 import com.example.quran.core.audio.loudness.VoiceLoudness
 import com.example.quran.audio.streaming.AndroidRecitationStreaming
 import com.example.quran.core.audio.timing.qud.QudTimesStore
@@ -117,7 +118,7 @@ class QuranApplication : Application(), androidx.work.Configuration.Provider {
 
     val player: PlaybackController by lazy {
         // The sleep timer runs on the main thread, where ExoPlayer may be called.
-        PlaybackController(ExoPlayerAudioEngine(this, exoPlayer, voiceLoudness, keepService = { widgetPlayback.starting }), recitationStreaming.library, playbackScope, recitationStreaming.spoken)
+        PlaybackController(ExoPlayerAudioEngine(this, exoPlayer, voiceLoudness, keepService = { widgetPlayback.starting }), recitationStreaming.library, playbackScope, recitationStreaming.spoken, ListeningMemory(settingsStore.listening))
             .also(widgetPlayback::watchIfPlaced)
     }
 

@@ -4,6 +4,7 @@ import androidx.compose.ui.window.ComposeUIViewController
 import com.example.quran.core.audio.PlaybackController
 import com.example.quran.core.audio.SecondPlayer
 import com.example.quran.core.audio.engine.FolderAudioLibrary
+import com.example.quran.core.audio.resting.ListeningMemory
 import com.example.quran.core.model.EpochDay
 import com.example.quran.core.prayer.place.IosPlaceLocator
 import app.cash.sqldelight.driver.native.NativeSqliteDriver
@@ -37,7 +38,7 @@ private val personalData by lazy { SqlPersonalData(PersonalDatabase(NativeSqlite
 private val player by lazy {
     val documents = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, true).first() as String
     // The sleep timer runs on the main thread, where AVPlayer may be called.
-    PlaybackController(AvQueueAudioEngine(), FolderAudioLibrary("$documents/Audio"), CoroutineScope(SupervisorJob() + Dispatchers.Main))
+    PlaybackController(AvQueueAudioEngine(), FolderAudioLibrary("$documents/Audio"), CoroutineScope(SupervisorJob() + Dispatchers.Main), memory = ListeningMemory(settingsStore.listening))
 }
 
 // The second player, for a passage of a dua heard beside the recitation (Project_Manag/Docs/Dua/Redesign/listening_To_A_Dua.md): a queue player of its own over the same folder, and one for the whole process like the first.

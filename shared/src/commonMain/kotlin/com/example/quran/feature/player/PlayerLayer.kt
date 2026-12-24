@@ -21,6 +21,7 @@ import com.example.quran.core.audio.PlayerState
 import com.example.quran.core.audio.Reciter
 import com.example.quran.core.audio.SurahLookup
 import com.example.quran.core.audio.SurahSummary
+import com.example.quran.core.audio.resting.resting
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.BarStand
 import com.example.quran.core.model.AyahRef
@@ -67,6 +68,7 @@ fun PlayerBarHost(
             is PlayerState.Playing -> shown.ayah.surah
             is PlayerState.Problem -> shown.ayah.surah
             is PlayerState.Preparing -> shown.ayah.surah
+            is PlayerState.Resting -> shown.ayah.surah
             PlayerState.Idle -> return@AnimatedVisibility
         }
         PlayerBar(
@@ -75,7 +77,10 @@ fun PlayerBarHost(
             reciterMark = reciterMark,
             onToggle = player::toggle,
             onClose = player::stop,
-            onOpen = onOpen,
+            onOpen = {
+                player.loadResting()
+                onOpen()
+            },
             onOpenReader = onOpenReader,
             onRetry = player::retry,
             onStand = onStand,
@@ -184,6 +189,7 @@ fun PlayerFollowsReciter(reciter: Reciter, metadata: QuranMetadata, player: Play
         val held = when (now) {
             is PlayerState.Playing -> now.reciter to now.ayah
             is PlayerState.Preparing -> now.reciter to now.ayah
+            is PlayerState.Resting -> now.reciter to now.ayah
             else -> return@LaunchedEffect
         }
         if (held.first == reciter) return@LaunchedEffect
@@ -191,6 +197,12 @@ fun PlayerFollowsReciter(reciter: Reciter, metadata: QuranMetadata, player: Play
         // The controller retains the range/span, completed rounds and pause across both recording shapes.
         player.changeReciter(reciter, surah.transliteratedName)
     }
+}
+
+/** Shows the recitation of the last visit in the bar, paused where it stopped, once in a process ([PlaybackController.memory]). */
+@Composable
+fun PlayerRemembers(reciter: Reciter, metadata: QuranMetadata, player: PlaybackController) {
+    LaunchedEffect(player) { player.memory?.recall()?.let { player.rest(metadata.resting(it, reciter)) } }
 }
 
 /**

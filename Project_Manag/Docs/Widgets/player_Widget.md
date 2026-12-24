@@ -4,7 +4,7 @@ In Settings → Appearance → Widgets, open **Listen**. Halo is the default. Ch
 
 ## Controls and position
 
-- Play starts at the saved reading position with the selected reciter when nothing is loaded. On first use it starts at the first ayah. A paused session resumes at its exact playback position. The widget keeps no separate listening history.
+- When nothing is loaded, Play goes on with the recitation where it stopped (feature A22), and without one it starts at the saved reading position, with the selected reciter. On first use it starts at the first ayah. A paused session resumes at its exact playback position. The widget keeps no separate listening history.
 - Tap the body to open Tatmain. The buttons use the same commands as the app and headset. A second pause request cannot start playback.
 - Square Halo shows the current ayah below the reciter. On shorter squares the position takes priority over the reciter name. Halo has previous and next controls when they fit. Wide Folio has them too. A short strip can omit them to keep a long reciter name readable. A whole recording without ayah timing has no ayah controls or progress ring.
 - The ring and line indicate the current ayah within the surah. A wide Halo adds a mark per ayah up to 140 marks. The line is a position indicator. Tapping it opens the app.

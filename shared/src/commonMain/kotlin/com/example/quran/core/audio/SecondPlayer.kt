@@ -124,6 +124,7 @@ class SecondPlayer(private val recitation: PlaybackController, private val own: 
         }
         when (heard) {
             PlayerState.Idle -> if (started) endOfItem()
+            is PlayerState.Resting -> error("The second player has no memory, so no recitation can rest in it: ${heard.ayah}")
             is PlayerState.Preparing -> _state.value = SecondState.Preparing(item, heard.retry)
             is PlayerState.Playing -> {
                 started = true

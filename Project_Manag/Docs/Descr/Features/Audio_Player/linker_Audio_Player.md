@@ -8,6 +8,7 @@ Listening is as central as reading. The owner's picture: you play an ayah, its p
 
 - [The player bar, speed and sleep timer](player_Bar.md): The bar under every screen, how fast a recitation plays and when it stops by itself.
   - A1 Player: Built
+  - A22 The recitation waits for you: Built
   - A9 Speed: Built
   - A11 Sleep timer: Built
 - [Following along and finding the playing ayah](follow_Along.md): The ayah or word marked while it is recited, and the way back to it.

@@ -7,13 +7,17 @@ import com.example.quran.core.audio.queue.PlaybackQueueBuilder
 import com.example.quran.core.audio.queue.PlaybackPreparation
 import com.example.quran.core.audio.queue.PlaybackRequest
 import com.example.quran.core.audio.queue.NO_TURNS
+import com.example.quran.core.audio.queue.next
+import com.example.quran.core.audio.queue.partRequest
+import com.example.quran.core.audio.queue.request
+import com.example.quran.core.audio.queue.requestAfter
+import com.example.quran.core.audio.resting.ListeningMemory
 import com.example.quran.core.audio.sleep.SleepClock
 import com.example.quran.core.audio.sleep.SleepTimer
 import com.example.quran.core.audio.spoken.SpokenLibrary
 import com.example.quran.core.audio.spoken.Heard
 import com.example.quran.core.audio.timing.AyahTimes
 import com.example.quran.core.model.AyahRef
-import com.example.quran.core.model.SURAH_COUNT
 import kotlinx.coroutines.CoroutineScope
 import kotlin.concurrent.Volatile
 import kotlinx.coroutines.Dispatchers
@@ -22,6 +26,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 /**
  * What a listener can do: play a surah from an ayah on, pause, skip and stop. It decides which files make the queue
@@ -62,6 +67,8 @@ class PlaybackController(
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
     /** The readings of the translations; null where the platform cannot play them, and then the choice is not offered. */
     private val spoken: SpokenLibrary? = null,
+    /** Keeps the place of the recitation from one visit to the next; null for a player whose place is of no use later (a passage of a dua). */
+    val memory: ListeningMemory? = null,
 ) {
     private val queues = PlaybackQueueBuilder(library, spoken)
     private val preparation = PlaybackPreparation(library, spoken, scope)
@@ -89,6 +96,7 @@ class PlaybackController(
         engine.repeatEach(mode.repeatEach.times)
         engine.setSpeed(mode.speed.factor)
         prepareWhatFollows()
+        _state.update { if (it is PlayerState.Resting) it.copy(heard = mode.heard) else it }
         preparation.current?.let { pending ->
             if (pending.heard != mode.heard && !pending.sample) start(pending, lastPlayWhenReady)
             return
@@ -127,6 +135,7 @@ class PlaybackController(
     fun cancelSleepTimer() = sleep.cancel()
 
     init {
+        memory?.let { scope.launch { it.follow(state) } }
         engine.listener = object : AudioEngine.Listener {
             override fun onItem(index: Int) = _state.update { current ->
                 if (current !is PlayerState.Playing) return@update current
@@ -212,11 +221,7 @@ class PlaybackController(
         return true
     }
 
-    // One surah of a span: a checked range of its own, with the whole-span progress retained in the state.
-    private fun playSpanPart(reciter: Reciter, progress: SpanProgress, startAt: Int = progress.span.parts[progress.part].ayahs.first) {
-        val part = progress.span.parts[progress.part]
-        start(PlaybackRequest(reciter, part.surah, part.surahName, startAt, part.surahAyahCount, part.ayahs, bounded = true, span = progress))
-    }
+    private fun playSpanPart(reciter: Reciter, progress: SpanProgress, startAt: Int = progress.span.parts[progress.part].ayahs.first) = start(partRequest(reciter, progress, startAt))
 
     private fun start(asked: PlaybackRequest, playWhenReady: Boolean = true) {
         // A hearing of a reciter is his voice alone, whatever is heard otherwise.
@@ -267,6 +272,7 @@ class PlaybackController(
             if (pending.reciter != reciter) start(pending.copy(reciter = reciter, surahName = surahName))
             return
         }
+        _state.update { if (it is PlayerState.Resting) it.copy(reciter = reciter) else it }
         followPosition()
         val current = _state.value as? PlayerState.Playing ?: return
         if (current.reciter == reciter) return
@@ -319,12 +325,29 @@ class PlaybackController(
 
     val recordingClock = com.example.quran.core.audio.engine.RecordingClock(engine, state)
 
+    /** Shows the recitation of an earlier visit where it stopped, without loading any of it. A player that holds something already (the widget was faster) keeps that. */
+    fun rest(resting: PlayerState.Resting) {
+        _state.compareAndSet(PlayerState.Idle, resting.copy(heard = _mode.value.heard))
+    }
+
+    // From here on it is an ordinary start, with its preparation and its messages when something is missing.
+    private fun wake(resting: PlayerState.Resting, play: Boolean = true) = start(resting.request(_mode.value.repeatRange.times), play)
+
+    /** Loads a recitation that rests and leaves it paused: the player menu, which the listener opens, needs a loaded one. Does nothing for any other state. */
+    fun loadResting() {
+        (_state.value as? PlayerState.Resting)?.let { wake(it, play = false) }
+    }
+
     fun pause() = engine.pause()
 
-    fun resume() = engine.resume()
+    fun resume() {
+        val resting = _state.value as? PlayerState.Resting
+        if (resting != null) wake(resting) else engine.resume()
+    }
 
-    /** The play and pause button: pauses what plays, plays what is paused. Does nothing when there is nothing to play. */
+    /** The play and pause button: pauses what plays, plays what is paused or rests. Does nothing when there is nothing to play. */
     fun toggle() {
+        if (_state.value is PlayerState.Resting) return resume()
         val current = _state.value as? PlayerState.Playing ?: return
         if (current.isPlaying) pause() else resume()
     }
@@ -340,6 +363,7 @@ class PlaybackController(
      * or when the ayah would not change.
      */
     fun skipBy(ayahs: Int) {
+        (_state.value as? PlayerState.Resting)?.let { return wake(it.movedBy(ayahs)) }
         followPosition() // Headset/session commands also arrive while the UI's follow-along timer is stopped.
         val current = _state.value as? PlayerState.Playing ?: return
         if (!current.following) return
@@ -383,35 +407,12 @@ class PlaybackController(
 
     private fun playAfter(ended: PlayerState.Playing): Boolean {
         if (sleepTimer.value == SleepTimer.AtEndOfSurah) return false
-        ended.span?.let { return playNextPart(ended.reciter, it) }
-        start(requestAfter(ended) ?: return false)
+        val request = if (ended.span != null) ended.span.next()?.let { partRequest(ended.reciter, it) } else requestAfter(ended)
+        start(request ?: return false)
         return true
     }
 
-    // What happens after a surah belongs to a surah played whole: a range that has played its rounds is over, and so is a sample. Null ends the recitation.
-    private fun requestAfter(playing: PlayerState.Playing): PlaybackRequest? {
-        if (playing.span != null || playing.isRange || playing.sample) return null
-        val lookup = surahLookup ?: return null
-        val surah = playing.ayah.surah
-        val target = when (_mode.value.afterSurah) {
-            AfterSurah.Stop -> return null
-            AfterSurah.Repeat -> surah
-            AfterSurah.Continue -> if (surah < SURAH_COUNT) surah + 1 else return null
-        }
-        val summary = lookup.of(target)
-        return PlaybackRequest(playing.reciter, target, summary.name, 1, summary.ayahCount)
-    }
-
-    // A part of a page or a juz has ended: the next part plays, after the last one the span starts again while rounds are left, and then it is over.
-    private fun playNextPart(reciter: Reciter, progress: SpanProgress): Boolean {
-        val next = when {
-            !progress.isLastPart -> progress.copy(part = progress.part + 1)
-            progress.round < progress.rounds -> progress.copy(part = 0, round = progress.round + 1)
-            else -> return false
-        }
-        playSpanPart(reciter, next)
-        return true
-    }
+    private fun requestAfter(playing: PlayerState.Playing): PlaybackRequest? = requestAfter(playing, _mode.value.afterSurah, surahLookup)
 
     /** Ends playback and clears the player from the screen, also when it shows a problem. */
     fun stop() {

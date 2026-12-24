@@ -10,6 +10,10 @@ import android.os.Build
 import com.example.quran.QuranApplication
 import com.example.quran.audio.PlaybackService
 import com.example.quran.core.audio.*
+import com.example.quran.core.audio.resting.ListeningPlace
+import com.example.quran.core.audio.resting.resting
+import com.example.quran.core.model.AyahRef
+import com.example.quran.core.settings.SavedState
 import com.example.quran.widget.WidgetKind
 import com.example.quran.widget.reading.Metadata
 import com.example.quran.widget.redraw.WidgetRedraw
@@ -25,6 +29,10 @@ internal fun playerCommand(context: Context, id: Int, card: PlayerCard, command:
     return if (Build.VERSION.SDK_INT >= 26) PendingIntent.getForegroundService(context, id, intent, flags)
     else PendingIntent.getService(context, id, intent, flags)
 }
+
+/** What the widget offers while nothing is loaded: the recitation where it stopped, or without one the surah from the ayah the reader is at. */
+internal suspend fun QuranApplication.restingPlace(saved: SavedState): ListeningPlace =
+    settingsStore.listening.load() ?: ListeningPlace(saved.lastPosition ?: AyahRef(1, 1))
 
 // Called on the service's main scope. Never toggle blindly on a second tap or restart from a stale pause.
 internal suspend fun QuranApplication.handlePlayerCommand(intent: Intent) {
@@ -55,8 +63,9 @@ internal suspend fun QuranApplication.handlePlayerCommand(intent: Intent) {
         }
         is PlayerState.Preparing -> controller.stop()
         is PlayerState.Problem -> controller.retry()
-        PlayerState.Idle -> {
-            val settings = settingsStore.load().settings
+        PlayerState.Idle, is PlayerState.Resting -> {
+            val saved = settingsStore.load()
+            val settings = saved.settings
             val metadata = Metadata.get()
             if (controller.state.value != state || adhanActive() || shown.ref.ayah != intent.getIntExtra("ayah", -1)) {
                 WidgetRedraw.refresh(this, WidgetKind.Player)
@@ -67,8 +76,9 @@ internal suspend fun QuranApplication.handlePlayerCommand(intent: Intent) {
                 metadata.surah(number).let { SurahSummary(it.transliteratedName, it.ayahCount) }
             }
             controller.setMode(settings.playMode)
-            controller.playFrom(shown.reciter, shown.ref.surah, shown.surah.transliteratedName,
-                shown.ref.ayah + step, shown.surah.ayahCount)
+            // Without the app open nothing rests in the player yet: put there what the card shows, then start it as the bar does.
+            if (state is PlayerState.Idle) controller.rest(metadata.resting(restingPlace(saved), settings.reciter))
+            if (step == 0) controller.resume() else controller.skipBy(step)
         }
     }
 }

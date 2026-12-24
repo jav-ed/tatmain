@@ -110,6 +110,33 @@ sealed interface PlayerState {
         val queuedPerAyah: Boolean get() = turns.isNotEmpty()
     }
 
+    /**
+     * The recitation of an earlier visit, waiting at [ayah]. Nothing of it is loaded and nothing is fetched until the listener taps Play, so the start of the app stays as light as before and needs
+     * no internet. [range] and [span] are set when a run of ayat, a page or a juz was played, as in [Playing].
+     */
+    data class Resting(
+        val reciter: Reciter,
+        val ayah: AyahRef,
+        val ayahCount: Int,
+        val surahName: String,
+        val range: IntRange? = null,
+        val span: PlaySpan? = null,
+        val heard: Heard = Heard(),
+    ) : PlayerState {
+        val voiceName: String get() = heard.aloneVoice?.title ?: reciter.name
+
+        /** How far the ayah is through what was played, from 0 to 1, the same as [Playing.progress]. */
+        val progress: Float
+            get() {
+                val whole = span ?: return ayah.ayah.toFloat() / ayahCount
+                val before = whole.parts.takeWhile { it.surah != ayah.surah }.sumOf { it.ayahs.count() }
+                return (before + ayah.ayah - checkNotNull(range) { "A resting ${whole.title} has no range" }.first + 1).toFloat() / whole.ayahCount
+            }
+
+        /** This place [ayahs] further on (or back), inside what was played of its surah. */
+        fun movedBy(ayahs: Int): Resting = copy(ayah = AyahRef(ayah.surah, (ayah.ayah + ayahs).coerceIn(range ?: 1..ayahCount)))
+    }
+
     /** Playback could not start or stopped at [ayah]. [message] is in our own words and is shown as it is. */
     data class Problem(val reciter: Reciter, val ayah: AyahRef, val message: String, val retryable: Boolean = false) : PlayerState
 }

@@ -77,6 +77,7 @@ fun main(args: Array<String>) {
         // Always saved: the default of a run has the hint of the first start seen, which is not the default of the app.
         store.home.save(setup.home)
         setup.position?.let { store.savePosition(it) }
+        setup.listening?.let { store.listening.save(com.example.quran.core.audio.resting.ListeningPlace(it)) }
         if (setup.places.isNotEmpty()) store.saveRecentPlaces(setup.places)
         if (setup.searches.isNotEmpty()) store.saveRecentSearches(setup.searches)
     }
@@ -109,7 +110,7 @@ fun main(args: Array<String>) {
         val support = checkNotNull(downloads) { "audio: downloaded requires a downloads mode and its isolated folder" }
         com.example.quran.core.audio.engine.FolderAudioLibrary("${support.root}/Audio")
     } else SilentAudioLibrary(setup.audioPresent, setup.audioMode)
-    val player = PlaybackController(SilentAudioEngine(buffering = setup.audioMode == "buffering"), library, spoken = SilentSpokenLibrary())
+    val player = PlaybackController(SilentAudioEngine(buffering = setup.audioMode == "buffering"), library, spoken = SilentSpokenLibrary(), memory = com.example.quran.core.audio.resting.ListeningMemory(store.listening))
     // The second player makes no sound either; Unconfined so that what it reports reaches the screen in the step that caused it, as the driver's clock only moves through `wait:`.
     val secondPlayer = com.example.quran.core.audio.SecondPlayer(player, PlaybackController(SilentAudioEngine(buffering = setup.audioMode == "buffering"), library), kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Unconfined))
     val noticeNavigation = com.example.quran.core.notifications.NoticeNavigation()
