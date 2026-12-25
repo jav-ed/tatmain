@@ -12,7 +12,6 @@ import com.example.quran.FlowTest
 import com.example.quran.navigation.parseStartRoute
 import java.io.File
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /** Sharing an ayah from the actions that open when it is held (P8). The shared text is compared with the imported file, never typed. */
@@ -56,15 +55,5 @@ class ShareFlowTest : FlowTest() {
         // The chosen translation is part of it once it is loaded, and the line after it names the translation and where it comes from.
         assertTrue(shared.single().contains("\nTranslation: "), "the translation credit is missing")
         assertTrue(shared.single().contains(", QuranEnc.com, version "), "the source of the translation is missing")
-    }
-
-    @Test
-    fun withoutAShareSheetOnThePlatformThereIsNoShareAction() {
-        runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
-            holdFirstAyah()
-
-            assertShown("Copy with reference")
-            assertEquals(0, onAllNodesWithText("Share").size)
-        }
     }
 }

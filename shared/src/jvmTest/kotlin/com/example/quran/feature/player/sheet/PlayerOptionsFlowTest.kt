@@ -1,26 +1,17 @@
 package com.example.quran.feature.player.sheet
 
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SkikoComposeUiTest
-import androidx.compose.ui.test.assert
-import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasContentDescription
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import com.example.quran.FlowTest
 import com.example.quran.core.audio.PlaybackController
 import com.example.quran.core.audio.PlaybackSpeed
-import com.example.quran.core.audio.sleep.SleepTimer
 import com.example.quran.core.audio.engine.FakeAudioEngine
 import com.example.quran.core.audio.engine.FakeAudioLibrary
 import com.example.quran.core.design.components.controls.seek.bar.AYAH_SLIDER_DESCRIPTION
@@ -28,7 +19,6 @@ import com.example.quran.core.settings.SettingsStore
 import com.example.quran.navigation.parseStartRoute
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertIs
 import kotlinx.coroutines.runBlocking
 
 /** The choices in the player sheet that shape the playing (speed, sleep timer) and the seek bar over the ayat. */
@@ -63,66 +53,6 @@ class PlayerOptionsFlowTest : FlowTest() {
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.speed == PlaybackSpeed.Brisk }
             assertEquals(1.25f, engine.playbackSpeed)
         }
-    }
-
-    // The head stands on the home's picture by default (owner, 2026-12-05); the switch in Options gives the paper back, and the choice is kept.
-    @Test
-    fun theHomesPictureBehindTheHeadIsTurnedOffAndSaved() {
-        val store = newStore()
-        runReader(store) {
-            openThePlayer(onOptions = true)
-
-            scrollToTheEndAndClick("The home's picture")
-
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { !runBlocking { store.load() }.settings.playerScene }
-        }
-    }
-
-    @Test
-    fun aSleepTimerIsSetAndCancelled() = runReader {
-        openThePlayer(onOptions = true)
-
-        scrollToTheEndAndClick("10 min")
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { player.sleepTimer.value is SleepTimer.Counting }
-        assertEquals(10, assertIs<SleepTimer.Counting>(player.sleepTimer.value).minutes)
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodes(hasText("Pauses in", substring = true)).fetchSemanticsNodes().isNotEmpty() }
-
-        scrollToTheEndAndClick("Cancel the timer")
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { player.sleepTimer.value == SleepTimer.Off }
-        assertMissing("Cancel the timer")
-    }
-
-    @Test
-    fun theSleepTimerCanWaitForTheEndOfTheSurah() = runReader {
-        openThePlayer(onOptions = true)
-
-        onNodeWithText("End of surah").performScrollTo().performClick()
-
-        assertShown("Stops at the end of this surah.")
-        assertEquals(SleepTimer.AtEndOfSurah, player.sleepTimer.value)
-        scrollToTheEndAndClick("Cancel the timer")
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { player.sleepTimer.value == SleepTimer.Off }
-    }
-
-    @Test
-    fun theSeekBarTellsTheAyahAndTheScreenReaderCanMoveIt() = runReader {
-        openThePlayer()
-        slider().assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Ayah 1 of 7"))
-
-        slider().performSemanticsAction(SemanticsActions.SetProgress) { it(4f) }
-
-        assertShown("Ayah 4 of 7")
-        assertEquals(3, engine.index)
-    }
-
-    @Test
-    fun aTapOnTheMiddleOfTheSeekBarGoesToTheMiddleAyah() = runReader {
-        openThePlayer()
-
-        slider().performTouchInput { click(Offset(width / 2f, centerY)) }
-
-        assertShown("Ayah 4 of 7")
-        assertEquals(3, engine.index)
     }
 
     @Test

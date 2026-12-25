@@ -33,27 +33,6 @@ import kotlin.test.assertTrue
  */
 @OptIn(ExperimentalTestApi::class)
 class DownloadsFlowTest : FlowTest() {
-    @Test
-    fun theLanguageSheetWaitsForConsentAndAnExplicitChoice() {
-        val store = newStore()
-        runApp(store, startRoutes = parseStartRoute("settings"), ready = "How you read", downloads = support, reducedMotion = true) {
-            onNodeWithText("Translation language").performClick()
-            onNodeWithContentDescription("Language or translator").performTextInput("Ahmeti")
-            onNodeWithText("Albanian").performClick()
-            onNodeWithText("Sherif Ahmeti").performClick()
-            assertShown("Get it")
-            assertEquals(false, File(root.toString(), "Downloads/translations/$id.txt").exists())
-            systemBack()
-            assertShown("Available to download")
-            onNodeWithText("Sherif Ahmeti").performClick()
-            onNodeWithText("Get it").performClick()
-            assertShown("Use this translation")
-            assertEquals("en.rwwad", runBlocking { store.load() }.settings.translationId)
-            onNodeWithText("Use this translation").performClick()
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.translationId == id }
-            assertShown("Albanian · Sherif Ahmeti")
-        }
-    }
 
     private val files = FileSystem.SYSTEM
     private val root = newTestRoot()
@@ -71,23 +50,6 @@ class DownloadsFlowTest : FlowTest() {
 
     private fun SkikoComposeUiTest.openTranslations() {
         onNodeWithContentDescription("Name, translator or language").performTextInput("Ahmeti")
-    }
-
-    @Test
-    fun hubShowsTheCatalogueAfterTheBackgroundInventoryAndOpensItsKinds() {
-        runApp(newStore(), startRoutes = parseStartRoute("downloads"), ready = "Downloads", downloads = support) {
-            assertShown("Recitations")
-            assertShown("included with Tatmain", substring = true)
-            onNodeWithText("Translations").performScrollTo().performClick()
-            assertDescribed("Name, translator or language")
-        }
-    }
-
-    @Test
-    fun aPlatformThatCannotDownloadHasNoDownloadsInItsSettings() = runApp(newStore()) {
-        openSettingsFromAllSurahs()
-        assertShown("Thanks")
-        assertMissing("Downloads")
     }
 
     @Test
@@ -118,18 +80,6 @@ class DownloadsFlowTest : FlowTest() {
             // The translation is a choice now, and the reader reads with it.
             onNodeWithText("Read with it").performClick()
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.translationId == id }
-        }
-    }
-
-    @Test
-    fun aDownloadThatIsDoneGivesOneLightTick() {
-        val haptics = com.example.quran.core.design.feedback.RecordingHaptics()
-        runApp(newStore(), startRoutes = parseStartRoute("downloads:translations"), ready = "Translations", downloads = support, haptic = haptics) {
-            openTranslations()
-            onNodeWithText("Get").performClick()
-            onNodeWithText("Get it").performClick()
-            assertShown("Alhamdulillah, it is installed.")
-            assertEquals(listOf(androidx.compose.ui.hapticfeedback.HapticFeedbackType.Confirm), haptics.given)
         }
     }
 

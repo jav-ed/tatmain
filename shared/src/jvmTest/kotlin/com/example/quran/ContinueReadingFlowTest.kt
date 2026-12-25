@@ -12,29 +12,6 @@ import kotlin.test.Test
 /** Resume opens the saved position from the menu and the list. Search keeps its own results. */
 @OptIn(ExperimentalTestApi::class)
 class ContinueReadingFlowTest : FlowTest() {
-    @Test
-    fun allSurahsOffersTheSavedPlaceAboveSearch() {
-        val store = newStore()
-        runBlocking { store.savePosition(AyahRef(18, 10)) }
-        runApp(store) {
-            assertShown("Al-Faatiha")
-            assertShown("Continue reading")
-            onNodeWithText("Continue reading").performClick()
-            assertShown("18. Al-Kahf")
-        }
-    }
-
-    @Test
-    fun theTypedPlaceGivesWayToTheResultsAndTheMenuCardStaysOnTheMenu() {
-        val store = newStore()
-        runBlocking { store.savePosition(AyahRef(18, 10)) }
-        runApp(store) {
-            searchSurahs("2:34")
-
-            assertShown("Ayah 34 of 286")
-            assertMissing("Continue reading")
-        }
-    }
 
     @Test
     fun comingBackFromTheReaderTheCardNamesTheAyahTheReaderReached() {

@@ -7,11 +7,9 @@ import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import com.example.quran.FlowTest
@@ -119,77 +117,6 @@ class NoteFlowTest : FlowTest() {
             onNodeWithText("Delete").performClick()
 
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { notes().isEmpty() }
-        }
-    }
-
-    @Test
-    fun anAyahWithSeveralNotesShowsHowManyUnderIt() {
-        runBlocking {
-            personalData.addNote(ayah34, "One")
-            personalData.addNote(ayah34, "Two")
-        }
-        runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
-            assertShown("2 notes")
-        }
-    }
-
-    @Test
-    fun theNotesPageListsTheNotesSearchesThemAndOpensTheReaderAtOne() {
-        runBlocking {
-            personalData.addNote(ayah34, "Remember to be humble")
-            personalData.addNote(SavedPassage(AyahRef(18, 10)), "A prayer for patience")
-        }
-        runApp(newStore(), ready = "Notes", startRoutes = parseStartRoute("notes")) {
-            assertShown("Al-Baqara · ayah 34")
-            assertShown("Al-Kahf · ayah 10")
-
-            onNodeWithContentDescription("Search your notes").performTextInput("patience")
-
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Al-Baqara · ayah 34").isEmpty() }
-            assertShown("Al-Kahf · ayah 10")
-
-            onNodeWithText("A prayer for patience").performClick()
-            assertShown("18. Al-Kahf")
-        }
-    }
-
-    @Test
-    fun theNotesPageSaysSoWhenThereAreNoneAndTheMainMenuLeadsToIt() = runApp(newStore()) {
-        backToMainMenu()
-        onNodeWithText("Notes").performScrollTo().performClick()
-        assertShown("No notes yet")
-        assertShown("Hold an ayah while you read and choose Write a note.")
-    }
-
-    @Test
-    fun holdingANoteAndAnsweringTheQuestionTakesItAwayFromTheNotesPage() {
-        runBlocking { personalData.addNote(ayah34, "Remember to be humble") }
-        runApp(newStore(), ready = "Notes", startRoutes = parseStartRoute("notes")) {
-            // The row carries no bin: a hold asks at once, and nothing goes before the answer.
-            assertEquals(0, onAllNodesWithText("Delete").size)
-            onNodeWithText("Remember to be humble", useUnmergedTree = true).performTouchInput { longClick() }
-            assertShown("Delete this note?")
-            assertEquals(1, notes().size)
-            onNodeWithText("Delete").performClick()
-
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { notes().isEmpty() }
-            assertShown("No notes yet")
-            assertShown("Hold an ayah while you read and choose Write a note.")
-        }
-    }
-
-    @Test
-    fun aSlideUncoversDeleteAndTheQuestionStillFollows() {
-        runBlocking { personalData.addNote(ayah34, "Remember to be humble") }
-        runApp(newStore(), ready = "Notes", startRoutes = parseStartRoute("notes")) {
-            onNodeWithText("Remember to be humble", useUnmergedTree = true).performTouchInput { swipeLeft() }
-            onNodeWithText("Delete").performClick()
-            assertShown("Delete this note?")
-            assertEquals(1, notes().size)
-            // Keep leaves the note where it was.
-            onNodeWithText("Keep").performClick()
-            assertEquals(1, notes().size)
-            assertShown("Remember to be humble")
         }
     }
 }

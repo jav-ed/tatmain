@@ -51,12 +51,6 @@ class ShareCardFlowTest : FlowTest() {
     private fun pixels(image: ImageBitmap): IntArray = IntArray(image.width * image.height).also { image.readPixels(it) }
 
     @Test
-    fun withoutAPictureShareOnThePlatformTheActionsOfferNoCard() = runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
-        openActionsOfTheFirstAyah()
-        assertEquals(0, onAllNodesWithText("Share as an image").size)
-    }
-
-    @Test
     fun theCardShowsTheAyahAsImportedWithItsPlaceAndItsCredits() {
         val pictures = Pictures()
         runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34"), shareImage = pictures.sharer) {
@@ -90,37 +84,6 @@ class ShareCardFlowTest : FlowTest() {
             assertEquals(CardLook.Paper.background.toArgb(), all[0], "the corner has the background of the look")
             assertTrue(all.distinct().size > 20, "the picture has more than a plain background")
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Share the image").isEmpty() }
-        }
-    }
-
-    @Test
-    fun theLookChosenIsKeptForTheNextCard() {
-        val pictures = Pictures()
-        runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34"), shareImage = pictures.sharer) {
-            openTheCard()
-            onNodeWithText("Night").performClick()
-            onNodeWithText("Share the image").performClick()
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { pictures.shared.size == 1 }
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Share the image").isEmpty() }
-
-            openTheCard()
-            onNodeWithText("Share the image").performClick()
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { pictures.shared.size == 2 }
-            assertEquals(CardLook.Night.background.toArgb(), pixels(pictures.shared[1].first)[0])
-        }
-    }
-
-    @Test
-    fun theTranslationCanBeLeftOffTheCard() {
-        val pictures = Pictures()
-        runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34"), shareImage = pictures.sharer) {
-            openTheCard()
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodes(hasText("Translation: Rowwad Translation Center, QuranEnc.com", substring = true)).fetchSemanticsNodes().isNotEmpty() }
-
-            onNodeWithText("With the translation").performClick()
-
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodes(hasText("Translation: Rowwad Translation Center, QuranEnc.com", substring = true)).fetchSemanticsNodes().isEmpty() }
-            assertShown("Arabic text: Tanzil Project, tanzil.net")
         }
     }
 }

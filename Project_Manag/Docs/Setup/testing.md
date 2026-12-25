@@ -32,6 +32,20 @@ After executing both groups, `uv run Code/Development/Testing/check_reports.py` 
 
 **Playback fixtures.** Use `perAyahStore()` only for checks that count individual files or assert queue indexes. Use `newStore()` for the default voice. A single file per surah can still follow the ayat when it has timings.
 
+## Which tests this app keeps
+
+Owner, 2026-12-26: there were far too many. Ask first who would suffer if it broke, as in the `coding` skill (`Tooling/Testing/testing.md`). A test stays or is written when it guards one of these:
+
+- the words of the Quran, its translations and the duas, shown and shared exactly as imported,
+- what the reader owns: saved ayat, notes, collections, goals, backups and choices,
+- the right thing at the right time: prayer times, the call, the calendar, the ayah that is recited, a download that is whole,
+- credits, licences, privacy and what the law or a promise of ours asks for,
+- one way through each main page.
+
+It is not written for how something looks or moves, for the wording of a label, for a second variant of the same way, or on a screen when a quick test already proves it. A screen test costs 1 to 15 seconds in every full run, so a feature gets one or two, not ten. Look at a picture of the page instead (`offscreen.py`).
+
+Some files that look like tests are tools and stay: `SplashThemesTest` writes the start screen styles of Android, `LucideIconsTest` draws the contact sheet of the icons, and `AqsaClothTest` proves the scene that `import_into_app.py` brings.
+
 ## Which group and which result
 
 **Tests never go online (owner, 2026-11-01).** No test downloads an asset from a provider or reaches a server on the internet. Every install in a test is served by `FakeFetcher`, a server in memory that hands out the bytes of the files we hold on this disk, so addresses such as `cdn.mp3quran.net` in a test are only strings that the code under test reads. The one test with a real HTTP stack, `KtorFileFetcherTest`, talks to a small JDK web server on `127.0.0.1`. The scripts that do contact providers (the `fetch_*` scripts, the preflight, the device checks) are tools run by hand, never part of a test run. A new test that needs bytes reads them through `AssetFiles` from the held copies.

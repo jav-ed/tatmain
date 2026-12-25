@@ -55,7 +55,7 @@ The default width is 176 dp. The regular startup shows the drop instead (owner, 
 
 In [the book folder](../../../shared/src/commonMain/kotlin/com/example/quran/core/design/marks/quran/book/), `BookArt.kt` parses the ornament once. `BookInk.kt` holds the materials. `BookMove.kt` defines the timing and `BookDraw.kt` draws each pose in depth order. `Binding.kt` turns the board around the spine in perspective. In `Leaves.kt` each leaf bends in strips with the free edge following the spine. The two faces draw separately at the fold. A shared set of buffers belongs to each book instance. The ribbon and a final glint settle after the leaves land.
 
-[BookMoveTest](../../../shared/src/commonTest/kotlin/com/example/quran/core/design/marks/quran/book/BookMoveTest.kt) checks the closed and resting poses and the order of the turns. For a visual review compare both themes at the first frame, the edge-on turn, the page crossing and the end. Verify that no controls move when the book opens.
+For a visual review compare both themes at the first frame, the edge-on turn, the page crossing and the end. Verify that no controls move when the book opens.
 
 ## Rules
 

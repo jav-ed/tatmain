@@ -27,23 +27,4 @@ class UnitJumpFlowTest : FlowTest() {
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.recentSearches == listOf("j2") }
         }
     }
-
-    @Test
-    fun aPageThatDoesNotExistSaysNothingWasFound() {
-        runApp(newStore()) {
-            searchSurahs("p605")
-
-            assertShown("Try a surah number, a place like 2:34, a page like p50 or a juz like j5.")
-        }
-    }
-
-    @Test
-    fun aPageRequestIsShownAsAPageAndIsNotSearchedForInTheTranslation() {
-        runApp(newStore()) {
-            searchSurahs("page 7")
-
-            assertShown("Page 7")
-            assertMissing("ayat in the translation")
-        }
-    }
 }

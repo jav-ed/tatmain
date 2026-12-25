@@ -57,19 +57,6 @@ class BackupFileFlowTest : FlowTest() {
     }
 
     @Test
-    fun aCancelledSaveSaysNothing() {
-        val chooser = FakeFiles(saveResult = SaveResult.Cancelled)
-        runApp(newStore(), ready = "Back up", startRoutes = parseStartRoute("backup"), backupFiles = chooser.files) {
-            onNodeWithText("Save as a file").performClick()
-
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { chooser.saved.size == 1 }
-            waitForIdle()
-            assertMissing("Saved. Keep the file where you keep important things.")
-            assertEquals(0, onAllNodesWithText("The file could not be saved").size)
-        }
-    }
-
-    @Test
     fun aSaveThatFailedSaysWhy() {
         val chooser = FakeFiles(saveResult = SaveResult.Failed("there is no room left on the phone"))
         runApp(newStore(), ready = "Back up", startRoutes = parseStartRoute("backup"), backupFiles = chooser.files) {
@@ -113,11 +100,5 @@ class BackupFileFlowTest : FlowTest() {
             onNodeWithText("Open a backup file").performClick()
             assertShown("This file is too big to be a backup.")
         }
-    }
-
-    @Test
-    fun withNoFileChooserThePageOffersNoFileButtons() = runApp(newStore(), ready = "Back up", startRoutes = parseStartRoute("backup")) {
-        assertEquals(0, onAllNodesWithText("Save as a file").size)
-        assertEquals(0, onAllNodesWithText("Open a backup file").size)
     }
 }

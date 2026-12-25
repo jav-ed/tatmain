@@ -5,25 +5,19 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.longClick
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import com.example.quran.FlowTest
-import com.example.quran.core.audio.PlaybackController
-import com.example.quran.core.audio.engine.FakeAudioEngine
-import com.example.quran.core.audio.engine.FakeAudioLibrary
 import com.example.quran.core.audio.spoken.SpokenLibrary
 import com.example.quran.core.audio.spoken.SpokenPlace
 import com.example.quran.core.audio.spoken.TranslationVoice
 import com.example.quran.core.audio.streaming.StreamSource
-import com.example.quran.core.audio.spoken.TranslationVoices
 import com.example.quran.core.contact.SupportContact
 import com.example.quran.core.model.AyahRef
 import com.example.quran.navigation.parseStartRoute
 import java.net.URLDecoder
-import androidx.compose.ui.test.performTextInput
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
@@ -62,34 +56,6 @@ class ReportFlowTest : FlowTest() {
             onNodeWithText("Something else").performClick()
             assertShown("No email app opened")
             assertShown("Copy the letter")
-        }
-    }
-
-    @Test
-    fun inThePlayerTheAyahCanBeChangedTheKnownGapIsSaidAndBackLeadsToWhatIsHeard() {
-        val letters = Letters()
-        val player = PlaybackController(FakeAudioEngine(), FakeAudioLibrary(surahs = setOf(1)), spoken = readings)
-        runApp(perAyahStore(), ready = "1. Al-Faatiha", startRoutes = parseStartRoute("reader:1:1"), player = player, uriHandler = letters) {
-            onNodeWithContentDescription("Listen to this surah").performClick()
-            assertShown("Ayah 1 of 7 · ", substring = true)
-            onNodeWithText("Ayah 1 of 7 · ", substring = true).performClick()
-            onNodeWithText("Hear a translation").performClick()
-            // Dutch is not among the few at hand, so it is chosen from the list of all languages.
-            onNodeWithText("All ${TranslationVoices.all.size} languages").performScrollTo().performClick()
-            onNodeWithContentDescription("Language or reader").performTextInput("dutch")
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Vietnamese").isEmpty() }
-            onNodeWithText("Dutch").performClick()
-            assertShown(SOMETHING_WRONG)
-            onNodeWithText(SOMETHING_WRONG).performScrollTo().performClick()
-            assertShown("We know that this reading does not have this ayah.")
-            onNodeWithContentDescription("The next ayah").performClick()
-            assertShown("Ayah 1:2")
-            assertMissing("We know that this reading does not have this ayah.")
-            onNodeWithText("Words are missing").performScrollTo().performClick()
-            val letter = letters.opened.single()
-            assertTrue("words are missing, ayah 1:2&body=" in letter && "Translation, read aloud: Dutch, Rowwad Translation Center, from QuranEnc.com" in letter, letter)
-            onNodeWithContentDescription("Back to the player").performClick()
-            assertShown(SOMETHING_WRONG)
         }
     }
 }

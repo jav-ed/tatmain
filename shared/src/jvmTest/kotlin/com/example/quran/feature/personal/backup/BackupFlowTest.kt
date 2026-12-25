@@ -5,7 +5,6 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import com.example.quran.FlowTest
 import com.example.quran.core.model.AyahRef
@@ -28,19 +27,6 @@ class BackupFlowTest : FlowTest() {
     private val ayah34 = SavedPassage(AyahRef(2, 34))
 
     @Test
-    fun theMenuLeadsToTheBackupPageWhichSaysWhatAToBackupWouldHold() {
-        runBlocking {
-            personalData.replaceSavedPassages(setOf(ayah34))
-            personalData.addNote(ayah34, "Remember to be humble")
-        }
-        runApp(newStore()) {
-            openSettingsFromAllSurahs()
-            onNodeWithText("Back up and restore").performScrollTo().performClick()
-            assertShown("You have 1 saved place and 1 note.")
-        }
-    }
-
-    @Test
     fun theSharedBackupHoldsWhatTheReaderOwns() {
         runBlocking {
             personalData.replaceSavedPassages(setOf(ayah34))
@@ -56,12 +42,6 @@ class BackupFlowTest : FlowTest() {
             assertTrue("Remember to be humble" in text, "the note is in the backup")
             assertTrue("Rose" in text, "the colour is in the backup")
         }
-    }
-
-    @Test
-    fun withNoShareSheetThePageOffersOnlyTheCopy() = runApp(newStore(), ready = "Back up", startRoutes = parseStartRoute("backup")) {
-        assertShown("Copy my backup")
-        assertEquals(0, onAllNodesWithText("Share my backup").size)
     }
 
     @Test

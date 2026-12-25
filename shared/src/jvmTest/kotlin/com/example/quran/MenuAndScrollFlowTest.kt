@@ -10,20 +10,13 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
-import com.example.quran.core.audio.Reciters
-import com.example.quran.core.design.theme.AppTheme
-import com.example.quran.core.design.components.controls.buttons.CHANGE_VIEW
 import com.example.quran.core.design.components.controls.seek.edge.EDGE_SLIDER_TAG
 import com.example.quran.core.design.components.controls.seek.edge.EDGE_LENS_TAG
-import com.example.quran.core.design.typography.LineSpacing
-import com.example.quran.core.settings.DEFAULT_RECITER_ID
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.navigation.parseStartRoute
 import kotlinx.coroutines.runBlocking
@@ -34,21 +27,6 @@ import kotlin.test.assertTrue
 /** The settings page with a row for each choice, reached from the reader too, and the quick scroll of the reader. */
 @OptIn(ExperimentalTestApi::class)
 class MenuAndScrollFlowTest : FlowTest() {
-    @Test
-    fun theReadingPageLeadsToTheSettingsWithARowForEachChoiceAndItsCurrentValue() = runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
-        // The reader has no gear on its bar: the gear is on the page that "Aa" opens.
-        onNodeWithContentDescription(CHANGE_VIEW).performClick()
-        onNodeWithContentDescription("All settings").performClick()
-
-        assertShown("Reciter")
-        assertShown(Reciters.byId(DEFAULT_RECITER_ID).name)
-        assertShown("Theme")
-        assertShown("Text size")
-        assertShown("Arabic 32 · translation 17")
-        assertShown("Translation")
-        // The way to the page of all the reading choices is a link under the groups, worded by what it opens.
-        assertShown("All reading settings")
-    }
 
     @Test
     fun settingsSearchKeepsItsPlaceAndOnlyOffersActionsThisPhoneCanUse() =
@@ -71,68 +49,6 @@ class MenuAndScrollFlowTest : FlowTest() {
             search.performTextClearance()
             assertShown("Reading aids")
         }
-
-    @Test
-    fun theReciterRowOpensThePageOfTheRecitersWhereOneTapTakesAVoice() {
-        val store = newStore()
-        runApp(store) {
-            openSettingsFromAllSurahs()
-            onNodeWithText("Reciter").performScrollTo().performClick()
-
-            // The page of the reciters shows every voice, and a tap on a face takes it.
-            onNodeWithText("Mahmoud Khalil Al-Husary").performClick()
-
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.reciterId == Reciters.Husary.id }
-            // The settings page shows the new choice when the reader comes back to it.
-            onNodeWithContentDescription("Back").performClick()
-            assertShown("Mahmoud Khalil Al-Husary")
-        }
-    }
-
-    @Test
-    fun theThemeRowOpensAPageWhereTheThemeIsChosen() {
-        val store = newStore()
-        runApp(store) {
-            openSettingsFromAllSurahs()
-            onNodeWithText("Theme").performScrollTo().performClick()
-
-            onNodeWithContentDescription("Night").performScrollTo().performClick()
-
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.darkTheme == AppTheme.Night }
-        }
-    }
-
-    @Test
-    fun theTextSizeRowOpensAPageWithTheSteppers() {
-        val store = newStore()
-        runApp(store) {
-            openSettingsFromAllSurahs()
-            onNodeWithText("Text size").performScrollTo().performClick()
-            assertShown("Arabic size")
-
-            onNodeWithContentDescription("Increase Arabic size").performClick()
-
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.arabicSize == 34f }
-        }
-    }
-
-    @Test
-    fun theViewPageChoosesLineSpacingIndependentlyOfSize() {
-        val store = newStore()
-        runApp(store) {
-            openSettingsFromAllSurahs()
-            onNodeWithText("Reading layout").performScrollTo().performClick()
-            assertShown("Line spacing")
-
-            onNodeWithText("Roomy").performClick()
-
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.lineSpacing == com.example.quran.core.design.typography.LineSpacing.Roomy }
-            systemBack()
-            assertShown("Stacked · Roomy spacing")
-            // Only the spacing changed: the sizes are where they were.
-            assertEquals(32f, runBlocking { store.load() }.settings.arabicSize)
-        }
-    }
 
     // What the edge slider says to a screen reader: "Ayah 143 of 286".
     private fun SkikoComposeUiTest.edgeSays(): String? =

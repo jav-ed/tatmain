@@ -60,14 +60,4 @@ class TransliterationFlowTest : FlowTest() {
         assertTrue(letters in text, "the letters of the transliteration are not in the shared text")
         assertTrue("<u>" !in text && "</U>" !in text && "<b>" !in text, "a tag is in the shared text")
     }
-
-    @Test
-    fun theCompareSheetDrawsItToo() {
-        runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
-            holdFirstAyah()
-            onNodeWithText("Compare translations").performClick()
-            assertShown("English · Transliteration")
-            assertShown(letters)
-        }
-    }
 }

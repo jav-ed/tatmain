@@ -5,7 +5,6 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.longClick
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -59,33 +58,6 @@ class RangeFlowTest : FlowTest() {
     }
 
     @Test
-    fun holdingAnAyahOfASavedRunOffersToRemoveTheWholeRun() {
-        val store = newStore()
-        runBlocking { personalData.replaceSavedPassages(setOf(SavedPassage(AyahRef(2, 34), AyahRef(2, 36)))) }
-        runApp(store, ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
-            ayah(1).performTouchInput { longClick() }
-            onNodeWithText("Remove ayat 34 to 36 from saved ayat").performClick()
-
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { personalData.savedPassages() }.isEmpty() }
-        }
-    }
-
-    @Test
-    fun cancellingLeavesNothingSaved() {
-        val store = newStore()
-        runApp(store, ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
-            startChoosingFromTheFirstAyah()
-            ayah(1).performClick()
-            assertShown("Ayat 34 to 35")
-
-            onNodeWithContentDescription("Cancel choosing a range").performClick()
-
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Ayat 34 to 35").isEmpty() }
-        }
-        assertEquals(emptySet(), runBlocking { personalData.savedPassages() })
-    }
-
-    @Test
     fun aSharedRunIsTheImportedArabicOfEachAyahAndNamesTheWholeRun() {
         val shared = mutableListOf<String>()
         runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34"), shareText = { shared += it }) {
@@ -109,33 +81,5 @@ class RangeFlowTest : FlowTest() {
         assertTrue(text.contains("\nAl-Baqara 2:34-35\n"), "the place of the run is missing")
         assertTrue(text.contains("Arabic text: Tanzil Project, tanzil.net"), "the credit line is missing")
         assertTrue(text.contains("\nTranslation: "), "the translation credit is missing")
-    }
-
-    @Test
-    fun theSavedAyahsPageListsARunAndOpensTheReaderAtItWithTheRunMarked() {
-        val store = newStore()
-        runBlocking { personalData.replaceSavedPassages(setOf(SavedPassage(AyahRef(2, 5), AyahRef(2, 9)), SavedPassage(AyahRef(18, 10)))) }
-        runApp(store, ready = "Saved ayat", startRoutes = parseStartRoute("saved")) {
-            assertShown("Ayat 5 to 9 of 286")
-            assertShown("Ayah 10 of 110")
-
-            onNodeWithText("Ayat 5 to 9 of 286", substring = true).performClick()
-
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("2. Al-Baqara").isNotEmpty() }
-        }
-    }
-
-    @Test
-    fun holdingARunAndChoosingRemoveTakesTheWholeRunOutOfTheSavedAyahs() {
-        val store = newStore()
-        runBlocking { personalData.replaceSavedPassages(setOf(SavedPassage(AyahRef(2, 5), AyahRef(2, 9)), SavedPassage(AyahRef(18, 10)))) }
-        runApp(store, ready = "Saved ayat", startRoutes = parseStartRoute("saved")) {
-            onNodeWithText("Ayat 5 to 9 of 286", useUnmergedTree = true).performTouchInput { longClick() }
-            onNodeWithText("Remove").performClick()
-
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { personalData.savedPassages() }.size == 1 }
-            assertMissing("Ayat 5 to 9 of 286")
-            assertEquals(setOf(SavedPassage(AyahRef(18, 10))), runBlocking { personalData.savedPassages() })
-        }
     }
 }

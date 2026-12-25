@@ -16,11 +16,6 @@ import kotlin.test.assertEquals
 /** The fonts of the menu (R5, R19): the Arabic font, one for the interface and one for translations in Latin script, on one page, kept when chosen. */
 @OptIn(ExperimentalTestApi::class)
 class FontsFlowTest : FlowTest() {
-    @Test
-    fun theSettingsNameTheThreeFonts() = runApp(newStore(), startRoutes = parseStartRoute("settings:topics")) {
-        // The interface is in Figtree unless the reader chooses another face, a translation in the system font.
-        assertShown("Amiri Quran · Figtree · System")
-    }
 
     @Test
     fun theInterfaceAndTheTranslationEachGetTheirOwnChoiceAndItIsKept() {

@@ -2,7 +2,6 @@ package com.example.quran.feature.settings.about
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.example.quran.FlowTest
 import com.example.quran.navigation.parseStartRoute
@@ -17,23 +16,9 @@ class AboutNameFlowTest : FlowTest() {
         .first { it.startsWith("13|28|") }.substringAfter("13|28|").split(' ')[10]
 
     @Test
-    fun thePageOfAllFeaturesIsTitledByWhatItIsAndNotWithTheName() = runApp(newStore(), ready = "Overview", startRoutes = parseStartRoute("menu")) {
-        assertShown("Overview")
-        assertMissing("Tatmain")
-        assertMissing("Quran")
-    }
-
-    @Test
     fun theSourcesPageShowsTheNameWithTheArabicWordOfTheFile() = runApp(newStore(), ready = "Sources and licences", startRoutes = parseStartRoute("credits:sources")) {
         onNodeWithText("Tatmain").performScrollTo()
         assertShown(word)
         onNodeWithText("Read the ayah").performScrollTo()
-    }
-
-    @Test
-    fun theAyahOfTheNameOpensInTheReader() = runApp(newStore(), ready = "Sources and licences", startRoutes = parseStartRoute("credits:sources")) {
-        // The meaning of the name stands under the kinds of the hub, so it is scrolled to first.
-        onNodeWithText("Read the ayah").performScrollTo().performClick()
-        assertShown("13. Ar-Ra'd")
     }
 }

@@ -23,13 +23,6 @@ class AutoScrollFlowTest : FlowTest() {
         onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
 
     @Test
-    fun withoutASpeedThereIsNoButton() {
-        runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
-            assertEquals(0, onAllNodesWithContentDescription("Start auto-scroll").size)
-        }
-    }
-
-    @Test
     fun theTextStaysStillUntilTheButtonIsPressedAndStopsMovingWhenItIsPressedAgain() {
         val store = newStore()
         runBlocking { store.saveSettings(ReadingSettings(autoScroll = AutoScrollSpeed.Fast)) }

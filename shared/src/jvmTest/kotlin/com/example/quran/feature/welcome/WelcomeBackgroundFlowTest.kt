@@ -5,12 +5,10 @@ import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import com.example.quran.FlowTest
 import com.example.quran.core.download.DownloadSupport
 import com.example.quran.core.download.FakeFetcher
 import com.example.quran.core.download.newTestRoot
-import com.example.quran.core.download.transfer.DownloadFailure
 import com.example.quran.core.home.HomeSettings
 import com.example.quran.core.scene.FIRST_PICTURE
 import com.example.quran.core.scene.STARTING_SCENE
@@ -63,33 +61,6 @@ class WelcomeBackgroundFlowTest : FlowTest() {
         val order = fetcher.requests.map { it.url }
         val text = order.indexOfLast { it in ReadingText.served() }
         assertTrue(text >= 0 && text < order.indexOf(addressOf(FIRST_PICTURE)), "the Quran text comes before the background, but the order was $order")
-    }
-
-    @Test
-    fun aTapChoosesAnotherOneBeforeItIsHere() {
-        fetcher.beforeAnswer = { url -> if ("/landscapes/" in url) CompletableDeferred<Unit>().await() }
-        val store = newStore(firstRun = true)
-        choices(store) {
-            onNodeWithText(ScenePicture.Oasis.label).performScrollTo().performClick()
-            assertShown("${ScenePicture.Oasis.label} is downloading", substring = true)
-            // Back to the first one while it is still on its way: chosen again, not paused.
-            onNodeWithText(FIRST_PICTURE.label).performScrollTo().performClick()
-            assertShown("${FIRST_PICTURE.label} is downloading", substring = true)
-            onNodeWithText(ScenePicture.Oasis.label).performScrollTo().performClick()
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { homeOf(store).picture == ScenePicture.Oasis }
-        }
-    }
-
-    @Test
-    fun withoutAConnectionThePageSaysSoAndATapAsksAgain() {
-        var offline = true
-        fetcher.beforeAnswer = { url -> if ("/landscapes/" in url) { if (offline) throw DownloadFailure.NoConnection() else CompletableDeferred<Unit>().await() } }
-        choices(newStore(firstRun = true)) {
-            assertShown("${FIRST_PICTURE.label} is not downloaded yet", substring = true)
-            offline = false
-            onNodeWithText(FIRST_PICTURE.label).performScrollTo().performClick()
-            assertShown("${FIRST_PICTURE.label} is downloading", substring = true)
-        }
     }
 
     @Test

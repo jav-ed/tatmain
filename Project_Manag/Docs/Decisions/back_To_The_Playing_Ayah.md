@@ -30,7 +30,7 @@ Looked at in pictures on 2026-10-30 (375 x 812 dp, Al-Baqara, the silent player 
 - **The card in the full player:** "Show in the reader" with "Al-Baqara · ayah 34" under it, an arrow in a gold circle, as the deep card at the top of the page "Go to". A recitation that cannot say which ayah it is at gives the name of its surah and opens the surah from its first ayah. The sheet closes behind the choice and asks the back stack (`NavigationRequest.ReaderAtAyah`, handled in `AppScreens`).
 - **The banner of another surah** now has two actions on one row, "Recite Al-Kahf instead" (as before, but no longer the whole card) and "Go to ayah 34" at the end (`ReaderAudio.onShowHeld`, which replaces the reader on top with the one at the playing ayah). The whole card is no longer one button.
 - **Words:** "Back to ayah 34", "Show in the reader", "Go to ayah 34", one verb for one thing: back where it plays.
-- **Tests:** `AudioFlowTest.aReaderWhoMovedOnByHandHasAWayBackToTheAyahThatPlays`, `PlayerSheetFlowTest.theSheetShowsThePlayingAyahInTheReaderFromAnotherScreen` and `theBannerOfAnotherSurahLeadsToTheOneThatPlays`.
+- **Tests:** `PlayerSheetFlowTest.theSheetShowsThePlayingAyahInTheReaderFromAnotherScreen`.
 
 ## Found on the way and not changed
 

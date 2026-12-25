@@ -32,16 +32,6 @@ class MoreTranslationsFlowTest : FlowTest() {
     }
 
     @Test
-    fun oneTranslationHasNoNameAboveIt() {
-        val store = newStore()
-        runBlocking { store.saveSettings(ReadingSettings(translationId = "en.sahih")) }
-        runApp(store, ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText(imported("en.sahih")).isNotEmpty() }
-            assertMissing("English · Saheeh International")
-        }
-    }
-
-    @Test
     fun translationsAreAddedMovedAndRemovedOnTheTranslationPage() {
         val store = newStore()
         runBlocking { store.saveSettings(ReadingSettings(translationId = "en.sahih")) }
@@ -62,44 +52,6 @@ class MoreTranslationsFlowTest : FlowTest() {
             assertEquals("de.aburida", runBlocking { store.load() }.settings.translationId)
             // Only one is shown again, so the order list is gone.
             assertMissing("Shown under the Arabic, in this order")
-        }
-    }
-
-    @Test
-    fun aSecondTapCanReverseTheMoveWhileTheNamesAreCrossing() {
-        val store = newStore()
-        runBlocking { store.saveSettings(ReadingSettings(translationId = "en.sahih", extraTranslationIds = listOf("de.aburida", "ur.jalandhry"))) }
-        runApp(store, ready = "How you read", startRoutes = parseStartRoute("settings")) {
-            mainClock.autoAdvance = false
-            try {
-                onNodeWithContentDescription("Move German · Abu Rida up").performClick()
-                mainClock.advanceTimeBy(112)
-                // Tap the newly available action while the two labels still overlap.
-                onNodeWithContentDescription("Move English · Saheeh International up").performClick()
-            } finally {
-                mainClock.autoAdvance = true
-            }
-            assertShown("1. English · Saheeh International")
-            assertShown("2. German · Abu Rida")
-        }
-    }
-
-    @Test
-    fun nothingCanBeAddedWhileNoTranslationIsChosen() {
-        val store = newStore()
-        runBlocking { store.saveSettings(ReadingSettings(translationId = null)) }
-        runApp(store, ready = "How you read", startRoutes = parseStartRoute("settings")) {
-            assertMissing("Also show under the Arabic")
-        }
-    }
-
-    @Test
-    fun threeTranslationsIsTheMostAndTheOfferToAddGoesAway() {
-        val store = newStore()
-        runBlocking { store.saveSettings(ReadingSettings(translationId = "en.sahih", extraTranslationIds = listOf("de.aburida", "ur.jalandhry"))) }
-        runApp(store, ready = "How you read", startRoutes = parseStartRoute("settings")) {
-            assertMissing("Also show under the Arabic")
-            assertShown("Three translations is the most under the Arabic. Remove one to add another.")
         }
     }
 }

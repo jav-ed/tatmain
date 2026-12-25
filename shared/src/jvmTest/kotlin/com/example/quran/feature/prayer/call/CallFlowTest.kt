@@ -1,15 +1,10 @@
 package com.example.quran.feature.prayer.call
 
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.swipeUp
 import com.example.quran.FlowTest
-import com.example.quran.core.home.HomeSettings
 import com.example.quran.core.prayer.PrayerSettings
 import com.example.quran.core.prayer.call.CallKind
 import com.example.quran.core.prayer.call.CallPermissions
@@ -45,50 +40,6 @@ class CallFlowTest : FlowTest() {
 
     private val everything = CallPermissions(noticesAllowed = true, exactAlarmsAllowed = true)
 
-    private fun SkikoComposeUiTest.openCallPage() {
-        assertShown("Call to prayer")
-        // The row stands right under the six times, which on a small window can still be below what is shown first.
-        onNodeWithText("Call to prayer").performScrollTo().performClick()
-        assertShown(CallPageWords.INTRO)
-    }
-
-    // The call was once found only as the last row of a long page (owner, 2026-11-01). It is now under the times in the overview over the home, two taps from the app's first page.
-    @Test
-    fun theOverviewOverTheHomeOffersTheCallUnderTheTimes() {
-        val store = storeWith().also { runBlocking { it.home.save(HomeSettings(hintSeen = true)) } }
-        runApp(store, ready = "Overview", startRoutes = null, zonedClock = friday, callScheduler = FixedCallScheduler(everything)) {
-            onRoot().performTouchInput { swipeUp() }
-            assertShown("Prayer times")
-            onNodeWithText("Call to prayer").performScrollTo().performClick()
-            assertShown(CallPageWords.INTRO)
-        }
-    }
-
-    // The call sits beside the times so it can also be found before the reader opens a timetable.
-    @Test
-    fun theSettingsOfferTheCallAlongsidePrayerTimes() = runApp(storeWith(), startRoutes = parseStartRoute("settings:topics"), ready = "About", zonedClock = friday, callScheduler = FixedCallScheduler(everything)) {
-        onNodeWithText("Call to prayer").performScrollTo().performClick()
-        assertShown(CallPageWords.INTRO)
-    }
-
-    @Test
-    fun reviewForALaterPrayerOpensSetupAndClearsAfterGrant() {
-        val scheduler = FixedCallScheduler(CallPermissions(true, false))
-        val store = storeWith(CallSettings().with(Prayer.ISHA, CallKind.Notice))
-        runApp(store, startRoutes = parseStartRoute("prayer"), ready = "The month", zonedClock = friday, callScheduler = scheduler) {
-            assertShown("Alarms & reminders disabled")
-            onNodeWithText("Review").performClick()
-            assertShown("Allow alarms")
-            assertTrue(scheduler.settingsOpened.isEmpty())
-            scheduler.allow(exactAlarms = true, notices = true)
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { scheduler.set.isNotEmpty() }
-            backToPrayerPage()
-            assertMissing("Review")
-            assertMissing("Prayer calls are paused")
-            assertEquals(CallKind.Notice, store.savedCalls().kindOf(Prayer.ISHA))
-        }
-    }
-
     @Test
     fun callsOffNeverPromptEvenWhenAllAccessIsMissing() {
         runApp(storeWith(), startRoutes = parseStartRoute("prayer"), ready = "The month",
@@ -96,26 +47,6 @@ class CallFlowTest : FlowTest() {
             assertMissing("Review")
             assertMissing("Prayer calls are paused")
             assertShown("Off")
-        }
-    }
-
-    @Test
-    fun aPhoneThatCannotMakeACallOffersNoRowOnThePrayerPage() = runApp(storeWith(), startRoutes = parseStartRoute("prayer"), ready = "The month", zonedClock = friday) {
-        assertShown("The month")
-        assertMissing("Call to prayer")
-    }
-
-    @Test
-    fun theRowSaysOffUntilAPrayerIsTurnedOnAndThenNamesIt() {
-        val scheduler = FixedCallScheduler(everything)
-        val store = storeWith()
-        runApp(store, startRoutes = parseStartRoute("prayer"), ready = "The month", zonedClock = friday, callScheduler = scheduler) {
-            assertShown("Off")
-            openCallPage()
-            onNodeWithText("Asr").performClick()
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { store.savedCalls().kindOf(Prayer.ASR) == CallKind.Notice }
-            backToPrayerPage()
-            assertShown("Asr")
         }
     }
 
@@ -138,22 +69,6 @@ class CallFlowTest : FlowTest() {
     }
 
     @Test
-    fun aReminderAddsASecondNoticeBeforeEachPrayer() {
-        val scheduler = FixedCallScheduler(everything)
-        val store = storeWith(CallSettings().with(Prayer.ASR, CallKind.Notice))
-        runApp(store, startRoutes = parseStartRoute("prayer:call"), ready = "Prayers", zonedClock = friday, callScheduler = scheduler) {
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { scheduler.set.isNotEmpty() }
-            val withoutReminder = scheduler.set.size
-
-            onNodeWithText("10 min").performScrollTo().performClick()
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { scheduler.set.size == 2 * withoutReminder }
-            // The calls are set before the store has written the choice, so the saved value is waited for too (this failed once under load in the whole suite, 2026-10-21).
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { store.savedCalls().reminderMinutes == 10 }
-            assertEquals(10, store.savedCalls().reminderMinutes)
-        }
-    }
-
-    @Test
     fun whenTheReaderRefusesNoticesThePageSaysSoAndOffersTheQuestionAgain() {
         val scheduler = FixedCallScheduler(CallPermissions(noticesAllowed = false, exactAlarmsAllowed = true), askAnswer = NoticeAnswer.Denied)
         runApp(storeWith(), startRoutes = parseStartRoute("prayer:call"), ready = "Prayers", zonedClock = friday, callScheduler = scheduler) {
@@ -161,17 +76,6 @@ class CallFlowTest : FlowTest() {
             assertShown("Your choices are saved. Allow notifications", substring = true)
             assertShown("Allow notifications")
             assertEquals(emptyList(), scheduler.set, "nothing is set while the phone shows no notices")
-        }
-    }
-
-    @Test
-    fun whenThePhoneNoLongerAsksThePageOpensItsSettings() {
-        val scheduler = FixedCallScheduler(CallPermissions(noticesAllowed = false, exactAlarmsAllowed = true), askAnswer = NoticeAnswer.Blocked)
-        runApp(storeWith(), startRoutes = parseStartRoute("prayer:call"), ready = "Prayers", zonedClock = friday, callScheduler = scheduler) {
-            onNodeWithText("Asr").performClick()
-            assertShown("Turn on notifications for Tatmain", substring = true)
-            onNodeWithText("Open notification settings").performScrollTo().performClick()
-            assertEquals(listOf("notices"), scheduler.settingsOpened)
         }
     }
 
@@ -192,35 +96,6 @@ class CallFlowTest : FlowTest() {
     }
 
     @Test
-    fun withoutAPlaceThePageSendsTheReaderToChooseOne() {
-        val store = newStore().also { runBlocking { it.call.save(CallSettings().with(Prayer.FAJR, CallKind.Notice)) } }
-        runApp(store, startRoutes = parseStartRoute("prayer:call"), ready = "Prayers", zonedClock = friday, callScheduler = FixedCallScheduler(everything)) {
-            assertShown("Choose your place first")
-            onNodeWithText("Choose your place").performScrollTo().performClick()
-            assertDescribed("Search by city or country")
-        }
-    }
-
-    @Test
-    fun theReaderCanSeeANoticeNowAndItNeverReplacesACallThatIsSet() {
-        val scheduler = FixedCallScheduler(everything)
-        runApp(storeWith(CallSettings().with(Prayer.ASR, CallKind.Notice)), startRoutes = parseStartRoute("prayer:call"), ready = "Prayers", zonedClock = friday, callScheduler = scheduler) {
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { scheduler.set.isNotEmpty() }
-            onNodeWithText("Test prayer notifications").performScrollTo().performClick()
-            val now = onNodeWithText("Test now").performScrollTo()
-            val delayed = onNodeWithText("Test in 15 seconds").fetchSemanticsNode()
-            val immediate = now.fetchSemanticsNode()
-            assertEquals(delayed.size, immediate.size)
-            assertEquals(delayed.boundsInRoot.top, immediate.boundsInRoot.top)
-            assertTrue(delayed.boundsInRoot.right < immediate.boundsInRoot.left)
-            now.performClick()
-            assertEquals(1, scheduler.shown.size)
-            assertEquals("sample", scheduler.shown.single().id)
-            assertTrue(scheduler.set.none { it.id == "sample" }, "the notice shown by hand is not one of the set calls")
-        }
-    }
-
-    @Test
     fun onlyTheNextActionIsShownAndThePlanStartsAfterBothGrants() {
         val scheduler = FixedCallScheduler(CallPermissions(false, false, false))
         val store = storeWith(CallSettings().with(Prayer.ASR, CallKind.Notice))
@@ -237,10 +112,5 @@ class CallFlowTest : FlowTest() {
             assertMissing("Prayer calls are paused")
             assertEquals(CallKind.Notice, store.savedCalls().kindOf(Prayer.ASR))
         }
-    }
-
-    private fun SkikoComposeUiTest.backToPrayerPage() {
-        onNode(androidx.compose.ui.test.hasContentDescription("Back")).performClick()
-        assertShown("The month")
     }
 }

@@ -17,7 +17,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 
 /**
  * Marking an ayah with a soft colour (feature P5): picked in the actions of an ayah, kept in the reader's database, shown on the ayah
@@ -47,45 +46,5 @@ class HighlightFlowTest : FlowTest() {
         // The sheet closes and the ayah says its colour.
         waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { markedAs("gold").size == 1 }
         assertEquals(0, onAllNodesWithText("Ayah 34").size)
-    }
-
-    @Test
-    fun theChipOfTheColourTheAyahHasTakesTheMarkAway() {
-        runBlocking { personalData.setHighlight(AyahRef(2, 34), HighlightColor.Green) }
-        runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { markedAs("green").size == 1 }
-            holdFirstAyah()
-            // The chip of the colour in use offers to remove it, the others offer to mark.
-            assertDescribed("Remove the green highlight")
-            assertDescribed("Highlight rose")
-
-            onNodeWithContentDescription("Remove the green highlight").performClick()
-
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { AyahRef(2, 34) !in marks() }
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { markedAs("green").isEmpty() }
-        }
-    }
-
-    @Test
-    fun anotherColourReplacesTheFirstOne() {
-        runBlocking { personalData.setHighlight(AyahRef(2, 34), HighlightColor.Blue) }
-        runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
-            holdFirstAyah()
-
-            onNodeWithContentDescription("Highlight violet").performClick()
-
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { marks()[AyahRef(2, 34)] == HighlightColor.Violet }
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { markedAs("violet").size == 1 }
-            assertEquals(0, markedAs("blue").size)
-            assertEquals(1, marks().size)
-        }
-    }
-
-    @Test
-    fun anAyahNobodyMarkedHasNoColour() = runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
-        holdFirstAyah()
-        assertDescribed("Highlight gold")
-        assertEquals(0, onAllNodesWithContentDescription("Remove the gold highlight").size)
-        assertNull(marks()[AyahRef(2, 34)])
     }
 }

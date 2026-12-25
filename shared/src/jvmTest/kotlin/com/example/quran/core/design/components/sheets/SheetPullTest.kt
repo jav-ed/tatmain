@@ -3,7 +3,6 @@ package com.example.quran.core.design.components.sheets
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -30,7 +29,6 @@ import com.example.quran.core.design.typography.quranTypography
 import com.example.quran.testing.UiTests
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 
 /**
  * A sheet follows the finger: it goes down with it, goes back when let go early, and is dismissed when pulled far enough, also by pulling its own content down. A sheet with a place behind it (the
@@ -73,20 +71,6 @@ class SheetPullTest {
     private val plainSheet: @Composable () -> Unit = { Box(Modifier.size(400.dp, 300.dp).testTag(SHEET)) }
 
     @Test
-    fun theSheetFollowsTheFingerAndGoesBackWhenLetGoEarly() = runSkikoComposeUiTest(size = Size(400f, 800f), density = Density(1f)) {
-        show(content = plainSheet)
-        assertEquals(500f, top())
-
-        pull(distance = 60f, release = false)
-        assertTrue(top() > 500f, "The sheet did not follow the finger (top at ${top()})")
-
-        onNodeWithTag(SHEET).performTouchInput { up() }
-        mainClock.advanceTimeBy(1_000)
-        assertEquals(500f, top(), "The sheet did not go back")
-        assertEquals(0, dismissed)
-    }
-
-    @Test
     fun aSheetPulledFarEnoughIsDismissed() = runSkikoComposeUiTest(size = Size(400f, 800f), density = Density(1f)) {
         show(content = plainSheet)
         pull(distance = 200f, release = true)
@@ -94,48 +78,8 @@ class SheetPullTest {
         assertEquals(1, dismissed)
     }
 
-    @Test
-    fun aSheetIsNeverPushedUp() = runSkikoComposeUiTest(size = Size(400f, 800f), density = Density(1f)) {
-        show(content = plainSheet)
-        pull(distance = -120f, release = true)
-        mainClock.advanceTimeBy(500)
-        assertEquals(500f, top())
-        assertEquals(0, dismissed)
-    }
-
-    @Test
-    fun aSheetWithAPlaceBehindItRisesAndOpensItWhenPulledUpFarEnough() = runSkikoComposeUiTest(size = Size(400f, 800f), density = Density(1f)) {
-        show(liftable = true, content = plainSheet)
-        // Past the 96 dp that open it, slowly, so it is the distance and not a flick that opens.
-        pull(distance = -160f, release = false)
-        assertTrue(top() < 500f, "The sheet did not rise with the finger (top at ${top()})")
-        onNodeWithTag(SHEET).performTouchInput { up() }
-        mainClock.advanceTimeBy(300)
-        assertEquals(1, opened)
-        assertEquals(0, dismissed)
-    }
-
-    @Test
-    fun aShortPullUpSinksBackAndOpensNothing() = runSkikoComposeUiTest(size = Size(400f, 800f), density = Density(1f)) {
-        show(liftable = true, content = plainSheet)
-        pull(distance = -50f, release = true)
-        mainClock.advanceTimeBy(1_000)
-        assertEquals(500f, top(), "The sheet did not sink back")
-        assertEquals(0, opened)
-    }
-
     private val scrollingSheet: @Composable () -> Unit = {
         Column(Modifier.size(400.dp, 300.dp).verticalScroll(rememberScrollState()).testTag(SHEET)) { repeat(10) { Box(Modifier.size(400.dp, 100.dp)) } }
-    }
-
-    @Test
-    fun aScrollingSheetPulledDownAtItsTopFollowsTheFinger() = runSkikoComposeUiTest(size = Size(400f, 800f), density = Density(1f)) {
-        show(content = scrollingSheet)
-        pull(distance = 60f, release = false)
-        assertTrue(top() > 500f, "Pulling the content down did not pull the sheet (top at ${top()})")
-        onNodeWithTag(SHEET).performTouchInput { up() }
-        mainClock.advanceTimeBy(1_000)
-        assertEquals(500f, top())
     }
 
     @Test
@@ -146,17 +90,6 @@ class SheetPullTest {
         mainClock.advanceTimeBy(500)
         assertEquals(500f, top(), "The sheet moved while its content could scroll")
         assertEquals(0, dismissed)
-    }
-
-    @Test
-    fun withLessMotionTheSheetIsBackAtOnceButStillFollowsTheFinger() = runSkikoComposeUiTest(size = Size(400f, 800f), density = Density(1f)) {
-        show(reduceMotion = true, content = plainSheet)
-        pull(distance = 60f, release = false)
-        assertTrue(top() > 500f, "The sheet did not follow the finger")
-        onNodeWithTag(SHEET).performTouchInput { up() }
-        mainClock.advanceTimeByFrame()
-        mainClock.advanceTimeByFrame()
-        assertEquals(500f, top(), "The sheet was not back at once")
     }
 
     private companion object {

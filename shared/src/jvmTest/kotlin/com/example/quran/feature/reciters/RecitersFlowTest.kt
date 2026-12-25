@@ -2,16 +2,13 @@ package com.example.quran.feature.reciters
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SkikoComposeUiTest
-import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
-import androidx.compose.ui.test.performTouchInput
 import com.example.quran.FlowTest
 import com.example.quran.core.audio.PlaybackController
 import com.example.quran.core.audio.PlayerState
@@ -23,7 +20,6 @@ import com.example.quran.core.download.DownloadSupport
 import com.example.quran.core.download.FakeFetcher
 import com.example.quran.core.download.kinds.RecitationPacks
 import com.example.quran.core.download.newTestRoot
-import com.example.quran.core.settings.DEFAULT_RECITER_ID
 import com.example.quran.navigation.parseStartRoute
 import com.example.quran.testing.AssetFiles
 import kotlinx.coroutines.runBlocking
@@ -70,24 +66,6 @@ class RecitersFlowTest : FlowTest() {
         runApp(newStore(), startRoutes = parseStartRoute(route), ready = ready, player = player, downloads = support, flow = flow)
 
     @Test
-    fun thePageShowsTheReadersVoiceOnItsStageAndEveryOtherVoiceAsAFace() = run("reciters", ready = "Your reciter") {
-        assertShown(Reciters.byId(DEFAULT_RECITER_ID).name)
-        assertShown("All voices")
-        assertShown("Mahmoud Khalil Al-Husary")
-        // Where a recitation stands is said for the reader's own voice only; the sizes of the others are on their pages.
-        assertEquals(1, onAllNodesWithText("Not on this phone", substring = true).size)
-        // The list is long: a voice far down it is composed when the list is scrolled to it.
-        onNode(hasScrollAction()).performScrollToNode(hasText("Raad Al-Kurdi"))
-        assertShown("Raad Al-Kurdi")
-        // The stage stays in sight while the faces scroll.
-        assertShown("Your reciter")
-        // A long press opens the page of a voice without taking it.
-        onNodeWithText("Raad Al-Kurdi").performTouchInput { longClick() }
-        assertShown("Use this reciter")
-        assertShown("Rewayat Hafs A'n Assem - Murattal")
-    }
-
-    @Test
     fun aTapTakesAVoiceWhichIsFetchedAndHeardAndTheNextTapLetsTheNextOneBeHeard() {
         val store = newStore()
         runApp(store, startRoutes = parseStartRoute("reciters"), ready = "Your reciter", player = player, downloads = support) {
@@ -115,16 +93,6 @@ class RecitersFlowTest : FlowTest() {
     }
 
     @Test
-    fun aVoiceCanAlsoBeTakenOnItsOwnPage() {
-        val store = newStore()
-        runApp(store, startRoutes = parseStartRoute("reciter:ar.husary"), ready = "Use this reciter", player = player, downloads = support) {
-            onNodeWithText("Use this reciter").performClick()
-            assertShown("This is your reciter")
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.reciterId == husary.id }
-        }
-    }
-
-    @Test
     fun aSurahOfARecitationIsAskedForThankedForAndPutWherePlayerLooks() = run("reciter:ar.husary", ready = "Use this reciter") {
         val surah = metadata.surah(112)
         val row = "112 · ${surah.transliteratedName}"
@@ -147,17 +115,6 @@ class RecitersFlowTest : FlowTest() {
     }
 
     @Test
-    fun theWholeRecitationIsAskedForWithItsSizeBeforeAnythingIsGotAndClosingChangesNothing() = run("reciter:ar.husary", ready = "Use this reciter") {
-        assertShown("The recitation")
-        onNodeWithText("All 114 surahs").performClick()
-        assertShown("114 surahs from cdn.islamic.network.")
-        assertShown("up to 1.2 GB")
-        assertShown("the app only fetches them from their source, unchanged", substring = true)
-        onNodeWithContentDescription("Close").performClick()
-        assertTrue(!File("$root/Audio").exists() || File("$root/Audio").walkTopDown().none { it.isFile })
-    }
-
-    @Test
     fun theSourceOfTheVoiceAndTheCreditOfItsPhotographAreAtTheTopOfThePageAboveTheSurahs() = run("reciter:ar.husary", ready = "Use this reciter") {
         // The list of surahs arrives a moment after the page, wait for it before measuring.
         assertShown("The recitation")
@@ -165,12 +122,5 @@ class RecitersFlowTest : FlowTest() {
         val surahsTop = onNodeWithText("All 114 surahs").fetchSemanticsNode().boundsInRoot.top
         assertTrue(sourceTop < surahsTop, "The source line ($sourceTop) is not above the surahs ($surahsTop)")
         assertShown("Photograph by Zubairkhan1, Public domain.")
-    }
-
-    @Test
-    fun theSettingsOpenTheReciters() = runApp(newStore(), startRoutes = parseStartRoute("settings:topics"), ready = "Thanks", player = player, downloads = support) {
-        onNodeWithText("Reciter").performScrollTo().performClick()
-        assertShown("Your reciter")
-        assertDescribed("Search ${Reciters.all.size} voices")
     }
 }

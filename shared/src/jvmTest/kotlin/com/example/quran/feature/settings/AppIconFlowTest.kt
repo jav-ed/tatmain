@@ -52,20 +52,4 @@ class AppIconFlowTest : FlowTest() {
             assertMissing("Use Water drop")
         }
     }
-
-    @Test
-    fun refusalKeepsTheOriginalAndAnUnsupportedDeviceHasNoRow() {
-        val phone = Phone().apply { refusal = "The phone declined the change" }
-        runApp(newStore(), ready = "Settings", startRoutes = parseStartRoute("settings:topics"), appIcons = phone) {
-            onNode(hasSetTextAction() and hasContentDescription("Search settings")).performTextInput("icon")
-            onNodeWithText("App icon").performClick()
-            onNodeWithText("Classic").performClick()
-            onNodeWithText("Use Classic").performClick()
-            assertShown("The phone declined the change")
-            assertEquals(AppIcon.WaterDrop, phone.icon)
-        }
-        runApp(newStore(), ready = "Settings", startRoutes = parseStartRoute("settings:topics")) {
-            assertMissing("App icon")
-        }
-    }
 }

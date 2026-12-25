@@ -2,11 +2,8 @@ package com.example.quran.feature.player.sheet
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SkikoComposeUiTest
-import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -88,48 +85,5 @@ class AyahScrubFlowTest : FlowTest() {
         assertShown("Ayah 10 of 286")
         waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { lens().isEmpty() }
     }
-
-    // The ayah the sheet says is under the finger, read from its headline "Ayah 10 of 286": a wrong number then names itself in the failure, where a wait would only time out.
-    private fun SkikoComposeUiTest.shownAyah(): Int? = onAllNodes(hasText(" of 286", substring = true)).fetchSemanticsNodes()
-        .flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }
-        .firstNotNullOfOrNull { Regex("""Ayah (\d+) of 286""").matchEntire(it.text)?.groupValues?.get(1)?.toInt() }
-
-    @Test
-    fun aFingerThatMovesInManySmallStepsLandsOnTheSameAyahAsOneBigMove() = runReader {
-        openThePlayer()
-
-        slider().performTouchInput {
-            down(Offset(8.dp.toPx(), centerY))
-            // A real finger sends many small moves and not one jump: up to the finest ruler, then nine ticks along.
-            repeat(SMALL_STEPS) { moveBy(Offset(0f, -ScrubGear.FULL_DP.dp.toPx() / SMALL_STEPS)) }
-            repeat(SMALL_STEPS) { moveBy(Offset(9 * ScrubGear.FINEST_DP_PER_STEP.dp.toPx() / SMALL_STEPS, 0f)) }
-        }
-        waitForIdle()
-        assertEquals(10, shownAyah())
-
-        slider().performTouchInput { up() }
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { recitedAyah() == 10 }
-    }
-
-    @Test
-    fun aSlideAlongTheBarIsFeltFirmAndATapIsNotFelt() = runReader {
-        openThePlayer()
-
-        // On the bar the ruler is read in tenths, and what is felt is what is seen: a firm tick.
-        slider().performTouchInput {
-            down(Offset(8.dp.toPx(), centerY))
-            moveBy(Offset(60.dp.toPx(), 0f))
-        }
-        assertEquals(listOf(HapticFeedbackType.SegmentTick), ruledTicks())
-        slider().performTouchInput { up() }
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { (recitedAyah() ?: 1) > 1 }
-        val reached = recitedAyah()
-
-        slider().performTouchInput { click(Offset(width / 4f, centerY)) }
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { recitedAyah() != reached }
-        assertEquals(listOf(HapticFeedbackType.SegmentTick), ruledTicks(), "a tap goes to the ayah and is not a tick")
-    }
 }
 
-// How many small moves one stretch of a finger is made of when it is not one jump.
-private const val SMALL_STEPS = 20

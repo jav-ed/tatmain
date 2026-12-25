@@ -10,7 +10,6 @@ import com.example.quran.core.download.FakeFetcher
 import com.example.quran.core.download.newTestRoot
 import com.example.quran.core.download.transfer.DownloadFailure
 import com.example.quran.navigation.HomePage
-import com.example.quran.navigation.Welcome
 import com.example.quran.testing.ReadingText
 import kotlinx.coroutines.CompletableDeferred
 import okio.FileSystem
@@ -75,17 +74,6 @@ class ReadingLoaderFlowTest : FlowTest() {
             }
         } finally {
             mainClock.autoAdvance = true
-        }
-    }
-
-    @Test
-    fun theWelcomePageShowsNothingOfItAndTheHomeShowsItAfterSkip() {
-        fetcher.beforeAnswer = { CompletableDeferred<Unit>().await() }
-        runApp(newStore(), startRoutes = listOf(HomePage, Welcome), ready = "Continue", downloads = support, textInstalled = false) {
-            assertMissing("Downloading Arabic (Quran)")
-            passLanguage()
-            onNodeWithText("Skip").performClick()
-            assertShown("Downloading Arabic (Quran)")
         }
     }
 }

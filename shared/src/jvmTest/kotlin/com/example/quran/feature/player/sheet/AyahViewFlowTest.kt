@@ -1,6 +1,5 @@
 package com.example.quran.feature.player.sheet
 
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -12,7 +11,6 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
-import androidx.compose.ui.test.performTouchInput
 import com.example.quran.FlowTest
 import com.example.quran.core.audio.PlaybackController
 import com.example.quran.core.audio.engine.FakeAudioEngine
@@ -20,7 +18,6 @@ import com.example.quran.core.audio.engine.FakeAudioLibrary
 import com.example.quran.core.design.components.controls.seek.bar.AYAH_SLIDER_DESCRIPTION
 import com.example.quran.navigation.parseStartRoute
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.fail
 
 /**
@@ -71,25 +68,6 @@ class AyahViewFlowTest : FlowTest() {
         // The last ayah has none after it.
         slider().performSemanticsAction(SemanticsActions.SetProgress) { it(7f) }
         assertShown("Ayah 7 of 7")
-        assertView(now = 1, after = 0)
-    }
-
-    @Test
-    fun theViewShowsTheAyahUnderTheFingerBeforeTheRecitationMovesThere() = runReader {
-        openThePlayer()
-        assertView(now = 1, after = 1)
-
-        slider().performTouchInput {
-            down(Offset(1f, centerY))
-            moveTo(Offset(width - 1f, centerY))
-        }
-
-        // The finger is at the last ayah: the view holds it alone, and the recitation is still at the first.
-        assertView(now = 1, after = 0)
-        assertEquals(0, engine.index, "The recitation stays where it is while the finger moves")
-
-        slider().performTouchInput { up() }
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { engine.index == 6 }
         assertView(now = 1, after = 0)
     }
 
