@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.Passages
+import com.example.quran.core.model.text.Passages
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.feature.surahlist.search.match.ArabicHit
 import com.example.quran.feature.surahlist.search.match.ArabicResults

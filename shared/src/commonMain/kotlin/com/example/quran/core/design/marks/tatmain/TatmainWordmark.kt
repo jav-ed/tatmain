@@ -16,7 +16,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
-import com.example.quran.core.model.BrandName
+import com.example.quran.core.model.words.BrandName
 
 // The website's lettering of the name (Tatmain_Web src/Assets/Art/Tatmain.svg), letter by letter with the x where the SVG places it.
 // wordmark_match.py (Code/Development/Brand) fails when the two stop matching, so change the lettering on the website and copy it here.

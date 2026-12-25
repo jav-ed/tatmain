@@ -41,7 +41,7 @@ import com.example.quran.core.design.theme.LocalFullScreenClaims
 import com.example.quran.core.design.layout.isWideScreen
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.Quran
-import com.example.quran.core.model.Translation
+import com.example.quran.core.model.translation.Translation
 import com.example.quran.feature.reader.ayah.rememberSavedAyahs
 import com.example.quran.core.settings.ReaderLayout
 import com.example.quran.core.settings.ReadingSizes
@@ -75,7 +75,9 @@ import com.example.quran.feature.reader.list.travelToTop
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import com.example.quran.core.model.FoundText
+import com.example.quran.core.model.translation.FoundText
+import com.example.quran.feature.reader.sheets.ReaderSheets
+import com.example.quran.feature.reader.sheets.ReaderSheetState
 
 /**
  * The reader: the surah it was opened at as a list of ayat under its decorated header, and, as the reader comes to the end

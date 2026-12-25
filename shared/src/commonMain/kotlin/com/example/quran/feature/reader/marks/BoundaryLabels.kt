@@ -3,7 +3,7 @@ package com.example.quran.feature.reader.marks
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.Sajdah
-import com.example.quran.core.model.hizbQuarterLabel
+import com.example.quran.core.model.words.hizbQuarterLabel
 import com.example.quran.core.settings.ReaderMark
 
 /**

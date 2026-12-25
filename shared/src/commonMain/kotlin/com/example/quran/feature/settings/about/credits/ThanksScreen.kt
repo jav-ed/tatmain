@@ -35,8 +35,8 @@ import com.example.quran.core.download.model.DUA_FOR_THEM
 import com.example.quran.core.download.model.THANKS_LARGE
 import com.example.quran.core.download.model.THANKS_TO_ALL_GIVERS
 import com.example.quran.core.download.model.TO_ALL_GIVERS
-import com.example.quran.core.model.TranslationChoice
-import com.example.quran.core.model.plural
+import com.example.quran.core.model.translation.TranslationChoice
+import com.example.quran.core.model.words.plural
 import com.example.quran.core.settings.DEFAULT_RECITER_ID
 import com.example.quran.feature.settings.about.credits.olive.OlivePage
 import com.example.quran.feature.settings.about.credits.olive.OliveTree

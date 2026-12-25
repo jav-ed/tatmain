@@ -12,7 +12,7 @@ import com.example.quran.core.design.components.pickers.TabsSection
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.pickers.ReciterPicker
 import com.example.quran.core.design.components.pickers.TranslationPicker
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.ReaderLayout
 import com.example.quran.core.design.backdrop.ReaderBackground
 import com.example.quran.core.settings.ReadingSettings

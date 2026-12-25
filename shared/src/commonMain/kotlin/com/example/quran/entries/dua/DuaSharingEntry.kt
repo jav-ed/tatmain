@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.rememberSaveable
 import com.example.quran.entries.ScreenWiring
 import com.example.quran.core.model.AyahRef
-import com.example.quran.core.model.QuranTextState
+import com.example.quran.core.model.text.QuranTextState
 import com.example.quran.core.model.SavedPassage
 import com.example.quran.feature.dua.DuaSharing
 import com.example.quran.feature.reader.actions.passageText

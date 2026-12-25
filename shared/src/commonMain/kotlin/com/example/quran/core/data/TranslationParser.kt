@@ -1,7 +1,7 @@
 package com.example.quran.core.data
 
-import com.example.quran.core.model.Translation
-import com.example.quran.core.model.TranslationInfo
+import com.example.quran.core.model.translation.Translation
+import com.example.quran.core.model.translation.TranslationInfo
 
 /**
  * Turns the content of a Tanzil translation file into a [Translation]. The ayah lines are read like the

@@ -1,10 +1,10 @@
 package com.example.quran.core.data
 
-import com.example.quran.core.model.ArabicFold
+import com.example.quran.core.model.text.ArabicFold
 import com.example.quran.core.model.AyahRef
-import com.example.quran.core.model.Explanations
-import com.example.quran.core.model.Markup
-import com.example.quran.core.model.Passages
+import com.example.quran.core.model.translation.Explanations
+import com.example.quran.core.model.text.Markup
+import com.example.quran.core.model.text.Passages
 import com.example.quran.core.model.Quran
 import com.example.quran.core.model.RevelationPlace
 import com.example.quran.testing.AssetFiles

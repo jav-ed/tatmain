@@ -12,7 +12,7 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.quran.QuranMark
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.model.AyahRef
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.feature.settings.about.credits.CreditsLoading
 import com.example.quran.feature.settings.about.credits.SOURCES_TITLE
 import com.example.quran.feature.settings.about.credits.rememberCreditTree

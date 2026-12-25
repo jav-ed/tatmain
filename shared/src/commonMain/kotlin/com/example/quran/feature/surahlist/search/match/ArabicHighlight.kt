@@ -1,6 +1,6 @@
 package com.example.quran.feature.surahlist.search.match
 
-import com.example.quran.core.model.ArabicFold
+import com.example.quran.core.model.text.ArabicFold
 
 /**
  * Where the typed words stand in the Arabic text the reader sees, as character ranges for highlighting: the whole word of the text that

@@ -1,7 +1,7 @@
 package quran.profiling
 
 import com.example.quran.core.data.TanzilTextParser
-import com.example.quran.core.model.ArabicFold
+import com.example.quran.core.model.text.ArabicFold
 import com.example.quran.core.model.AyahRef
 import com.example.quran.feature.surahlist.search.arabicHighlight
 import com.example.quran.feature.surahlist.search.searchArabic

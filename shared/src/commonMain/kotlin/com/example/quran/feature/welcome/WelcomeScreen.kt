@@ -23,8 +23,8 @@ import com.example.quran.core.design.marks.quran.book.QURAN_BOOK_WIDTH
 import com.example.quran.core.design.marks.quran.book.QuranBook
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.QuranTextState
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.text.QuranTextState
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
 
 /**

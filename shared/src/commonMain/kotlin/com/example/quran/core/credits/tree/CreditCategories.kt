@@ -1,11 +1,11 @@
 package com.example.quran.core.credits.tree
 
-import com.example.quran.core.credits.AYAH_TIMES_CREDIT
+import com.example.quran.core.credits.sections.AYAH_TIMES_CREDIT
 import com.example.quran.core.credits.CreditInventory
 import com.example.quran.core.credits.CreditSection
-import com.example.quran.core.credits.TRANSLATIONS_READ_ALOUD
+import com.example.quran.core.credits.sections.TRANSLATIONS_READ_ALOUD
 import com.example.quran.core.download.model.joinedWithAnd
-import com.example.quran.core.model.plural
+import com.example.quran.core.model.words.plural
 
 /**
  * The eight kinds of the sources page, in the order the reader sees them. Every section of the inventory has to get a place here: a section that is not placed stops the tree, so a new source

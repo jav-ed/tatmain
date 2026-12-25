@@ -37,6 +37,7 @@ import com.example.quran.core.prayer.place.LocateResult
 import com.example.quran.core.prayer.place.PlaceLocator
 import com.example.quran.core.prayer.place.PrayerPlace
 import com.example.quran.core.prayer.place.WorldPlaces
+import com.example.quran.offscreen.standins.offscreenReadingPack
 import kotlinx.coroutines.runBlocking
 
 /** How the app is started for an offscreen run: size, start screen and the saved choices it finds. */

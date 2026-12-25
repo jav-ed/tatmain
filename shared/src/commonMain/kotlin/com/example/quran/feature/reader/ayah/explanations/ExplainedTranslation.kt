@@ -38,7 +38,7 @@ import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.Explanations
+import com.example.quran.core.model.translation.Explanations
 
 /**
  * A translation whose translators explain their own words (owner, 2026-12-23). While reading only small raised numbers show. A tap on one opens its explanation right under the ayah, where the eye

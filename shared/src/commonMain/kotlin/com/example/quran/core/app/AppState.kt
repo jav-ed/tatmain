@@ -3,10 +3,10 @@ package com.example.quran.core.app
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
-import com.example.quran.core.model.QuranTextState
+import com.example.quran.core.model.text.QuranTextState
 import com.example.quran.core.model.SavedPassage
-import com.example.quran.core.model.Translation
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.Translation
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
 
 /** What the whole app needs to draw: nothing until the tables of the Quran and the saved choices are read, then everything; the text of the Quran may come after ([QuranTextState]). */

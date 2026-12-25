@@ -30,8 +30,8 @@ import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.layout.isNarrowScreen
 import com.example.quran.core.design.marks.quran.QuranMark
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.PageNames
-import com.example.quran.core.model.ReadingWords
+import com.example.quran.core.model.words.PageNames
+import com.example.quran.core.model.words.ReadingWords
 import com.example.quran.resources.Res
 import com.example.quran.resources.overview_dusk
 import org.jetbrains.compose.resources.painterResource

@@ -12,7 +12,7 @@ import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.SavedPassage
 import com.example.quran.feature.reader.ayah.rememberSavedAyahs
 import com.example.quran.feature.reader.ayah.AyahInColumn
-import com.example.quran.feature.reader.ayah.shownTranslations
+import com.example.quran.feature.reader.ayah.translation.shownTranslations
 
 /**
  * The text of a passage of the Quran for a dua, as the reader shows it and as the reader chose to see it: ayah by ayah, each in the layout the reader chose (only the Arabic, only the translations with the

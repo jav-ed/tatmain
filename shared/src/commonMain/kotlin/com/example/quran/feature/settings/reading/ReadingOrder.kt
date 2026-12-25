@@ -25,7 +25,7 @@ import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.settings.withTranslationMovedUp
 import com.example.quran.core.settings.withTranslationRemoved

@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.feature.reader.ayah.TranslationLineText
+import com.example.quran.feature.reader.ayah.translation.TranslationLineText
 import com.example.quran.core.design.components.loading.rosettePath
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons

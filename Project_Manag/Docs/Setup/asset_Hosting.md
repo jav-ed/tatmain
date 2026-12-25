@@ -74,7 +74,7 @@ Generate the internal font catalogue with `uv run "<Quran_Resources>/Code/Fonts/
 ```bash
 uv run "<Quran_Resources>/Code/Publication/publish.py" --into Scratch/Audit/Asset_Host/My_Font_Trial
 uv run "<Quran_Resources>/Code/Publication/serve.py" --experiment Scratch/Audit/Asset_Host/My_Font_Trial --https
-uv run .agents/skills/app-skills/Code/Preview/offscreen.py --font-host Scratch/Audit/Asset_Host/My_Font_Trial --script Code/Development/Preview/Flows/font_Downloads.txt --output-dir Scratch/Screenshots/My_Font_Trial
+uv run .agents/skills/app-skills/Code/Preview/offscreen.py --font-host Scratch/Audit/Asset_Host/My_Font_Trial --script Code/Development/Preview/Flows/Fonts/font_Downloads.txt --output-dir Scratch/Screenshots/My_Font_Trial
 ```
 
 The HTTPS server defaults to `127.0.0.1:18470`; its disposable certificate and truststore are described in Quran_Resources's local publication page. `--font-host` validates the publication and endpoint, configures the app catalogue and **only that offscreen JVM's** truststore, then uses the real common fetcher for fonts, adhan and optional portraits through Caddy. Recitation/translation kinds remain local fixtures in that UI adapter. The font UI shows no legal gate or Google address, while the installer still verifies and stores the original notice. Android/iOS local trust/addressing and production HTTPS remain separate platform/deployment work.

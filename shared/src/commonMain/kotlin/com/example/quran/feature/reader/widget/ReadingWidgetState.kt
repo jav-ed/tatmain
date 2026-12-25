@@ -2,7 +2,7 @@ package com.example.quran.feature.reader.widget
 
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
-import com.example.quran.core.model.ReadingWords
+import com.example.quran.core.model.words.ReadingWords
 
 /**
  * What the Continue reading widget says (Project_Manag/Docs/Widgets/reading_Widget.md), for Android and later iOS: the surah, ayah and page where the reader stopped,

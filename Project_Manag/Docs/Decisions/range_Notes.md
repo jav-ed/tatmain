@@ -7,8 +7,8 @@
 ```text
 feature/reader/actions/bars/RangeBar.kt       # the additional Note action, existing visual language
 feature/reader/ReaderScreen.kt          # hands the chosen passage to the sheet
-feature/reader/ReaderSheetState.kt      # saved sheet target/visibility, including the notes passage
-feature/reader/ReaderSheets.kt          # connects the stored passage to the editor and callbacks
+feature/reader/sheets/ReaderSheetState.kt      # saved sheet target/visibility, including the notes passage
+feature/reader/sheets/ReaderSheets.kt          # connects the stored passage to the editor and callbacks
 feature/reader/notes/NoteSheet.kt        # existing editor, scope title and original note ranges
 core/model/SavedPassage.kt              # range overlap, alongside contains/covers
 ```

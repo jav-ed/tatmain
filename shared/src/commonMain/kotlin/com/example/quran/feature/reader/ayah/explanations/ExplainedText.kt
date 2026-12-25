@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.em
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.ExplainedLine
+import com.example.quran.core.model.translation.ExplainedLine
 
 /**
  * A line of a translation with the small raised numbers of its explanations. The letters are the translation's own; only the numbers are ours to draw. They are written

@@ -2,7 +2,7 @@ package com.example.quran
 
 import com.example.quran.core.data.TextCheck
 import com.example.quran.core.model.AyahRef
-import com.example.quran.core.model.Translation
+import com.example.quran.core.model.translation.Translation
 import com.example.quran.core.search.translation.TranslationResults
 import com.example.quran.core.personal.HighlightColor
 import com.example.quran.core.personal.RestoreResult

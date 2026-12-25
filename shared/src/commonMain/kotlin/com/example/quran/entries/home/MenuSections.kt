@@ -8,7 +8,7 @@ import com.example.quran.core.app.AppState
 import com.example.quran.core.app.PersonalState
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.dua.DuaCatalog
-import com.example.quran.core.model.Glance
+import com.example.quran.core.model.words.Glance
 import com.example.quran.core.release.releasePage
 import com.example.quran.core.prayer.qibla.qiblaBearing
 import com.example.quran.core.time.rememberNowSeconds

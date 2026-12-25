@@ -3,7 +3,7 @@ package com.example.quran.feature.home
 import com.example.quran.core.design.gestures.FingerDirection
 import com.example.quran.core.home.HomeContent
 import com.example.quran.core.home.HomeSettings
-import com.example.quran.core.model.PageNames
+import com.example.quran.core.model.words.PageNames
 
 /** The words of the home that are ours (the names of things come from the features). The actions are what a screen reader offers in place of the slides. */
 object HomeWords {

@@ -3,7 +3,7 @@ package com.example.quran.core.contact.report
 import com.example.quran.core.audio.spoken.ListenTo
 import com.example.quran.core.contact.MailDraft
 import com.example.quran.core.contact.SupportContact
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
 
 /**

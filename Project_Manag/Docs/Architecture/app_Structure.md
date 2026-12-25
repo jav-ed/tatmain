@@ -11,12 +11,12 @@ com.example.quran
 ├── App.kt              root composable: theme, the splash, the player and the screens (7 parameters)
 ├── PlatformServices.kt what the device brings to the app in one object: sharing, the backup file, downloads, the clock, the call to prayer, the theme hooks (every one optional)
 ├── AppActions.kt       what a screen can ask the app to do, made from the parts of the view model
-├── viewmodel           AppViewModel (loads the Quran once and puts the parts together) and one small class per subject: ReadingChoices, ReadingPlaces, SavedPlaces, PersonalActions, SearchHistory, Translations, SavedChoice (prayer, call, home, calendar) and AppStateHolder (the one state)
+├── viewmodel           AppViewModel (loads the Quran once and puts the parts together) and one small class per subject: ReadingChoices, ReadingPlaces, SavedPlaces, PersonalActions, SearchHistory, Translations, SavedChoice (prayer, call, home, calendar) and AppStateHolder (the one state); `arriving/` holds what the app fetches by itself (the Quran text, the faces, the first background, the list of translations)
 ├── navigation          Routes (the places on the back stack), StartRoute (what a launch shows and the development aid that starts on a screen), ReaderLink (the quran:// links), AppScreens (the navigation display and the back stack) and NavigationRequests (how the player sheet or a link asks the back stack to open a place) and ScreenTransitions
 ├── entries             the one layer that composes features: ScreenWiring (the one holder of what the screens are wired from), WiringFromViewModel (makes it from the parts of the view model, each subject read where it is used), one file of `entry<...>` per area (the Quran, Settings, prayer and calendar, what the reader owns), and home/ (the home, the page of all features and the overviews that the slides of the home bring, which are made of the features' own pieces)
 ├── core                the domain and what every feature shares; no screen of a feature
 │   ├── app             AppState (Loading, then Ready with the Quran and the choices) and PersonalState, as the screens see them
-│   ├── model           the Quran as plain data: AyahRef, SurahInfo, QuranMetadata, Passages, Translation, Quran
+│   ├── model           the Quran as plain data (AyahRef, SurahInfo, QuranMetadata, Quran), with `text/` (the Arabic and its scripts), `translation/` and `words/` (our own names and counts that several pages say)
 │   ├── data            reading and parsing the imported files, the repository
 │   ├── settings        the reader's choices (layout, marks, text, translation order, recent places and searches) and the store that keeps them with the last position
 │   ├── home            the choices of the home (slides, starting picture) and the store that keeps them

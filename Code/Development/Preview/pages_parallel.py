@@ -5,7 +5,7 @@
 # ///
 """Draw the pages of a page list (Pages/*.toml) several at a time: the app is built once by Gradle, then every page is a small program of its own.
 
-    uv run Code/Development/Preview/pages_parallel.py Code/Development/Preview/Pages/pages_mistakes.toml Scratch/Screenshots/Mistakes after --only notice,why
+    uv run Code/Development/Preview/pages_parallel.py Code/Development/Preview/Pages/mistakes.toml Scratch/Screenshots/Mistakes after --only notice,why
 
 The same lists and picture names as the skill's pages.py, which asks Gradle again for every page. The build lock is held while the pages are drawn, so no other build changes the classes meanwhile.
 """

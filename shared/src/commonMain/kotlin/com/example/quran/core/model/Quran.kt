@@ -1,5 +1,8 @@
 package com.example.quran.core.model
 
+import com.example.quran.core.model.text.ArabicScript
+import com.example.quran.core.model.text.Passages
+
 /**
  * The Madani and Indo-Pak editions are read exactly as imported. [arabicSearch] is used only for matching.
  * Check both editions and the search index against the same surah and ayah counts before the reader opens.

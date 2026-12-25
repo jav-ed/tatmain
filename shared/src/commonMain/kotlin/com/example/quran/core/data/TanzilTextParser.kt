@@ -1,6 +1,6 @@
 package com.example.quran.core.data
 
-import com.example.quran.core.model.Passages
+import com.example.quran.core.model.text.Passages
 import com.example.quran.core.model.SURAH_COUNT
 
 /** The ayah text of one Tanzil file, and the comment block at its end (license notice or translation details). */

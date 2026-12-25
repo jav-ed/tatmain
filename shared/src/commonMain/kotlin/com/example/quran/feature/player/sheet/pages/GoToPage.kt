@@ -30,7 +30,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.marks.quran.QuranMark
-import com.example.quran.core.model.PageNames
+import com.example.quran.core.model.words.PageNames
 import com.example.quran.feature.player.sheet.PlayerActions
 import kotlin.math.abs
 

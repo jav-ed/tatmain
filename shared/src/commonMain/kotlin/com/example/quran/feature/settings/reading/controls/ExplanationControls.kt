@@ -2,7 +2,7 @@ package com.example.quran.feature.settings.reading.controls
 
 import androidx.compose.runtime.Composable
 import com.example.quran.core.design.components.rows.SwitchRow
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.settings.shownTranslationIds
 

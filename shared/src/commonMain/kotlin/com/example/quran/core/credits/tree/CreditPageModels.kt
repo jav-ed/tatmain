@@ -5,7 +5,7 @@ import com.example.quran.core.audio.Reciter
 import com.example.quran.core.credits.CreditEntry
 import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.download.model.joinedWithAnd
-import com.example.quran.core.model.plural
+import com.example.quran.core.model.words.plural
 
 /**
  * One source block as a page shows it: the entry's facts and the thanks worded for it. The words come from `thanksWords`, so a page and the

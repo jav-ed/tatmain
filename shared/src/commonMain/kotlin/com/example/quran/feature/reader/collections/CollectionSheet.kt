@@ -15,7 +15,7 @@ import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.model.SavedPassage
 import com.example.quran.core.personal.AyahCollection
-import com.example.quran.feature.reader.WritingSheet
+import com.example.quran.feature.reader.sheets.WritingSheet
 
 /**
  * The collections an ayah, or a run of ayat, can be put in (feature P2), opened from the actions of an ayah or from the bar of a chosen run. Every collection is a row on the paper ([CollectionRow]) with a

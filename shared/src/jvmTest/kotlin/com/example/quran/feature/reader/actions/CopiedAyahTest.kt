@@ -3,7 +3,7 @@ package com.example.quran.feature.reader.actions
 import com.example.quran.core.app.AppState
 import com.example.quran.core.data.QuranRepository
 import com.example.quran.core.design.typography.ArabicFont
-import com.example.quran.core.model.QuranTextState
+import com.example.quran.core.model.text.QuranTextState
 import com.example.quran.core.model.SavedPassage
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.feature.reader.share.passageCardContent
@@ -12,7 +12,7 @@ import kotlinx.coroutines.runBlocking
 import com.example.quran.core.data.TanzilMetadataParser
 import com.example.quran.core.data.TanzilTextParser
 import com.example.quran.core.data.TranslationParser
-import com.example.quran.core.model.ArabicScript
+import com.example.quran.core.model.text.ArabicScript
 import com.example.quran.core.model.AyahRef
 import java.io.File
 import kotlin.test.Test

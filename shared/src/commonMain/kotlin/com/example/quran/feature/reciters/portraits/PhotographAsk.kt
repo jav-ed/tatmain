@@ -31,7 +31,7 @@ import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.need.NeedMemory
 import com.example.quran.core.download.need.ResourceNeed
 import com.example.quran.core.download.policy.DownloadNetwork
-import com.example.quran.core.model.plural
+import com.example.quran.core.model.words.plural
 
 /**
  * What the reciters page notices about its faces: the photographs of reciters that are not on this phone yet and were not declined. The page asks once, in a line above the faces, and the ask that

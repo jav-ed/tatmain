@@ -3,7 +3,7 @@ package com.example.quran.feature.downloads.hub
 import com.example.quran.core.download.kinds.JuzPacks
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.model.DownloadPack
-import com.example.quran.core.model.plural
+import com.example.quran.core.model.words.plural
 
 /** What the row of a kind says: [line] in words, and whether the reader has anything of it on the phone. A [pending] row is a kind whose list is still being prepared. */
 internal class KindSummary(val kind: AssetKind, val line: String, val hasContent: Boolean, val pending: Boolean = false)

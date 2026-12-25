@@ -2,7 +2,7 @@ package com.example.quran.core.credits
 
 import com.example.quran.core.audio.PictureCredit
 import com.example.quran.core.download.model.thanksWords
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import kotlinx.serialization.Serializable
 
 /** Source metadata only. The views own layout; no Quran or translation content enters these records. */

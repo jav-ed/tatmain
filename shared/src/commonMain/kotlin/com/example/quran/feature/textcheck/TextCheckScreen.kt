@@ -9,7 +9,7 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 
 // A word joiner on both sides of the hyphen, so a line cannot end after "SHA-" (the glue of the shared text only reaches a hyphen between two letters).
 private const val SHA_256 = "SHA⁠-⁠256"

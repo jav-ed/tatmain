@@ -25,7 +25,7 @@ import com.example.quran.core.download.install.DownloadStore
 import com.example.quran.core.download.install.PackInstaller
 import com.example.quran.core.download.kinds.TranslationPacks
 import com.example.quran.core.home.HomeSettings
-import com.example.quran.core.model.QuranTextState
+import com.example.quran.core.model.text.QuranTextState
 import com.example.quran.core.fonts.FontLibrary
 import com.example.quran.core.personal.PersonalData
 import com.example.quran.viewmodel.prayer.PrayerChoices
@@ -40,6 +40,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import com.example.quran.core.audio.faces.ReciterFaceFiles
 import com.example.quran.core.scene.painted.PaintedLandscape
 import com.example.quran.core.scene.painted.pack
+import com.example.quran.viewmodel.arriving.ReadingTextInstall
+import com.example.quran.viewmodel.arriving.ReciterFacesUpdate
+import com.example.quran.viewmodel.arriving.TranslationListUpdate
+import com.example.quran.viewmodel.arriving.bringFirstBackground
 import kotlinx.coroutines.launch
 import kotlin.time.Duration
 import kotlin.time.measureTimedValue

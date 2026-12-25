@@ -20,7 +20,7 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.kinds.TranslationPacks
 import com.example.quran.core.download.model.AssetKind
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.*
 
 internal const val AIDS = "Transliteration"

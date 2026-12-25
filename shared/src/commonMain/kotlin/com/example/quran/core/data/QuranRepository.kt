@@ -13,10 +13,10 @@ import com.example.quran.core.download.kinds.ReadingPacks
 import com.example.quran.core.download.model.StagedFile
 import com.example.quran.core.download.transfer.DownloadFailure
 import com.example.quran.core.download.kinds.TranslationPacks
-import com.example.quran.core.model.ArabicFold
+import com.example.quran.core.model.text.ArabicFold
 import com.example.quran.core.model.Quran
-import com.example.quran.core.model.Translation
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.Translation
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.translations.list.TranslationList
 import com.example.quran.core.translations.list.TranslationListFiles
 import com.example.quran.core.translations.updates.TranslationVersion

@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.downloads.pack.PackRow
 import com.example.quran.core.design.components.downloads.pack.fraction

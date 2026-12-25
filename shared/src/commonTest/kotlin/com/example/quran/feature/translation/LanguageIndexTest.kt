@@ -1,7 +1,7 @@
 package com.example.quran.feature.translation
 
 import com.example.quran.core.download.kinds.TranslationPacks
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import kotlin.test.*
 
 class LanguageIndexTest {

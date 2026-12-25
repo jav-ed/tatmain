@@ -14,7 +14,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
 import com.example.quran.core.model.AyahRef
-import com.example.quran.core.model.Translation
+import com.example.quran.core.model.translation.Translation
 import com.example.quran.feature.reader.actions.ActionRow
 import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon

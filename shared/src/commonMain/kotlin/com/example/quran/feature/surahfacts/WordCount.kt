@@ -1,6 +1,6 @@
 package com.example.quran.feature.surahfacts
 
-import com.example.quran.core.model.Passages
+import com.example.quran.core.model.text.Passages
 
 /** The words of the Bismillah that Tanzil's text puts in front of the first ayah of every surah except 1 and 9. */
 const val BISMILLAH_WORDS = 4

@@ -5,7 +5,7 @@ import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.design.gestures.FingerDirection
 import com.example.quran.feature.settings.SettingsTopic
 import kotlinx.serialization.Serializable
-import com.example.quran.core.model.FoundText
+import com.example.quran.core.model.translation.FoundText
 
 /**
  * The places the reader can be, kept on the navigation back stack. Each is serializable so the stack

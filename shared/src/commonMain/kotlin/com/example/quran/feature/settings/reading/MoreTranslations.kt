@@ -20,7 +20,7 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.isTransliteration
 import com.example.quran.core.settings.MAX_SHOWN_TRANSLATIONS
 import com.example.quran.core.settings.ReadingSettings

@@ -1,7 +1,7 @@
 package com.example.quran.feature.surahlist.search.match
 
-import com.example.quran.core.model.Passages
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.text.Passages
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.search.translation.translationSearchWords
 
 /** Installed search sources and, independently, the currently displayed translation for Arabic result previews. */

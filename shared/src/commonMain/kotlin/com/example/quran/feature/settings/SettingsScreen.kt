@@ -22,7 +22,7 @@ import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.AppIcons
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.feature.settings.icon.AppIconHost

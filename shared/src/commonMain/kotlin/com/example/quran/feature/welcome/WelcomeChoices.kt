@@ -6,7 +6,7 @@ import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.pickers.TranslationPicker
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.icons.LucideIcons
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
 
 /**

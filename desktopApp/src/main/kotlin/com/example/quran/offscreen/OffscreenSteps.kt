@@ -35,6 +35,7 @@ import com.example.quran.core.model.SavedPassage
 import com.example.quran.offscreen.checks.checkControl
 import com.example.quran.offscreen.checks.checkTabs
 import com.example.quran.offscreen.checks.scrubBench
+import com.example.quran.offscreen.standins.OffscreenNetwork
 
 /** One thing the run does after the app has started, written as a line `name: value` of the script. */
 class Step(val name: String, val value: String)

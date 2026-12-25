@@ -4,7 +4,7 @@ import com.example.quran.core.audio.PlaySpan
 import com.example.quran.core.audio.spanOf
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
-import com.example.quran.core.model.hizbQuarterLabel
+import com.example.quran.core.model.words.hizbQuarterLabel
 
 /**
  * The ways the home screen can list the Quran (feature N3). Every list is the places where something begins, from

@@ -25,7 +25,7 @@ import com.example.quran.navigation.Welcome
 import com.example.quran.core.audio.PlayerState
 import com.example.quran.core.audio.juzSpanOf
 import com.example.quran.core.audio.pageSpanOf
-import com.example.quran.core.model.FoundText
+import com.example.quran.core.model.translation.FoundText
 import com.example.quran.feature.reader.ReaderAudio
 import com.example.quran.feature.reader.ReaderDevice
 import com.example.quran.feature.reader.ReaderPersonal

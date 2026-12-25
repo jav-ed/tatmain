@@ -22,8 +22,8 @@ import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.Translation
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.Translation
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.translations.list.TranslationList
 import com.example.quran.core.translations.mistakes.KNOWN_MISTAKES_TITLE
 import com.example.quran.core.translations.mistakes.MistakeKind

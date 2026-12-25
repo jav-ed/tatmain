@@ -1,9 +1,9 @@
 package com.example.quran.core.search.translation
 
 import com.example.quran.core.model.AyahRef
-import com.example.quran.core.model.ExplanationPlace
+import com.example.quran.core.model.translation.ExplanationPlace
 import com.example.quran.core.model.SURAH_COUNT
-import com.example.quran.core.model.Translation
+import com.example.quran.core.model.translation.Translation
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 

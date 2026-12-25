@@ -21,9 +21,9 @@ import com.example.quran.core.design.theme.AppTheme
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.typography.TranslationFace
 import com.example.quran.core.design.typography.quranTypography
-import com.example.quran.core.model.ArabicFold
+import com.example.quran.core.model.text.ArabicFold
 import com.example.quran.core.model.Quran
-import com.example.quran.core.model.QuranTextState
+import com.example.quran.core.model.text.QuranTextState
 import com.example.quran.testing.AssetFiles
 import kotlin.test.Test
 import kotlin.test.assertEquals

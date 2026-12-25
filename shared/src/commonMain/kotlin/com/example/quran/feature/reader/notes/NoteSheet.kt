@@ -21,7 +21,7 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.personal.Note
-import com.example.quran.feature.reader.WritingSheet
+import com.example.quran.feature.reader.sheets.WritingSheet
 
 /**
  * The notes on one ayah or a selected run (feature P4), opened from its actions or from the mark under it. The notes already written stand on the paper of the sheet with a hairline between them, each with two words

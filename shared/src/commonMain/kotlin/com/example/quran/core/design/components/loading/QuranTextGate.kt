@@ -18,7 +18,7 @@ import com.example.quran.core.design.marks.quran.book.QuranBook
 import com.example.quran.core.download.READING_NAME
 import com.example.quran.core.download.ReadingLoad
 import com.example.quran.core.model.Quran
-import com.example.quran.core.model.QuranTextState
+import com.example.quran.core.model.text.QuranTextState
 
 /*
  * The one way a screen that reads the Quran text is drawn (First run: Project_Manag/Docs/First_Run). The text comes after the tables of the Quran, so such a screen is handed the

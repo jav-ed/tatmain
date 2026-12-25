@@ -4,7 +4,7 @@ import com.example.quran.core.data.QuranRepository
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.kinds.TranslationPacks
 import com.example.quran.core.download.transfer.DownloadFailure
-import com.example.quran.core.model.Translation
+import com.example.quran.core.model.translation.Translation
 import com.example.quran.core.search.translation.TranslationResults
 import com.example.quran.core.search.translation.TranslationSearch
 import kotlinx.coroutines.sync.Mutex

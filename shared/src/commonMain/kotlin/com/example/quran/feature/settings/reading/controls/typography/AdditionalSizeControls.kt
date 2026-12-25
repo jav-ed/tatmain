@@ -16,7 +16,7 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.typography.translationFace
 import com.example.quran.core.design.typography.translationStyle
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.MAX_TRANSLATION_SIZE
 import com.example.quran.core.settings.MIN_TRANSLATION_SIZE
 import com.example.quran.core.settings.ReadingSettings

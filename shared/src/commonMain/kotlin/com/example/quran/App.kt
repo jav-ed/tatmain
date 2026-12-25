@@ -70,7 +70,7 @@ import com.example.quran.core.design.typography.LocalArabicSamples
 import com.example.quran.core.design.typography.rememberArabicSamples
 import com.example.quran.core.design.typography.LatinFont
 import com.example.quran.core.design.typography.typography
-import com.example.quran.core.model.QuranTextState
+import com.example.quran.core.model.text.QuranTextState
 import com.example.quran.core.personal.PersonalData
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.settings.themeMode

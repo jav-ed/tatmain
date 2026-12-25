@@ -4,9 +4,9 @@ import com.example.quran.core.audio.AudioSource
 import com.example.quran.core.audio.PictureCredit
 import com.example.quran.core.audio.ReciterPictures
 import com.example.quran.core.audio.Reciters
-import com.example.quran.core.credits.AYAH_TIMES_CREDIT
+import com.example.quran.core.credits.sections.AYAH_TIMES_CREDIT
 import com.example.quran.core.credits.CreditInventory
-import com.example.quran.core.credits.INDO_PAK_CREDIT
+import com.example.quran.core.credits.sections.INDO_PAK_CREDIT
 import com.example.quran.core.data.QuranRepository
 import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.prayer.adhan.AdhanVoice

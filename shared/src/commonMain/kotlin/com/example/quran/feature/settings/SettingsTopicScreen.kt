@@ -2,7 +2,7 @@ package com.example.quran.feature.settings
 
 import androidx.compose.runtime.Composable
 import com.example.quran.core.design.components.pages.PageScaffold
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.feature.settings.reading.TextPreview
 import com.example.quran.feature.settings.reading.TextSample

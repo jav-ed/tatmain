@@ -1,6 +1,6 @@
 package com.example.quran.feature.personal.goals
 
-import com.example.quran.core.model.Glance
+import com.example.quran.core.model.words.Glance
 import com.example.quran.core.personal.ReadingGoal
 import kotlin.test.Test
 import kotlin.test.assertEquals

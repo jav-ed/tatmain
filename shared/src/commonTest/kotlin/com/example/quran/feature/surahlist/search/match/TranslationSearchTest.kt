@@ -1,9 +1,9 @@
 package com.example.quran.feature.surahlist.search.match
 
 import com.example.quran.core.model.AyahRef
-import com.example.quran.core.model.Passages
-import com.example.quran.core.model.Translation
-import com.example.quran.core.model.TranslationInfo
+import com.example.quran.core.model.text.Passages
+import com.example.quran.core.model.translation.Translation
+import com.example.quran.core.model.translation.TranslationInfo
 import com.example.quran.core.search.translation.SearchText
 import com.example.quran.core.search.translation.TranslationSearch
 import com.example.quran.core.search.translation.translationSearchWords

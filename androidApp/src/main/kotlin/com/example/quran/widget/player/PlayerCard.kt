@@ -9,7 +9,7 @@ import com.example.quran.core.audio.resting.resting
 import com.example.quran.core.audio.spoken.TranslationVoice
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
-import com.example.quran.core.model.ReadingWords
+import com.example.quran.core.model.words.ReadingWords
 import com.example.quran.core.model.SurahInfo
 import com.example.quran.core.prayer.adhan.AdhanPlayback
 import com.example.quran.core.settings.DEFAULT_RECITER_ID

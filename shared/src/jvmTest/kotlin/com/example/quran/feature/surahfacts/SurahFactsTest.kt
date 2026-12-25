@@ -4,7 +4,7 @@ import com.example.quran.core.data.KeyedTextParser
 import com.example.quran.core.data.TanzilMetadataParser
 import com.example.quran.core.data.TanzilTextParser
 import com.example.quran.core.model.AyahRef
-import com.example.quran.core.model.ArabicFold
+import com.example.quran.core.model.text.ArabicFold
 import com.example.quran.core.model.Quran
 import com.example.quran.core.model.SURAH_COUNT
 import java.io.File

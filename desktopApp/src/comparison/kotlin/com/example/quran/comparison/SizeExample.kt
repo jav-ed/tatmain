@@ -19,7 +19,7 @@ import com.example.quran.feature.settings.reading.TextPreview
 import com.example.quran.feature.settings.reading.TextSample
 import com.example.quran.feature.settings.reading.controls.typography.LineSpacingPicker
 import com.example.quran.feature.settings.reading.controls.typography.TextSizeControls
-import com.example.quran.offscreen.offscreenReadingStore
+import com.example.quran.offscreen.standins.offscreenReadingStore
 import kotlinx.coroutines.runBlocking
 
 /** Use the existing verified local installation and the same reference as the reading settings. */

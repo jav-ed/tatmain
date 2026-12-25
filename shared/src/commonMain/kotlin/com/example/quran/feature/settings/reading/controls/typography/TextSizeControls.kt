@@ -24,7 +24,7 @@ import com.example.quran.core.design.typography.resized
 import com.example.quran.core.design.typography.translationFace
 import com.example.quran.feature.settings.reading.TextPreview
 import com.example.quran.feature.settings.reading.TextSample
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.MAX_ARABIC_SIZE
 import com.example.quran.core.settings.MAX_TRANSLATION_SIZE
 import com.example.quran.core.settings.MIN_ARABIC_SIZE

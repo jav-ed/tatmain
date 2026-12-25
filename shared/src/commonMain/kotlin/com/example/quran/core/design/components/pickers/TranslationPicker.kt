@@ -3,7 +3,7 @@ package com.example.quran.core.design.components.pickers
 import androidx.compose.runtime.Composable
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.icons.LucideIcons
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.settings.readingSummary
 

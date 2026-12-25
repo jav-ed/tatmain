@@ -32,6 +32,13 @@ import com.example.quran.core.settings.AutoScrollSpeed
 import com.example.quran.core.settings.createSettingsStore
 import com.example.quran.core.time.JavaZonedClock
 import com.example.quran.navigation.parseStartRoute
+import com.example.quran.offscreen.standins.OffscreenNetwork
+import com.example.quran.offscreen.standins.OffscreenSharing
+import com.example.quran.offscreen.standins.SilentAudioEngine
+import com.example.quran.offscreen.standins.SilentAudioLibrary
+import com.example.quran.offscreen.standins.SilentSpokenLibrary
+import com.example.quran.offscreen.standins.offscreenDownloads
+import com.example.quran.offscreen.standins.offscreenReadingStore
 import kotlinx.coroutines.runBlocking
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Image

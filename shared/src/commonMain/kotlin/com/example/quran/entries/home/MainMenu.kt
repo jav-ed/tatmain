@@ -6,7 +6,7 @@ import com.example.quran.core.app.PersonalState
 import com.example.quran.core.dua.DuaCatalog
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
-import com.example.quran.core.model.ReadingWords
+import com.example.quran.core.model.words.ReadingWords
 import com.example.quran.feature.calendar.CalendarControl
 import com.example.quran.feature.menu.MainMenuScreen
 import com.example.quran.feature.menu.ReadingPlace

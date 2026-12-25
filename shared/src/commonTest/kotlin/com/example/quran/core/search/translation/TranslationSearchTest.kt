@@ -1,11 +1,11 @@
 package com.example.quran.core.search.translation
 
 import com.example.quran.core.model.AyahRef
-import com.example.quran.core.model.ExplanationPlace
-import com.example.quran.core.model.Explanations
-import com.example.quran.core.model.Passages
-import com.example.quran.core.model.Translation
-import com.example.quran.core.model.TranslationInfo
+import com.example.quran.core.model.translation.ExplanationPlace
+import com.example.quran.core.model.translation.Explanations
+import com.example.quran.core.model.text.Passages
+import com.example.quran.core.model.translation.Translation
+import com.example.quran.core.model.translation.TranslationInfo
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin

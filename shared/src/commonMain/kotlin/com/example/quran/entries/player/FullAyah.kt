@@ -18,12 +18,12 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.settings.ReaderLayout
 import com.example.quran.feature.reader.ayah.ArabicBlock
-import com.example.quran.feature.reader.ayah.TranslationLines
+import com.example.quran.feature.reader.ayah.translation.TranslationLines
 import com.example.quran.feature.reader.ayah.WordLight
 import com.example.quran.feature.reader.ayah.bismillahWords
 import com.example.quran.feature.reader.ayah.mayCarryBismillah
 import com.example.quran.feature.reader.ayah.rememberSavedAyahs
-import com.example.quran.feature.reader.ayah.shownTranslations
+import com.example.quran.feature.reader.ayah.translation.shownTranslations
 
 /**
  * One ayah alone, as the full view of the player shows it: the reader's script, translations and layout, the text exactly as imported, the recited word lit. A short ayah stands larger and in the middle; a

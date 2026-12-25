@@ -9,7 +9,7 @@ import com.example.quran.core.credits.CreditInventory
 import com.example.quran.core.credits.tree.CreditTree
 import com.example.quran.core.design.components.loading.LoadingBanner
 import com.example.quran.core.design.components.pages.PageScaffold
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.AdhanVoices
 

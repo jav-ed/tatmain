@@ -15,7 +15,7 @@ import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.model.AyahRef
-import com.example.quran.core.model.BrandName
+import com.example.quran.core.model.words.BrandName
 
 /**
  * The name of the app at the foot of the sources, on the one card of the page: the word of the Quran that Tatmain is written from, shown as it stands in the imported text ([arabicName] comes from

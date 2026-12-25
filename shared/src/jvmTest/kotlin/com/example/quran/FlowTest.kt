@@ -26,7 +26,7 @@ import com.example.quran.core.audio.SecondPlayer
 import com.example.quran.core.audio.engine.FakeAudioEngine
 import com.example.quran.core.audio.engine.FakeAudioLibrary
 import com.example.quran.core.download.DownloadSupport
-import com.example.quran.core.model.PageNames
+import com.example.quran.core.model.words.PageNames
 import com.example.quran.core.personal.PersonalData
 import com.example.quran.core.prayer.call.CallScheduler
 import com.example.quran.core.prayer.place.PlaceLocator

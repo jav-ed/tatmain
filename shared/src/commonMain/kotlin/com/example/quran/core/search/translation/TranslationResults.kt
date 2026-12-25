@@ -1,8 +1,8 @@
 package com.example.quran.core.search.translation
 
 import com.example.quran.core.model.AyahRef
-import com.example.quran.core.model.TranslationInfo
-import com.example.quran.core.model.ExplanationPlace
+import com.example.quran.core.model.translation.TranslationInfo
+import com.example.quran.core.model.translation.ExplanationPlace
 import com.example.quran.core.translations.mistakes.MistakeHere
 
 /** One source/ayah match. [text] is the original display string, never the matching key. [mistake] is what we know to be wrong there: the words can belong to another ayah. */

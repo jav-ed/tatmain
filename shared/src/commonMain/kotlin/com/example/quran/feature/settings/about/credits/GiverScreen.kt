@@ -21,7 +21,7 @@ import com.example.quran.core.design.components.text.FitText
 import com.example.quran.core.design.components.text.NameText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.feature.settings.about.credits.olive.OlivePage
 import com.example.quran.feature.settings.about.credits.source.SourceBlock
 import com.example.quran.feature.settings.about.credits.source.TranslatorList

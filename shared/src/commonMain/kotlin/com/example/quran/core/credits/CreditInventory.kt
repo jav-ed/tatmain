@@ -1,7 +1,16 @@
 package com.example.quran.core.credits
 
 import com.example.quran.core.audio.PictureCredit
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.credits.sections.adhanCredits
+import com.example.quran.core.credits.sections.faceCredits
+import com.example.quran.core.credits.sections.fontCredits
+import com.example.quran.core.credits.sections.pictureCredits
+import com.example.quran.core.credits.sections.prayerCredits
+import com.example.quran.core.credits.sections.recitationCredits
+import com.example.quran.core.credits.sections.softwareCredits
+import com.example.quran.core.credits.sections.textCredits
+import com.example.quran.core.credits.sections.translationReadingCredits
+import com.example.quran.core.model.translation.TranslationChoice
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json

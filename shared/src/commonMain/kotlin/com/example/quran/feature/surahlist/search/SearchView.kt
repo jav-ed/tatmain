@@ -28,7 +28,7 @@ import com.example.quran.core.design.components.fields.SearchField
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
-import com.example.quran.core.model.QuranTextState
+import com.example.quran.core.model.text.QuranTextState
 import com.example.quran.core.search.translation.TranslationResults
 import com.example.quran.feature.surahlist.SURAH_SEARCH_HINT
 import com.example.quran.feature.surahlist.SURAH_SEARCH_SHORT_HINT

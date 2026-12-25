@@ -29,7 +29,7 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.PageNames
+import com.example.quran.core.model.words.PageNames
 
 /** The drop and the swipe both bring this page. Keep the two exits in reach as the contents scroll. */
 @Composable

@@ -1,6 +1,6 @@
 package com.example.quran.core.settings
 
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 
 // The catalogue stores reading aids alongside translations. Both use the same verified files and display slots.
 internal fun String.isTransliteration() = endsWith(".transliteration")

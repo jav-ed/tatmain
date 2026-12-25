@@ -2,7 +2,7 @@ package com.example.quran.feature.reader.actions
 
 import com.example.quran.core.translations.mistakes.noticesFor
 import com.example.quran.core.app.AppState
-import com.example.quran.core.model.ArabicScript
+import com.example.quran.core.model.text.ArabicScript
 import com.example.quran.core.model.Quran
 import com.example.quran.core.model.SavedPassage
 

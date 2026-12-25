@@ -28,8 +28,8 @@ from machine import ADB, SDK  # noqa: E402
 COMMON = REPO / "shared/src/commonMain/kotlin/com/example/quran"
 IDS = ["en.sahih", "de.bubenheim", "ur.jalandhry", "en.pickthall", "en.yusufali", "fr.hamidullah", "tr.diyanet", "ru.kuliev"]
 SOURCE_NAMES = [
-    "core/model/AyahRef.kt", "core/model/Passages.kt", "core/model/Translation.kt", "core/model/MarkedText.kt",
-    "core/model/ArabicFold.kt", "core/data/TanzilTextParser.kt", "core/data/TranslationParser.kt",
+    "core/model/AyahRef.kt", "core/model/text/Passages.kt", "core/model/translation/Translation.kt", "core/model/text/MarkedText.kt",
+    "core/model/text/ArabicFold.kt", "core/data/TanzilTextParser.kt", "core/data/TranslationParser.kt",
     "feature/surahlist/search/ArabicSearch.kt", "feature/surahlist/search/ArabicHighlight.kt",
 ]
 

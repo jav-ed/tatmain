@@ -40,7 +40,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.layout.AtMostTextScale
 import com.example.quran.core.design.icons.LucideIcon
-import com.example.quran.core.model.PageNames
+import com.example.quran.core.model.words.PageNames
 import com.example.quran.core.model.SurahInfo
 
 /**

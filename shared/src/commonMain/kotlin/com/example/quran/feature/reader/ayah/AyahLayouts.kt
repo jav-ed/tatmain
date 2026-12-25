@@ -20,6 +20,8 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.typography.NumberDigits
 import com.example.quran.core.settings.ReaderLayout
+import com.example.quran.feature.reader.ayah.translation.TranslationLine
+import com.example.quran.feature.reader.ayah.translation.TranslationLines
 
 // The parts of an ayah that every view of one sets the same way, kept once: the reader's rows ([AyahRow]) build their layouts from the first two (and add side by side, the washes and the marks), the player
 // sheet and the cards of the duas set a whole ayah with the third. A change to how an ayah is laid out is made here.

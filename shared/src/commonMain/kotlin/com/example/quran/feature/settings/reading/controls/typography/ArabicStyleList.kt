@@ -26,7 +26,7 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.typography.ArabicFont
 import com.example.quran.core.design.typography.LocalArabicSamples
 import com.example.quran.core.design.typography.family
-import com.example.quran.core.model.ArabicScript
+import com.example.quran.core.model.text.ArabicScript
 
 /**
  * The choice of the Arabic style (features R5 and R18) in the way of the other pages of the settings: on the paper, a hairline between the rows, no boxes. Each row shows the

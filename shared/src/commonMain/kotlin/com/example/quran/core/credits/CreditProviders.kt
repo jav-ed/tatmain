@@ -3,6 +3,8 @@ package com.example.quran.core.credits
 import com.example.quran.core.download.model.thanksWords
 import com.example.quran.core.download.model.thanks
 import com.example.quran.core.audio.PictureCredit
+import com.example.quran.core.credits.sections.QUD_CREDIT_ID
+import com.example.quran.core.credits.sections.isFace
 import com.example.quran.core.download.model.DataProvider
 
 internal val DataProvider.creditId: String get() = "download:$name"

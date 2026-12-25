@@ -1,6 +1,6 @@
 package com.example.quran.feature.prayer
 
-import com.example.quran.core.model.Glance
+import com.example.quran.core.model.words.Glance
 import com.example.quran.core.prayer.ClockStyle
 import com.example.quran.core.prayer.schedule.PrayerOutlook
 import com.example.quran.core.prayer.schedule.prayerOutlook

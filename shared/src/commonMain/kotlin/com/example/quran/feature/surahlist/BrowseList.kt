@@ -24,9 +24,9 @@ import com.example.quran.core.design.components.rows.places.PlaceRow
 import com.example.quran.core.design.components.rows.places.RowAudio
 import com.example.quran.core.design.components.rows.places.SurahRow
 import com.example.quran.core.design.layout.Spacing
-import com.example.quran.core.model.PageNames
+import com.example.quran.core.model.words.PageNames
 import com.example.quran.core.model.QuranMetadata
-import com.example.quran.core.model.ReadingWords
+import com.example.quran.core.model.words.ReadingWords
 
 /**
  * The page itself while nothing is searched: its name, the door to the search, the ways to browse (feature N3) and the list. The door and the tabs scroll away with the list, so the

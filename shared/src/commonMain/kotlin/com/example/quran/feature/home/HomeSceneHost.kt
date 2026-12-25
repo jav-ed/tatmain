@@ -1,6 +1,6 @@
 package com.example.quran.feature.home
 
-import com.example.quran.core.model.ReadingWords
+import com.example.quran.core.model.words.ReadingWords
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing

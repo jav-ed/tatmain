@@ -1,6 +1,6 @@
 package com.example.quran.core.data
 
-import com.example.quran.core.model.Passages
+import com.example.quran.core.model.text.Passages
 import com.example.quran.core.model.QuranMetadata
 
 /**

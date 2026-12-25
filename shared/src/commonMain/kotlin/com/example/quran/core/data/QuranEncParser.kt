@@ -1,10 +1,10 @@
 package com.example.quran.core.data
 
-import com.example.quran.core.model.Explanations
-import com.example.quran.core.model.Passages
+import com.example.quran.core.model.translation.Explanations
+import com.example.quran.core.model.text.Passages
 import com.example.quran.core.model.SURAH_COUNT
-import com.example.quran.core.model.Translation
-import com.example.quran.core.model.TranslationInfo
+import com.example.quran.core.model.translation.Translation
+import com.example.quran.core.model.translation.TranslationInfo
 
 /**
  * Reads a translation as QuranEnc.com publishes it in CSV: a first record that says what the file is, a record with the names of the columns, then one record per ayah in the order of the Quran,

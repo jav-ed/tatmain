@@ -4,7 +4,7 @@ import com.example.quran.feature.settings.about.credits.CREDITS_TITLE
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.signature.WelcomeScene
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.AppIcon
 import com.example.quran.core.translations.mistakes.KNOWN_MISTAKES_TITLE
 import com.example.quran.core.settings.ReadingSettings

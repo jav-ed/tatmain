@@ -1,6 +1,6 @@
 package com.example.quran.feature.reader.ayah
 
-import com.example.quran.core.model.ArabicScript
+import com.example.quran.core.model.text.ArabicScript
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.Quran
 import com.example.quran.core.audio.LitWord

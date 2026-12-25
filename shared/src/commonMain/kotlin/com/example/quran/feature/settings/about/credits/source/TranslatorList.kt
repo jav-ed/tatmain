@@ -13,7 +13,7 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.typography.translationFace
 import com.example.quran.core.design.typography.translationStyle
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 
 // The translator's name is imported data: it is set in the face of its own translation (Nastaliq for Urdu), so its letters are drawn as they are written.
 @Composable

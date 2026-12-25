@@ -1,8 +1,8 @@
 package com.example.quran.feature.surahlist.search.match
 
-import com.example.quran.core.model.ArabicFold
+import com.example.quran.core.model.text.ArabicFold
 import com.example.quran.core.model.AyahRef
-import com.example.quran.core.model.Passages
+import com.example.quran.core.model.text.Passages
 import com.example.quran.core.model.SURAH_COUNT
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive

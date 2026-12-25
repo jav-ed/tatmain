@@ -21,7 +21,7 @@ import com.example.quran.core.design.components.rows.SettingRow
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.levelArrival
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.feature.settings.SettingsTopic
 import com.example.quran.feature.settings.reading.controls.TopicControls

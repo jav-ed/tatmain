@@ -28,7 +28,7 @@ import com.example.quran.core.design.signature.TatmainName
 import com.example.quran.core.design.signature.TatmainReflection
 import com.example.quran.core.design.signature.WelcomeScene
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.BrandName
+import com.example.quran.core.model.words.BrandName
 import com.example.quran.core.model.Quran
 
 /** The art has its own bounds and clock. The words of Ar-Rahman always stand still. */

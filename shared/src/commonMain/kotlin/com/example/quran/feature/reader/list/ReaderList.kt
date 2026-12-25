@@ -45,12 +45,12 @@ import com.example.quran.core.personal.HighlightColor
 import com.example.quran.core.personal.Note
 import com.example.quran.feature.reader.marks.BoundaryStrip
 import com.example.quran.feature.reader.ayah.AyahRow
-import com.example.quran.feature.reader.ayah.shownTranslations
+import com.example.quran.feature.reader.ayah.translation.shownTranslations
 import com.example.quran.feature.reader.marks.boundaryLabels
 import com.example.quran.feature.reader.marks.sajdahsOf
-import com.example.quran.core.model.FoundText
-import com.example.quran.core.model.Translation
-import com.example.quran.feature.reader.ayah.foundTranslation
+import com.example.quran.core.model.translation.FoundText
+import com.example.quran.core.model.translation.Translation
+import com.example.quran.feature.reader.ayah.translation.foundTranslation
 
 // The strips and the prostration notes of one surah (R10), made once per surah and not once per ayah.
 private class SurahMarks(val boundaries: Map<Int, String>, val sajdahs: Map<Int, Sajdah>)

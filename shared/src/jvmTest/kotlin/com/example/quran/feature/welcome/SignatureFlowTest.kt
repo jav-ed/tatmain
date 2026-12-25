@@ -4,7 +4,7 @@ import androidx.compose.ui.test.*
 import com.example.quran.FlowTest
 import com.example.quran.core.data.QuranRepository
 import com.example.quran.core.design.signature.WelcomeScene
-import com.example.quran.core.model.BrandName
+import com.example.quran.core.model.words.BrandName
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.navigation.parseStartRoute
 import com.example.quran.testing.ReadingText

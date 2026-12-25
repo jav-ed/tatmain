@@ -2,7 +2,7 @@ package com.example.quran.feature.translation
 
 import com.example.quran.core.download.kinds.TranslationPacks
 import com.example.quran.core.download.model.DownloadPack
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.isTransliteration
 
 /** One row even when an edition is both built in and listed by the provider. */

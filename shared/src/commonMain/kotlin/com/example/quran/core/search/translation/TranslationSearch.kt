@@ -1,6 +1,6 @@
 package com.example.quran.core.search.translation
 
-import com.example.quran.core.model.Translation
+import com.example.quran.core.model.translation.Translation
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex

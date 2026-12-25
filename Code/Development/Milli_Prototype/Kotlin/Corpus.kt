@@ -2,7 +2,7 @@ package quran.milli
 
 import com.example.quran.core.data.TranslationParser
 import com.example.quran.core.model.AyahRef
-import com.example.quran.core.model.Translation
+import com.example.quran.core.model.translation.Translation
 import com.example.quran.core.search.translation.translationSearchKey
 import com.example.quran.core.search.translation.translationSearchWords
 import kotlinx.serialization.json.*

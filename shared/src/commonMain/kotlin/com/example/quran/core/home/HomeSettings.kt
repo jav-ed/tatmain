@@ -10,7 +10,7 @@ import com.example.quran.core.scene.SceneMovement
 import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.scene.Scene
 import com.example.quran.core.scene.ReadyPlaces
-import com.example.quran.core.model.PageNames
+import com.example.quran.core.model.words.PageNames
 
 /**
  * What a slide can bring: a view that opens over the home (all features is one too), or nothing (the slide does nothing and the home stays quiet). [Duas] is a choice only in a build that

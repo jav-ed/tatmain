@@ -52,6 +52,8 @@ import com.example.quran.core.model.Sajdah
 import com.example.quran.core.personal.HighlightColor
 import com.example.quran.core.personal.Note
 import com.example.quran.core.settings.ReaderLayout
+import com.example.quran.feature.reader.ayah.translation.TranslationLine
+import com.example.quran.feature.reader.ayah.translation.TranslationLines
 import com.example.quran.feature.reader.marks.SajdahNote
 import com.example.quran.feature.reader.notes.NoteMark
 import com.example.quran.feature.reader.marks.wash

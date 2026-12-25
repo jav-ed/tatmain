@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.example.quran.core.model.AyahRef
-import com.example.quran.core.model.ArabicScript
+import com.example.quran.core.model.text.ArabicScript
 import com.example.quran.core.model.Quran
 
 /**

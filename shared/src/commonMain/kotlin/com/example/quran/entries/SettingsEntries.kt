@@ -34,10 +34,10 @@ import com.example.quran.core.audio.Reciters
 import com.example.quran.core.audio.juzSpan
 import com.example.quran.core.calendar.CalendarNames
 import com.example.quran.core.download.model.AssetKind
-import com.example.quran.core.model.BrandName
+import com.example.quran.core.model.words.BrandName
 import com.example.quran.core.app.AppState
 import com.example.quran.core.model.AyahRef
-import com.example.quran.core.model.QuranTextState
+import com.example.quran.core.model.text.QuranTextState
 import com.example.quran.entries.home.WithPageScene
 import com.example.quran.feature.downloads.kind.DownloadKindScreen
 import com.example.quran.feature.home.HomeWords

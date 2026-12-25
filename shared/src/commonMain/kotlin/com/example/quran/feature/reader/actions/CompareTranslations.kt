@@ -23,13 +23,13 @@ import com.example.quran.core.design.components.sheets.SheetSurface
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.feature.reader.ayah.TranslationLineText
+import com.example.quran.feature.reader.ayah.translation.TranslationLineText
 import com.example.quran.core.design.typography.translationFace
 import com.example.quran.core.design.typography.translationStyle
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.SurahInfo
-import com.example.quran.core.model.Translation
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.Translation
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
 
 /**

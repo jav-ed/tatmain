@@ -1,6 +1,6 @@
 package com.example.quran.core.settings
 
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 
 /** The most translations shown under the Arabic at once: the chosen one and two more (feature R7). */
 const val MAX_SHOWN_TRANSLATIONS = 3

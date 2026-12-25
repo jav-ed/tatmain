@@ -3,7 +3,7 @@ package com.example.quran.core.design.typography
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
-import com.example.quran.core.model.ArabicScript
+import com.example.quran.core.model.text.ArabicScript
 import com.example.quran.resources.Res
 import com.example.quran.resources.alquran_neo_indopak
 import com.example.quran.resources.amiri_quran

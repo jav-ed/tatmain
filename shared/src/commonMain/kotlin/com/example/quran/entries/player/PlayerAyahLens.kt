@@ -27,8 +27,8 @@ import com.example.quran.core.model.AyahRef
 import com.example.quran.feature.reader.ayah.rememberSavedAyahs
 import com.example.quran.core.settings.ReaderLayout
 import com.example.quran.feature.reader.ayah.AyahInColumn
-import com.example.quran.feature.reader.ayah.TranslationLine
-import com.example.quran.feature.reader.ayah.shownTranslations
+import com.example.quran.feature.reader.ayah.translation.TranslationLine
+import com.example.quran.feature.reader.ayah.translation.shownTranslations
 import kotlin.math.roundToInt
 
 /** Where an ayah stands in the view: the one that is recited, or the one after it, which is only the context that follows. The face has no ayah before it: the controls and the doors come first (owner's pick "B tight", 2026-12-11). */

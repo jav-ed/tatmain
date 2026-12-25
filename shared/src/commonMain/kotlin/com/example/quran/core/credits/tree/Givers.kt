@@ -5,12 +5,12 @@ import com.example.quran.core.credits.CreditEntry
 import com.example.quran.core.credits.CreditInventory
 import com.example.quran.core.credits.CreditProvider
 import com.example.quran.core.credits.CreditSection
-import com.example.quran.core.credits.INDO_PAK_CREDIT
-import com.example.quran.core.credits.QUD_CREDIT_ID
+import com.example.quran.core.credits.sections.INDO_PAK_CREDIT
+import com.example.quran.core.credits.sections.QUD_CREDIT_ID
 import com.example.quran.core.credits.creditId
 import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.download.model.joinedWithAnd
-import com.example.quran.core.model.plural
+import com.example.quran.core.model.words.plural
 
 /**
  * One of those who made a whole work available (Tanzil, MP3Quran.net ...): the first names of the thanks page, before the reciters (owner, 2026-12-24). [gave] is the short line under the

@@ -38,7 +38,7 @@ Owner, 2026-12-23: **a search never changes what the reader chose to read.** The
 
 Dropped: choosing the found translation for good, as it was since 2026-10-25 (one tap on a result silently replaced the translation somebody had chosen), and showing the found translation for the whole surah (the reader looks changed, and nothing says why).
 
-In the code: `FoundText` travels with the route, `feature/reader/ayah/FoundTranslation.kt` loads and shows it.
+In the code: `FoundText` travels with the route, `feature/reader/ayah/translation/FoundTranslation.kt` loads and shows it.
 
 ## Work and memory bounds
 

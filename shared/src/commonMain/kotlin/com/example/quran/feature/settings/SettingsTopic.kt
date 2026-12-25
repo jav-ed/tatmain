@@ -1,7 +1,7 @@
 package com.example.quran.feature.settings
 
 import com.example.quran.core.design.theme.themes.Look
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.AutoScrollSpeed
 import com.example.quran.core.settings.ReaderMark
 import com.example.quran.core.settings.ReadingSettings

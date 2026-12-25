@@ -23,7 +23,7 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.model.translation.TranslationChoice
 
 // The tick of a file that matches says it in words for a screen reader, as the line "Matches the recorded fingerprint" did before the tick took its place.
 private const val MATCHES = "Matches the recorded fingerprint"

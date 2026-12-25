@@ -1,7 +1,7 @@
 package com.example.quran.feature.menu
 
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.example.quran.core.model.Glance
+import com.example.quran.core.model.words.Glance
 import org.jetbrains.compose.resources.DrawableResource
 
 sealed interface MenuMark {
