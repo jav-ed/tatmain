@@ -45,6 +45,7 @@ class WelcomeBackgroundFlowTest : FlowTest() {
 
     private fun choices(store: SettingsStore, textInstalled: Boolean = true, check: SkikoComposeUiTest.() -> Unit) =
         runApp(store, reducedMotion = true, ready = "Continue", startRoutes = null, downloads = support, textInstalled = textInstalled) {
+            passLanguage()
             onNodeWithText("Continue").performClick()
             assertShown("Home background")
             check()

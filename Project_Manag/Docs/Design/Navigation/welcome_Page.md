@@ -1,10 +1,14 @@
 # First welcome and reading preferences
 
-The [welcome flow](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/WelcomeScreen.kt) opens over Home on the first launch when there is no saved reading position. Both steps share one navigation entry. Tatmain remembers that the welcome has appeared, even if the reader leaves early. A later launch opens Home or resumes reading.
+The [welcome flow](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/WelcomeScreen.kt) opens over Home on the first launch when there is no saved reading position. The three steps share one navigation entry. Tatmain remembers that the welcome has appeared, even if the reader leaves early. A later launch opens Home or resumes reading.
+
+## The language
+
+The [first step](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/WelcomeLanguage.kt) asks in which language the app speaks, because every later step is words (owner, 2026-12-25). Each language is written by its own name. The language of the phone is selected where we have it, a tap changes the page at once, and **Continue** goes on. The replay leaves this step out. More: [languages](../../Languages/linker_Languages.md).
 
 ## The greeting and the name Tatmain
 
-[Still water](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/WelcomeIntroduction.kt) fills the first screen. A point of light lands on the water and rises into Tatmain’s mark. **Continue** opens reading preferences and **Skip** goes straight to Home. Both actions are available from the first frame. The illustration uses the space left after measuring the words. On a short screen the page scrolls and the actions stay in reach.
+[Still water](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/WelcomeIntroduction.kt) fills the second step. A point of light lands on the water and rises into Tatmain’s mark. **Continue** opens reading preferences and **Skip** goes straight to Home. Both actions are available from the first frame. The illustration uses the space left after measuring the words. On a short screen the page scrolls and the actions stay in reach.
 
 The [panel](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/signature/SignaturePanel.kt) draws the artwork separately from the words of Ar-Rahman. Once the verified text is available, the panel shows the ayah of [Tatmain’s name](../../Brand/app_Name.md) in the Madani face with its reference directly below.
 
@@ -12,7 +16,7 @@ The [panel](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/w
 
 ## Reading preferences
 
-The Bismillah, greeting and wish lead the second step. On a narrow phone the Bismillah fits on one line using the existing [greeting card](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/WelcomeCard.kt). The [opening book](../quran_Mark.md#the-book-built) rests between the greeting and the translation picker. Its space is reserved from the first frame so the controls stay still. The finished binding is visible immediately. The cover begins to move after a one-second pause. With reduced motion it is already open.
+The Bismillah, greeting and wish lead the third step. On a narrow phone the Bismillah fits on one line using the existing [greeting card](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/WelcomeCard.kt). The [opening book](../quran_Mark.md#the-book-built) rests between the greeting and the translation picker. Its space is reserved from the first frame so the controls stay still. The finished binding is visible immediately. The cover begins to move after a one-second pause. With reduced motion it is already open.
 
 The [translation picker](settings_Pages.md#choosing-a-translation) and reciter choice save each explicit selection. Returning from the reciter page keeps the reader on this step. [About this release](../../Release/updates.md#feedback-and-releases) opens the optional note.
 

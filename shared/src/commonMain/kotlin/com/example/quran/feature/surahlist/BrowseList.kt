@@ -1,5 +1,6 @@
 package com.example.quran.feature.surahlist
 
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.components.rows.MenuRow
@@ -24,9 +25,7 @@ import com.example.quran.core.design.components.rows.places.PlaceRow
 import com.example.quran.core.design.components.rows.places.RowAudio
 import com.example.quran.core.design.components.rows.places.SurahRow
 import com.example.quran.core.design.layout.Spacing
-import com.example.quran.core.model.words.PageNames
 import com.example.quran.core.model.QuranMetadata
-import com.example.quran.core.model.words.ReadingWords
 
 /**
  * The page itself while nothing is searched: its name, the door to the search, the ways to browse (feature N3) and the list. The door and the tabs scroll away with the list, so the
@@ -51,7 +50,7 @@ internal fun BrowseList(
     audioOf: (BrowseBy, index: Int) -> RowAudio,
 ) {
     Column(Modifier.fillMaxSize()) {
-        PageHeader(PageNames.ALL_SURAHS, onBack) {
+        PageHeader(SharedPagesText.allSurahs, onBack) {
             if (onRecent != null) TextButton("Recent", onRecent, Modifier.heightIn(min = Spacing.touchTarget))
         }
         // The list and its quick scroll share the room under the header.
@@ -61,7 +60,7 @@ internal fun BrowseList(
                     // One leading item keeps the quick-scroll indices stable with or without a saved place.
                     if (continueFrom != null) {
                         val chapter = metadata.surah(continueFrom.surah)
-                        MenuRow(ReadingWords.CONTINUE, "${chapter.transliteratedName} · ${ReadingWords.ayahOf(continueFrom.ayah, chapter)}",
+                        MenuRow(SharedPagesText.continueReading, "${chapter.transliteratedName} · ${SharedPagesText.ayahOf(continueFrom.ayah, chapter.ayahCount)}",
                             { onOpen(continueFrom.surah, continueFrom.ayah) },
                             Modifier.padding(horizontal = Spacing.pageSide), icon = LucideIcons.BookOpenText)
                     }

@@ -1,5 +1,7 @@
 package com.example.quran.feature.welcome
 
+import com.example.quran.core.language.words.WelcomeText
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -26,10 +28,10 @@ import com.example.quran.core.design.theme.QuranTheme
  * "Start reading" out of reach (it stood at the end of the scrolled page before: 625 dp down, and about 1360 dp with seventeen translators on the phone).
  */
 @Composable
-fun StartBar(onStart: () -> Unit) {
+fun StartBar(label: String = SharedPagesText.startReading, onStart: () -> Unit) {
     Column(Modifier.fillMaxWidth().background(QuranTheme.colors.background)) {
         HairlineDivider()
-        PrimaryButton("Start reading", onStart, Modifier.padding(horizontal = Spacing.pageSide).padding(top = Spacing.s, bottom = Spacing.l).fillMaxWidth().heightIn(min = 52.dp))
+        PrimaryButton(label, onStart, Modifier.padding(horizontal = Spacing.pageSide).padding(top = Spacing.s, bottom = Spacing.l).fillMaxWidth().heightIn(min = 52.dp))
     }
 }
 
@@ -39,5 +41,5 @@ fun SkipButton(onClick: () -> Unit, ink: Color = QuranTheme.colors.textSecondary
     Box(
         Modifier.heightIn(min = Spacing.touchTarget).clip(ControlStyle.standard).clickable(role = Role.Button, onClick = onClick).padding(horizontal = Spacing.l),
         contentAlignment = Alignment.Center,
-    ) { QuranText("Skip", QuranTheme.typography.label, color = ink) }
+    ) { QuranText(WelcomeText.skip, QuranTheme.typography.label, color = ink) }
 }

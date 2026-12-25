@@ -1,5 +1,7 @@
 package com.example.quran.feature.translation
 
+import com.example.quran.core.language.words.InterfaceLanguage
+import com.example.quran.core.language.Words
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.runtime.*
@@ -29,7 +31,8 @@ internal fun LanguageList(
     onOpen: (String) -> Unit,
     onArabicOnly: () -> Unit,
 ) {
-    val code = Locale.current.language
+    // A reader who chose a language for the app is offered the translations in it first, otherwise those in the language of the phone.
+    val code = Words.language.takeIf { it != InterfaceLanguage.English }?.tag ?: Locale.current.language
     val matches = remember(index, query) { index.search(query) }
     val suggested = matches.firstOrNull { it.matchesDevice(code) }
     val (local, remote) = matches.filterNot { it == suggested }.partition { it.offline }

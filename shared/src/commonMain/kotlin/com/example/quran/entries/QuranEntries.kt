@@ -71,6 +71,7 @@ internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>
                     // "Start reading" does what it says: the Quran opens at its first ayah with the home under it. "Skip" goes to the home.
                     onStart = { replaceTop(Reader(surah = 1, ayah = 1)) },
                     onSkip = { back() },
+                    onChange = actions.changeSettings,
                 )
             }
         }

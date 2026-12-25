@@ -1,5 +1,6 @@
 package com.example.quran.entries.home
 
+import com.example.quran.core.language.words.HomeText
 import com.example.quran.core.prayer.PrayerSettings
 import com.example.quran.core.prayer.model.CalculationMethod
 import com.example.quran.core.prayer.model.Coordinates
@@ -8,7 +9,6 @@ import com.example.quran.core.prayer.schedule.PrayerOutlook
 import com.example.quran.core.prayer.schedule.prayerOutlook
 import com.example.quran.core.time.CalendarDay
 import com.example.quran.core.time.FakeZonedClock
-import com.example.quran.feature.home.HomeWords
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -31,7 +31,7 @@ class PrayerLineTest {
         val outlook = prayerOutlook(PrayerSettings(), clock, at(12))
         assertTrue(outlook is PrayerOutlook.NotSet)
         val line = prayerLineOf(outlook, use24Hours = true)
-        assertEquals(HomeWords.PRAYER_TIMES_UNSET, line.main)
+        assertEquals(HomeText.placeNeeded, line.main)
         assertNull(line.rest)
     }
 

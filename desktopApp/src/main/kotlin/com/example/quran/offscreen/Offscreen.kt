@@ -160,9 +160,9 @@ fun main(args: Array<String>) {
         if (setup.emblems) mainClock.autoAdvance = false
         setContent {
             restoration.Content {
-                val direction = if (setup.rtl) LayoutDirection.Rtl else LayoutDirection.Ltr
-                CompositionLocalProvider(LocalViewModelStoreOwner provides viewModelOwner, LocalLayoutDirection provides direction, LocalStatusBarInsets provides setup.statusBarDp?.let { WindowInsets(top = it.dp) }) {
-                    // The app holds its layout left to right on its own (InterfaceLayoutDirection): the driver gives it the direction of its `direction` line, so a mirrored layout can still be looked at.
+                val direction = setup.rtl?.let { if (it) LayoutDirection.Rtl else LayoutDirection.Ltr }
+                CompositionLocalProvider(LocalViewModelStoreOwner provides viewModelOwner, LocalLayoutDirection provides (direction ?: LayoutDirection.Ltr), LocalStatusBarInsets provides setup.statusBarDp?.let { WindowInsets(top = it.dp) }) {
+                    // The app takes the direction of the language it speaks (interfaceDirection). A `direction` line overrides it, so a mirrored layout can be looked at in English too.
                     when {
                         setup.splash -> SplashPreview(setup.settings, platform)
                         setup.loader != null -> LoaderPreview(setup.loader, setup.settings, platform)

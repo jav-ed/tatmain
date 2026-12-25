@@ -1,5 +1,7 @@
 package com.example.quran.entries.home.overview
 
+import com.example.quran.core.language.words.HomeText
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,7 +20,6 @@ import com.example.quran.core.prayer.PolarChoice
 import com.example.quran.core.prayer.schedule.PrayerOutlook
 import com.example.quran.core.prayer.schedule.prayerOutlook
 import com.example.quran.core.time.rememberNowSeconds
-import com.example.quran.feature.home.HomeWords
 import com.example.quran.core.design.components.overview.OverviewHeader
 import com.example.quran.feature.prayer.PrayerControl
 import com.example.quran.feature.prayer.call.CallRow
@@ -42,20 +43,20 @@ fun PrayerOverview(control: PrayerControl, onOpenPrayerTimes: () -> Unit, onOpen
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         when (outlook) {
             is PrayerOutlook.NotSet -> {
-                OverviewHeader(HomeWords.PRAYER_TIMES, null)
+                OverviewHeader(SharedPagesText.prayerTimes, null)
                 CompactPrayerSetup(control.settings, onOpenPlace, onOpenMethod)
             }
             is PrayerOutlook.Unavailable -> {
                 val method = control.settings.method
                 val words = PrayerWords.noTimes(outlook, method.displayName, parallelAlreadyChosen = control.settings.polar == PolarChoice.Parallel48)
-                OverviewHeader(HomeWords.PRAYER_TIMES, outlook.place.title)
+                OverviewHeader(SharedPagesText.prayerTimes, outlook.place.title)
                 QuranText(words.title, QuranTheme.typography.entry)
                 QuranText(words.body, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
-                TextButton("Open the prayer times", onOpenPrayerTimes, atStart = true)
+                TextButton(HomeText.openPrayerTimes, onOpenPrayerTimes, atStart = true)
             }
             is PrayerOutlook.Ready -> {
                 val use24Hours = control.settings.clock == ClockStyle.Hours24
-                OverviewHeader(HomeWords.PRAYER_TIMES, outlook.place.title)
+                OverviewHeader(SharedPagesText.prayerTimes, outlook.place.title)
                 NextPrayerHero(outlook, use24Hours)
                 CallPermissionNotice(control.call, onOpenCall)
                 SunArc(outlook)
@@ -67,7 +68,7 @@ fun PrayerOverview(control: PrayerControl, onOpenPrayerTimes: () -> Unit, onOpen
                     CallRow(call, onOpenCall)
                 }
                 HairlineDivider()
-                MenuRow("All prayer times", "The month, the qibla, the place", onOpenPrayerTimes)
+                MenuRow(HomeText.allPrayerTimes, HomeText.allPrayerTimesLine, onOpenPrayerTimes)
             }
         }
     }

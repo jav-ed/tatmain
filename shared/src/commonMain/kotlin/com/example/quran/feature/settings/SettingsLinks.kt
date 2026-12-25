@@ -6,6 +6,7 @@ package com.example.quran.feature.settings
  */
 class SettingsLinks(
     val openTopic: (SettingsTopic) -> Unit,
+    val openLanguage: () -> Unit,
     val openAllReading: () -> Unit,
     val openDownloads: (() -> Unit)?,
     val openCall: (() -> Unit)?,

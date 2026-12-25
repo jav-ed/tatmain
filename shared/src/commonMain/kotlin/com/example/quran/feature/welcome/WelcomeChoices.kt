@@ -1,5 +1,6 @@
 package com.example.quran.feature.welcome
 
+import com.example.quran.core.language.words.WelcomeText
 import androidx.compose.runtime.Composable
 import com.example.quran.core.audio.Reciters
 import com.example.quran.core.design.components.controls.HairlineDivider
@@ -24,5 +25,5 @@ fun WelcomeChoices(
 ) {
     TranslationPicker(translations, settings, onOpenTranslations)
     HairlineDivider()
-    MenuRow("Reciter", Reciters.byId(settings.reciterId).name, onOpenReciters, icon = LucideIcons.MicVocal)
+    MenuRow(WelcomeText.reciter, Reciters.byId(settings.reciterId).name, onOpenReciters, icon = LucideIcons.MicVocal)
 }

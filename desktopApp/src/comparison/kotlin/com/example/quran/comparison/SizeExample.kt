@@ -9,7 +9,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import com.example.quran.core.data.QuranRepository
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.layout.InterfaceLayoutDirection
+import com.example.quran.core.design.layout.interfaceDirection
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.typography.LineSpacing
@@ -56,7 +56,7 @@ internal fun SizeExample(state: ComparisonState, sample: TextSample, trial: Bool
         if (trial) {
             TextSizeControls(settings, change, emptyList(), sample)
         } else {
-            CompositionLocalProvider(LocalLayoutDirection provides InterfaceLayoutDirection) { TextPreview(sample, settings) }
+            CompositionLocalProvider(LocalLayoutDirection provides interfaceDirection()) { TextPreview(sample, settings) }
             Spacer(Modifier.height(Spacing.l))
             OriginalSizes(settings, change)
         }

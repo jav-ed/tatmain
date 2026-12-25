@@ -48,6 +48,7 @@ object LucideIcons {
     val House: ImageVector by lazy { lucideIcon("house") { stroke("M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"); stroke("M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z") } }
     val Image: ImageVector by lazy { lucideIcon("image") { stroke("M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2z"); stroke("M7 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z"); stroke("m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21") } }
     val KeyRound: ImageVector by lazy { lucideIcon("key-round") { stroke("M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"); filledStroke("M16 7.5a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0z") } }
+    val Globe: ImageVector by lazy { lucideIcon("globe") { stroke("M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20"); stroke("M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"); stroke("M2 12h20") } }
     val Languages: ImageVector by lazy { lucideIcon("languages") { stroke("m5 8 6 6"); stroke("m4 14 6-6 2-3"); stroke("M2 5h12"); stroke("M7 2h1"); stroke("m22 22-5-10-5 10"); stroke("M14 18h6") } }
     val Library: ImageVector by lazy { lucideIcon("library") { stroke("m16 6 4 14"); stroke("M12 6v14"); stroke("M8 8v12"); stroke("M4 4v16") } }
     val Lightbulb: ImageVector by lazy { lucideIcon("lightbulb") { stroke("M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"); stroke("M9 18h6"); stroke("M10 22h4") } }

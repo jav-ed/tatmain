@@ -1,11 +1,13 @@
 package com.example.quran
 
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.performClick
@@ -26,7 +28,6 @@ import com.example.quran.core.audio.SecondPlayer
 import com.example.quran.core.audio.engine.FakeAudioEngine
 import com.example.quran.core.audio.engine.FakeAudioLibrary
 import com.example.quran.core.download.DownloadSupport
-import com.example.quran.core.model.words.PageNames
 import com.example.quran.core.personal.PersonalData
 import com.example.quran.core.prayer.call.CallScheduler
 import com.example.quran.core.prayer.place.PlaceLocator
@@ -199,7 +200,7 @@ open class FlowTest {
     // From a page that was opened from the main menu back to it. The main menu is known by the row that opens the All surahs page, once that page has gone.
     protected fun SkikoComposeUiTest.backToMainMenu() {
         onNode(androidx.compose.ui.test.hasContentDescription("Back")).performClick()
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText(PageNames.ALL_SURAHS).isNotEmpty() && onAllNodesWithContentDescription(SURAH_SEARCH_HINT).isEmpty() }
+        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText(SharedPagesText.allSurahs).isNotEmpty() && onAllNodesWithContentDescription(SURAH_SEARCH_HINT).isEmpty() }
     }
 
     // From the All surahs page to the settings page: back to the main menu and through its gear. The settings page is known by its last group.
@@ -209,12 +210,19 @@ open class FlowTest {
         assertShown("About")
     }
 
+    /** Goes past the first question of the app, which language, with the one that is selected. */
+    protected fun SkikoComposeUiTest.passLanguage() {
+        assertShown("Choose your language")
+        onNodeWithText("Continue").performClick()
+        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Choose your language").isEmpty() && onAllNodesWithText("Skip").isNotEmpty() }
+    }
+
     protected companion object {
         /** The All surahs page over the page of all features and the home, where a test starts unless it says otherwise. */
         val ALL_SURAHS_PAGE: List<Route> = listOf(HomePage, MainMenu, SurahList)
 
         /** The title of the All surahs page, and the gear of the main menu and of the reader. */
-        val READY_SIGNS = listOf(PageNames.ALL_SURAHS, "Settings")
+        val READY_SIGNS = listOf(SharedPagesText.allSurahs, "Settings")
         const val LOAD_TIMEOUT_MILLIS = 60_000L
         const val FLOW_TIMEOUT_MILLIS = 15_000L
     }

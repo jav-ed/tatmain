@@ -1,5 +1,6 @@
 package com.example.quran
 
+import com.example.quran.core.language.words.InterfaceLanguage
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
@@ -44,6 +45,8 @@ class PlatformServices(
     val onThemeMode: (ThemeMode) -> Unit = {},
     /** The reader's themes for the next start, so the platform's own splash already wears them: the one chosen, or the light and dark pair the phone picks from. */
     val onLaunchTheme: (LaunchTheme) -> Unit = {},
+    /** The language the app speaks now, so the platform knows it when it makes a notice or a widget without the app being open. */
+    val onInterfaceLanguage: (InterfaceLanguage) -> Unit = {},
     val systemIsDark: @Composable () -> Boolean = { isSystemInDarkTheme() },
     val systemReducesMotion: @Composable () -> Boolean = { false },
     /** Whether the device can blur what lies behind a surface (Android 12 and later can): without it the glass over the home is a stronger tint. */

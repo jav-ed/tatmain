@@ -1,5 +1,6 @@
 package com.example.quran.feature.home
 
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.padding
@@ -26,7 +27,7 @@ internal fun BoxScope.MenuDrop(touch: HomeTouch?, ink: Color) {
         return
     }
     var dot by remember { mutableStateOf(Offset.Unspecified) }
-    SymbolButton(HomeWords.ALL_FEATURES, onClick = { touch.onAllFeatures(dot) }, modifier = place) {
+    SymbolButton(SharedPagesText.overview, onClick = { touch.onAllFeatures(dot) }, modifier = place) {
         TatmainDrop(ink, mark.onGloballyPositioned {
             dot = it.localToRoot(Offset(it.size.width * .5f, it.size.height * DROP_ANCHOR_FRACTION))
         })

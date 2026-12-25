@@ -1,5 +1,7 @@
 package com.example.quran.core.settings
 
+import com.example.quran.core.language.InterfaceLanguages
+import com.example.quran.core.language.words.InterfaceLanguage
 import com.example.quran.core.design.components.controls.seek.selector.SelectorChoice
 import com.example.quran.core.design.signature.WelcomeScene
 import com.example.quran.core.audio.AfterSurah
@@ -33,6 +35,8 @@ const val MAX_TRANSLATION_SIZE = 28f
  * screen both change this one object, so they can never disagree.
  */
 data class ReadingSettings(
+    /** The language of the app's own words, or null while the reader has not chosen one: then it follows the phone ([InterfaceLanguages.forPhone]). */
+    val interfaceLanguage: InterfaceLanguage? = null,
     val layout: ReaderLayout = ReaderLayout.Stacked,
     val arabicFont: ArabicFont = ArabicFont.AmiriQuran,
     /** The face of the interface text: lists, buttons, captions and labels (feature R19). Figtree is the face the app is drawn in; the titles and figures are in the app's own serif whatever is chosen here. */

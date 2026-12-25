@@ -1,5 +1,6 @@
 package com.example.quran.offscreen
 
+import com.example.quran.core.language.words.InterfaceLanguage
 import com.example.quran.core.design.theme.AppTheme
 import com.example.quran.core.design.typography.ArabicFont
 import com.example.quran.core.design.typography.LatinFont
@@ -102,7 +103,7 @@ class Setup(
     /** The text size the phone's own setting asks for, as a factor of the normal (`fontScale: 1.5`): the check of DESIGN.md for large text. */
     val fontScale: Float,
     /** Whether the layout runs from right to left (`direction: rtl`): the check of DESIGN.md for right-to-left. Arabic text is right to left in either. */
-    val rtl: Boolean,
+    val rtl: Boolean?,
     /** Whether the system asks for less motion (`reduceMotion: on`). */
     val reduceMotion: Boolean,
     /** Whether the device can blur behind a surface (`blur: off` is Android below 12). */
@@ -127,7 +128,7 @@ class Setup(
 class SeededGoal(val ayahsPerDay: Int, val startIndex: Int, val marks: Map<Int, Int>)
 
 /** The names that set up the run, as written on a line of the script (`theme: Dark`). */
-val SETUP_NAMES = setOf("text", "loader", "size", "density", "fontScale", "direction", "reduceMotion", "blur", "statusBar", "splash", "emblems", "savedDuas", "route", "position", "listening", "theme", "layout", "font", "arabicSize", "translationSize", "translation", "background", "animate", "follow", "lightTheme", "darkTheme", "systemDark", "reciter", "audio", "autoScroll", "explanations", "focus", "places", "searches", "moreTranslations", "highlights", "saved", "notes", "collections", "goal", "goalStart", "goalMarks", "downloads", "downloaded", "newerVersions", "downloadNetwork", "wifiOnly", "clock", "celebration", "touchFeedback", "interfaceFont", "translationFont", "prayer", "now", "locate", "calendar", "calendarNotices", "call", "callAsk", "callOn", "callReminder", "home", "duas")
+val SETUP_NAMES = setOf("text", "loader", "size", "density", "fontScale", "direction", "reduceMotion", "blur", "statusBar", "splash", "emblems", "savedDuas", "route", "position", "listening", "theme", "layout", "font", "arabicSize", "translationSize", "translation", "background", "animate", "follow", "lightTheme", "darkTheme", "systemDark", "reciter", "audio", "autoScroll", "explanations", "focus", "places", "searches", "moreTranslations", "highlights", "saved", "notes", "collections", "goal", "goalStart", "goalMarks", "downloads", "downloaded", "newerVersions", "downloadNetwork", "wifiOnly", "clock", "celebration", "touchFeedback", "interfaceFont", "language", "translationFont", "prayer", "now", "locate", "calendar", "calendarNotices", "call", "callAsk", "callOn", "callReminder", "home", "duas")
 
 /** Builds the setup from the lines whose name is a setup name. Anything that does not fit stops the run. */
 fun parseSetup(values: Map<String, String>): Setup {
@@ -137,6 +138,7 @@ fun parseSetup(values: Map<String, String>): Setup {
     val defaults = ReadingSettings()
     val translation = values["translation"]
     val settings = ReadingSettings(
+        interfaceLanguage = values["language"]?.let(InterfaceLanguage::valueOf),
         layout = values["layout"]?.let(ReaderLayout::valueOf) ?: defaults.layout,
         arabicFont = values["font"]?.let(ArabicFont::valueOf) ?: defaults.arabicFont,
         interfaceFont = values["interfaceFont"]?.let(LatinFont::valueOf) ?: defaults.interfaceFont,
@@ -211,7 +213,7 @@ fun parseSetup(values: Map<String, String>): Setup {
         callSettings = parseCallSettings(values["callOn"], values["callReminder"]),
         home = values["home"]?.let(::parseHome) ?: HomeSettings(hintSeen = true),
         fontScale = values["fontScale"]?.toFloat()?.also { require(it > 0f) { "fontScale is a factor above 0, like 1.5, not '$it'" } } ?: 1f,
-        rtl = values["direction"]?.also { require(it in setOf("ltr", "rtl")) { "direction is ltr or rtl, not '$it'" } } == "rtl",
+        rtl = values["direction"]?.also { require(it in setOf("ltr", "rtl")) { "direction is ltr or rtl, not '$it'" } }?.let { it == "rtl" },
         reduceMotion = values["reduceMotion"]?.let { it == "on" } ?: false,
         blur = values["blur"]?.also { require(it in setOf("on", "off")) { "blur is on or off, not '$it'" } } != "off",
         statusBarDp = values["statusBar"]?.toFloat()?.also { require(it > 0f) { "statusBar is the height of the status bar in dp, like 28, not '$it'" } },

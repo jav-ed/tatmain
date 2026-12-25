@@ -1,5 +1,6 @@
 package com.example.quran.feature.menu
 
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,7 +30,6 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.words.PageNames
 
 /** The drop and the swipe both bring this page. Keep the two exits in reach as the contents scroll. */
 @Composable
@@ -58,14 +58,14 @@ fun MainMenuScreen(
                 }.padding(horizontal = Spacing.m, vertical = Spacing.xxs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                SymbolButton(MenuWords.HOME, onOpenHome, Modifier.size(Spacing.touchTarget)) {
+                SymbolButton(SharedPagesText.home, onOpenHome, Modifier.size(Spacing.touchTarget)) {
                     LucideIcon(LucideIcons.House, colors.onHero, size = IconSize.action)
                 }
                 FitText(
-                    MenuWords.TITLE, QuranTheme.typography.entry,
+                    SharedPagesText.overview, QuranTheme.typography.entry,
                     Modifier.weight(1f).semantics { heading() }, color = colors.onHero, textAlign = TextAlign.Center,
                 )
-                SymbolButton("Settings", onOpenSettings, Modifier.size(Spacing.touchTarget)) {
+                SymbolButton(SharedPagesText.settings, onOpenSettings, Modifier.size(Spacing.touchTarget)) {
                     LucideIcon(LucideIcons.Settings, colors.onHero, size = IconSize.action)
                 }
             }
@@ -75,9 +75,4 @@ fun MainMenuScreen(
             )
         }
     }
-}
-
-object MenuWords {
-    const val TITLE = PageNames.OVERVIEW
-    const val HOME = "Home"
 }

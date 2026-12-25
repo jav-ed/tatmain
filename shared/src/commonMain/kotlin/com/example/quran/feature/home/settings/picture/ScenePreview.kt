@@ -1,7 +1,7 @@
 package com.example.quran.feature.home.settings.picture
 
+import com.example.quran.core.language.words.HomeText
 import com.example.quran.core.design.components.controls.selection.ActionChip
-import com.example.quran.feature.home.HomeWords
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -50,7 +50,7 @@ internal fun ScenePreview(settings: HomeSettings, sky: SkyNow, hour: HourTry?,
                 val button = Modifier.size(Spacing.touchTarget).background(surface, CircleShape)
                 IconSymbolButton(LucideIcons.X, "Close preview", close, button.align(Alignment.TopStart), tint = colors.text)
                 if (onChangeBackground != null) {
-                    ActionChip(HomeWords.CHANGE_BACKGROUND, onChangeBackground,
+                    ActionChip(HomeText.changeBackground, onChangeBackground,
                         Modifier.align(Alignment.TopCenter).padding(horizontal = Spacing.touchTarget + Spacing.s))
                 }
                 if (scene.moves) {

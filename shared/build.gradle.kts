@@ -4,6 +4,7 @@ import quran.build.ImportQuranAssets
 import quran.build.GenerateReciterCatalogue
 import quran.build.QuranAssetImports
 import quran.build.testing.DownloadTestInputs
+import quran.build.words.GenerateWords
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -59,9 +60,18 @@ val generateReciterCatalogue = tasks.register<GenerateReciterCatalogue>("generat
     resourcesDir.set(layout.buildDirectory.dir("generated/reciterCatalogue/resources"))
 }
 
+// The app's own words in every language, from the word files. Project_Manag/Docs/Languages/linker_Languages.md
+val generateWords = tasks.register<GenerateWords>("generateWords") {
+    wordsDir.set(layout.projectDirectory.dir("src/commonMain/words"))
+    kotlinDir.set(layout.buildDirectory.dir("generated/words/kotlin"))
+    resourcesDir.set(layout.buildDirectory.dir("generated/words/resources"))
+    reportsDir.set(layout.buildDirectory.dir("reports/words"))
+}
+
 val appResources = tasks.register<Sync>("assembleAppResources") {
     from(importQuranAssets.map { it.outputDir })
     from(generateReciterCatalogue.map { it.resourcesDir })
+    from(generateWords.map { it.resourcesDir })
     from(layout.projectDirectory.dir("src/commonMain/composeResources"))
     into(layout.buildDirectory.dir("generated/appResources"))
 }
@@ -166,6 +176,7 @@ kotlin {
 
     sourceSets {
         commonMain { kotlin.srcDir(generateReciterCatalogue.map { it.kotlinDir }) }
+        commonMain { kotlin.srcDir(generateWords.map { it.kotlinDir }) }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)

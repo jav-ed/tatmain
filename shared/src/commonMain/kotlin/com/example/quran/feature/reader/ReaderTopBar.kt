@@ -1,5 +1,6 @@
 package com.example.quran.feature.reader
 
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
@@ -40,7 +41,6 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.layout.AtMostTextScale
 import com.example.quran.core.design.icons.LucideIcon
-import com.example.quran.core.model.words.PageNames
 import com.example.quran.core.model.SurahInfo
 
 /**
@@ -70,7 +70,7 @@ fun ReaderTopBar(
     val name: @Composable (Modifier) -> Unit = { nameModifier ->
         // The whole capsule is the way to another surah, so the finger has room; the arrow beside the name says so.
         Column(
-            nameModifier.heightIn(min = SYMBOL_BUTTON_SIZE).floating(RoundedCornerShape(NAME_CORNER)).clickable(onClickLabel = PageNames.GO_TO_A_SURAH, role = Role.Button, onClick = onOpenSurahs)
+            nameModifier.heightIn(min = SYMBOL_BUTTON_SIZE).floating(RoundedCornerShape(NAME_CORNER)).clickable(onClickLabel = SharedPagesText.goToASurah, role = Role.Button, onClick = onOpenSurahs)
                 .padding(horizontal = Spacing.m, vertical = Spacing.xs),
             verticalArrangement = Arrangement.Center,
         ) {

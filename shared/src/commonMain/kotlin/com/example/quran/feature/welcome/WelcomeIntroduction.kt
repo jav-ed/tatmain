@@ -1,5 +1,6 @@
 package com.example.quran.feature.welcome
 
+import com.example.quran.core.language.words.WelcomeText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -47,7 +48,7 @@ internal fun WelcomeIntroduction(scene: WelcomeScene, quran: Quran?, onContinue:
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.m),
             ) {
-                QuranText("Continue", QuranTheme.typography.compactEntry, Modifier.weight(1f, fill = false), color = scene.base)
+                QuranText(WelcomeText.continueOn, QuranTheme.typography.compactEntry, Modifier.weight(1f, fill = false), color = scene.base)
                 LucideIcon(LucideIcons.ArrowRight, scene.base, size = IconSize.regular)
             }
         }

@@ -1,12 +1,14 @@
 package com.example.quran.feature.settings
 
-import com.example.quran.feature.settings.about.credits.CREDITS_TITLE
+import com.example.quran.core.language.Words
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.SettingsTopicsText
+import com.example.quran.core.language.words.SettingsIndexText
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.signature.WelcomeScene
 import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.AppIcon
-import com.example.quran.core.translations.mistakes.KNOWN_MISTAKES_TITLE
 import com.example.quran.core.settings.ReadingSettings
 
 internal enum class RowKind { Home, Link, Play, AllReading }
@@ -52,50 +54,52 @@ internal fun settingsIndex(
 
     return listOf(
         SettingsGroup(null, listOf(
-            SettingsItem("Home", home, null, links.openHome, "picture landscape gestures swipe slides wallpaper", kind = RowKind.Home),
+            SettingsItem(SharedPagesText.home, home, null, links.openHome, SettingsIndexText.searchHome, kind = RowKind.Home),
+            // At the top, so a reader who meets the app in a language they do not read finds it by its picture.
+            SettingsItem(SharedPagesText.language, Words.language.ownName, LucideIcons.Globe, links.openLanguage, SettingsIndexText.searchLanguage),
         )),
-        SettingsGroup("Prayer and calendar", buildList {
-            add(SettingsItem("Prayer times", prayer, LucideIcons.SunMoon, links.openPrayer, "location city place method calculation asr madhab clock imsak minutes adjustments latitude"))
+        SettingsGroup(SettingsIndexText.prayerAndCalendar, buildList {
+            add(SettingsItem(SharedPagesText.prayerTimes, prayer, LucideIcons.SunMoon, links.openPrayer, SettingsIndexText.searchPrayer))
             links.openCall?.let { open ->
-                add(SettingsItem("Call to prayer", checkNotNull(call) { "Prayer call settings need the current call summary" }, LucideIcons.Bell, open, "adhan azan athan voice reminder alarm sound notifications"))
+                add(SettingsItem(SharedPagesText.callToPrayer, checkNotNull(call) { "Prayer call settings need the current call summary" }, LucideIcons.Bell, open, SettingsIndexText.searchCall))
             }
-            add(SettingsItem("Calendar", calendar, LucideIcons.CalendarDays, links.openCalendar, "dates hijri gregorian"))
+            add(SettingsItem(SharedPagesText.calendar, calendar, LucideIcons.CalendarDays, links.openCalendar, SettingsIndexText.searchCalendar))
         }),
-        SettingsGroup("Reading", listOf(
-            topic(SettingsTopic.Translation, LucideIcons.Languages, "languages translators transliteration Arabic only"),
-            topic(SettingsTopic.View, LucideIcons.Columns2, "view spacing lines"),
-            topic(SettingsTopic.Marks, LucideIcons.Bookmark, "juz prostration sajdah"),
-            topic(SettingsTopic.ReadingAids, LucideIcons.BookOpenText, "keep screen on focus auto scroll speed"),
-            SettingsItem("All reading settings", "", null, links.openAllReading, "how you read", kind = RowKind.AllReading),
+        SettingsGroup(SettingsIndexText.reading, listOf(
+            topic(SettingsTopic.Translation, LucideIcons.Languages, SettingsTopicsText.searchTranslation),
+            topic(SettingsTopic.View, LucideIcons.Columns2, SettingsTopicsText.searchView),
+            topic(SettingsTopic.Marks, LucideIcons.Bookmark, SettingsTopicsText.searchMarks),
+            topic(SettingsTopic.ReadingAids, LucideIcons.BookOpenText, SettingsTopicsText.searchAids),
+            SettingsItem(SettingsIndexText.allReading, "", null, links.openAllReading, SettingsIndexText.searchAllReading, kind = RowKind.AllReading),
         )),
-        SettingsGroup("Appearance", listOfNotNull(
-            links.openWidgets?.let { SettingsItem("Widgets", "Home screen widgets and prayer notifications", LucideIcons.Columns2, it, "gallery background layout launcher prayer times timetable notification countdown reading date") },
-            topic(SettingsTopic.Theme, LucideIcons.Palette, "appearance light dark colours colors night"),
+        SettingsGroup(SettingsIndexText.appearance, listOfNotNull(
+            links.openWidgets?.let { SettingsItem(SettingsIndexText.widgets, SettingsIndexText.widgetsLine, LucideIcons.Columns2, it, SettingsIndexText.searchWidgets) },
+            topic(SettingsTopic.Theme, LucideIcons.Palette, SettingsTopicsText.searchTheme),
             appIcon?.let {
-                SettingsItem("App icon", it.label, null, onOpenIcon, "appearance launcher logo water drop classic green star", appIcon = it)
+                SettingsItem(SettingsIndexText.appIcon, it.label, null, onOpenIcon, SettingsIndexText.searchAppIcon, appIcon = it)
             },
-            topic(SettingsTopic.Background, LucideIcons.Image, "appearance reader paper texture"),
-            topic(SettingsTopic.TextSize, LucideIcons.ALargeSmall, "appearance font size arabic translation"),
-            topic(SettingsTopic.Fonts, LucideIcons.Type, "appearance typeface script arabic translation"),
+            topic(SettingsTopic.Background, LucideIcons.Image, SettingsTopicsText.searchBackground),
+            topic(SettingsTopic.TextSize, LucideIcons.ALargeSmall, SettingsTopicsText.searchTextSize),
+            topic(SettingsTopic.Fonts, LucideIcons.Type, SettingsTopicsText.searchFonts),
         )),
-        SettingsGroup("Sound and touch", listOf(
-            topic(SettingsTopic.Reciter, LucideIcons.AudioLines, "recitation voice audio playback"),
-            topic(SettingsTopic.Selector, LucideIcons.ArrowLeftRight, "audio player swipe slide cancel seek ruler horizon bookmark dusk background olive dunes coast mosque glass"),
-            SettingsItem("Play button on surah rows", "When this is off, hold a surah to play it.", null, null, "listen playback audio", kind = RowKind.Play),
-            topic(SettingsTopic.Feedback, LucideIcons.Vibrate, "haptics vibration celebration"),
+        SettingsGroup(SettingsIndexText.soundAndTouch, listOf(
+            topic(SettingsTopic.Reciter, LucideIcons.AudioLines, SettingsTopicsText.searchReciter),
+            topic(SettingsTopic.Selector, LucideIcons.ArrowLeftRight, SettingsTopicsText.searchSelector),
+            SettingsItem(SettingsIndexText.playOnRows, SettingsIndexText.playOnRowsLine, null, null, SettingsIndexText.searchPlayOnRows, kind = RowKind.Play),
+            topic(SettingsTopic.Feedback, LucideIcons.Vibrate, SettingsTopicsText.searchFeedback),
         )),
-        SettingsGroup("On this phone", buildList {
-            links.openDownloads?.let { add(SettingsItem("Downloads", if (links.updatesWait) "A newer version waits for you" else "Translations and recitations on this phone", LucideIcons.Download, it, "storage offline audio")) }
-            add(SettingsItem("Back up and restore", "Saved items, reading progress and settings", LucideIcons.Archive, links.openBackup, "backup export import password restore file"))
+        SettingsGroup(SettingsIndexText.onThisPhone, buildList {
+            links.openDownloads?.let { add(SettingsItem(SettingsIndexText.downloads, if (links.updatesWait) SettingsIndexText.downloadsNewer else SettingsIndexText.downloadsLine, LucideIcons.Download, it, SettingsIndexText.searchDownloads)) }
+            add(SettingsItem(SettingsIndexText.backup, SettingsIndexText.backupLine, LucideIcons.Archive, links.openBackup, SettingsIndexText.searchBackup))
         }),
-        SettingsGroup("About", listOf(
-            SettingsItem("The name Tatmain", "Replay welcome · ${settings.welcomeScene.label}", LucideIcons.PlayFilled, links.openSignature,
-                "animation meaning introduction " + WelcomeScene.entries.joinToString(" ") { it.label }),
-            SettingsItem(CREDITS_TITLE, "The people behind the work, and every source", LucideIcons.ScrollText, links.openCredits, "sources credits licences licenses"),
-            SettingsItem("Check Arabic (Quran)", "Checks that every surah and ayah is there and in its place. It does not compare the letters.", LucideIcons.FileCheck, links.openTextCheck, "verify text"),
-            SettingsItem(KNOWN_MISTAKES_TITLE, "In the translations, and why these are still here", LucideIcons.CircleAlert, links.openMistakes, "wrong error translation correction missing"),
-            SettingsItem("Privacy", "What stays on your phone and what leaves it", LucideIcons.ShieldCheck, links.openPrivacy, "data"),
-            SettingsItem("Contact us", "Questions, mistakes and anything about a source", LucideIcons.Mail, links.openContact, "email help"),
+        SettingsGroup(SettingsIndexText.about, listOf(
+            SettingsItem(SettingsIndexText.theName, SettingsIndexText.theNameLine(settings.welcomeScene.label), LucideIcons.PlayFilled, links.openSignature,
+                SettingsIndexText.searchTheName + " " + WelcomeScene.entries.joinToString(" ") { it.label }),
+            SettingsItem(SharedPagesText.thanks, SettingsIndexText.creditsLine, LucideIcons.ScrollText, links.openCredits, SettingsIndexText.searchCredits),
+            SettingsItem(SettingsIndexText.checkArabic, SettingsIndexText.checkArabicLine, LucideIcons.FileCheck, links.openTextCheck, SettingsIndexText.searchCheckArabic),
+            SettingsItem(SharedPagesText.knownMistakes, SettingsIndexText.mistakesLine, LucideIcons.CircleAlert, links.openMistakes, SettingsIndexText.searchMistakes),
+            SettingsItem(SettingsIndexText.privacy, SettingsIndexText.privacyLine, LucideIcons.ShieldCheck, links.openPrivacy, SettingsIndexText.searchPrivacy),
+            SettingsItem(SettingsIndexText.contact, SettingsIndexText.contactLine, LucideIcons.Mail, links.openContact, SettingsIndexText.searchContact),
         )),
     )
 }

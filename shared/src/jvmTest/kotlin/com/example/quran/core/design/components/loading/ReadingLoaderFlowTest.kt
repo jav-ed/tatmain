@@ -83,6 +83,7 @@ class ReadingLoaderFlowTest : FlowTest() {
         fetcher.beforeAnswer = { CompletableDeferred<Unit>().await() }
         runApp(newStore(), startRoutes = listOf(HomePage, Welcome), ready = "Continue", downloads = support, textInstalled = false) {
             assertMissing("Downloading Arabic (Quran)")
+            passLanguage()
             onNodeWithText("Skip").performClick()
             assertShown("Downloading Arabic (Quran)")
         }

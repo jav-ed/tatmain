@@ -1,5 +1,6 @@
 package com.example.quran.feature.home.settings
 
+import com.example.quran.core.language.words.HomeText
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -89,7 +90,7 @@ internal fun HomeMap(settings: HomeSettings, sky: SkyNow, day: DateLines, prayer
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     home(MINIATURE_WIDTH.coerceAtMost(available))
                 }
-                RowGroup("Slides") {
+                RowGroup(HomeText.slidesTitle) {
                     DIRECTIONS.forEach { direction ->
                         row { SlideRow(direction, settings.contentOf(direction).label, onClick = { onOpenSlide(direction) }) }
                     }

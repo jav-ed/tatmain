@@ -1,5 +1,7 @@
 package com.example.quran.core.home
 
+import com.example.quran.core.language.words.HomeText
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.core.design.gestures.FingerDirection
 import com.example.quran.core.scene.STARTING_SCENE
 import com.example.quran.core.scene.SceneLight
@@ -10,22 +12,31 @@ import com.example.quran.core.scene.SceneMovement
 import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.scene.Scene
 import com.example.quran.core.scene.ReadyPlaces
-import com.example.quran.core.model.words.PageNames
 
 /**
  * What a slide can bring: a view that opens over the home (all features is one too), or nothing (the slide does nothing and the home stays quiet). [Duas] is a choice only in a build that
  * holds a duas file (Project_Manag/Docs/Dua/plan.md): the page where the reader chooses does not list it otherwise, and a saved choice that meets a build without the file stops where the view
  * would open, with the reason.
  */
-enum class HomeContent(val label: String) {
-    Prayer("Prayer times"),
+enum class HomeContent {
+    Prayer,
     /** The surahs with the place to continue from, named like the page it opens (owner, 2026-12-11). */
-    Quran(PageNames.ALL_SURAHS),
-    Calendar("The calendar"),
-    Yours("Yours"),
-    Duas("Duas"),
-    AllFeatures(PageNames.OVERVIEW),
-    Nothing("Nothing"),
+    Quran,
+    Calendar,
+    Yours,
+    Duas,
+    AllFeatures,
+    Nothing;
+
+    val label: String get() = when (this) {
+        Prayer -> SharedPagesText.prayerTimes
+        Quran -> SharedPagesText.allSurahs
+        Calendar -> HomeText.theCalendar
+        Yours -> SharedPagesText.yours
+        Duas -> SharedPagesText.duas
+        AllFeatures -> SharedPagesText.overview
+        Nothing -> HomeText.nothing
+    }
 }
 
 /**

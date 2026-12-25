@@ -7,7 +7,7 @@ Choices and downloads must be easy to find and easy to understand. The owner ask
 - [Settings, languages and touch](settings.md): The quick panel, the settings screen, interface languages and touch feedback.
   - SD1 Quick switch panel: Built
   - SD2 Settings screen: Partly
-  - SD6 Interface languages: Open
+  - SD6 Interface languages: Started, the home, the menu, the settings index and the welcome
   - SD11 Touch and feedback: Built
 - [Downloads and first run](downloads_And_First_Run.md): Offering a download where it is needed, the downloads manager and the first start.
   - SD3 Download on demand: Built

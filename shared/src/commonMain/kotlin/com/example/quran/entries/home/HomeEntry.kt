@@ -1,5 +1,7 @@
 package com.example.quran.entries.home
 
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.HomeText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.geometry.Offset
 import com.example.quran.core.design.icons.LucideIcons
@@ -61,21 +63,14 @@ internal fun ScreenWiring.HomeEntry(onOpenMenu: (Offset) -> Unit) {
                     onOpenCall = { open(PrayerCallPage) })
                 HomeContent.Yours -> YoursOverview(
                     listOf(
-                        YoursLine(LucideIcons.Star, "Saved ayat", countLine(state.favorites.size, "ayah", "ayat", "Nothing saved yet")) { open(SavedAyahs) },
-                        YoursLine(LucideIcons.NotebookPen, "Notes", countLine(personal.notes.size, "note", "notes", "No notes yet")) { open(NotesPage) },
-                        YoursLine(LucideIcons.Folder, "Collections", countLine(personal.collections.size, "collection", "collections", "No collections yet")) { open(CollectionsPage) },
-                        YoursLine(LucideIcons.Target, "Reading goal", goalGlance(personal.goal, personal.readingDays, platform.today()).caption.orEmpty()) { open(ReadingGoalPage) },
+                        YoursLine(LucideIcons.Star, SharedPagesText.savedAyat, HomeText.savedCount(state.favorites.size)) { open(SavedAyahs) },
+                        YoursLine(LucideIcons.NotebookPen, SharedPagesText.notes, HomeText.notesCount(personal.notes.size)) { open(NotesPage) },
+                        YoursLine(LucideIcons.Folder, SharedPagesText.collections, HomeText.collectionsCount(personal.collections.size)) { open(CollectionsPage) },
+                        YoursLine(LucideIcons.Target, SharedPagesText.readingGoal, goalGlance(personal.goal, personal.readingDays, platform.today()).caption.orEmpty()) { open(ReadingGoalPage) },
                     ),
                 )
                 else -> error("Only the prayer pill and Yours have compact Home views, got $content")
             }
         },
     )
-}
-
-// What the reader keeps, said in a few words: how many, or that there is nothing yet.
-private fun countLine(count: Int, one: String, many: String, none: String): String = when (count) {
-    0 -> none
-    1 -> "1 $one"
-    else -> "$count $many"
 }

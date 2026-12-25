@@ -1,5 +1,7 @@
 package com.example.quran.feature.home.settings.picture
 
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.HomeText
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -80,7 +82,7 @@ fun HomePictureScreen(control: HomeControl, sky: SkyNow, day: DateLines, prayerL
     }
     // Preserve the sheet and its scroll positions without rendering another window under the preview.
     holder.SaveableStateProvider("pictureChoices") {
-        BoxWithConstraints(Modifier.fillMaxSize().semantics { paneTitle = "Starting picture" }) {
+        BoxWithConstraints(Modifier.fillMaxSize().semantics { paneTitle = HomeText.startingPicture }) {
             // A window too short to show the sheet and the picture together (a phone on its side) normally opens with the sheet down. The face puts its lines where the date leaves them room, and the head
             // floats over the foot ([HomeFace]).
             val short = maxHeight < COMPACT_HEIGHT
@@ -91,7 +93,7 @@ fun HomePictureScreen(control: HomeControl, sky: SkyNow, day: DateLines, prayerL
                 // A tap on the picture puts the sheet down or brings it up. It sits under the button, and has no node for a screen reader, which has the grip of the sheet for the same thing.
                 Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { gallery.dismiss(); expanded = !expanded } })
                 val button = Modifier.padding(Spacing.xs).size(Spacing.touchTarget)
-                IconSymbolButton(LucideIcons.ChevronLeft, "Back", onBack, button.align(Alignment.TopStart), tint = look.ink)
+                IconSymbolButton(LucideIcons.ChevronLeft, SharedPagesText.back, onBack, button.align(Alignment.TopStart), tint = look.ink)
                 IconSymbolButton(LucideIcons.Maximize2, "Full-screen preview", { gallery.dismiss(); previewing = true }, button.align(Alignment.TopEnd), tint = look.ink)
             }
             ChoicesSheet(tabs.map { it.label }, tabs.indexOf(tab), onSelect = { gallery.dismiss(); tabName = tabs[it].name }, expanded, { if (!it) gallery.dismiss(); expanded = it }, onPeekHeight = { lift = it }, short = short,

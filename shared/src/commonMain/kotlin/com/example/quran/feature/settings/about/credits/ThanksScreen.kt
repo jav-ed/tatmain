@@ -1,5 +1,6 @@
 package com.example.quran.feature.settings.about.credits
 
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -74,7 +75,7 @@ fun ThanksScreen(translations: List<TranslationChoice>, onGiver: (String) -> Uni
 
 @Composable
 private fun UnderTheTree(onBack: () -> Unit, content: @Composable ColumnScope.() -> Unit) = OlivePage(
-    title = CREDITS_TITLE, onBack = onBack, closes = true, paleFor = { page -> treeRoom(page) * .5f },
+    title = SharedPagesText.thanks, onBack = onBack, closes = true, paleFor = { page -> treeRoom(page) * .5f },
     paint = { tree, drift ->
         val room = treeRoom(size.width.toDp()).toPx()
         val wordsEnd = size.height - room

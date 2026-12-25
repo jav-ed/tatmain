@@ -1,5 +1,6 @@
 package com.example.quran.core.settings
 
+import com.example.quran.core.language.words.InterfaceLanguage
 import com.example.quran.core.design.signature.WelcomeScene
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
@@ -79,6 +80,8 @@ class SettingsStore(internal val dataStore: DataStore<Preferences>) {
     suspend fun saveSettings(settings: ReadingSettings) {
         dataStore.edit { saved ->
             saved[LAYOUT] = settings.layout.name
+            // Nothing is kept while the reader follows the phone.
+            settings.interfaceLanguage?.let { saved[INTERFACE_LANGUAGE] = it.name } ?: saved.remove(INTERFACE_LANGUAGE)
             saved[ARABIC_FONT] = settings.arabicFont.name
             saved[INTERFACE_FONT] = settings.interfaceFont.name
             saved[TRANSLATION_FONT] = settings.translationFont.name
@@ -154,6 +157,7 @@ class SettingsStore(internal val dataStore: DataStore<Preferences>) {
         check(present == SETTING_KEYS.size) { "The saved reading settings are incomplete ($present of ${SETTING_KEYS.size} values)" }
 
         val read = ReadingSettings(
+            interfaceLanguage = saved[INTERFACE_LANGUAGE]?.let(InterfaceLanguage::valueOf),
             layout = ReaderLayout.valueOf(saved[LAYOUT]!!),
             // A style taken out of the choice (King Fahd Indo-Pak, 2026-12-03) is read as the one that replaces it.
             arabicFont = ArabicFont.fromSaved(saved[ARABIC_FONT]!!),
@@ -243,6 +247,7 @@ class SettingsStore(internal val dataStore: DataStore<Preferences>) {
 
     private companion object {
         val LAYOUT = stringPreferencesKey("layout")
+        val INTERFACE_LANGUAGE = stringPreferencesKey("interface_language")
         val ARABIC_FONT = stringPreferencesKey("arabic_font")
         val INTERFACE_FONT = stringPreferencesKey("interface_font")
         val TRANSLATION_FONT = stringPreferencesKey("translation_font")

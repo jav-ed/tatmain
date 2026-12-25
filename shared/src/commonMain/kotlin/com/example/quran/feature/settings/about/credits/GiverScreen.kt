@@ -1,5 +1,6 @@
 package com.example.quran.feature.settings.about.credits
 
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -59,7 +60,7 @@ fun GiverScreen(translations: List<TranslationChoice>, giverId: String, onKind: 
 
 @Composable
 private fun UnderTheLeaves(onBack: () -> Unit, content: @Composable ColumnScope.() -> Unit) = OlivePage(
-    title = CREDITS_TITLE, onBack = onBack, closes = false, paleFor = { LEAVES * .6f },
+    title = SharedPagesText.thanks, onBack = onBack, closes = false, paleFor = { LEAVES * .6f },
     paint = { tree, drift ->
         with(tree) {
             crown(crownTop = size.height * .37f + drift, zoom = 2.15f, center = .69f)

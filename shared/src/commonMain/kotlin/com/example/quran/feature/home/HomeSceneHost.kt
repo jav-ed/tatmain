@@ -1,6 +1,7 @@
 package com.example.quran.feature.home
 
-import com.example.quran.core.model.words.ReadingWords
+import com.example.quran.core.language.words.HomeText
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -73,8 +74,8 @@ internal fun HomeSceneHost(
             } else Modifier
             val actions = if (enabled) buildList {
                 // Offered whatever the switch says: a screen reader takes double taps for itself, so it costs nobody a gesture.
-                add(CustomAccessibilityAction(ReadingWords.CONTINUE) { onContinueReading(); true })
-                add(CustomAccessibilityAction(HomeWords.CHANGE_BACKGROUND) { onChangeBackground(); true })
+                add(CustomAccessibilityAction(SharedPagesText.continueReading) { onContinueReading(); true })
+                add(CustomAccessibilityAction(HomeText.changeBackground) { onChangeBackground(); true })
                 if (canExplore) add(CustomAccessibilityAction("Explore background") {
                     origin = null
                     open = true

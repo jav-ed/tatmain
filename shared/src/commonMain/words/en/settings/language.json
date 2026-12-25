@@ -1,0 +1,7 @@
+{
+  "followPhone": "Like the phone",
+  "// followPhoneLine": "{language} is the language the app speaks when it follows the phone, by its own name.",
+  "followPhoneLine": "Now {language}",
+  "partly": "Parts are still in English",
+  "translationsApart": "This changes the words of the app. The translation of the Quran is chosen under Translation."
+}

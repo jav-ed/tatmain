@@ -1,8 +1,8 @@
 package com.example.quran.entries.home
 
+import com.example.quran.core.language.words.HomeText
 import com.example.quran.core.prayer.schedule.PrayerOutlook
 import com.example.quran.core.time.TimeText
-import com.example.quran.feature.home.HomeWords
 import com.example.quran.feature.home.PrayerLineText
 import com.example.quran.feature.prayer.PrayerWords
 
@@ -11,7 +11,7 @@ import com.example.quran.feature.prayer.PrayerWords
  * of the words of two features (the home and the prayer times), which do not know each other, so it lives in the layer that wires features together.
  */
 fun prayerLineOf(outlook: PrayerOutlook, use24Hours: Boolean): PrayerLineText = when (outlook) {
-    is PrayerOutlook.NotSet -> PrayerLineText(HomeWords.PRAYER_TIMES_UNSET)
+    is PrayerOutlook.NotSet -> PrayerLineText(HomeText.placeNeeded)
     is PrayerOutlook.Unavailable -> PrayerLineText("No prayer times at ${outlook.place.name} today")
     is PrayerOutlook.Ready -> outlook.next?.let { next ->
         PrayerLineText(

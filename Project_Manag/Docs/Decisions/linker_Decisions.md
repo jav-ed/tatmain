@@ -22,6 +22,7 @@ How the reader loads, notes and shares what is read.
 - [Continuous reading](continuous_Reading.md): R12 loading in both directions, exact prepend anchoring, stable keys for saved references and the saved window. Read it before changing reader prefetch or position restoration; records the rendered baseline and remaining native checks.
 - [Range notes](range_Notes.md): selected-passage ownership, overlapping notes and scope-preserving edits in the existing reader/editor. Read it before changing the range-to-note flow.
 - [Upright on phones](upright_Only.md): why turning the phone does not turn the app, what a reader gives up, what tablets and the iPad still do, and where it is set. Read it before adding an activity or a layout for wide windows.
+- [Languages of the interface](interface_Languages.md): one folder of word files per language and the same subjects inside, why the words are built in and not fetched from our server, why English stands in for what is missing and how that stays visible, and why a generator instead of the string resources of Compose. Read it before moving a word file or changing how a sentence reaches the screen.
 - [Passage images](passage_Images.md): extending the existing card to a selected range, with exact imported lines, full credits, bounded rendering and saved choices. Read it before changing P9 image export.
 
 ## Listening

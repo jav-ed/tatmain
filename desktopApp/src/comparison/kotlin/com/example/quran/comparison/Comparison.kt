@@ -25,7 +25,7 @@ import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
-import com.example.quran.core.design.layout.InterfaceLayoutDirection
+import com.example.quran.core.design.layout.interfaceDirection
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.theme.AppTheme
@@ -146,7 +146,7 @@ private fun Example(state: ComparisonState, prototype: Boolean, modifier: Modifi
         val changeMinutes: (Int) -> Unit = { state.goal = state.goal.copy(minutes = it) }
         val slider = Modifier.testTag("$side-slider")
         // Keep the English duration scale in the app's direction even in a mirrored preview.
-        CompositionLocalProvider(LocalLayoutDirection provides InterfaceLayoutDirection) {
+        CompositionLocalProvider(LocalLayoutDirection provides interfaceDirection()) {
             if (prototype) ValueRuler(goal.minutes, 5..60, "Reading duration", "${goal.minutes} minutes", changeMinutes, slider, graduated = custom)
             else SeekBar({ goal.minutes }, 5, 60, changeMinutes, "Reading duration", { "$it minutes" }, slider.height(48.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

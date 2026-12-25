@@ -1,5 +1,7 @@
 package com.example.quran.viewmodel
 
+import com.example.quran.core.language.InterfaceLanguages
+import com.example.quran.core.language.Words
 import okio.Path.Companion.toPath
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -126,6 +128,8 @@ class AppViewModel(
             val metadataLoad = async { repository.loadMetadata() }
             // The saved choices are small and come first, so the splash already has the reader's theme while the Quran is read.
             val stored = settingsStore.load()
+            // Before the first words are shown, so nobody sees them change from English.
+            Words.speak(stored.settings.interfaceLanguage ?: InterfaceLanguages.forPhone)
             translationSizes.load()
             fonts.load(stored.settings)
             holder.show(AppState.Loading(stored.settings))

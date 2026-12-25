@@ -1,5 +1,6 @@
 package com.example.quran.core.design.gestures
 
+import com.example.quran.core.language.words.HomeText
 import kotlinx.serialization.Serializable
 import kotlin.math.abs
 
@@ -9,11 +10,18 @@ import kotlin.math.abs
  * right-to-left layout, so none of them is mirrored.
  */
 @Serializable
-enum class FingerDirection(val label: String) {
-    Up("Slide up"),
-    Right("Slide right"),
-    Left("Slide left"),
-    Down("Slide down");
+enum class FingerDirection {
+    Up,
+    Right,
+    Left,
+    Down;
+
+    val label: String get() = when (this) {
+        Up -> HomeText.slideUp
+        Right -> HomeText.slideRight
+        Left -> HomeText.slideLeft
+        Down -> HomeText.slideDown
+    }
 
     /**
      * How far a movement of [dx] across and [dy] down (screen coordinates, down is positive) goes this way: positive towards where a finger of this direction goes, negative back. It serves

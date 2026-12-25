@@ -1,5 +1,6 @@
 package com.example.quran.feature.menu
 
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -34,11 +35,11 @@ internal fun MenuBody(
     Column(modifier.fillMaxWidth()) {
         ReadingBlock(reading, onOpenQuran)
         Column(inset) {
-            SectionRule("Today", heading)
+            SectionRule(SharedPagesText.today, heading)
             Today(sections.prayer, sections.calendar, stacked)
             MenuLineRow(sections.qibla)
             sections.duas?.let { MenuLineRow(it) }
-            SectionRule("Yours", heading)
+            SectionRule(SharedPagesText.yours, heading)
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 sections.yours.chunked(if (stacked) 1 else 2).forEach { pair ->
                     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
@@ -46,7 +47,7 @@ internal fun MenuBody(
                     }
                 }
             }
-            SectionRule("About the app", heading)
+            SectionRule(SharedPagesText.aboutTheApp, heading)
             sections.about.forEachIndexed { index, line ->
                 if (index > 0) HairlineDivider(Modifier.padding(start = Spacing.xxl))
                 MenuLineRow(line)

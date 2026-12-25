@@ -1,0 +1,40 @@
+# Languages of the interface
+
+*The app's own words (titles, buttons, messages) in several languages. English is written first and is the source. German and Urdu are the first two translations, more follow. A sentence that is not translated yet is shown in English. The Quran, its translations and the wording of the duas are not part of this: see the [Quran text boundary](../Decisions/quran_Text_Boundary.md).*
+
+Every sentence lives in a word file, never in the Kotlin code. There is one folder per language, and inside each the same files by subject:
+
+```text
+shared/src/commonMain/words/
+├── languages.json      the one list of languages
+├── en/                 the source
+│   ├── shared/         words that several screens use: names of pages, buttons
+│   ├── home.json
+│   └── settings/
+├── de/                 the same files as en/
+└── ur/                 the same files as en/
+```
+
+The build turns the files into Kotlin, checks every translation against English and stops with a sentence that names the fault. The languages are part of the app, not downloaded. Why it is built this way, and the options dropped: [Languages of the interface](../Decisions/interface_Languages.md).
+
+## How the app chooses
+
+- **On the first open** the welcome asks for the language, before anything else. The language of the phone is selected where we have it. A translation of the Quran in that language is selected with it, if one is on the phone already; German and Urdu are.
+- **Later** it is changed in Settings, in the second row, which has a globe so it is found in a language one cannot read. "Like the phone" follows the phone, but only into a complete language.
+- **Notices and widgets** are made without the app being open, so Android keeps the name of the language in a small file and speaks it at the start of the process (`SpokenLanguage.kt`).
+- **The translations of the Quran** stay a choice of their own. The list offers the language of the app first.
+
+## Doing something
+
+- [Add or change a sentence](Workflow/add_A_Sentence.md): which file it goes into, how to name it, names in braces, counted sentences, notes for the translator, and how the code says it. Read it before writing any text a reader sees.
+- [Translate](Workflow/translate.md): the steps from the English sentence to a checked translation, and where a correction goes. Read it before writing or changing a sentence in another language.
+- [Move the texts of a page](Workflow/move_A_Page.md): most pages still have their English in the code. How to find the next ones and move them.
+- [Add a language](Workflow/add_A_Language.md): the row in the list, the plural rule, the font, right to left, the language page, and when a language counts as complete.
+
+## Knowing the rules
+
+- [Rules for every language](Rules/every_Language.md): how a translation sounds, the Muslim words, what is never translated, and the marks and digits.
+- [German](Per_Language/german.md): how we address the reader, the word list, and what we learned.
+- [Urdu](Per_Language/urdu.md): how we address the reader, the word list, right to left, what we learned, and one rule that waits for the owner.
+
+A language page is where knowledge grows. When someone who speaks the language corrects us, the rule behind the correction goes there, so the next translation starts with it.

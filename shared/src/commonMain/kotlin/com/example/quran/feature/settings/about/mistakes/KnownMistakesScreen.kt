@@ -1,5 +1,6 @@
 package com.example.quran.feature.settings.about.mistakes
 
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -25,7 +26,6 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.model.translation.Translation
 import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.translations.list.TranslationList
-import com.example.quran.core.translations.mistakes.KNOWN_MISTAKES_TITLE
 import com.example.quran.core.translations.mistakes.MistakeKind
 import com.example.quran.core.translations.mistakes.TranslationMistakes
 import com.example.quran.core.translations.mistakes.heading
@@ -37,7 +37,7 @@ import com.example.quran.core.translations.mistakes.heading
 @Composable
 fun KnownMistakesScreen(onThisPhone: List<TranslationChoice>, surahName: (Int) -> String, load: suspend () -> TranslationList, loadTranslation: suspend (id: String) -> Translation, onContact: () -> Unit, onBack: () -> Unit) {
     val rows by produceState<List<MistakeRow>?>(null, onThisPhone) { value = mistakeRows(load(), onThisPhone.mapTo(mutableSetOf()) { it.id }) { id -> loadTranslation(id).mistakes } }
-    LazyPageScaffold(KNOWN_MISTAKES_TITLE, onBack) {
+    LazyPageScaffold(SharedPagesText.knownMistakes, onBack) {
         item(key = "why") { WhyStillHere() }
         rows?.let { all ->
             val (here, elsewhere) = all.partition { it.onThisPhone }

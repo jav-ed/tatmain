@@ -1,5 +1,7 @@
 package com.example.quran
 
+import com.example.quran.core.language.InterfaceLanguages
+import com.example.quran.core.language.Words
 import com.example.quran.feature.home.rememberHomeSlides
 import com.example.quran.core.home.HomeContent
 import com.example.quran.navigation.AdhanPage
@@ -36,7 +38,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import com.example.quran.feature.settings.about.news.HomeNotice
-import com.example.quran.core.design.layout.InterfaceLayoutDirection
+import com.example.quran.core.design.layout.interfaceDirection
 import com.example.quran.core.scene.painted.LocalPainted
 import com.example.quran.core.scene.painted.rememberPainted
 import com.example.quran.core.scene.web.LocalPlaces
@@ -103,7 +105,7 @@ import com.example.quran.core.design.components.fonts.FontRecoveryScreen
  *
  * What the device brings (sharing, the backup file, downloads, the clock, the call to prayer and more) is in [platform], see [PlatformServices].
  * [link] is a link from outside that the app was asked to open (see [parseReaderLink]); [onLinkHandled] is told when it has been taken in, so it is not opened twice.
- * [layoutDirection] is the direction of the layout of the interface, left to right while the interface is English only ([InterfaceLayoutDirection]); only the offscreen driver gives another, to look at a mirrored layout.
+ * [layoutDirection] is given only by the offscreen driver, to look at a mirrored layout; with none the layout runs the way of the language the app speaks ([interfaceDirection]).
  */
 @Composable
 fun App(
@@ -114,7 +116,7 @@ fun App(
     platform: PlatformServices = PlatformServices(),
     link: String? = null,
     onLinkHandled: () -> Unit = {},
-    layoutDirection: LayoutDirection = InterfaceLayoutDirection,
+    layoutDirection: LayoutDirection? = null,
 ) {
     val viewModel = viewModel { AppViewModel(settingsStore, personalData, platform.downloads, platform.quranTextStore) }
     val state by viewModel.state.collectAsState()
@@ -133,6 +135,9 @@ fun App(
     chosen?.launchTheme?.let { launch ->
         LaunchedEffect(platform, launch) { platform.onLaunchTheme(launch) }
     }
+    // The view model speaks the saved language before the first words are shown; from then on the choice in the settings, and a phone that changes its language, are followed here.
+    if (chosen != null) LaunchedEffect(chosen.interfaceLanguage, InterfaceLanguages.phoneTag) { Words.speak(chosen.interfaceLanguage ?: InterfaceLanguages.forPhone) }
+    LaunchedEffect(platform, Words.language) { platform.onInterfaceLanguage(Words.language) }
     val settings = chosen ?: ReadingSettings()
     CompositionLocalProvider(LocalDownloadedFonts provides fonts, LocalTranslationSizeChoices provides viewModel.translationSizes) {
         // The normal font check belongs to the loading screen. Only a verified missing choice needs recovery.
@@ -148,7 +153,7 @@ fun App(
         LaunchedEffect(barsAreOverDark, navigationIsOverDark) { platform.onThemeBrightness(barsAreOverDark, navigationIsOverDark) }
 
         QuranTheme(theme, typography) {
-            CompositionLocalProvider(LocalLayoutDirection provides layoutDirection, LocalSystemReducesMotion provides platform.systemReducesMotion(), LocalHapticFeedback provides rememberGatedHaptics(settings.touchFeedback), LocalSystemBarsClaims provides barsClaims, LocalBackdropBlur provides platform.blursBackdrop) {
+            CompositionLocalProvider(LocalLayoutDirection provides (layoutDirection ?: interfaceDirection()), LocalSystemReducesMotion provides platform.systemReducesMotion(), LocalHapticFeedback provides rememberGatedHaptics(settings.touchFeedback), LocalSystemBarsClaims provides barsClaims, LocalBackdropBlur provides platform.blursBackdrop) {
                 FontDownloadsHost((state as? AppState.Ready)?.downloads, viewModel.reading::update) {
                     if (needsRecovery) FontRecoveryScreen(settings, fonts, (state as? AppState.Ready)?.let { viewModel.reading::update }, opening = state !is AppState.Ready)
                     else AppContent(state, viewModel, platform, player, startRoutes, link, onLinkHandled)

@@ -1,5 +1,6 @@
 package com.example.quran.entries.home
 
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -20,7 +21,6 @@ import com.example.quran.feature.menu.MenuSections
 import com.example.quran.feature.personal.goals.goalGlance
 import com.example.quran.feature.prayer.PrayerControl
 import com.example.quran.feature.prayer.prayerGlance
-import com.example.quran.feature.settings.about.news.APP_NEWS_TITLE
 import com.example.quran.feature.settings.about.news.UPDATE_LINK
 import com.example.quran.feature.settings.about.news.updateReady
 import com.example.quran.navigation.AppNews
@@ -57,17 +57,17 @@ internal fun menuSections(
     val calendarNow = remember(calendar.settings, now) { calendarGlance(calendar, now) }
     val bearing = remember(prayer.settings.place) { prayer.settings.place?.qiblaBearing() }
     return MenuSections(
-        qibla = MenuLine(LucideIcons.Compass, "Qibla", Glance(figure = bearing?.label)) { open(QiblaPage) },
-        prayer = MenuLine(MenuMark.Picture(Res.drawable.prayer_figure), "Prayer times", prayerNow) { open(PrayerTimesPage) },
-        calendar = MenuLine(LucideIcons.CalendarDays, "Calendar", calendarNow) { open(CalendarPage) },
+        qibla = MenuLine(LucideIcons.Compass, SharedPagesText.qibla, Glance(figure = bearing?.label)) { open(QiblaPage) },
+        prayer = MenuLine(MenuMark.Picture(Res.drawable.prayer_figure), SharedPagesText.prayerTimes, prayerNow) { open(PrayerTimesPage) },
+        calendar = MenuLine(LucideIcons.CalendarDays, SharedPagesText.calendar, calendarNow) { open(CalendarPage) },
         duas = duas?.let {
-            MenuLine(LucideIcons.HandHeart, "Duas", Glance(figure = it.duas.size.toString())) { open(DuaPage) }
+            MenuLine(LucideIcons.HandHeart, SharedPagesText.duas, Glance(figure = it.duas.size.toString())) { open(DuaPage) }
         },
         yours = listOf(
-            MenuLine(LucideIcons.Star, "Saved ayat", countGlance(state.favorites.size)) { open(SavedAyahs) },
-            MenuLine(LucideIcons.NotebookPen, "Notes", countGlance(personal.notes.size)) { open(NotesPage) },
-            MenuLine(LucideIcons.Folder, "Collections", countGlance(personal.collections.size)) { open(CollectionsPage) },
-            MenuLine(LucideIcons.Target, "Reading goal", goalGlance(personal.goal, personal.readingDays, today())) { open(ReadingGoalPage) },
+            MenuLine(LucideIcons.Star, SharedPagesText.savedAyat, countGlance(state.favorites.size)) { open(SavedAyahs) },
+            MenuLine(LucideIcons.NotebookPen, SharedPagesText.notes, countGlance(personal.notes.size)) { open(NotesPage) },
+            MenuLine(LucideIcons.Folder, SharedPagesText.collections, countGlance(personal.collections.size)) { open(CollectionsPage) },
+            MenuLine(LucideIcons.Target, SharedPagesText.readingGoal, goalGlance(personal.goal, personal.readingDays, today())) { open(ReadingGoalPage) },
         ),
         about = buildList {
             if (update != null) {
@@ -75,8 +75,8 @@ internal fun menuSections(
                     uriHandler.openUri("https://${releasePage(update)}")
                 })
             }
-            add(MenuLine(LucideIcons.MessageCircle, APP_NEWS_TITLE) { open(AppNews) })
-            if (onOpenRelease != null) add(MenuLine(LucideIcons.ScrollText, "About this release", onOpen = onOpenRelease))
+            add(MenuLine(LucideIcons.MessageCircle, SharedPagesText.feedback) { open(AppNews) })
+            if (onOpenRelease != null) add(MenuLine(LucideIcons.ScrollText, SharedPagesText.aboutThisRelease, onOpen = onOpenRelease))
         },
     )
 }

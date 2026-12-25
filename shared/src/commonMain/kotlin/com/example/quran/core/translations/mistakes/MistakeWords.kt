@@ -6,8 +6,6 @@ import kotlin.math.abs
 
 // Our own words about a known mistake, for every place that names one: the reader, a copied ayah, the page of all of them. Calm and exact, and never as if we had found every mistake (owner, 2026-12-24).
 
-const val KNOWN_MISTAKES_TITLE = "Known mistakes"
-
 /**
  * Why a translation with a mistake is offered, in short; the page of the known mistakes says it in full. The owner's thought and largely their words (2026-12-24): nothing here says that something
  * has been reported, only that what we find is, inshallah.

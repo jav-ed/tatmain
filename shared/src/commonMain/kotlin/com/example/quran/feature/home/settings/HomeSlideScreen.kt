@@ -1,5 +1,6 @@
 package com.example.quran.feature.home.settings
 
+import com.example.quran.core.language.words.HomeText
 import androidx.compose.runtime.Composable
 import com.example.quran.core.design.components.rows.ChoiceRow
 import com.example.quran.core.design.components.rows.ChoiceRows
@@ -19,10 +20,10 @@ import com.example.quran.feature.home.HomeWords
 fun HomeSlideScreen(direction: FingerDirection, control: HomeControl, offered: List<HomeContent>, onBack: () -> Unit) {
     val settings = control.settings
     PageScaffold(title = direction.label, onBack = onBack) {
-        QuranText("What comes when a finger slides ${HomeWords.wayOf(direction)} on the home.", QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
+        QuranText(HomeText.whatComes(HomeWords.wayOf(direction)), QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
         ChoiceRows(offered) { content ->
             val elsewhere = if (content == HomeContent.Nothing) null else settings.directionOf(content)?.takeIf { it != direction }
-            val note = elsewhere?.let { "Now on ${it.label.lowercase()}. The two swap places" } ?: HomeWords.describe(content)
+            val note = elsewhere?.let { HomeText.swaps(HomeWords.wayOf(it)) } ?: HomeWords.describe(content)
             ChoiceRow(
                 title = content.label,
                 selected = settings.contentOf(direction) == content,

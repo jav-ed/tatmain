@@ -1,5 +1,7 @@
 package com.example.quran
 
+import com.example.quran.core.language.InterfaceLanguages
+import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.window.ComposeUIViewController
 import com.example.quran.core.audio.PlaybackController
 import com.example.quran.core.audio.SecondPlayer
@@ -65,7 +67,11 @@ private val secondPlayer by lazy {
 private val placeLocator by lazy { IosPlaceLocator() }
 
 // Swift calls this as MainViewControllerKt.MainViewController() from iosApp/iosApp/ContentView.swift
-fun MainViewController() = ComposeUIViewController { App(settingsStore, personalData, player, platform = phoneServices) }
+fun MainViewController() = ComposeUIViewController {
+    // Compiles on Linux only as far as the Kotlin goes and has never run on a phone, like the engine.
+    InterfaceLanguages.phoneTag = Locale.current.language
+    App(settingsStore, personalData, player, platform = phoneServices)
+}
 
 // What the phone brings to the app, made once for the whole process like the things above.
 private val phoneServices by lazy {

@@ -14,6 +14,7 @@ Tools and studies for developing the app; none of it is part of the app. **Live*
 | `Device_Checks/` | checks of the app on a phone or emulator | live |
 | `Downloads/` | tries downloads against a local publication, measures the catalogue | live |
 | `Duas/` | imports and checks the duas, ours marked | live |
+| `Languages/` | lists the texts that are still in the code instead of the word files | live |
 | `Features/` | where the website's features page and the feature catalogue disagree | live |
 | `Icons/` | turns the used Lucide icons and the Quran book into Kotlin | live |
 | `Milli_Delivery/` | study: delivering the milli search engine as a native pack; the app's search stays Kotlin | resting (the phone test is deferred) |

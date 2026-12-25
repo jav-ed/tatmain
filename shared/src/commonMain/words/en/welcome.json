@@ -1,0 +1,10 @@
+{
+  "// chooseLanguage": "The first question of the app, before anything else. It is asked in the language that is chosen at that moment.",
+  "chooseLanguage": "Choose your language",
+  "chooseLanguageLine": "You can change it later in the settings.",
+  "skip": "Skip",
+  "continueOn": "Continue",
+  "readingPreferences": "Reading preferences",
+  "releaseLine": "What’s new and how to send feedback.",
+  "reciter": "Reciter"
+}

@@ -1,5 +1,7 @@
 package com.example.quran.entries
 
+import com.example.quran.feature.settings.LanguageScreen
+import com.example.quran.navigation.LanguagePage
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.State
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -95,6 +97,7 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
                     openWidgets = gallery?.let { { showingWidgets.value = true } },
                     // The reciter has a page of its own with every voice on it, the other topics are one choice each.
                     openTopic = { open(if (it == SettingsTopic.Reciter) RecitersPage else SettingsTopicPage(it)) },
+                    openLanguage = { open(LanguagePage) },
                     openAllReading = { open(ReadingSettingsPage) },
                     updatesWait = waitingUpdates.isNotEmpty(),
                     openDownloads = state.downloads?.let { { open(DownloadsPage) } },
@@ -116,6 +119,9 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
                 onChange = actions.changeSettings,
             )
         }
+    }
+    entry<LanguagePage> {
+        with(wiring.value) { LanguageScreen(state.settings, actions.changeSettings, onBack = { back() }) }
     }
     entry<SettingsTopicPage> { route ->
         with(wiring.value) {

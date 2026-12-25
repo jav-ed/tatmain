@@ -114,6 +114,10 @@ data class ReciterJuzPage(val reciterId: String) : Route
 @Serializable
 data object SpokenLanguagesPage : Route
 
+/** The language of the app's own words. */
+@Serializable
+data object LanguagePage : Route
+
 /** One translation that is read aloud, to keep on the phone by surah or by juz. */
 @Serializable
 data class SpokenVoicePage(val voiceId: String) : Route

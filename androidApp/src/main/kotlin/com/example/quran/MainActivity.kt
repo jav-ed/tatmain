@@ -49,6 +49,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        SpokenLanguage.followPhone()
         // A turn of the phone starts the activity again with the same intent: the link was opened the first time and must not be opened again.
         if (savedInstanceState == null) link = intent.dataString
         // Until the saved theme is known the bars follow the system, then the app reports each theme change.
@@ -76,6 +77,7 @@ class MainActivity : ComponentActivity() {
             onThemeBrightness = ::matchSystemBarsTo,
             onThemeMode = ::matchLaunchThemeTo,
             onLaunchTheme = ::matchSplashTo,
+            onInterfaceLanguage = { SpokenLanguage.remember(applicationContext, it) },
             systemReducesMotion = { rememberSystemReducesMotion() },
             blursBackdrop = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
             shareText = ::shareText,

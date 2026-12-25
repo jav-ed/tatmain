@@ -1,5 +1,7 @@
 package com.example.quran.entries.home.overview
 
+import com.example.quran.core.language.words.HomeText
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -9,7 +11,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.layout.Spacing
-import com.example.quran.feature.home.HomeWords
 import com.example.quran.core.design.components.overview.OverviewHeader
 
 /** One thing the reader keeps, as a row: what it is, how much of it there is now, and the way into it. */
@@ -22,7 +23,7 @@ class YoursLine(val icon: ImageVector, val title: String, val line: String, val 
 @Composable
 fun YoursOverview(lines: List<YoursLine>) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-        OverviewHeader(HomeWords.YOURS, "What you saved and wrote")
+        OverviewHeader(SharedPagesText.yours, HomeText.yoursLine)
         Column {
             lines.forEachIndexed { index, line ->
                 if (index > 0) HairlineDivider()

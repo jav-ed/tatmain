@@ -1,5 +1,6 @@
 package com.example.quran.feature.surahsheet
 
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -17,7 +18,6 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.quran.QuranMark
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.words.PageNames
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.SurahInfo
 import com.example.quran.feature.surahsheet.rail.SurahRail
@@ -38,7 +38,7 @@ fun SurahSheet(
 ) {
     val typography = QuranTheme.typography
     SheetSurface(modifier, verticalArrangement = Arrangement.Top) {
-        QuranText(PageNames.GO_TO_A_SURAH, typography.title, modifier = Modifier.padding(horizontal = Spacing.s).semantics { heading() })
+        QuranText(SharedPagesText.goToASurah, typography.title, modifier = Modifier.padding(horizontal = Spacing.s).semantics { heading() })
         // The words are English and name a surah by its number: they read left to right in any layout.
         QuranText(
             door.context(metadata.surah(current)),
@@ -57,6 +57,6 @@ fun SurahSheet(
         }
         SurahRail(metadata, current, door, onChoose)
         HairlineDivider()
-        JumpRow(PageNames.ALL_SURAHS, "Search by name", null, onAllSurahs, chevron = true, mark = { QuranMark() })
+        JumpRow(SharedPagesText.allSurahs, "Search by name", null, onAllSurahs, chevron = true, mark = { QuranMark() })
     }
 }

@@ -1,5 +1,6 @@
 package com.example.quran.feature.home
 
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -32,7 +33,7 @@ internal fun PrayerPill(text: PrayerLineText, ink: Color, quiet: Color, onClick:
     val ring = RoundedCornerShape(PILL_RADIUS)
     Column(
         modifier.clip(ring).border(HAIRLINE, ink.copy(alpha = RING_ALPHA), ring)
-            .then(if (onClick == null) Modifier else Modifier.clickable(role = Role.Button, onClickLabel = HomeWords.PRAYER_TIMES, onClick = onClick))
+            .then(if (onClick == null) Modifier else Modifier.clickable(role = Role.Button, onClickLabel = SharedPagesText.prayerTimes, onClick = onClick))
             .padding(horizontal = Spacing.xl, vertical = Spacing.s),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

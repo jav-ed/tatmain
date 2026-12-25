@@ -1,12 +1,12 @@
 package com.example.quran.entries.home
 
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.runtime.Composable
 import com.example.quran.core.app.AppState
 import com.example.quran.core.app.PersonalState
 import com.example.quran.core.dua.DuaCatalog
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
-import com.example.quran.core.model.words.ReadingWords
 import com.example.quran.feature.calendar.CalendarControl
 import com.example.quran.feature.menu.MainMenuScreen
 import com.example.quran.feature.menu.ReadingPlace
@@ -54,7 +54,7 @@ internal fun readingPlace(metadata: QuranMetadata, position: AyahRef?, open: (Ro
     return ReadingPlace(
         arabicName = surah.arabicName,
         name = surah.transliteratedName,
-        position = position?.let { ReadingWords.ayahOf(it.ayah, surah) },
+        position = position?.let { SharedPagesText.ayahOf(it.ayah, surah.ayahCount) },
         progress = if (position == null) 0f else place.ayah.toFloat() / surah.ayahCount,
         onOpen = { open(Reader(place.surah, place.ayah)) },
     )

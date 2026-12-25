@@ -1,8 +1,8 @@
 package com.example.quran.feature.reader.widget
 
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
-import com.example.quran.core.model.words.ReadingWords
 
 /**
  * What the Continue reading widget says (Project_Manag/Docs/Widgets/reading_Widget.md), for Android and later iOS: the surah, ayah and page where the reader stopped,
@@ -29,9 +29,9 @@ fun readingWidgetState(metadata: QuranMetadata, position: AyahRef?): ReadingWidg
     val place = position ?: AyahRef(1, 1)
     check(metadata.contains(place)) { "The saved position $place does not exist" }
     val surah = metadata.surah(place.surah)
-    val label = if (position == null) ReadingWords.START else ReadingWords.CONTINUE
-    val ayah = position?.let { ReadingWords.ayahOf(it.ayah, surah) }
-    val page = ReadingWords.page(metadata.pageOf(place))
+    val label = if (position == null) SharedPagesText.startReading else SharedPagesText.continueReading
+    val ayah = position?.let { SharedPagesText.ayahOf(it.ayah, surah.ayahCount) }
+    val page = SharedPagesText.page(metadata.pageOf(place))
     return ReadingWidgetState(
         label = label,
         arabicName = surah.arabicName,

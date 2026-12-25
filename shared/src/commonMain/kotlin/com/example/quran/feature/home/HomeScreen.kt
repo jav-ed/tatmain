@@ -1,5 +1,6 @@
 package com.example.quran.feature.home
 
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.core.design.components.overview.SwipePages
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.glass.rememberPictureBehind
@@ -171,7 +172,7 @@ fun HomeScreen(
             SwipePages(slides, candidates, spec, page)
             slides.slide?.takeUnless { it.fullSize }?.let { open ->
                 val expand = { slides.expand() }
-                OverviewHost(slides, open.direction, spec, HomeWords.CLOSE,
+                OverviewHost(slides, open.direction, spec, SharedPagesText.close,
                     expand.takeIf { open.content == HomeContent.Prayer }, foot) { overview(open.content, expand) }
             }
         }

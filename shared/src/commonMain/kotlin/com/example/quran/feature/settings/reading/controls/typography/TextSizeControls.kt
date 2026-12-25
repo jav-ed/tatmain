@@ -16,7 +16,7 @@ import com.example.quran.core.design.components.controls.RingButton
 import com.example.quran.core.design.components.controls.seek.bar.ValueRuler
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
-import com.example.quran.core.design.layout.InterfaceLayoutDirection
+import com.example.quran.core.design.layout.interfaceDirection
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.theme.TypographyPreview
@@ -73,7 +73,7 @@ private fun SizePreview(sample: TextSample, settings: ReadingSettings, arabic: F
     val preview = if (current === settings) type else type.resized(
         current.arabicSize, current.translationSize, translationFace(current.translationId, current.translationFont), current.lineSpacing,
     )
-    CompositionLocalProvider(LocalLayoutDirection provides InterfaceLayoutDirection) {
+    CompositionLocalProvider(LocalLayoutDirection provides interfaceDirection()) {
         TypographyPreview(preview) { TextPreview(sample, current) }
     }
 }

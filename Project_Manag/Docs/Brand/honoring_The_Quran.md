@@ -13,7 +13,7 @@ The Quran is not content, data or a file. It is the speech of Ar-Rahman, and we 
 - **No slang, no figures of speech from parcels and downloads:** not "is here", "on its way", "bringing it", "adding it". Plain verbs: downloading, checking the download, adding to the app, ready to read.
 - **The check is of the download, never of the Quran.** A failure says the files could not be used, never a word that doubts the Quran.
 - **The Quran's letters are never touched** by any of this: [Quran text boundary](../Decisions/quran_Text_Boundary.md).
-- **The page of the surahs is "All surahs" (owner, 2026-12-04), not "Quran":** the whole app carries the Quran, so the page is named by what the reader finds there, and its title and every door to it (the main menu row, the player's button and its Go to page) say the same name. It is spelled once, `PageNames.ALL_SURAHS` (`core/model/words/PageNames.kt`). The view the home's slide brings (the card to continue reading and the recent places) is still titled "Quran" (`HomeWords.QURAN`) and waits for the owner's word.
+- **The page of the surahs is "All surahs" (owner, 2026-12-04), not "Quran":** the whole app carries the Quran, so the page is named by what the reader finds there, and its title and every door to it (the main menu row, the player's button and its Go to page) say the same name. It is spelled once, `SharedPagesText.allSurahs` (`allSurahs` in `words/en/shared/pages.json`). The view the home's slide brings (the card to continue reading and the recent places) is still titled "Quran" (`HomeWords.QURAN`) and waits for the owner's word.
 
 ## Comments and docs
 

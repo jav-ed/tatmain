@@ -1,5 +1,7 @@
 package com.example.quran.feature.settings
 
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.SettingsIndexText
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -55,8 +57,8 @@ fun SettingsScreen(
 
     AppIconHost(appIcons) { icon, onOpenIcon ->
         val groups = settingsIndex(settings, translations, homeSummary, prayerSummary, calendarSummary, callSummary, links, icon, onOpenIcon)
-        PageScaffold(title = "Settings", onBack = onBack, decoration = { SettingsPaper() }) {
-            SearchField(query, { query = it }, hint = "Search settings", shortHint = "Search")
+        PageScaffold(title = SharedPagesText.settings, onBack = onBack, decoration = { SettingsPaper() }) {
+            SearchField(query, { query = it }, hint = SettingsIndexText.searchHint, shortHint = SharedPagesText.search)
             var count = 0
             groups.forEach { group ->
                 // A whole section name is useful, but a search for prayer should not also return Calendar.
@@ -89,8 +91,8 @@ fun SettingsScreen(
                 }
             }
             if (count == 0) {
-                QuranText("No matching settings", QuranTheme.typography.entry)
-                TextButton("Show all settings", { query = ""; focus.clearFocus() }, atStart = true)
+                QuranText(SettingsIndexText.noMatch, QuranTheme.typography.entry)
+                TextButton(SettingsIndexText.showAll, { query = ""; focus.clearFocus() }, atStart = true)
             }
         }
     }

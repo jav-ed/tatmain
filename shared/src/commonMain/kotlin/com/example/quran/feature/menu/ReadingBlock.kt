@@ -1,5 +1,6 @@
 package com.example.quran.feature.menu
 
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -30,8 +31,6 @@ import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.layout.isNarrowScreen
 import com.example.quran.core.design.marks.quran.QuranMark
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.words.PageNames
-import com.example.quran.core.model.words.ReadingWords
 import com.example.quran.resources.Res
 import com.example.quran.resources.overview_dusk
 import org.jetbrains.compose.resources.painterResource
@@ -62,7 +61,7 @@ internal fun ReadingBlock(reading: ReadingPlace, onOpenQuran: () -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(Spacing.m),
             ) {
                 QuranMark()
-                QuranText(PageNames.ALL_SURAHS, QuranTheme.typography.compactEntry, Modifier.weight(1f), color = colors.onHero)
+                QuranText(SharedPagesText.allSurahs, QuranTheme.typography.compactEntry, Modifier.weight(1f), color = colors.onHero)
                 LucideIcon(LucideIcons.ChevronRight, colors.heroOrnament, size = IconSize.inline)
             }
         }
@@ -80,7 +79,7 @@ private fun Resume(reading: ReadingPlace) {
             .padding(horizontal = Spacing.pageSide, vertical = Spacing.m),
         verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
     ) {
-        QuranText(if (reading.position == null) ReadingWords.START else ReadingWords.CONTINUE, type.label, color = colors.heroOrnament)
+        QuranText(if (reading.position == null) SharedPagesText.startReading else SharedPagesText.continueReading, type.label, color = colors.heroOrnament)
         if (stacked) {
             FitText(reading.name, name, color = colors.onHero)
             FitText(reading.arabicName, type.surahTitle, Modifier.offset(y = -Spacing.m), color = colors.heroOrnament)

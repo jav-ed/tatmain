@@ -52,6 +52,7 @@ class QuranApplication : Application(), androidx.work.Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        SpokenLanguage.start(this)
         // Replay an already confirmed operation before any scheduler sees partial preferences.
         if (File(noBackupFilesDir, "restore.pending").exists()) {
             try {

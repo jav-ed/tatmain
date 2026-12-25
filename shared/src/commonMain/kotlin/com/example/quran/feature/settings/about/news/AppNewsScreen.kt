@@ -1,5 +1,6 @@
 package com.example.quran.feature.settings.about.news
 
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -30,7 +31,6 @@ import com.example.quran.core.contact.rememberMailOpener
 import com.example.quran.feature.settings.about.credits.source.LinkText
 import kotlinx.coroutines.launch
 
-const val APP_NEWS_TITLE = "Feedback"
 internal const val BUG_LABEL = "Report a bug on GitHub"
 internal const val PUBLIC_REPORTS = "GitHub posts are public. Please leave out personal details."
 
@@ -41,7 +41,7 @@ fun AppNewsScreen(version: String?, onBack: () -> Unit) {
     val colors = QuranTheme.colors
     val scroll = rememberScrollState()
     val scope = rememberCoroutineScope()
-    PageScaffold(title = APP_NEWS_TITLE, onBack = onBack, panelScroll = scroll) {
+    PageScaffold(title = SharedPagesText.feedback, onBack = onBack, panelScroll = scroll) {
         Column {
             FeedbackLetter()
             QuranText("Write to us", type.title, Modifier.padding(vertical = Spacing.xs).semantics { heading() })

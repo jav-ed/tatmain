@@ -1,5 +1,7 @@
 package com.example.quran.feature.welcome
 
+import com.example.quran.core.language.words.WelcomeText
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -33,7 +35,10 @@ import com.example.quran.core.settings.ReadingSettings
  */
 typealias ReleaseNotice = @Composable (content: @Composable (onOpenRelease: (() -> Unit)?) -> Unit) -> Unit
 
-/** Both steps share one first-run entry so Skip and Start reading leave Home underneath. */
+// The language comes first, because every later step is words (owner, 2026-12-25).
+private enum class WelcomeStep { Language, Introduction, Preferences }
+
+/** The steps share one first-run entry so Skip and Start reading leave Home underneath. */
 @Composable
 fun WelcomeScreen(
     text: QuranTextState,
@@ -47,21 +52,22 @@ fun WelcomeScreen(
     background: (@Composable () -> Unit)?,
     onStart: () -> Unit,
     onSkip: () -> Unit,
+    onChange: ((ReadingSettings) -> ReadingSettings) -> Unit,
 ) {
     LaunchedEffect(Unit) { onShown() }
     // Returning from the reciter picker must leave the reader on the choices step.
-    var choosing by rememberSaveable { mutableStateOf(false) }
-    val back = { choosing = false }
-    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = choosing, onBackCompleted = back)
+    var step by rememberSaveable { mutableStateOf(WelcomeStep.Language) }
+    val back = { step = WelcomeStep.entries[step.ordinal - 1] }
+    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = step != WelcomeStep.Language, onBackCompleted = back)
     val quran = (text as? QuranTextState.Available)?.quran
-    Crossfade(choosing, animationSpec = motionSpec(), label = "Welcome steps") { preferences ->
-        if (preferences) {
-            releaseNotice { onRelease ->
+    Crossfade(step, animationSpec = motionSpec(), label = "Welcome steps") { shown ->
+        when (shown) {
+            WelcomeStep.Language -> WelcomeLanguage(settings, translations, onChange, onContinue = { step = WelcomeStep.Introduction })
+            WelcomeStep.Introduction -> WelcomeIntroduction(settings.welcomeScene, quran, onContinue = { step = WelcomeStep.Preferences }, onSkip = onSkip)
+            WelcomeStep.Preferences -> releaseNotice { onRelease ->
                 ReadingPreferences(quran?.bismillah, settings, translations, onOpenTranslations, onOpenReciters,
                     onRelease, background, back, onStart, onSkip)
             }
-        } else {
-            WelcomeIntroduction(settings.welcomeScene, quran, onContinue = { choosing = true }, onSkip = onSkip)
         }
     }
 }
@@ -82,8 +88,8 @@ private fun ReadingPreferences(
     Box(Modifier.fillMaxSize().background(QuranTheme.colors.background).safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = Spacing.readingColumn).fillMaxSize()) {
             Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
-                IconSymbolButton(LucideIcons.ArrowLeft, "Back", onBack, Modifier.size(Spacing.touchTarget))
-                QuranText("Reading preferences", QuranTheme.typography.barTitle, Modifier.weight(1f))
+                IconSymbolButton(LucideIcons.ArrowLeft, SharedPagesText.back, onBack, Modifier.size(Spacing.touchTarget))
+                QuranText(WelcomeText.readingPreferences, QuranTheme.typography.barTitle, Modifier.weight(1f))
                 SkipButton(onSkip)
             }
             Column(
@@ -102,11 +108,11 @@ private fun ReadingPreferences(
                     background()
                 }
                 if (onRelease != null) {
-                    MenuRow("About this release", "What’s new and how to send feedback.",
+                    MenuRow(SharedPagesText.aboutThisRelease, WelcomeText.releaseLine,
                         onRelease, icon = LucideIcons.ScrollText)
                 }
             }
-            StartBar(onStart)
+            StartBar(onStart = onStart)
         }
     }
 }

@@ -12,6 +12,7 @@ import com.example.quran.core.model.AyahRef
 import com.example.quran.core.settings.DEFAULT_RECITER_ID
 import com.example.quran.core.settings.SettingsStore
 import com.example.quran.feature.settings.about.news.EARLY_RELEASE
+import com.example.quran.core.language.words.InterfaceLanguage
 import kotlinx.coroutines.runBlocking
 import java.io.File
 import kotlin.test.Test
@@ -27,6 +28,7 @@ class WelcomeFlowTest : FlowTest() {
         runApp(store, reducedMotion = true, ready = "Continue", startRoutes = null) {
             assertMissing("Report a bug on GitHub")
             assertMissing("Start reading")
+            passLanguage()
             check()
         }
     }
@@ -58,6 +60,19 @@ class WelcomeFlowTest : FlowTest() {
             val imported = File(System.getProperty("quran.assets.dir"), "Text/Tanzil/quran-uthmani.txt").readLines(Charsets.UTF_8)
             val bismillah = imported.first { it.startsWith("1|1|") }.substringAfter("1|1|")
             assertTrue(onAllNodesWithText(bismillah).isNotEmpty(), "the page does not show the imported text of 1:1")
+        }
+    }
+
+    @Test
+    fun theLanguageChosenFirstIsSpokenAtOnceAndKept() {
+        val store = newStore(firstRun = true)
+        runApp(store, reducedMotion = true, ready = "Continue", startRoutes = null) {
+            onNodeWithText("Deutsch").performClick()
+            assertShown("Wähle deine Sprache")
+            onNodeWithText("Weiter").performClick()
+            assertShown("Überspringen")
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.interfaceLanguage == InterfaceLanguage.German }
+            assertEquals("de", runBlocking { store.load() }.settings.translationId?.substringBefore('.'), "the translation comes along with the language")
         }
     }
 

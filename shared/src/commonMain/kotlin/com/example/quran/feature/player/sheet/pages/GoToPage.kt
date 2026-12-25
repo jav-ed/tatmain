@@ -1,5 +1,6 @@
 package com.example.quran.feature.player.sheet.pages
 
+import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -30,7 +31,6 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.marks.quran.QuranMark
-import com.example.quran.core.model.words.PageNames
 import com.example.quran.feature.player.sheet.PlayerActions
 import kotlin.math.abs
 
@@ -57,7 +57,7 @@ internal fun GoToPage(state: PlayerState.Playing, surahName: String, steps: Sura
         // It is a quiet row, so the reader's door above stays the strong one (owner, 2026-12-05).
         RowGroup("Other surahs") {
             row {
-                JumpRow(PageNames.GO_TO_A_SURAH, "Next, by place, or any surah", null, actions.onGoToASurah, chevron = true, mark = { QuranMark() }, stacked = true)
+                JumpRow(SharedPagesText.goToASurah, "Next, by place, or any surah", null, actions.onGoToASurah, chevron = true, mark = { QuranMark() }, stacked = true)
             }
             nextTo.forEach { (title, surah, icon) -> row { JumpRow(title, "${surah.number}. ${surah.transliteratedName}", icon, { actions.onGoToSurah(surah) }) } }
         }
