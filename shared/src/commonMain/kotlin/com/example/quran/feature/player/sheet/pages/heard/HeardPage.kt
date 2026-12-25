@@ -16,7 +16,14 @@ import com.example.quran.core.contact.report.SOMETHING_WRONG
 import com.example.quran.core.design.components.controls.buttons.TextButton
 
 /** What the listener chose to hear (feature A14) and how it is changed. The player is given none where the platform cannot play a translation. */
-class HeardChoice(val listenTo: ListenTo, val voice: TranslationVoice, val used: List<String>, val onChange: (ListenTo, TranslationVoice) -> Unit) {
+class HeardChoice(
+    val listenTo: ListenTo, val voice: TranslationVoice, val used: List<String>,
+    /** Whether a reading is heard over the internet too, or only once it is on the phone. */
+    val streams: Boolean,
+    /** Opens the page where the reading is kept on the phone, or null where nothing can be downloaded. */
+    val onKeep: ((TranslationVoice) -> Unit)?,
+    val onChange: (ListenTo, TranslationVoice) -> Unit,
+) {
     val translated: Boolean get() = listenTo != ListenTo.Arabic
 
     /** Choosing a language turns the translation on, because nobody picks a language not to hear it. */
@@ -59,6 +66,8 @@ internal fun HeardPage(state: PlayerState.Playing, choice: HeardChoice, reciterM
         }
         state.said?.let { QuranText(it, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary) }
         LanguagesAtHand(choice, onLanguages)
+        val keep = choice.onKeep
+        if (translated && keep != null) TextButton(if (choice.streams) "Download ${voice.language} to hear it offline" else "Download ${voice.language} to hear it", { keep(voice) }, atStart = true)
         TextButton(SOMETHING_WRONG, onReport, atStart = true)
     }
 }

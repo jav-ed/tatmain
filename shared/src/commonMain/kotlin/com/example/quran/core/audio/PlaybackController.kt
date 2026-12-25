@@ -87,6 +87,9 @@ class PlaybackController(
     /** Whether a translation can be heard here at all. */
     val readsTranslations: Boolean get() = spoken != null
 
+    /** Whether a translation is heard over the internet too, or only once it is on the phone. */
+    val streamsTranslations: Boolean get() = spoken?.streams == true
+
     /** Set by the screens when the metadata is loaded. Without it a recitation that ends simply ends. */
     @Volatile var surahLookup: SurahLookup? = null
 

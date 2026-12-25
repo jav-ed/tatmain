@@ -76,6 +76,7 @@ internal fun Screens(wiring: State<ScreenWiring>, backStack: MutableList<NavKey>
                     if (backStack.lastOrNull() is Reader) backStack.replaceTopWith(reader) else backStack.goOnTo(reader)
                 }
                 NavigationRequest.Reciters -> backStack.add(RecitersPage)
+                is NavigationRequest.KeepTranslation -> backStack.goOnTo(SpokenVoicePage(request.voiceId))
                 NavigationRequest.AllSurahs -> wiring.value.showAllSurahs()
                 is NavigationRequest.Notice -> {
                     val route = when (request.destination) {

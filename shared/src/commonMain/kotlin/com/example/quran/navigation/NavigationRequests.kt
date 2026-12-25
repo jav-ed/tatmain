@@ -16,6 +16,9 @@ internal sealed interface NavigationRequest {
     /** The player sheet asks for the page of the reciters. */
     data object Reciters : NavigationRequest
 
+    /** The player sheet asks for the downloads of the translation that is read aloud. */
+    data class KeepTranslation(val voiceId: String) : NavigationRequest
+
     /** The player sheet asks for the list of all surahs, to choose another one from. */
     data object AllSurahs : NavigationRequest
 

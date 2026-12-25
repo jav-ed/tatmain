@@ -4,6 +4,7 @@ import com.example.quran.core.audio.Reciters
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.design.gestures.FingerDirection
 import com.example.quran.feature.settings.SettingsTopic
+import com.example.quran.core.audio.spoken.TranslationVoices
 
 /**
  * Turns a start-screen text into the back stack the app opens with. It began as a development aid: it lets
@@ -123,6 +124,10 @@ private fun parseAboveHome(text: String): List<Route> {
         return listOf(MainMenu, SettingsPage, RecitersPage, ReciterPage(Reciters.byId(parts[1]).id))
     }
     if (parts.size == 2 && parts[0] == "downloads" && parts[1] == AssetKind.Recitation.plural.lowercase()) return listOf(MainMenu, SettingsPage, DownloadsPage, RecitersPage)
+    if (parts[0] == "downloads" && parts.getOrNull(1) == AssetKind.SpokenTranslation.plural.lowercase()) {
+        val languages = listOf(MainMenu, SettingsPage, DownloadsPage, SpokenLanguagesPage)
+        return if (parts.size == 2) languages else languages + SpokenVoicePage(TranslationVoices.byId(parts[2]).id)
+    }
     if (parts.size == 2 && parts[0] == "downloads") {
         val kind = requireNotNull(AssetKind.entries.firstOrNull { it.plural.lowercase() == parts[1] }) { "Download kind in start route '$text' is not one of ${AssetKind.entries.map { it.plural.lowercase() }}" }
         return listOf(MainMenu, SettingsPage, DownloadsPage, DownloadKindPage(kind))

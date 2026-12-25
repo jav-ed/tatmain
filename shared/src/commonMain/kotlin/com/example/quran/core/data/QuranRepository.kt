@@ -24,6 +24,10 @@ import com.example.quran.resources.Res
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
+import com.example.quran.core.audio.spoken.SpokenList
+import com.example.quran.core.audio.spoken.TranslationVoice
+import com.example.quran.core.audio.spoken.TranslationVoices
+import com.example.quran.core.download.kinds.SpokenPacks
 
 /**
  * Loads the Quran files that the build imported into the app's resources (see Architecture/asset_Import.md).
@@ -127,6 +131,19 @@ class QuranRepository(
             surahs + JuzPacks.packsOf(reciter, metadata, surahs)
         } + SurahRecitationPacks.load(metadata)
     }
+
+    /** The surahs and juzs of one language that is read aloud. Its list is read only here, when somebody wants it: [SpokenPacks] says why. */
+    suspend fun spokenPacks(voice: TranslationVoice, metadata: QuranMetadata): List<DownloadPack> = withContext(Dispatchers.Default) {
+        SpokenPacks.packsOf(voice, SpokenList.parse(voice, readText("files/spoken/${voice.id}.txt")), metadata) { number -> "$number · ${metadata.surah(number).transliteratedName}" }
+    }
+
+    /** The packs of the languages of which something is on the phone, for the start of the app: the pages that count and remove downloads must know them. */
+    suspend fun heldSpokenPacks(metadata: QuranMetadata): List<DownloadPack> = downloads?.let { store ->
+        SpokenPacks.voicesIn(store.heldNames(), store.savedQueue()).flatMap { spokenPacks(it, metadata) }
+    }.orEmpty()
+
+    /** How much the whole reading of each language is, by the id of its voice. */
+    suspend fun spokenSizes(): Map<String, Long> = withContext(Dispatchers.Default) { TranslationVoices.all.associate { it.id to SpokenList.bytesOf(it, readText("files/spoken/${it.id}.txt")) } }
 
     /**
      * Reads every text file of the app again and compares it with the fingerprint the build recorded (feature SD8). The bytes are

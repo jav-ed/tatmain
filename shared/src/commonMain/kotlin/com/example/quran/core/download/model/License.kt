@@ -21,6 +21,13 @@ enum class License(val short: String, val long: String, val address: String) {
             "The translation and its explanations are shown exactly as published and are never changed.",
         "quranenc.com",
     ),
+    IslamHouse(
+        // The same association and the same policy as QuranEnc: Quran_Resources, External/Spoken_Translations/makers_And_Licences.md.
+        "Free to use as it is, with IslamHouse.com named",
+        "IslamHouse.com lets everyone use and share its material free of charge. It asks that nothing is changed and that the source is named. " +
+            "The recordings are downloaded directly from it and are never changed.",
+        "islamhouse.com",
+    ),
     TanzilText(
         "Free to use as it is, with Tanzil named and linked and its notice kept",
         "Tanzil's Quran text is under Creative Commons Attribution 3.0. Verbatim copies may be copied and distributed, and changing the text is not allowed. " +

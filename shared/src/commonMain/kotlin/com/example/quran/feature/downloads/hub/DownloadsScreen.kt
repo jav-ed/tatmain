@@ -55,6 +55,8 @@ fun DownloadsScreen(
     onUse: ((DownloadPack) -> Unit)?,
     onBack: () -> Unit,
     onBeforeAudioRemoval: () -> Unit = {},
+    /** Whether this platform plays the translations that are read aloud. */
+    readsTranslations: Boolean = false,
     /** What has a newer version, or null where nothing says so. */
     updates: Updates? = null,
 ) {
@@ -79,7 +81,7 @@ fun DownloadsScreen(
         val owned = installed ?: return@produceState
         value = withContext(Dispatchers.Default) {
             val included = catalogue[AssetKind.Translation].orEmpty().count { it.id in center.builtInIds }
-            HubTotals(storageByKind(owned), kindSummaries(catalogue, owned, included, complete), complete)
+            HubTotals(storageByKind(owned), kindSummaries(catalogue, owned, included, complete, readsTranslations), complete)
         }
     }
     val waiting by remember(updates) { updates?.waiting ?: MutableStateFlow(emptyList()) }.collectAsState()
@@ -156,6 +158,7 @@ private class HubTotals(val bytes: Map<AssetKind, Long>, val summaries: List<Kin
 internal fun AssetKind.icon(): ImageVector = when (this) {
     AssetKind.Translation -> LucideIcons.Languages
     AssetKind.Recitation -> LucideIcons.MicVocal
+    AssetKind.SpokenTranslation -> LucideIcons.AudioLines
     AssetKind.Font -> LucideIcons.Type
     AssetKind.Adhan -> LucideIcons.BellRing
     AssetKind.Picture -> LucideIcons.Image

@@ -46,7 +46,7 @@ enum class RosetteMood {
     /** Putting it in place: the rosette pulses once. */
     Pulsing,
 
-    /** Done: the rosette fills, two soft rings go outward and a fine keyline draws itself round inside its edge. */
+    /** Done: the rosette fills, two soft rings go outward, a fine keyline draws itself round inside its edge and a tick is drawn in the middle. */
     Done,
 
     /** It did not work: the rosette dims and rests. No red, no shaking. */
@@ -133,10 +133,7 @@ fun ProgressRosette(mood: RosetteMood, fraction: Float, modifier: Modifier = Mod
         }
         drawPath(rosette, outline, style = line)
         if (traced > 0f) {
-            val measure = PathMeasure().apply { setPath(rosette, true) }
-            val drawn = Path()
-            measure.getSegment(0f, measure.length * traced, drawn, true)
-            drawPath(drawn, colors.accent.copy(alpha = if (mood == RosetteMood.Settled) SETTLED_ALPHA else 1f), style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+            drawPath(rosette.upTo(traced, closed = true), colors.accent.copy(alpha = if (mood == RosetteMood.Settled) SETTLED_ALPHA else 1f), style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
         }
         if (fill.value > 0f) {
             drawPath(rosette, colors.accent.copy(alpha = fill.value))
@@ -145,14 +142,26 @@ fun ProgressRosette(mood: RosetteMood, fraction: Float, modifier: Modifier = Mod
         // were tried here first and read as the "seed of life" figure of esoteric geometry, a symbol we keep away from as we keep away from the single eye (design review of the install sheet, 2026-12-02).
         if (keyline.value > 0f) {
             val inlay = rosettePath(center, radius * KEYLINE_SHARE)
-            val measure = PathMeasure().apply { setPath(inlay, true) }
-            val drawn = Path()
-            measure.getSegment(0f, measure.length * keyline.value, drawn, true)
             // In a dark theme the accent is light and the gold sinks into it, so the line takes the color on the accent there.
             val ink = if (colors.isDark) colors.onAccent else colors.ornament
-            drawPath(drawn, ink.copy(alpha = fill.value * KEYLINE_ALPHA), style = Stroke(width = 1.25.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+            drawPath(inlay.upTo(keyline.value, closed = true), ink.copy(alpha = fill.value * KEYLINE_ALPHA), style = Stroke(width = 1.25.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+            // The tick says that it is done: a filled rosette alone was a large shape without a meaning (owner, 2026-12-25). It stands while the keyline is still on its way.
+            val tick = tickPath(center, radius).upTo((keyline.value / TICK_SHARE_OF_KEYLINE).coerceAtMost(1f), closed = false)
+            drawPath(tick, colors.onAccent, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
         }
     }
+}
+
+/** The first [share] of this line, as a pen has drawn it so far. */
+private fun Path.upTo(share: Float, closed: Boolean): Path {
+    val measure = PathMeasure().also { it.setPath(this, closed) }
+    return Path().also { measure.getSegment(0f, measure.length * share, it, true) }
+}
+
+private fun tickPath(center: Offset, radius: Float) = Path().apply {
+    moveTo(center.x - radius * 0.30f, center.y + radius * 0.02f)
+    lineTo(center.x - radius * 0.08f, center.y + radius * 0.24f)
+    lineTo(center.x + radius * 0.32f, center.y - radius * 0.20f)
 }
 
 private const val FULL_TURN = 360f
@@ -166,3 +175,4 @@ private const val RING_STRENGTH = 0.5f
 private const val RING_LAG = 0.3f
 private const val KEYLINE_ALPHA = 0.95f
 private const val KEYLINE_SHARE = 0.8f
+private const val TICK_SHARE_OF_KEYLINE = 0.5f

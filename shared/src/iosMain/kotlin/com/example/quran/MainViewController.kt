@@ -5,6 +5,7 @@ import com.example.quran.core.audio.PlaybackController
 import com.example.quran.core.audio.SecondPlayer
 import com.example.quran.core.audio.engine.FolderAudioLibrary
 import com.example.quran.core.audio.resting.ListeningMemory
+import com.example.quran.core.audio.spoken.SpokenFiles
 import com.example.quran.core.audio.timing.qud.QudAudioLibrary
 import com.example.quran.core.download.IosDownloads
 import com.example.quran.core.model.EpochDay
@@ -48,7 +49,7 @@ private val player by lazy {
     // The sleep timer runs on the main thread, where AVPlayer may be called.
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     val engine = AvQueueAudioEngine()
-    PlaybackController(engine, audioLibrary, scope, memory = ListeningMemory(settingsStore.listening)).also { LockScreen(it, engine, scope) }
+    PlaybackController(engine, audioLibrary, scope, spoken = SpokenFiles(catalogue = null, downloads.root), memory = ListeningMemory(settingsStore.listening)).also { LockScreen(it, engine, scope) }
 }
 
 // The second player, for a passage of a dua heard beside the recitation (Project_Manag/Docs/Dua/Redesign/listening_To_A_Dua.md): a queue player of its own over the same folder, and one for the whole process like the first.

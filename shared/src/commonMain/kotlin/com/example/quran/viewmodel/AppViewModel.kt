@@ -47,6 +47,7 @@ import com.example.quran.viewmodel.arriving.bringFirstBackground
 import kotlinx.coroutines.launch
 import kotlin.time.Duration
 import kotlin.time.measureTimedValue
+import com.example.quran.core.data.SpokenDownloads
 
 /**
  * Loads the tables of the Quran, its text and the saved choices once and holds the reader's choices. A failure to read the files
@@ -101,6 +102,7 @@ class AppViewModel(
     }
 
     val translations = Translations(repository) { downloadCenter }
+    val spokenDownloads = SpokenDownloads(repository) { downloadCenter }
     val translationSizes = TranslationSizeChoices(settingsStore.translationSizes, viewModelScope)
     val fonts = FontLibrary(downloadStore, viewModelScope, downloadSupport?.fontCacheRoot)
     val reading = ReadingChoices(holder, settingsStore, repository, translations, viewModelScope, fonts::choosing, fonts::saved)
@@ -171,7 +173,7 @@ class AppViewModel(
                     setup.register(recitations)
                 }
                 reportCatalogue(CataloguePhase.Streams, streaming, recitations)
-                val (_, inventory) = measureTimedValue { it.finishCatalogue(recitations) }
+                val (_, inventory) = measureTimedValue { it.finishCatalogue(recitations + repository.heldSpokenPacks(metadata)) }
                 reportCatalogue(CataloguePhase.Inventory, inventory, recitations)
             } }
             reading.loadShown(settings)

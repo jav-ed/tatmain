@@ -36,6 +36,7 @@ import com.example.quran.feature.player.sheet.pages.PlayerOptions
 import com.example.quran.feature.player.sheet.PlayerSheet
 import com.example.quran.feature.player.sheet.pages.SurahSteps
 import com.example.quran.core.contact.report.ReportFacts
+import com.example.quran.core.audio.spoken.TranslationVoice
 
 /**
  * The player bar under the screens. It slides in while something is loaded and keeps showing the last thing while it
@@ -121,6 +122,8 @@ fun PlayerSheetContent(
     onGoToSurah: (SurahInfo) -> Unit,
     onGoToASurah: () -> Unit,
     onOpenReciters: () -> Unit,
+    /** Opens the downloads of a translation that is read aloud, or null where nothing can be downloaded. */
+    onKeepTranslation: ((TranslationVoice) -> Unit)?,
     onClose: () -> Unit,
     onFullScreen: () -> Unit,
     /** The home's picture at this hour, or null when it is paper; the head stands on it while [ReadingSettings.playerScene] is on. */
@@ -162,7 +165,7 @@ fun PlayerSheetContent(
             onSleepAfter = player::sleepAfter,
             onSleepAtEnd = player::sleepAtEndOfSurah,
             onCancelSleep = player::cancelSleepTimer,
-            heard = if (player.readsTranslations) HeardChoice(settings.listenTo, settings.translationVoice, settings.usedVoiceIds) { listenTo, voice ->
+            heard = if (player.readsTranslations) HeardChoice(settings.listenTo, settings.translationVoice, settings.usedVoiceIds, player.streamsTranslations, onKeepTranslation) { listenTo, voice ->
                 onChangeSettings { it.withHeard(listenTo, voice) }
             } else null,
             report = report,

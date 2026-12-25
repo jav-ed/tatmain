@@ -1,0 +1,38 @@
+# The translations read aloud as downloads (2026-12-25), for pages.py: their row in the hub, the languages, and the page of one (a file per ayah with juzs, and German with a file per surah).
+common = ["now: 2026-12-25T10:00:00Z"]
+
+[[page]]
+name = "hub"
+width = 390
+height = 844
+lines = ["downloads: instant", "downloadNetwork: Wifi", "downloaded: spoken:fr.rashid:1,spoken:fr.rashid:18,spoken-juz:fr.rashid:30", "route: downloads"]
+
+[[page]]
+name = "languages"
+width = 390
+height = 844
+lines = ["downloads: instant", "downloadNetwork: Wifi", "downloaded: spoken:fr.rashid:1,spoken:fr.rashid:18,spoken-juz:fr.rashid:30", "route: downloads:translations read aloud", "sleep: 1000", "wait: 600"]
+
+[[page]]
+name = "language"
+width = 390
+height = 844
+lines = ["downloads: instant", "downloadNetwork: Wifi", "downloaded: spoken:fr.rashid:1,spoken:fr.rashid:18,spoken-juz:fr.rashid:30", "route: downloads:translations read aloud:fr.rashid", "sleep: 1000", "wait: 600"]
+
+[[page]]
+name = "juz"
+width = 390
+height = 844
+lines = ["downloads: instant", "downloadNetwork: Wifi", "downloaded: spoken:fr.rashid:1", "route: downloads:translations read aloud:fr.rashid", "sleep: 1000", "wait: 600", "tap: Juz", "wait: 600"]
+
+[[page]]
+name = "whole"
+width = 390
+height = 844
+lines = ["downloads: instant", "downloadNetwork: Wifi", "route: downloads:translations read aloud:de.radhan", "sleep: 1000", "wait: 600", "tap: Download all", "wait: 900"]
+
+[[page]]
+name = "player"
+width = 390
+height = 844
+lines = ["audio: on", "downloads: instant", "route: reader:2:34", "tap: Listen to this surah", "sleep: 800", "wait: 800", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "wait: 800", "tap: Hear a translation", "wait: 800", "tap: All 15 languages", "wait: 800", "tap: French", "wait: 800"]

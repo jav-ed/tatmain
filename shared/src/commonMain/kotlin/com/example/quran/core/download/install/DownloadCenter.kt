@@ -145,6 +145,18 @@ class DownloadCenter(
         _catalogueComplete.value = true
     }
 
+    /** Joins the readings of one language when its page is opened, with the disk read off the main thread. Asking twice is harmless. */
+    suspend fun addWhenOpened(more: List<DownloadPack>) {
+        catalogueReady.first { it }
+        val fresh = known.fresh(more)
+        if (fresh.isEmpty()) return
+        var snapshot = store.catalogueStates(fresh)
+        while (snapshot.first != store.revision) snapshot = store.catalogueStates(fresh)
+        // The page may have asked a second time while the disk was read.
+        val still = known.fresh(fresh)
+        if (still.isNotEmpty()) register(still, still.associate { it.id to snapshot.second.getValue(it.id) })
+    }
+
     /** The hub uses the same verified receipts as the storage card. A direct command may precede the initial scan. */
     internal fun removalPlan(
         downloaded: List<DownloadPack> = catalogue.readyIds.filterNot { it in builtInIds }.map(::pack).filter { owns(it.id) },

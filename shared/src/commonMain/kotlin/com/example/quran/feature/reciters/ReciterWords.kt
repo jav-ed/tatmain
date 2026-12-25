@@ -69,12 +69,12 @@ fun surahLine(pack: DownloadPack, state: PackState): String = when (state) {
     is PackState.Failed -> if (state.keptBytes > 0) "Stopped · ${formatBytes(state.keptBytes)} kept" else "Could not download · tap to try again"
 }
 
-/** What the whole recitation of a reciter is doing, for the line under the "get it all" button. */
-fun wholeLine(states: List<PackState>, packs: List<DownloadPack>): String {
+/** What the whole recitation of a reciter, or the whole of a translation read aloud ([what]), is doing: the line of the row that gets it all. */
+fun wholeLine(states: List<PackState>, packs: List<DownloadPack>, what: String = "recitation"): String {
     val running = states.count { it is PackState.Working || it == PackState.Waiting || it == PackState.WaitingForWifi }
     val done = states.count { it == PackState.Ready }
     return when {
-        running > 0 -> "Getting the recitation: $done of ${packs.size} surahs are here"
+        running > 0 -> "Getting the $what: $done of ${packs.size} surahs are here"
         done == packs.size -> "All ${packs.size} surahs are on this phone"
         else -> {
             val bytes = packs.indices.sumOf { if (states[it] == PackState.Ready) 0L else packs[it].bytes }

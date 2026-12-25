@@ -31,7 +31,7 @@ class HeardFlowTest : FlowTest() {
     private val readings = object : SpokenLibrary {
         override fun isReady(voice: TranslationVoice) = true
         override suspend fun prepare(voice: TranslationVoice) = error("Already there")
-        override fun placeOf(voice: TranslationVoice, ref: AyahRef) = SpokenPlace(StreamSource("https://cdn.islamic.network/${voice.id}/$ref.mp3", null, 1), null)
+        override fun placeOf(voice: TranslationVoice, ref: AyahRef) = SpokenPlace(StreamSource("https://cdn.islamic.network/${voice.id}/$ref.mp3", null, 1), null, path = "Spoken/${voice.id}/$ref.mp3")
     }
     private val player = PlaybackController(engine, FakeAudioLibrary(surahs = setOf(1, 2)), spoken = readings)
 

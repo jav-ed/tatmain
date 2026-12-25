@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -24,22 +23,15 @@ import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.NameText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.downloads.pack.PackSheetLayer
-import com.example.quran.core.design.components.loading.MarkKind
 import com.example.quran.core.design.components.downloads.TickWhenAPackArrives
-import com.example.quran.core.design.components.downloads.pack.fraction
-import com.example.quran.core.design.components.downloads.pack.mark
 import com.example.quran.core.design.components.downloads.isOffline
 import com.example.quran.core.design.components.pages.LazyPageScaffold
-import com.example.quran.core.design.components.downloads.pack.PackRow
 import com.example.quran.core.design.components.rows.ExpandableRow
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
-import com.example.quran.core.design.motion.rowMotion
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.download.actionWord
 import com.example.quran.core.download.install.DownloadCenter
-import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.PackState
 import com.example.quran.core.download.model.source
 import com.example.quran.core.model.QuranMetadata
@@ -87,53 +79,19 @@ fun ReciterScreen(
             if (center != null && packs.isNotEmpty()) {
                 val packStates = packs.map { states.getValue(it.id) }
                 item(key = "whole") {
-                    Whole(
-                        packs, packStates, onAsk = { asking = true },
-                        onPause = { center.pauseAll(packs.map { it.id }.filter { id ->
-                            val current = center.stateOf(id)
-                            current == PackState.Waiting || current == PackState.WaitingForWifi || current is PackState.Working
-                        }) },
-                        onContinue = { center.getAll(packs.map { it.id }.filter { id ->
-                            val current = center.stateOf(id)
-                            current is PackState.Paused || current is PackState.Failed
-                        }) },
-                    )
+                    WholeRow("The recitation", wholeLine(packStates, packs), center, packs, packStates) { asking = true }
                 }
                 if (reciter.shape == com.example.quran.core.audio.AudioShape.PerAyah) item(key = "juz") {
                     MenuRow(title = "Juz downloads", subtitle = "Keep a juz for offline listening", icon = LucideIcons.Download, onClick = onOpenJuz)
                     HairlineDivider()
                 }
-                items(packs, key = { it.id }) { pack ->
-                    val state = states.getValue(pack.id)
-                    Column(rowMotion()) {
-                        PackRow(
-                            title = pack.title,
-                            line = surahLine(pack, state),
-                            mark = state.mark(pack),
-                            progress = state.fraction(pack),
-                            action = if (state == PackState.NotYet) "Download" else state.actionWord(),
-                            actionIcon = LucideIcons.Download.takeIf { state == PackState.NotYet },
-                            onAction = { act(center, pack, state) { openId = pack.id } },
-                            onClick = { openId = pack.id },
-                        )
-                        HairlineDivider()
-                    }
-                }
+                packRows(center, packs, states) { openId = it }
             }
         }
         if (center != null) {
             PackSheetLayer(center, openId, onClose = { openId = null }, onUse = { onChoose() })
             WholeSheetLayer(asking, packs.filter { states[it.id] != PackState.Ready }, center.isOffline(), onClose = { asking = false }, onGet = { asking = false; center.getAll(packs.map { it.id }) })
         }
-    }
-}
-
-// What the word on the right of a surah does: asking is done in the sheet, the rest happens at once.
-private fun act(center: DownloadCenter, pack: DownloadPack, state: PackState, openSheet: () -> Unit) {
-    when (state) {
-        PackState.NotYet, PackState.Ready -> openSheet()
-        PackState.Waiting, PackState.WaitingForWifi, is PackState.Working -> center.pause(pack.id)
-        is PackState.Paused, is PackState.Failed -> center.get(pack.id)
     }
 }
 
@@ -156,37 +114,5 @@ private fun Facts(reciter: Reciter, sourceLine: String) {
                 reciter.timesLine()?.let { QuranText(it, typography.caption, color = colors.textSecondary) }
             }
         }
-    }
-}
-
-// The recitation as a whole, as a row like the surahs under it: how much of it is here, and the one word that gets the rest, pauses it or continues it.
-@Composable
-private fun Whole(packs: List<DownloadPack>, states: List<PackState>, onAsk: () -> Unit, onPause: () -> Unit, onContinue: () -> Unit) {
-    val running = states.any { it is PackState.Working || (it == PackState.Waiting || it == PackState.WaitingForWifi) }
-    val stopped = states.any { it is PackState.Paused || it is PackState.Failed }
-    val allHere = states.all { it == PackState.Ready }
-    val fraction = wholeFraction(states, packs)
-    Column(Modifier.fillMaxWidth().padding(top = Spacing.xl)) {
-        QuranText("The recitation", QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
-        PackRow(
-            title = "All 114 surahs",
-            line = wholeLine(states, packs),
-            mark = when {
-                running -> MarkKind.Busy(fraction)
-                stopped -> MarkKind.Paused
-                allHere -> MarkKind.Done
-                else -> MarkKind.Offer
-            },
-            progress = if (running || stopped) fraction else null,
-            action = when {
-                running -> "Pause"
-                stopped -> "Continue"
-                allHere -> null
-                else -> "Download all"
-            },
-            onAction = if (running) onPause else if (stopped) onContinue else onAsk,
-            onClick = if (running) onPause else if (stopped) onContinue else onAsk,
-        )
-        HairlineDivider()
     }
 }

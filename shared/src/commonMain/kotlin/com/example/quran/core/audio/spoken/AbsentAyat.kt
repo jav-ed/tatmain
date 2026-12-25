@@ -10,6 +10,10 @@ internal fun notReadNote(ayat: List<Int>, alone: Boolean): String? = if (ayat.is
 internal fun notFoundNote(ayat: List<Int>, alone: Boolean): String? =
     if (ayat.isEmpty()) null else "The translation of ${named(ayat)} could not be found at its source, so ${instead(ayat, alone)}."
 
+/** The same for files the listener has not downloaded, where nothing is streamed ([SpokenLibrary.streams]). Nothing is wrong with the reading, so it says what helps. */
+internal fun notHereNote(voice: TranslationVoice, ayat: List<Int>, alone: Boolean): String? =
+    if (ayat.isEmpty()) null else "The ${voice.language} of ${named(ayat)} is not on this phone yet, so ${instead(ayat, alone)}. Download it to hear it."
+
 private fun named(ayat: List<Int>): String = when {
     ayat.size == 1 -> "ayah ${ayat.single()}"
     ayat.last() - ayat.first() == ayat.size - 1 -> "ayat ${ayat.first()} to ${ayat.last()}"

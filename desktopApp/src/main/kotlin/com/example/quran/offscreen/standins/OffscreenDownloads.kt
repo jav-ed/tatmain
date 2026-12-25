@@ -1,5 +1,6 @@
 package com.example.quran.offscreen.standins
 
+import com.example.quran.core.audio.ReciterPictures
 import com.example.quran.core.prayer.adhan.AdhanVoices
 import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.audio.faces.ReciterFaces
@@ -15,9 +16,12 @@ import com.example.quran.core.download.kinds.TranslationPacks
 import com.example.quran.core.data.TanzilMetadataParser
 import com.example.quran.core.download.kinds.RecitationPacks
 import com.example.quran.core.download.kinds.JuzPacks
+import com.example.quran.core.download.model.DownloadPack
+import com.example.quran.core.download.policy.DownloadNetwork
 import com.example.quran.core.fonts.FontCatalog
 import com.example.quran.core.translations.list.TranslationListFiles
 import com.example.quran.core.download.transfer.KtorFileFetcher
+import com.example.quran.core.prayer.adhan.words.ReviewTimings
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.HttpTimeout
 import java.net.URI
@@ -27,6 +31,8 @@ import okio.FileSystem
 import okio.Path.Companion.toOkioPath
 import java.io.File
 import java.nio.file.Files
+import com.example.quran.core.data.QuranRepository
+import com.example.quran.core.download.kinds.SpokenPacks
 
 /** The font catalogue the build checks (Quran_Resources, `Code/Fonts/catalog.txt`); the offscreen Gradle task passes its path. */
 private fun fontCatalogText(): String =
@@ -99,6 +105,8 @@ class ScriptedFetcher(private val assets: File, private val providerCopies: File
             request.url.startsWith("${ReciterFaces.ORIGIN}/landscapes/") -> File(assets, "Images/Landscapes/Hosted" + URI(request.url).path).readBytes()
             request.url.startsWith("${ReciterFaces.ORIGIN}/reciters/faces/") -> File(assets, "Images/Reciters/Faces/Hosted" + URI(request.url).path).readBytes()
             parent.startsWith("recitation_") || parent.startsWith("juz_") -> audio.bytes(request)
+            // Never played offscreen, so nothing but the right number of bytes: no recording of a provider is copied into the fixture.
+            parent.startsWith("spoken") -> ByteArray(request.expectedBytes.toInt())
             parent.startsWith("reading_") -> readingFile(request.url).readBytes()
             parent.startsWith("font_") -> {
                 val fields = fontCatalog.lineSequence().filter { it.isNotEmpty() }.map { it.split('|') }
@@ -128,7 +136,7 @@ class ScriptedFetcher(private val assets: File, private val providerCopies: File
 }
 
 /** The downloads of an offscreen run: a disposable folder, scripted transport, and translation IDs or full audio pack IDs seeded through the installer. */
-fun offscreenDownloads(mode: String, downloaded: List<String>, network: kotlinx.coroutines.flow.StateFlow<com.example.quran.core.download.policy.DownloadNetwork>? = null, readingText: Boolean = true, newerVersions: List<String> = emptyList()): DownloadSupport {
+fun offscreenDownloads(mode: String, downloaded: List<String>, network: kotlinx.coroutines.flow.StateFlow<DownloadNetwork>? = null, readingText: Boolean = true, newerVersions: List<String> = emptyList()): DownloadSupport {
     val assets = File(System.getProperty("quran.assets.dir") ?: error("The offscreen task needs the quran.assets.dir property"))
     val providerCopies = File(System.getProperty("quran.providerCopies.dir") ?: error("The offscreen task needs the quran.providerCopies.dir property"))
     val catalog = File(System.getProperty("quran.catalog") ?: error("The offscreen task needs the quran.catalog property")).readText()
@@ -145,9 +153,10 @@ fun offscreenDownloads(mode: String, downloaded: List<String>, network: kotlinx.
         runBlocking {
             for (id in downloaded) {
                 val pack = if (id.startsWith(RecitationPacks.ID_PREFIX) || id.startsWith(JuzPacks.ID_PREFIX)) audio.pack(id)
+                    else if (id.startsWith("spoken")) QuranRepository().let { held -> held.spokenPacks(SpokenPacks.voiceOf(id), held.loadMetadata()).single { it.id == id } }
                     else if (id.startsWith(FontCatalog.ID_PREFIX)) fonts.getValue(id)
-                    else if (id.startsWith("adhan:")) com.example.quran.core.prayer.adhan.AdhanVoices.byId(id.removePrefix("adhan:")).pack
-                    else if (id.startsWith("portraits:")) checkNotNull(com.example.quran.core.audio.ReciterPictures.load().packOf(id.removePrefix("portraits:")))
+                    else if (id.startsWith("adhan:")) AdhanVoices.byId(id.removePrefix("adhan:")).pack
+                    else if (id.startsWith("portraits:")) checkNotNull(ReciterPictures.load().packOf(id.removePrefix("portraits:")))
                     else packs.getValue(TranslationPacks.ID_PREFIX + id)
                 installer.install(pack) {}
             }
@@ -158,7 +167,7 @@ fun offscreenDownloads(mode: String, downloaded: List<String>, network: kotlinx.
     var cacheBytes = 96_000_000L
     return DownloadSupport(
         root.absolutePath, ScriptedFetcher(assets, providerCopies, mode, audio), freeBytes = { 18_300_000_000L }, network = network,
-        timingSource = { com.example.quran.core.prayer.adhan.words.ReviewTimings(assets) },
+        timingSource = { ReviewTimings(assets) },
         listeningCacheBytes = { cacheBytes }, clearListeningCache = { cacheBytes = 0L },
     )
 }
@@ -182,7 +191,7 @@ private fun layDownNewerList(store: DownloadStore, ids: List<String>) {
 }
 
 /** The reading pack as the app builds it from the list we hold, for the preview of the loader. */
-fun offscreenReadingPack(): com.example.quran.core.download.model.DownloadPack {
+fun offscreenReadingPack(): DownloadPack {
     val assets = File(System.getProperty("quran.assets.dir") ?: error("The offscreen task needs the quran.assets.dir property"))
     val providerCopies = File(System.getProperty("quran.providerCopies.dir") ?: error("The offscreen task needs the quran.providerCopies.dir property"))
     val tables = listOf(assets, providerCopies).map { File(it, "Text/Tanzil/quran-data.xml") }.single { it.isFile }

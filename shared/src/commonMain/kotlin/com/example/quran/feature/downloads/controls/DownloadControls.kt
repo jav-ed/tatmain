@@ -19,7 +19,6 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.install.DownloadRemovalPlan
-import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.policy.DownloadNetwork
 import com.example.quran.core.download.WIFI_VPN_WORDS
 import com.example.quran.feature.downloads.hub.SectionLabel
@@ -79,9 +78,9 @@ internal fun BoxScope.DownloadRemovalSheet(center: DownloadCenter, plan: Downloa
                 QuranText("$count will be removed from this phone. Unfinished downloads will be cancelled. You can get them again.", body)
                 QuranText("The files included with Tatmain, your notes and saved places stay.", caption, color = colors.textSecondary)
                 if (plan.retained.isNotEmpty()) QuranText("Kept because you're using them: ${plan.retained.joinToString()}.", caption, color = colors.textSecondary)
-                if (plan.packs.any { it.kind == AssetKind.Recitation }) QuranText("Playback will stop before recordings are removed.", caption, color = colors.textSecondary)
+                if (plan.packs.any { it.kind.isRecording }) QuranText("Playback will stop before recordings are removed.", caption, color = colors.textSecondary)
                 PrimaryButton("Remove downloads", {
-                    if (plan.packs.any { it.kind == AssetKind.Recitation }) onBeforeAudioRemoval()
+                    if (plan.packs.any { it.kind.isRecording }) onBeforeAudioRemoval()
                     center.removeDownloads(plan)
                     onDismiss()
                 })

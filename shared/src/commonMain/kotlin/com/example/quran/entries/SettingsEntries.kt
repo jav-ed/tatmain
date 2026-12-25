@@ -64,6 +64,12 @@ import com.example.quran.navigation.KnownMistakesPage
 import com.example.quran.feature.settings.reading.ReadingSettingsScreen
 import com.example.quran.feature.settings.reading.TextSample
 import com.example.quran.feature.textcheck.TextCheckScreen
+import com.example.quran.core.audio.spoken.ListenTo
+import com.example.quran.core.audio.spoken.TranslationVoices
+import com.example.quran.feature.reciters.spoken.SpokenLanguagesScreen
+import com.example.quran.feature.reciters.spoken.SpokenVoiceScreen
+import com.example.quran.navigation.SpokenLanguagesPage
+import com.example.quran.navigation.SpokenVoicePage
 
 /** Settings and everything behind it: the topics and the page of all the reading choices, the downloads, the reciters, the proof of the text, the credits and the privacy page. */
 internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiring>) {
@@ -144,8 +150,8 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
     entry<DownloadsPage> {
         with(wiring.value) {
             val center = state.downloads ?: error("The downloads page was opened on a platform that cannot download")
-            // The recitations are listed by reciter on the page of the reciters, the other kinds as a list of packs.
-            DownloadsScreen(center, platform.downloads, onOpenKind = { open(if (it == AssetKind.Recitation) RecitersPage else DownloadKindPage(it)) }, onUse = useDownloaded, onBack = { back() }, onBeforeAudioRemoval = player::stop, updates = contentUpdates)
+            // The recitations are listed by reciter on the page of the reciters, the translations read aloud by language, the other kinds as a list of packs.
+            DownloadsScreen(center, platform.downloads, onOpenKind = { open(when (it) { AssetKind.Recitation -> RecitersPage; AssetKind.SpokenTranslation -> SpokenLanguagesPage; else -> DownloadKindPage(it) }) }, onUse = useDownloaded, onBack = { back() }, onBeforeAudioRemoval = player::stop, readsTranslations = player.readsTranslations, updates = contentUpdates)
         }
     }
     entry<DownloadKindPage> { route ->
@@ -195,6 +201,20 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
                 actions.changeSettings { it.copy(reciterId = reciter.id) }
                 player.playSpan(reciter, state.metadata.juzSpan(juz))
             }, onBack = { back() })
+        }
+    }
+    entry<SpokenLanguagesPage> {
+        with(wiring.value) {
+            val center = state.downloads ?: error("The translations read aloud were opened on a platform that cannot download")
+            SpokenLanguagesScreen(center, actions.spokenDownloads, player.streamsTranslations, onOpen = { open(SpokenVoicePage(it.id)) }, onBack = { back() })
+        }
+    }
+    entry<SpokenVoicePage> { route ->
+        with(wiring.value) {
+            val voice = TranslationVoices.byId(route.voiceId)
+            val center = state.downloads ?: error("The downloads of ${voice.id} were opened on a platform that cannot download")
+            val chosen = state.settings.listenTo != ListenTo.Arabic && state.settings.translationVoice == voice
+            SpokenVoiceScreen(voice, chosen, center, actions.spokenDownloads, state.metadata, onChoose = { hearWith(voice) }, onUse = useDownloaded, onBack = { back() })
         }
     }
     entry<TextCheckPage> {

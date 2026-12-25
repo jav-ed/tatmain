@@ -240,6 +240,13 @@ class DownloadStore(val root: Path, private val files: FileSystem = FileSystem.S
         return bytes
     }
 
+    /** The names under which packs are kept, finished or not ([DownloadPack.stagingName]): for a kind whose packs are only made when something of it is here. */
+    internal suspend fun heldNames(): Set<String> = changeFiles {
+        val finished = if (files.exists(readyFolder)) files.list(readyFolder).map { it.name.removeSuffix(".ok") } else emptyList()
+        val begun = if (files.exists(stagingFolder)) files.list(stagingFolder).map { it.name } else emptyList()
+        (finished + begun).toSet()
+    }
+
     /** The ids the reader asked for that are not finished, kept so a restart can offer to continue them. */
     fun savedQueue(): List<String> {
         // An empty queue is saved as an empty file.

@@ -11,6 +11,9 @@ enum class AssetKind(val label: String, val plural: String, val useWords: String
     /** Recordings of one reciter, grouped by surah or juz, in the folder the player reads. The reciter pages list them. */
     Recitation("Recitation", "Recitations", useWords = "Listen with it"),
 
+    /** A translation read aloud (core/audio/spoken), by language. Never listed among the recitations: it reads what a translator wrote. */
+    SpokenTranslation("Translation read aloud", "Translations read aloud", useWords = "Listen with it"),
+
     /** Plain Latin faces carry OFL notices; they do not receive app thanks or a du'a (owner, 2026-10-11). */
     Font("Font", "Fonts", useWords = "Choose where to use it"),
 
@@ -25,7 +28,10 @@ enum class AssetKind(val label: String, val plural: String, val useWords: String
     Background("Background", "Backgrounds", useWords = "Choose it as a background"),
 
     /** The Arabic text and the text the search looks in, from Tanzil. The app installs it by itself on the first start (Project_Manag/Docs/First_Run) and keeps it while it reads. */
-    QuranText("Arabic (Quran)", "Arabic (Quran)", useWords = null),
+    QuranText("Arabic (Quran)", "Arabic (Quran)", useWords = null);
+
+    /** Recordings the player plays: it stops before they are removed. */
+    val isRecording: Boolean get() = this == Recitation || this == SpokenTranslation
 }
 
 /**

@@ -32,7 +32,7 @@ internal fun rememberCelebrating(enabled: Boolean, doneNow: Boolean): Boolean {
 
 /**
  * The celebration of a finished reading day or goal (an option, off unless the reader switched it on): the same rosette as the end of a download, which
- * fills and sends out its two soft rings once, in silence. With less motion asked for it simply stands there filled.
+ * fills, sends out its two soft rings once and draws its tick, in silence. With less motion asked for it simply stands there, filled and ticked.
  */
 @Composable
 internal fun DayCelebration() {

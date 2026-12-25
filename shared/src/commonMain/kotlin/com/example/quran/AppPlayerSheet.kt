@@ -105,6 +105,7 @@ internal fun BoxScope.AppPlayerSheet(sheet: PlayerSheetState, playerState: Playe
                 onGoToSurah = playSurah,
                 onGoToASurah = { sheet.choosingSurah = true },
                 onOpenReciters = { sheet.ask(NavigationRequest.Reciters) },
+                onKeepTranslation = if (state.downloads == null) null else { voice -> sheet.ask(NavigationRequest.KeepTranslation(voice.id)) },
                 onClose = { sheet.open = false },
                 onFullScreen = sheet::openFullScreen,
                 homeScene = homeScene,

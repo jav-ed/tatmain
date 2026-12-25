@@ -79,7 +79,7 @@ class QuranApplication : Application(), androidx.work.Configuration.Provider {
     private val qudTimes by lazy { QudTimesStore(checkNotNull(getExternalFilesDir(null)) { "The app's folder on shared storage is not available" }.absolutePath, downloadFetcher) }
     val recitationStreaming by lazy {
         val root = checkNotNull(getExternalFilesDir(null)) { "The app's folder on shared storage is not available" }
-        AndroidRecitationStreaming(this, File(root, "Audio").absolutePath, downloadFetcher, downloadNetwork, qudTimes, requestPace)
+        AndroidRecitationStreaming(this, root.absolutePath, downloadFetcher, downloadNetwork, qudTimes, requestPace)
     }
     private val playbackScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val recitationSetup by lazy {

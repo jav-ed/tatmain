@@ -32,7 +32,7 @@ class TranslationTurnsTest {
         override fun isReady(voice: TranslationVoice) = true
         override suspend fun prepare(voice: TranslationVoice) = error("Already there")
         override fun placeOf(voice: TranslationVoice, ref: AyahRef): SpokenPlace? = if (ref.ayah in absent) null
-        else SpokenPlace(StreamSource("https://d1.islamhouse.com/${ref.surah}.mp3", null, 1_000), AudioClip(ref.ayah * 2_000L, ref.ayah * 2_000L + 1_500))
+        else SpokenPlace(StreamSource("https://d1.islamhouse.com/${ref.surah}.mp3", null, 1_000), AudioClip(ref.ayah * 2_000L, ref.ayah * 2_000L + 1_500), path = "Spoken/de/${ref.surah}.mp3")
     }
 
     private fun controller(absent: Set<Int> = emptySet()) = PlaybackController(engine, FakeAudioLibrary(surahs = setOf(1, 2, 100)), spoken = Readings(absent))
@@ -68,6 +68,38 @@ class TranslationTurnsTest {
         assertEquals(AudioClip(10_000, 19_000), engine.items[2].clip)
         assertEquals("de 2", heardNow[3])
         assertEquals(listOf(true, false), engine.items.slice(2..3).map { it.repeatableAyah })
+    }
+
+    @Test
+    fun aReadingOnThePhoneIsPlayedFromThereAndNotAskedFromTheInternet() {
+        val here = object : SpokenLibrary by Readings(emptySet()) {
+            override fun placeOf(voice: TranslationVoice, ref: AyahRef) = Readings(emptySet()).placeOf(voice, ref)?.let { if (ref.ayah == 1) it.copy(onPhone = "/phone/${it.path}") else it }
+        }
+        val player = PlaybackController(engine, FakeAudioLibrary(surahs = setOf(1)), spoken = here).apply { setMode(both()) }
+        player.playRange(Reciters.Husary, 1, "Al-Faatiha", 1, 2, 7)
+
+        val (kept, streamed) = engine.items.filter { it.voice == german.id }
+        assertEquals("/phone/Spoken/de/1.mp3" to null, kept.file to kept.stream)
+        assertEquals(AudioClip(2_000, 3_500), kept.clip)
+        assertEquals("https://d1.islamhouse.com/1.mp3", streamed.stream?.url)
+    }
+
+    @Test
+    fun whereNothingIsStreamedAnAyahThatIsNotHereIsRecitedAndToldApartFromOneTheReadingLacks() {
+        val here = object : SpokenLibrary by Readings(setOf(3)) {
+            override val streams = false
+            override fun placeOf(voice: TranslationVoice, ref: AyahRef) = Readings(setOf(3)).placeOf(voice, ref)?.let { if (ref.surah == 1 && ref.ayah == 1) it.copy(onPhone = "/phone/${it.path}") else it }
+        }
+        val player = PlaybackController(engine, FakeAudioLibrary(surahs = setOf(1, 100)), spoken = here).apply { setMode(both()) }
+        player.playRange(Reciters.Husary, 1, "Al-Faatiha", 1, 3, 7)
+
+        assertEquals(listOf("/phone/Spoken/de/1.mp3"), engine.items.filter { it.voice == german.id }.map { it.file })
+        assertTrue(engine.items.all { it.stream == null })
+        assertEquals("The German of ayah 2 is not on this phone yet, so it is only recited. Download it to hear it. This reading does not have ayah 3, so it is only recited.", player.playing().said)
+
+        player.setMode(PlayMode(heard = Heard(recitation = false, translation = german)))
+        player.playFrom(Reciters.Husary, 100, "Al-Aadiyaat", 1, 11)
+        assertEquals("The German of Al-Aadiyaat is not on this phone yet. Download it to hear it.", (player.state.value as PlayerState.Problem).message)
     }
 
     @Test

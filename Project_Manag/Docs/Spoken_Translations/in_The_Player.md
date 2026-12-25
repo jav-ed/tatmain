@@ -19,5 +19,5 @@
 
 - `core/audio/spoken`: `TranslationVoice` (a kind of its own beside `Reciter`, never one of them), `Heard` (what sounds), `SpokenList` (the file list of a voice, read when it is first heard), `SpokenLibrary`.
 - `core/audio/queue/TranslationTurns.kt` puts the readings into the queue. `PlayerState.Playing.turns` says for every item which ayah it belongs to and whether it is a translation.
-- The lists are `composeResources/files/spoken/<voice>.txt`: numbers only. A platform without streaming hands the player no `SpokenLibrary`, and then the choice is not shown (iOS and desktop today).
+- The lists are `composeResources/files/spoken/<voice>.txt`: numbers only. On an iPhone, which streams nothing, only downloaded ayat are heard and the player says what is still to download (`SpokenFiles` without a catalogue). Desktop hands the player no `SpokenLibrary`, so the choice is not shown there.
 - **A file that is gone** is found while the ayah before it still plays, because the player fetches ahead. The engine then puts a moment of silence in its place (`SilentTurn.kt`): the queue keeps its order, and the recitation is heard to its end. Skipping after the error was dropped, because the error stops the player and cuts off what still sounds.

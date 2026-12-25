@@ -43,7 +43,7 @@ class ReportFlowTest : FlowTest() {
     private val readings = object : SpokenLibrary {
         override fun isReady(voice: TranslationVoice) = true
         override suspend fun prepare(voice: TranslationVoice) = error("Already there")
-        override fun placeOf(voice: TranslationVoice, ref: AyahRef) = if (ref.ayah == 1) null else SpokenPlace(StreamSource("https://d.quranenc.com/${voice.id}/$ref.mp3", null, 1), null)
+        override fun placeOf(voice: TranslationVoice, ref: AyahRef) = if (ref.ayah == 1) null else SpokenPlace(StreamSource("https://d.quranenc.com/${voice.id}/$ref.mp3", null, 1), null, path = "Spoken/${voice.id}/$ref.mp3")
     }
 
     @Test

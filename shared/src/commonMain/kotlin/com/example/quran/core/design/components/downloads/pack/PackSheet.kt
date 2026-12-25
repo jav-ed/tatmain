@@ -4,6 +4,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -102,6 +103,9 @@ internal fun BoxScope.PackSheetLayer(center: DownloadCenter, openId: String?, on
 // The scene sits under the title of the sheet and the thanks is what it is for: a rosette of the full size stood alone in a quarter of the sheet (design review, 2026-12-02).
 private val SCENE_SIZE = 136.dp
 
+// Once it is done the work is over and the words count: the rosette steps back (owner, 2026-12-25).
+private val DONE_SCENE_SIZE = 104.dp
+
 private enum class SheetPhase { Ask, Running, Paused, Done, Failed }
 
 private fun PackState.phase(): SheetPhase = when (this) {
@@ -123,12 +127,13 @@ private fun PackSheet(pack: DownloadPack, state: PackState, builtIn: Boolean, ac
     val reduced = LocalSystemReducesMotion.current
     val afterTheStar: FiniteAnimationSpec<Float> = if (reduced) snap() else tween(Motion.STANDARD_MILLIS, delayMillis = Motion.DONE_MILLIS / 2, easing = FastOutSlowInEasing)
     val phase = state.phase()
+    val sceneSize by animateDpAsState(if (phase == SheetPhase.Done) DONE_SCENE_SIZE else SCENE_SIZE, motionSpec(Motion.SLOW_MILLIS))
     // What stands in the sheet is centred, as the scene of a download is.
     SheetSurface(verticalArrangement = Arrangement.spacedBy(Spacing.m), horizontalAlignment = Alignment.CenterHorizontally, foot = packFoot(pack, state, actions)) {
         DownloadSheetHeader(pack.title, pack.kind.label + " · " + pack.detail, onClose)
         // The question has no scene: the rosette opens when the work begins and stays for what follows.
         AnimatedVisibility(phase != SheetPhase.Ask, enter = expandVertically(motionSpec()) + fadeIn(fade), exit = shrinkVertically(motionSpec()) + fadeOut(fade)) {
-            ProgressRosette(state.rosetteMood(), state.fraction(pack) ?: 0f, size = SCENE_SIZE)
+            ProgressRosette(state.rosetteMood(), state.fraction(pack) ?: 0f, size = sceneSize)
         }
         // Keep the state that belongs to each outgoing phase; the newest state can already be a different phase during its fade.
         AnimatedContent(

@@ -28,6 +28,9 @@ import com.example.quran.core.updates.Updates
 import com.example.quran.feature.calendar.CalendarControl
 import com.example.quran.feature.home.HomeControl
 import com.example.quran.feature.prayer.PrayerControl
+import com.example.quran.core.audio.spoken.ListenTo
+import com.example.quran.core.audio.spoken.TranslationVoice
+import com.example.quran.core.download.kinds.SpokenPacks
 
 /**
  * Everything the screens of the app are wired from, handed to the entries of each area (Quran, Settings, prayer and calendar, what the reader owns). The features never import each
@@ -92,6 +95,9 @@ internal class ScreenWiring(
         backStack.replaceTopWith(route)
     }
 
+    /** Hears the translation of [voice], after the Arabic unless the listener had chosen the translation alone. */
+    fun hearWith(voice: TranslationVoice) = actions.changeSettings { it.withHeard(if (it.listenTo == ListenTo.Arabic) ListenTo.Both else it.listenTo, voice) }
+
     /** What a reader does with a pack that has arrived: a translation becomes the one that is read, a recitation is the voice that is heard. */
     val useDownloaded: (DownloadPack) -> Unit = { pack ->
         when (pack.kind) {
@@ -100,6 +106,7 @@ internal class ScreenWiring(
                 val reciter = if (pack.id.startsWith(JuzPacks.ID_PREFIX)) JuzPacks.reciterAndJuz(pack.id).first else RecitationPacks.reciterAndSurah(pack.id).first
                 it.copy(reciterId = reciter)
             }
+            AssetKind.SpokenTranslation -> hearWith(SpokenPacks.voiceOf(pack.id))
             AssetKind.Font -> open(SettingsTopicPage(SettingsTopic.Fonts))
             AssetKind.Adhan -> open(com.example.quran.navigation.PrayerCallPage)
             // The faces of all reciters are one pack: they show in the list of reciters, not on one reciter's photographs.

@@ -9,6 +9,8 @@ import com.example.quran.core.audio.spoken.TranslationVoice
 import com.example.quran.core.audio.streaming.StreamSource
 import com.example.quran.core.audio.timing.AyahTimes
 import com.example.quran.core.audio.Reciter
+import com.example.quran.core.download.transfer.DownloadFailure
+import com.example.quran.core.download.transfer.Retry
 import com.example.quran.core.model.AyahRef
 
 /**
@@ -69,11 +71,11 @@ class SilentAudioLibrary(private val present: Boolean, private val mode: String 
 
     override fun needsPreparation(reciter: Reciter, surah: Int, ayahCount: Int): Boolean = !prepared && mode in setOf("preparing", "again", "retry")
 
-    override suspend fun prepare(reciter: Reciter, surah: Int, ayahCount: Int, onRetry: (com.example.quran.core.download.transfer.Retry) -> Unit) {
+    override suspend fun prepare(reciter: Reciter, surah: Int, ayahCount: Int, onRetry: (Retry) -> Unit) {
         when (mode) {
             "preparing" -> kotlinx.coroutines.awaitCancellation()
-            "again" -> { onRetry(com.example.quran.core.download.transfer.Retry(2, 3)); kotlinx.coroutines.awaitCancellation() }
-            "retry" -> if (attempts++ == 0) throw com.example.quran.core.download.transfer.DownloadFailure.NoConnection()
+            "again" -> { onRetry(Retry(2, 3)); kotlinx.coroutines.awaitCancellation() }
+            "retry" -> if (attempts++ == 0) throw DownloadFailure.NoConnection()
             else -> error("No preparation scenario was selected: $mode")
         }
         prepared = true
@@ -93,5 +95,5 @@ class SilentSpokenLibrary : SpokenLibrary {
     override fun isReady(voice: TranslationVoice): Boolean = true
     override suspend fun prepare(voice: TranslationVoice) = Unit
     override fun placeOf(voice: TranslationVoice, ref: AyahRef) =
-        if (ref == AyahRef(4, 92)) null else SpokenPlace(StreamSource("https://cdn.islamic.network/silent/${voice.id}/${ref.surah}-${ref.ayah}.mp3", null, 1), null)
+        if (ref == AyahRef(4, 92)) null else SpokenPlace(StreamSource("https://cdn.islamic.network/silent/${voice.id}/${ref.surah}-${ref.ayah}.mp3", null, 1), null, path = "Spoken/silent.mp3")
 }
