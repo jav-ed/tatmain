@@ -35,6 +35,6 @@ The build turns the files into Kotlin, checks every translation against English 
 
 - [Rules for every language](Rules/every_Language.md): how a translation sounds, the Muslim words, what is never translated, and the marks and digits.
 - [German](Per_Language/german.md): how we address the reader, the word list, and what we learned.
-- [Urdu](Per_Language/urdu.md): how we address the reader, the word list, right to left, what we learned, and one rule that waits for the owner.
+- [Urdu](Per_Language/urdu.md): how we address the reader, the word list, the Muslim words in Urdu script, right to left, and what we learned.
 
 A language page is where knowledge grows. When someone who speaks the language corrects us, the rule behind the correction goes there, so the next translation starts with it.

@@ -2,8 +2,6 @@
 
 Small decisions, each with the agent's recommendation. Each can wait, and a plain choice is never wrong.
 
-- [ ] **Inshallah and the other Muslim words in Urdu: Urdu script or Latin letters? (2026-12-25).** Our voice says Latin letters in every language, which was written with Latin languages in mind. Recommended: Urdu script. Until you decide, such a sentence shows in English. Where: [Urdu](../../Docs/Languages/Per_Language/urdu.md#waits-for-the-owner).
-
 - [ ] **Public APK, before launch (2026-12-14).** Review the four bundled translation and transliteration files against the permissions register. See [the release gates](../../Docs/Release/build_A_Release.md#publishing-a-draft).
 
 - [ ] **Short duas of ours: I decided as you asked; say if any answer should change (2026-11-06).** You said "go ahead, you decide", so I took my recommendations in [decisions](../../Docs/Dua/Short_Duas/decisions.md) and built the first two blocks (the model and the marking, Z-S1 and Z-S2). The answers that shape what a reader sees later, in case you want one changed: (1) **a small choice of our own:** the choice, titles, order and plain words are ours, the Arabic is the named hadith's, pasted by you. (2) **The first set:** the dearest four words, Astaghfirullah, Subhanallahi wa bihamdihi, Subhanallahil Azim and La hawla wa la quwwata illa billah are ready in the sheet; the blessings on the Prophet and JazakAllahu khairan wait for your word. (5) **A public build may carry the section before the Quran Foundation answers**, with checked rows only; nothing is wired yet, so no build changes today. (6) **The name "Short duas"** as a card above the nine tiles. (7) **A tap-pad counter** with no streak. Nothing here needs an answer today.

@@ -10,7 +10,7 @@ When someone shares good news, Muslims do not say "Congratulations, that is good
 
 **How we name it.** These are natural words and this is the natural voice, never "religious phrases", "faith words" or "Islamic wording". In Islam the religion is the whole way of life, not a separate area of it that gets a label, so a Muslim does not hear Mashallah or inshallah as religious speech. It is just how they talk. A name with a religious tone makes the next agent treat the words as decoration to add or to leave out, and the voice stops sounding like us.
 
-The Arabic words stay Arabic in Latin letters in every interface language. The rest of the sentence is in the reader's language and follows that language's own rules (French `vous`, German `du`, and so on).
+The Arabic words stay Arabic in every interface language, in Latin letters. In Urdu they stand in Urdu script (owner, 2026-12-26, [Urdu](../Languages/Per_Language/urdu.md#the-muslim-words)). The rest of the sentence is in the reader's language and follows that language's own rules (French `vous`, German `du`, and so on).
 
 ## The words and when they are said
 

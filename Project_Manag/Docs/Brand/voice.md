@@ -37,7 +37,7 @@ The character of the app is dignified, joyful and engaging ([PRODUCT.md](../../.
 ## The reader and the languages
 
 - The reader is an adult, often tired, often glancing, sometimes waiting. Everyday words, one idea per sentence, one name for one thing from the notification to the screen title to the button. The `mobile-app-quality` skill holds the bar and the proof for screens and messages; for wording, this page and its two siblings win.
-- English is written first and is the source of the meaning, not a template. When interface languages arrive, each is authored as if the message had first been thought in it: word order, idiom and rhythm change, the meaning and the caution stay. The register is direct and respectful, never slang and never false familiarity. The Arabic words stay Arabic in Latin letters in every language.
+- English is written first and is the source of the meaning, not a template. When interface languages arrive, each is authored as if the message had first been thought in it: word order, idiom and rhythm change, the meaning and the caution stay. The register is direct and respectful, never slang and never false familiarity. The Arabic words stay Arabic in Latin letters in every language except Urdu, where they stand in Urdu script ([Urdu](../Languages/Per_Language/urdu.md#the-muslim-words)).
 - Two checks, both needed: every language has every message (a test can see it), and every language says the same thing in its own natural way (only a read can see it).
 
 ## What we say and what we never claim

@@ -15,7 +15,7 @@
 - **Allah is Allah in every language,** never the local word for God. Ar-Rahman keeps its name.
 - Inshallah, Mashallah, Alhamdulillah, Bismillah and the short du'as stand where the meaning has them, and are never replaced by an explanation ("God willing"). If English has one, every language has it.
 - Inshallah goes where the language puts it, without commas: the `inshallah` skill has a guide per language.
-- In languages with Latin letters these words are spelled as in the [natural voice](../../Brand/natural_Voice.md). For languages in Arabic script the owner still decides, see [Urdu](../Per_Language/urdu.md#waits-for-the-owner).
+- In languages with Latin letters these words are spelled as in the [natural voice](../../Brand/natural_Voice.md). In Urdu they stand in Urdu script ([Urdu](../Per_Language/urdu.md#the-muslim-words)). For the next language in Arabic script, such as Farsi, ask the owner.
 - An ayah is never a "verse". Each language page says which word it uses.
 
 ## Never translated, never typed
