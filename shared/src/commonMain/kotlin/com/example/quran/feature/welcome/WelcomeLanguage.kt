@@ -32,7 +32,8 @@ import com.example.quran.core.settings.ReadingSettings
 internal fun WelcomeLanguage(settings: ReadingSettings, translations: List<TranslationChoice>, onChange: ((ReadingSettings) -> ReadingSettings) -> Unit, onContinue: () -> Unit) {
     LaunchedEffect(Unit) {
         val suggested = InterfaceLanguages.suggested
-        if (settings.interfaceLanguage == null && suggested != null && suggested != Words.language) onChange { it.speaking(suggested, translations) }
+        // Also where the app speaks it already: the translation in the reader's language comes along. An English phone needs neither.
+        if (settings.interfaceLanguage == null && suggested != null && suggested != InterfaceLanguage.English) onChange { it.speaking(suggested, translations) }
     }
     Box(Modifier.fillMaxSize().background(QuranTheme.colors.background).safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = Spacing.readingColumn).fillMaxSize()) {

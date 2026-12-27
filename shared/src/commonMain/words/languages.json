@@ -1,5 +1,5 @@
 [
   {"name": "English", "tag": "en", "ownName": "English", "direction": "ltr", "plural": "one-other", "complete": true},
-  {"name": "German", "tag": "de", "ownName": "Deutsch", "direction": "ltr", "plural": "one-other", "complete": false},
+  {"name": "German", "tag": "de", "ownName": "Deutsch", "direction": "ltr", "plural": "one-other", "complete": true},
   {"name": "Urdu", "tag": "ur", "ownName": "اردو", "direction": "rtl", "plural": "one-other", "complete": false}
 ]

@@ -4,7 +4,7 @@ The [welcome flow](../../../../shared/src/commonMain/kotlin/com/example/quran/fe
 
 ## The language
 
-The [first step](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/WelcomeLanguage.kt) asks in which language the app speaks, because every later step is words (owner, 2026-12-25). Each language is written by its own name. The language of the phone is selected where we have it, a tap changes the page at once, and **Continue** goes on. The replay leaves this step out. More: [languages](../../Languages/linker_Languages.md).
+The [first step](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/WelcomeLanguage.kt) asks in which language the app speaks, because every later step is words (owner, 2026-12-25). Each language is written by its own name. The language of the phone is selected where we have it and named as such, and a translation of the Quran in it comes along, if one is on the phone already. A tap changes the page at once, and **Continue** goes on. The replay leaves this step out. More: [languages](../../Languages/linker_Languages.md).
 
 ## The greeting and the name Tatmain
 

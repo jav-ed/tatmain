@@ -11,6 +11,7 @@ import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.tatmain.TatmainWordmark
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.WelcomeText
 
 // The width the brand font gave the name at 40 sp, so the wordmark of the website takes the same place (owner, 2026-12-18).
 private val NAME_WIDTH = 148.dp
@@ -26,9 +27,9 @@ internal fun ColumnScope.TatmainReflection(ink: Color) {
     val prose = QuranTheme.typography.compactEntry.copy(lineBreak = LineBreak.Heading)
     val inset = Modifier.padding(horizontal = Spacing.pageSide)
     // Let each thought wrap independently, even where the platform cannot balance lines.
-    NoWidowText("In the remembrance of Allah, the Muslim finds inner peace.",
+    NoWidowText(WelcomeText.reflectionPeace,
         prose, inset.widthIn(max = 244.dp), textAlign = TextAlign.Center, color = ink)
     Spacer(Modifier.height(Spacing.xs))
-    NoWidowText("A peace that settles the heart, calms the mind and comforts the soul.",
+    NoWidowText(WelcomeText.reflectionWhole,
         prose, inset.widthIn(max = 296.dp), textAlign = TextAlign.Center, color = ink)
 }

@@ -27,4 +27,4 @@ On the iPhone one sentence is still outside: the reason for "Use my place" in `i
 | The reader can choose it | yes | yes, and it says that parts are still English |
 | Right to left | the same | only in a test build: English sentences stand wrong in a mirrored page |
 
-Set it when all subjects are translated, a native speaker has read them, and no text is left in the code.
+Set it when all subjects are translated, a native speaker has read them, and no text is left in the code. The owner decides, and called German complete on 2026-12-27, before a native speaker had read it.

@@ -1,6 +1,6 @@
 # German
 
-*Standard German as in Germany. Read [the rules for every language](../Rules/every_Language.md) first. No native speaker has read the sentences yet.*
+*Standard German as in Germany. Read [the rules for every language](../Rules/every_Language.md) first. The owner called it complete on 2026-12-27, so a phone in German starts in it. No native speaker has read the sentences yet.*
 
 ## How we speak to the reader
 

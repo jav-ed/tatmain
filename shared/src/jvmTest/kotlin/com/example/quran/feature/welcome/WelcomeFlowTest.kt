@@ -12,6 +12,7 @@ import com.example.quran.core.model.AyahRef
 import com.example.quran.core.settings.DEFAULT_RECITER_ID
 import com.example.quran.core.settings.SettingsStore
 import com.example.quran.feature.settings.about.news.EARLY_RELEASE
+import com.example.quran.core.language.InterfaceLanguages
 import com.example.quran.core.language.words.InterfaceLanguage
 import kotlinx.coroutines.runBlocking
 import java.io.File
@@ -60,6 +61,21 @@ class WelcomeFlowTest : FlowTest() {
             val imported = File(System.getProperty("quran.assets.dir"), "Text/Tanzil/quran-uthmani.txt").readLines(Charsets.UTF_8)
             val bismillah = imported.first { it.startsWith("1|1|") }.substringAfter("1|1|")
             assertTrue(onAllNodesWithText(bismillah).isNotEmpty(), "the page does not show the imported text of 1:1")
+        }
+    }
+
+    @Test
+    fun aGermanPhoneIsOfferedGermanAndTheGermanTranslation() {
+        val store = newStore(firstRun = true)
+        val before = InterfaceLanguages.phoneTag
+        InterfaceLanguages.phoneTag = "de"
+        try {
+            runApp(store, reducedMotion = true, ready = "Weiter", startRoutes = null) {
+                assertShown("Die Sprache deines Telefons")
+                waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.translationId?.substringBefore('.') == "de" }
+            }
+        } finally {
+            InterfaceLanguages.phoneTag = before
         }
     }
 

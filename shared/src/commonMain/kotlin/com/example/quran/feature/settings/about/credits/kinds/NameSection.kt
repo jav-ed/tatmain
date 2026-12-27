@@ -48,6 +48,7 @@ fun NameMeaning(onOpenAyah: (AyahRef) -> Unit) {
             color = colors.textSecondary,
             noWidow = true,
         )
+        NameText(SettingsAboutThanksText.nameBaraka, typography.body, color = colors.textSecondary, noWidow = true)
         TextButton(SettingsAboutThanksText.readAyah, onClick = { onOpenAyah(BrandName.AYAH) }, atStart = true)
     }
 }
