@@ -1,5 +1,6 @@
 package com.example.quran.core.personal
 
+import com.example.quran.core.language.words.SettingsChoicesText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.SavedPassage
 import com.example.quran.core.prayer.place.saved.PrayerPlaces
@@ -9,12 +10,14 @@ import kotlinx.coroutines.flow.Flow
  * The soft colours an ayah can be marked with (feature P5). They are saved by name, so a constant that is renamed or removed needs a
  * migration of the highlight table. The screens decide what each one looks like in each theme.
  */
-enum class HighlightColor(val label: String) {
-    Gold("Gold"),
-    Green("Green"),
-    Blue("Blue"),
-    Rose("Rose"),
-    Violet("Violet"),
+enum class HighlightColor(private val labelWords: () -> String) {
+    Gold({ SettingsChoicesText.gold }),
+    Green({ SettingsChoicesText.green }),
+    Blue({ SettingsChoicesText.blue }),
+    Rose({ SettingsChoicesText.rose }),
+    Violet({ SettingsChoicesText.violet });
+
+    val label: String get() = labelWords()
 }
 
 /** A private note on an ayah or a run of ayat (feature P4). [body] is the reader's own words, kept exactly as typed. Times are milliseconds since 1970. */

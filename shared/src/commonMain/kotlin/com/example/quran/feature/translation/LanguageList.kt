@@ -19,6 +19,9 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.*
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.SharedStatesText
+import com.example.quran.core.language.words.TranslationsChooseText
 import com.example.quran.core.settings.*
 
 @Composable
@@ -37,27 +40,27 @@ internal fun LanguageList(
     val suggested = matches.firstOrNull { it.matchesDevice(code) }
     val (local, remote) = matches.filterNot { it == suggested }.partition { it.offline }
     val selected = settings.primaryTranslation
-    val showArabic = "Arabic only".contains(query.trim(), ignoreCase = true)
+    val showArabic = TranslationsChooseText.arabicOnly.contains(query.trim(), ignoreCase = true)
     val showAids = index.aids.isNotEmpty() && AIDS.contains(query.trim(), ignoreCase = true)
     Column {
-        SearchField(query, onQuery, hint = "Language or translator", shortHint = "Search")
+        SearchField(query, onQuery, hint = TranslationsChooseText.search, shortHint = SharedPagesText.search)
         LazyColumn(Modifier.fillMaxWidth(), state = position) {
             if (showArabic) {
                 item("arabic") {
-                    ChoiceRow("Arabic only", settings.translationId == null, onArabicOnly)
+                    ChoiceRow(TranslationsChooseText.arabicOnly, settings.translationId == null, onArabicOnly)
                     HairlineDivider()
                 }
             }
             if (showAids) item("aids") {
                 val active = index.aids.filter { it.choice.id in settings.shownTranslationIds }
-                SettingRow(AIDS, { onOpen(AIDS) }, value = if (active.isEmpty()) "Off" else active.joinToString { it.choice.language })
+                SettingRow(AIDS, { onOpen(AIDS) }, value = if (active.isEmpty()) SharedStatesText.off else active.joinToString { it.choice.language })
                 HairlineDivider()
             }
-            if (suggested != null) section("Device language", listOf(suggested), selected, onOpen)
-            section("Available offline", local, selected, onOpen)
-            section("Available to download", remote, selected, onOpen)
+            if (suggested != null) section(TranslationsChooseText.deviceLanguage, listOf(suggested), selected, onOpen)
+            section(TranslationsChooseText.offline, local, selected, onOpen)
+            section(TranslationsChooseText.toDownload, remote, selected, onOpen)
             if (matches.isEmpty() && !showAids && !showArabic) item("empty") {
-                QuranText("No matches. Try another language or name.", QuranTheme.typography.body,
+                QuranText(TranslationsChooseText.noMatch, QuranTheme.typography.body,
                     Modifier.padding(vertical = Spacing.xl), color = QuranTheme.colors.textSecondary)
             }
         }
@@ -70,9 +73,9 @@ private fun LazyListScope.section(title: String, languages: List<Language>, sele
     items(languages, key = { it.name }) { language ->
         val chosen = language.editions.firstOrNull { it.choice.id == selected }
         val status = when {
-            chosen != null -> "Selected"
-            language.offline -> "Available offline"
-            else -> "Download required"
+            chosen != null -> TranslationsChooseText.selected
+            language.offline -> TranslationsChooseText.offline
+            else -> TranslationsChooseText.downloadNeeded
         }
         MenuRow(language.name, language.summary(chosen), { open(language.name) }, Modifier.semantics { stateDescription = status }, preview = {
             if (chosen != null) LucideIcon(LucideIcons.Check, QuranTheme.colors.accent, size = IconSize.regular)

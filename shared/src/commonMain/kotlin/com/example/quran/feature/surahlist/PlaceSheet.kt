@@ -17,6 +17,9 @@ import com.example.quran.core.design.components.sheets.SheetSurface
 import com.example.quran.core.design.components.rows.places.RowAudio
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.SurahsListText
 import com.example.quran.core.model.QuranMetadata
 
 /** A row of the All surahs page that was held: the kind of list it is in and its place there, counted from 0. */
@@ -47,17 +50,17 @@ internal fun BoxScope.PlaceSheet(
             ChapterHead(surah.arabicName, line, Modifier.padding(bottom = Spacing.l))
             val full = Modifier.fillMaxWidth()
             // The sheet closes behind every choice, so a reader who comes back meets the list and not the question.
-            PrimaryButton("Open", { onClose(); onOpen(surah.number, start?.ayah ?: 1) }, full, quiet = true)
+            PrimaryButton(SharedActionsText.open, { onClose(); onOpen(surah.number, start?.ayah ?: 1) }, full, quiet = true)
             val audio = audioOf(browseBy, index)
             val words = when (audio) {
-                RowAudio.None -> "Play"
-                RowAudio.Playing -> "Pause"
-                RowAudio.Paused -> "Resume"
+                RowAudio.None -> SharedActionsText.play
+                RowAudio.Playing -> SharedActionsText.pause
+                RowAudio.Paused -> SharedActionsText.resume
             }
             PrimaryButton(words, { onClose(); onListen(browseBy, index) }, full, icon = if (audio == RowAudio.Playing) LucideIcons.PauseFilled else LucideIcons.PlayFilled, quiet = true)
-            if (start == null) PrimaryButton("Facts", { onClose(); onOpenFacts(surah.number) }, full, icon = LucideIcons.ScrollText, quiet = true)
+            if (start == null) PrimaryButton(SurahsListText.facts, { onClose(); onOpenFacts(surah.number) }, full, icon = LucideIcons.ScrollText, quiet = true)
             HairlineDivider()
-            TextButton("Close", onClose, Modifier.padding(top = Spacing.s))
+            TextButton(SharedPagesText.close, onClose, Modifier.padding(top = Spacing.s))
         }
     }
 }

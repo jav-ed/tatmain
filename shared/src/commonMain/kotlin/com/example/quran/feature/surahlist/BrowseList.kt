@@ -1,6 +1,7 @@
 package com.example.quran.feature.surahlist
 
 import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.SurahsListText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.components.rows.MenuRow
@@ -51,7 +52,7 @@ internal fun BrowseList(
 ) {
     Column(Modifier.fillMaxSize()) {
         PageHeader(SharedPagesText.allSurahs, onBack) {
-            if (onRecent != null) TextButton("Recent", onRecent, Modifier.heightIn(min = Spacing.touchTarget))
+            if (onRecent != null) TextButton(SurahsListText.recent, onRecent, Modifier.heightIn(min = Spacing.touchTarget))
         }
         // The list and its quick scroll share the room under the header.
         Box(Modifier.fillMaxSize()) {
@@ -112,7 +113,7 @@ internal fun BrowseList(
 private const val LEADING_ITEMS = 2
 
 // What a screen reader says holding a row does.
-private const val HOLD_LABEL = "Open or play"
+private val HOLD_LABEL: String get() = SurahsListText.openOrPlay
 
 private fun placeLabel(browseBy: BrowseBy, metadata: QuranMetadata, index: Int): String {
     val position = minOf(index, browseBy.starts(metadata).size - 1)

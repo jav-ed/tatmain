@@ -18,15 +18,6 @@ class EpochDayTest {
     }
 
     @Test
-    fun aDayCountIsWrittenAsADate() {
-        assertEquals("1 January 1970", EpochDay.text(0))
-        assertEquals("31 December 1969", EpochDay.text(-1))
-        assertEquals("4 October 2024", EpochDay.text(20_000))
-        assertEquals("29 February 2000", EpochDay.text(11_016))
-        assertEquals("14 April 2027", EpochDay.text(20_922))
-    }
-
-    @Test
     fun aDayCountIsWrittenAsAnIsoDateForFileNames() {
         assertEquals("1970-01-01", EpochDay.iso(0))
         assertEquals("1969-12-31", EpochDay.iso(-1))
@@ -38,10 +29,10 @@ class EpochDayTest {
     fun everyDayOfALeapAndANormalYearIsInTheRightMonth() {
         // 1 March 2024 comes one day after 29 February 2024, and 1 March 2023 comes one day after 28 February 2023.
         val march2024 = 19_783L
-        assertEquals("29 February 2024", EpochDay.text(march2024 - 1))
-        assertEquals("1 March 2024", EpochDay.text(march2024))
+        assertEquals("2024-02-29", EpochDay.iso(march2024 - 1))
+        assertEquals("2024-03-01", EpochDay.iso(march2024))
         val march2023 = march2024 - 366
-        assertEquals("28 February 2023", EpochDay.text(march2023 - 1))
-        assertEquals("1 March 2023", EpochDay.text(march2023))
+        assertEquals("2023-02-28", EpochDay.iso(march2023 - 1))
+        assertEquals("2023-03-01", EpochDay.iso(march2023))
     }
 }

@@ -39,6 +39,7 @@ import com.example.quran.core.design.theme.BarOverPicture
 import com.example.quran.core.design.theme.LocalBarLift
 import com.example.quran.core.design.theme.LocalFullScreenClaims
 import com.example.quran.core.design.layout.isWideScreen
+import com.example.quran.core.language.words.ReaderPageText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.Quran
 import com.example.quran.core.model.translation.Translation
@@ -169,7 +170,7 @@ fun ReaderScreen(
     // A newer version of a translation on the page, offered here and at every ayah it corrects.
     val correction = rememberReaderCorrection(mistakes.corrections, state.settings.shownTranslationIds)
     val noticeLink = remember(correction, sheets) {
-        NoticeLink(words = { if (correction.canTake(it.translationId)) "Get the corrected text" else "Why?" }) {
+        NoticeLink(words = { if (correction.canTake(it.translationId)) ReaderPageText.getCorrected else ReaderPageText.why }) {
             tapped = null
             if (correction.canTake(it.translationId)) correction.take(it.translationId) else sheets.openMistake(it)
         }
@@ -294,7 +295,7 @@ fun ReaderScreen(
                         playingName = metadata.surah(held.surah).transliteratedName,
                         thisName = topSurah.transliteratedName,
                         // A recitation that cannot say which ayah it is at leads to the start of its surah.
-                        showLabel = if (audio.following) "Go to ayah ${held.ayah}" else "Go to ${metadata.surah(held.surah).transliteratedName}",
+                        showLabel = if (audio.following) ReaderPageText.goToAyah(held.ayah) else ReaderPageText.goTo(metadata.surah(held.surah).transliteratedName),
                         onSwitch = { audio.onPlayFrom(top) },
                         onShow = audio.onShowHeld,
                         modifier = Modifier.align(Alignment.BottomCenter),
@@ -363,4 +364,4 @@ private const val POSITION_SETTLE_MILLIS = 600L
 
 // "Back to ayah 34", with the surah when the list holds several.
 private fun backLabel(sections: ReaderSections, state: AppState.Ready, ref: AyahRef): String =
-    if (sections.loaded == 1) "Back to ayah ${ref.ayah}" else "Back to ${state.metadata.surah(ref.surah).transliteratedName} · ayah ${ref.ayah}"
+    if (sections.loaded == 1) ReaderPageText.backToAyah(ref.ayah) else ReaderPageText.backTo(state.metadata.surah(ref.surah).transliteratedName, ref.ayah)

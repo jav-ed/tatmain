@@ -19,6 +19,7 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SurahsListText
 
 /**
  * What the search understands, one example for each way, shown until the reader has searched once: a tap puts the example into the field, so the reader learns the way by using it.
@@ -27,18 +28,18 @@ import com.example.quran.core.design.theme.QuranTheme
 @Composable
 internal fun SearchExamples(translationReady: Boolean, onChoose: (String) -> Unit) {
     val examples = listOfNotNull(
-        "2:34" to "An ayah by its numbers",
-        "kahf" to "A surah by its name",
-        "juz 5" to "Where a juz or a page begins",
-        ("mercy" to "A word in your translation").takeIf { translationReady },
+        "2:34" to SurahsListText.exampleNumbers,
+        "kahf" to SurahsListText.exampleName,
+        "juz 5" to SurahsListText.exampleJuz,
+        ("mercy" to SurahsListText.exampleWord).takeIf { translationReady },
     )
     Column(Modifier.fillMaxWidth()) {
-        StartHead("Try typing")
+        StartHead(SurahsListText.tryTyping)
         examples.forEach { (query, meaning) ->
             Example(query, meaning, onClick = { onChoose(query) })
             HairlineDivider()
         }
-        QuranText("Words in Arabic work too.", QuranTheme.typography.caption, Modifier.padding(top = Spacing.m), color = QuranTheme.colors.textSecondary)
+        QuranText(SurahsListText.arabicToo, QuranTheme.typography.caption, Modifier.padding(top = Spacing.m), color = QuranTheme.colors.textSecondary)
     }
 }
 

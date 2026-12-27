@@ -5,6 +5,9 @@ import com.example.quran.core.download.install.DownloadStore
 import com.example.quran.core.download.kinds.TranslationPacks
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.model.DownloadPack
+import com.example.quran.core.download.model.joinedWithAnd
+import com.example.quran.core.language.words.ReaderMistakesText
+import com.example.quran.core.language.words.SharedStatesText
 import com.example.quran.core.translations.list.TranslationList
 import com.example.quran.core.translations.mistakes.KnownMistake
 import com.example.quran.core.translations.mistakes.place
@@ -51,12 +54,10 @@ internal fun correctedWords(gone: List<KnownMistake>): String? {
     val named = gone.take(NAMED_PLACES).map { it.place }
     val others = gone.size - named.size
     val places = when {
-        others == 1 -> named.joinToString(", ") + " and 1 other place"
-        others > 1 -> named.joinToString(", ") + " and $others other places"
-        named.size == 1 -> named.single()
-        else -> named.dropLast(1).joinToString(", ") + " and " + named.last()
+        others > 0 -> ReaderMistakesText.others(others, named.reduce(SharedStatesText::comma))
+        else -> named.joinedWithAnd()
     }
-    return "$places ${if (gone.size == 1 && gone.single().run { first == last }) "is" else "are"} corrected."
+    return if (gone.size == 1 && gone.single().run { first == last }) ReaderMistakesText.correctedOne(places) else ReaderMistakesText.correctedMany(places)
 }
 
 private const val NAMED_PLACES = 3

@@ -38,6 +38,7 @@ import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.ReaderPageText
 import com.example.quran.core.model.translation.Explanations
 
 /**
@@ -73,7 +74,7 @@ internal fun ExplainedTranslation(raw: String, explanations: List<String>, alway
                             .padding(start = Spacing.m, end = Spacing.m, top = Spacing.m, bottom = if (more) Spacing.xs else Spacing.m),
                     ) {
                         ExplanationList(if (shown == ALL) explanations.indices.toList() else listOf(shown - 1), explanations, style, color, QuranTheme.colors.accent)
-                        if (more) TextButton(if (explanations.size == 2) "Both explanations" else "All ${explanations.size} explanations", { show(ALL) }, atStart = true)
+                        if (more) TextButton(if (explanations.size == 2) ReaderPageText.bothExplanations else ReaderPageText.allExplanations(explanations.size), { show(ALL) }, atStart = true)
                     }
                 }
             }

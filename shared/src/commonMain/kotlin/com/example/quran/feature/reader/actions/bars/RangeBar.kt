@@ -29,6 +29,9 @@ import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.ReaderActionsText
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedPlacesText
 
 /**
  * Shown over the bottom of the reader, on the veil of the page ([BarVeil]), while a run of ayat is being chosen (feature P1). It says which ayat are chosen, and offers
@@ -72,25 +75,25 @@ fun RangeBar(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f)) {
-                    QuranText(if (chosen.isSingleAyah) "Ayah ${chosen.first.ayah}" else "Ayat ${chosen.first.ayah} to ${chosen.last.ayah}", typography.barTitle)
+                    QuranText(if (chosen.isSingleAyah) SharedPlacesText.ayah(chosen.first.ayah) else SharedPlacesText.ayat(chosen.first.ayah, chosen.last.ayah), typography.barTitle)
                     QuranText(
-                        if (chosen.isSingleAyah) "$surahName. Tap the last ayah of the range." else "$surahName. Tap another ayah to change the end.",
+                        if (chosen.isSingleAyah) ReaderActionsText.tapLast(surahName) else ReaderActionsText.tapOther(surahName),
                         typography.caption.copy(textDirection = TextDirection.ContentOrLtr),
                         color = colors.textSecondary,
                     )
                 }
-                IconSymbolButton(LucideIcons.X, "Cancel choosing a range", onClose)
+                IconSymbolButton(LucideIcons.X, ReaderActionsText.cancelRange, onClose)
             }
             // Equal-width actions retain the normal row. Large text gets at most three per row so labels stay readable and targets stay usable.
             FlowRow(Modifier.fillMaxWidth(), maxItemsInEachRow = if (isLargeText()) 3 else 6) {
-                BarAction("Listen", onListen, Modifier.weight(1f)) { LucideIcon(LucideIcons.PlayFilled, colors.accent, size = IconSize.regular) }
-                BarAction("Save", onSave, Modifier.weight(1f)) { LucideIcon(LucideIcons.Star, colors.accent, size = IconSize.regular) }
-                BarAction("Collect", onCollect, Modifier.weight(1f)) { LucideIcon(LucideIcons.FolderPlus, colors.accent, size = IconSize.regular) }
-                BarAction("Note", onNote, Modifier.weight(1f)) { LucideIcon(LucideIcons.NotebookPen, colors.accent, size = IconSize.regular) }
-                BarAction(if (copied) "Copied" else "Copy", { if (!copied) { onCopy(); copied = true } }, Modifier.weight(1f)) {
+                BarAction(SharedActionsText.listen, onListen, Modifier.weight(1f)) { LucideIcon(LucideIcons.PlayFilled, colors.accent, size = IconSize.regular) }
+                BarAction(ReaderActionsText.save, onSave, Modifier.weight(1f)) { LucideIcon(LucideIcons.Star, colors.accent, size = IconSize.regular) }
+                BarAction(ReaderActionsText.collect, onCollect, Modifier.weight(1f)) { LucideIcon(LucideIcons.FolderPlus, colors.accent, size = IconSize.regular) }
+                BarAction(ReaderActionsText.note, onNote, Modifier.weight(1f)) { LucideIcon(LucideIcons.NotebookPen, colors.accent, size = IconSize.regular) }
+                BarAction(if (copied) SharedActionsText.copied else SharedActionsText.copy, { if (!copied) { onCopy(); copied = true } }, Modifier.weight(1f)) {
                     if (copied) DrawOnIcon(LucideIcons.Check, colors.accent, size = IconSize.regular) else LucideIcon(LucideIcons.Copy, colors.accent, size = IconSize.regular)
                 }
-                if (onShare != null) BarAction("Share", onShare, Modifier.weight(1f)) { LucideIcon(LucideIcons.Share2, colors.accent, size = IconSize.regular) }
+                if (onShare != null) BarAction(SharedActionsText.share, onShare, Modifier.weight(1f)) { LucideIcon(LucideIcons.Share2, colors.accent, size = IconSize.regular) }
             }
         }
     }

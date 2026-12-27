@@ -1,5 +1,6 @@
 package com.example.quran.feature.reader.actions
 
+import com.example.quran.core.language.words.ReaderShareText
 import com.example.quran.core.model.SurahInfo
 
 /**
@@ -32,8 +33,8 @@ fun passageCopyText(surah: SurahInfo, first: Int, arabic: List<String>, arabicSo
         }
         append("\n\n").append(surah.transliteratedName).append(' ').append(surah.number).append(':').append(first)
         if (last > first) append('-').append(last)
-        append("\nArabic text: ").append(arabicSource)
-        if (translationCredit != null) append("\nTranslation: ").append(translationCredit)
+        append("\n").append(ReaderShareText.arabicText(arabicSource))
+        if (translationCredit != null) append("\n").append(ReaderShareText.translation(translationCredit))
         notices.forEach { append('\n').append(it) }
     }
 }

@@ -1,8 +1,12 @@
 package com.example.quran.core.settings
 
-enum class AppIcon(val label: String) {
-    WaterDrop("Water drop"),
-    Classic("Classic"),
+import com.example.quran.core.language.words.SettingsChoicesText
+
+enum class AppIcon(private val labelWords: () -> String) {
+    WaterDrop({ SettingsChoicesText.waterDrop }),
+    Classic({ SettingsChoicesText.classic });
+
+    val label: String get() = labelWords()
 }
 
 /** The operating system owns this device choice. Never put it in reading preferences or backups. */

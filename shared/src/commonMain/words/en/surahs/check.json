@@ -1,0 +1,6 @@
+{
+  "notUtf8": "it is not valid UTF-8",
+  "changed": "it is not the file that arrived on this phone, so it was removed",
+  "wrongCount": "surah {surah} has {found} ayat, the tables of the app say {expected}",
+  "noticeMissing": "the notice of Tanzil at its end is missing"
+}

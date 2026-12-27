@@ -2,6 +2,7 @@ package com.example.quran.feature.surahlist
 
 import com.example.quran.core.audio.PlaySpan
 import com.example.quran.core.audio.spanOf
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.words.hizbQuarterLabel
@@ -11,13 +12,16 @@ import com.example.quran.core.model.words.hizbQuarterLabel
  * the metadata: a surah, a juz, a hizb quarter, a page of the Madinah Mushaf, a ruku or a manzil. Opening an entry opens
  * the reader there, and each entry says where it begins and where it ends.
  */
-enum class BrowseBy(val label: String, val itemName: String) {
-    Surah("Surah", "Surah"),
-    Juz("Juz", "Juz"),
-    Hizb("Hizb", "Hizb"),
-    Page("Page", "Page"),
-    Ruku("Ruku", "Ruku"),
-    Manzil("Manzil", "Manzil");
+enum class BrowseBy(private val labelWords: () -> String, private val itemNameWords: () -> String) {
+    Surah({ SharedPlacesText.surah }, { SharedPlacesText.surah }),
+    Juz({ SharedPlacesText.juz }, { SharedPlacesText.juz }),
+    Hizb({ SharedPlacesText.hizb }, { SharedPlacesText.hizb }),
+    Page({ SharedPlacesText.page }, { SharedPlacesText.page }),
+    Ruku({ SharedPlacesText.ruku }, { SharedPlacesText.ruku }),
+    Manzil({ SharedPlacesText.manzil }, { SharedPlacesText.manzil });
+
+    val label: String get() = labelWords()
+    val itemName: String get() = itemNameWords()
 
     /** Where each entry begins, in order. Entry n (counted from 1) is the (n - 1)th place. */
     fun starts(metadata: QuranMetadata): List<AyahRef> = when (this) {

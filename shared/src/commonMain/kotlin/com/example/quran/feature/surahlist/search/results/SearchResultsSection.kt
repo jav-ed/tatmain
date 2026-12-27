@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import com.example.quran.core.design.components.loading.QuranTextComing
 import com.example.quran.core.design.components.rows.places.SurahRow
+import com.example.quran.core.language.words.SurahsListText
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.search.translation.TranslationHit
 import com.example.quran.core.search.translation.TranslationResults
@@ -56,7 +57,7 @@ fun LazyListScope.typedResults(
             SurahRow(
                 surah = target.surah,
                 onClick = { onOpen(target.surah.number, target.ayah) },
-                detail = if (target.ayahSpecified) "${target.surah.englishName}\nAyah ${target.ayah} of ${target.surah.ayahCount}" else target.surah.englishName,
+                detail = if (target.ayahSpecified) SurahsListText.ayahOf(target.surah.englishName, target.ayah, target.surah.ayahCount) else target.surah.englishName,
             )
         } else {
             // A page or a juz is shown as the browse lists show it: where it begins.
@@ -74,7 +75,7 @@ fun LazyListScope.typedResults(
         return
     }
     if (arabicPending) {
-        item(key = "arabic-loading") { Note("Searching in Arabic", Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+        item(key = "arabic-loading") { Note(SurahsListText.searchingArabic, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
         return
     }
     if (arabicFound != null) arabicHits(arabicFound, metadata, onOpen)
@@ -82,7 +83,7 @@ fun LazyListScope.typedResults(
     if (found != null && found.explainedTotal > 0) explanationHits(found, metadata, namesSource = (source as? SearchSource.Ready)?.choices?.size != 1, onOpenExplanation)
     // The wait is one quiet line, also while Arabic hits are already listed.
     if (isTranslationQuery(typed) && source is SearchSource.Ready && found == null) {
-        item(key = "loading") { Note("Looking in installed translations", Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+        item(key = "loading") { Note(SurahsListText.searchingTranslations, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
     } else if (targets.isEmpty() && (found == null || found.total + found.explainedTotal == 0) && (arabicFound == null || arabicFound.results.total == 0)) {
         item(key = "nothing") { NothingFound(typed, nothingFoundAdvice(typed, source, arabic = arabicFound != null)) }
     }
@@ -93,9 +94,14 @@ private fun LazyListScope.translationHits(typed: String, source: SearchSource, f
     val complete = found.total == found.hits.size
     val single = (source as? SearchSource.Ready)?.choices?.size == 1
     item(key = "found-count") {
-        val place = if (single) "in ${found.hits.first().source.name}" else "in installed translations"
-        val matches = if (single) "ayat" else "matches"
-        val note = if (!complete) "Showing the first ${found.hits.size} of ${found.total} $matches $place. Add a word to narrow it down." else "${found.total} $matches $place"
+        val shown = found.hits.size
+        val name = found.hits.first().source.name
+        val note = when {
+            single && complete -> SurahsListText.inOne(found.total, name)
+            single -> SurahsListText.firstInOne(shown, found.total, name)
+            complete -> SurahsListText.inSeveral(found.total)
+            else -> SurahsListText.firstInSeveral(shown, found.total)
+        }
         Note(note, Modifier.padding(top = Spacing.m))
     }
     for ((surah, hits) in found.hits.groupBy { it.ref.surah }) {
@@ -106,17 +112,17 @@ private fun LazyListScope.translationHits(typed: String, source: SearchSource, f
 
 // What to try when there is nothing to list, including why the text could not be searched.
 private fun nothingFoundAdvice(typed: String, source: SearchSource, arabic: Boolean): String = when {
-    arabic && source is SearchSource.NoneInstalled -> "Try fewer letters or another word."
-    !isTranslationQuery(typed) -> "Try a surah number, a place like 2:34, a page like p50 or a juz like j5."
-    source is SearchSource.NoneInstalled -> "Install a translation in Downloads to search its words."
-    else -> "Try another word, or a place like 2:34."
+    arabic && source is SearchSource.NoneInstalled -> SurahsListText.tryFewer
+    !isTranslationQuery(typed) -> SurahsListText.tryNumber
+    source is SearchSource.NoneInstalled -> SurahsListText.tryInstall
+    else -> SurahsListText.tryPlace
 }
 
 // Said as the page says a thing: what was looked for, in the voice of the app, and under it what to try.
 @Composable
 private fun NothingFound(typed: String, advice: String) {
     Column(Modifier.fillMaxWidth().padding(horizontal = Spacing.pageSide, vertical = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        QuranText("Nothing for “$typed”", QuranTheme.typography.entry, Modifier.semantics { heading() })
+        QuranText(SurahsListText.nothingFor(typed), QuranTheme.typography.entry, Modifier.semantics { heading() })
         QuranText(advice, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
     }
 }

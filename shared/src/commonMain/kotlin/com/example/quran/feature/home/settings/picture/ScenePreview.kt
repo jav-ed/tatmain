@@ -48,7 +48,7 @@ internal fun ScenePreview(settings: HomeSettings, sky: SkyNow, hour: HourTry?,
             val barLift by LocalBarLift.current
             Box(Modifier.fillMaxSize().safeDrawingPadding().padding(bottom = barLift).padding(Spacing.m)) {
                 val button = Modifier.size(Spacing.touchTarget).background(surface, CircleShape)
-                IconSymbolButton(LucideIcons.X, "Close preview", close, button.align(Alignment.TopStart), tint = colors.text)
+                IconSymbolButton(LucideIcons.X, HomeText.closePreview, close, button.align(Alignment.TopStart), tint = colors.text)
                 if (onChangeBackground != null) {
                     ActionChip(HomeText.changeBackground, onChangeBackground,
                         Modifier.align(Alignment.TopCenter).padding(horizontal = Spacing.touchTarget + Spacing.s))
@@ -56,7 +56,7 @@ internal fun ScenePreview(settings: HomeSettings, sky: SkyNow, hour: HourTry?,
                 if (scene.moves) {
                     IconSymbolButton(
                         if (paused) LucideIcons.PlayFilled else LucideIcons.PauseFilled,
-                        if (paused) "Resume preview" else "Pause preview",
+                        if (paused) HomeText.resumePreview else HomeText.pausePreview,
                         { paused = !paused }, button.align(Alignment.TopEnd), tint = colors.text,
                     )
                 }

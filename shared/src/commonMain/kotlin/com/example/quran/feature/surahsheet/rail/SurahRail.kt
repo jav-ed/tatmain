@@ -46,6 +46,7 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SurahsListText
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.RevelationPlace
 import com.example.quran.core.model.SurahInfo
@@ -68,9 +69,9 @@ internal fun SurahRail(metadata: QuranMetadata, current: Int, door: SurahDoor, o
             Legend(metadata)
             Box {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GAP)) {
-                    Stepper(LucideIcons.ChevronLeft, "Show the surah before", enabled = shown > 1) { shown -= 1 }
+                    Stepper(LucideIcons.ChevronLeft, SurahsListText.before, enabled = shown > 1) { shown -= 1 }
                     RailTrack(metadata, current, shown, scrub, onShow = { shown = it }, Modifier.weight(1f))
-                    Stepper(LucideIcons.ChevronRight, "Show the surah after", enabled = shown < count) { shown += 1 }
+                    Stepper(LucideIcons.ChevronRight, SurahsListText.after, enabled = shown < count) { shown += 1 }
                 }
                 SurahLens(scrub, metadata, trackInset = Spacing.compactTarget + GAP)
             }
@@ -95,7 +96,7 @@ private fun Legend(metadata: QuranMetadata) {
         Box(Modifier.height(line), contentAlignment = Alignment.Center) {
             Box(Modifier.size(12.dp, 4.dp).clip(RoundedCornerShape(1.dp)).background(QuranTheme.colors.ornament))
         }
-        QuranText("Revealed in ${RevelationPlace.Medinan.placeName}, $count of ${metadata.surahs.size}", caption, color = QuranTheme.colors.textSecondary)
+        QuranText(SurahsListText.revealedInCount(RevelationPlace.Medinan.placeName, count, metadata.surahs.size), caption, color = QuranTheme.colors.textSecondary)
     }
 }
 
@@ -117,7 +118,7 @@ private fun Rest(count: Int, invite: Boolean, modifier: Modifier) {
         Ends(count)
         if (invite) {
             Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = Spacing.compactTarget + GAP), contentAlignment = Alignment.Center) {
-                QuranText("Slide to see any surah", QuranTheme.typography.caption.copy(textAlign = TextAlign.Center), color = QuranTheme.colors.textSecondary)
+                QuranText(SurahsListText.slideToSee, QuranTheme.typography.caption.copy(textAlign = TextAlign.Center), color = QuranTheme.colors.textSecondary)
             }
         }
     }
@@ -145,8 +146,8 @@ private fun Choice(visible: Boolean, surah: SurahInfo, current: SurahInfo, door:
         verticalArrangement = Arrangement.spacedBy(Spacing.xs),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
-        PrimaryButton("${door.verb} ${surah.transliteratedName}", { if (visible) onChoose(surah) }, icon = LucideIcons.PlayFilled.takeIf { door == SurahDoor.Player })
-        TextButton("Stay on ${current.transliteratedName}", { if (visible) onStay() })
+        PrimaryButton(door.verb(surah), { if (visible) onChoose(surah) }, icon = LucideIcons.PlayFilled.takeIf { door == SurahDoor.Player })
+        TextButton(SurahsListText.stayOn(current.transliteratedName), { if (visible) onStay() })
     }
 }
 

@@ -48,5 +48,13 @@
   "collectionsCount": {"zero": "ابھی کوئی مجموعہ نہیں", "one": "{count} مجموعہ", "other": "{count} مجموعے"},
   "openPrayerTimes": "نماز کے اوقات کھولیں",
   "allPrayerTimes": "نماز کے تمام اوقات",
-  "allPrayerTimesLine": "مہینہ، قبلہ، جگہ"
+  "allPrayerTimesLine": "مہینہ، قبلہ، جگہ",
+  "explore": "پس منظر دیکھیں",
+  "hour": "گھنٹہ",
+  "fullScreen": "پوری اسکرین کی جھلک",
+  "hideControls": "جھلک کے کنٹرول چھپائیں",
+  "showControls": "جھلک کے کنٹرول دکھائیں",
+  "closePreview": "جھلک بند کریں",
+  "resumePreview": "جھلک جاری رکھیں",
+  "pausePreview": "جھلک روکیں"
 }

@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.controls.selection.ActionChip
 import com.example.quran.core.design.components.controls.selection.ActionChips
 import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.language.words.SurahsListText
 
 /**
  * The places and words searched lately, one tap each to search them again, and a way to clear them all (feature N8).
@@ -18,7 +19,7 @@ import com.example.quran.core.design.layout.Spacing
 @Composable
 fun RecentSearchesSection(recent: List<String>, onChoose: (String) -> Unit, onClear: () -> Unit, modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-        StartHead("Recent searches", "Clear", onClear, actionDescription = "Clear searches")
+        StartHead(SurahsListText.recentSearches, SurahsListText.clear, onClear, actionDescription = SurahsListText.clearSearches)
         ActionChips {
             recent.forEach { query -> ActionChip(query, onClick = { onChoose(query) }) }
         }

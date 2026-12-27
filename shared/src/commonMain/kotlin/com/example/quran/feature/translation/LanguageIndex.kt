@@ -2,6 +2,7 @@ package com.example.quran.feature.translation
 
 import com.example.quran.core.download.kinds.TranslationPacks
 import com.example.quran.core.download.model.DownloadPack
+import com.example.quran.core.language.words.TranslationsChooseText
 import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.isTransliteration
 
@@ -18,8 +19,8 @@ internal class Language(val name: String, val editions: List<Edition>) {
     fun summary(chosen: Edition?): String = when {
         chosen != null -> chosen.choice.name
         editions.size == 1 -> editions.single().choice.name
-        installed in 1 until editions.size -> "$installed offline · ${editions.size - installed} to download"
-        else -> "${editions.size} editions"
+        installed in 1 until editions.size -> TranslationsChooseText.someOffline(installed, editions.size - installed)
+        else -> TranslationsChooseText.editions(editions.size)
     }
 
     fun matchesDevice(code: String) = editions.any { it.choice.id.substringBefore('.') == code }

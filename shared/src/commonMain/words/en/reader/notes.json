@@ -1,0 +1,14 @@
+{
+  "deleteAsk": "Delete this note?",
+  "deleteThis": "Delete this note",
+  "changeYours": "Change your note",
+  "saveChanges": "Save changes",
+  "count": "{count} notes",
+  "openNotes": "Open the notes on this ayah",
+  "save": "Save note",
+  "writeFirst": "Write something first",
+  "title": "Notes on {place}",
+  "appliesTo": "Applies to {place}",
+  "another": "Write another note",
+  "writeYours": "Write your note"
+}

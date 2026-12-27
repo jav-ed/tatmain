@@ -76,7 +76,7 @@ internal fun HomeSceneHost(
                 // Offered whatever the switch says: a screen reader takes double taps for itself, so it costs nobody a gesture.
                 add(CustomAccessibilityAction(SharedPagesText.continueReading) { onContinueReading(); true })
                 add(CustomAccessibilityAction(HomeText.changeBackground) { onChangeBackground(); true })
-                if (canExplore) add(CustomAccessibilityAction("Explore background") {
+                if (canExplore) add(CustomAccessibilityAction(HomeText.explore) {
                     origin = null
                     open = true
                     true

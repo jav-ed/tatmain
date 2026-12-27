@@ -7,5 +7,14 @@
   "share": "Share",
   "tryAgain": "Try again",
   "done": "Done",
-  "stop": "Stop"
+  "stop": "Stop",
+  "listen": "Listen",
+  "play": "Play",
+  "pause": "Pause",
+  "resume": "Resume",
+  "open": "Open",
+  "copy": "Copy",
+  "copied": "Copied",
+  "get": "Get",
+  "details": "Details"
 }

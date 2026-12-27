@@ -1,5 +1,6 @@
 package com.example.quran.feature.surahsheet
 
+import com.example.quran.core.language.words.SurahsListText
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.RevelationPlace
 import com.example.quran.core.model.SurahInfo
@@ -12,14 +13,14 @@ data class SurahChoice(val title: String, val surah: SurahInfo?, val line: Strin
  * surah. The order is the order of the Quran, and after the last of a place the row says so instead of going round to the start. At the last surah there is one row.
  */
 fun surahChoices(metadata: QuranMetadata, current: Int): List<SurahChoice> {
-    val next = metadata.surahs.getOrNull(current) ?: return listOf(SurahChoice(NEXT, null, "This is the last"))
+    val next = metadata.surahs.getOrNull(current) ?: return listOf(SurahChoice(NEXT, null, SurahsListText.isLast))
     val other = if (next.revelationPlace == RevelationPlace.Meccan) RevelationPlace.Medinan else RevelationPlace.Meccan
     val ahead = metadata.nextRevealedAt(other, current)
     val last = metadata.surahs.last { it.revelationPlace == other }
     return listOf(
         SurahChoice(NEXT, next, "${next.number}. ${next.transliteratedName} · ${next.revelationPlace.placeName}"),
-        SurahChoice("Next from ${other.placeName}", ahead, ahead?.let { "${it.number}. ${it.transliteratedName}" } ?: "None after ${last.number}"),
+        SurahChoice(SurahsListText.nextFrom(other.placeName), ahead, ahead?.let { "${it.number}. ${it.transliteratedName}" } ?: SurahsListText.noneAfter(last.number)),
     )
 }
 
-private const val NEXT = "Next surah"
+private val NEXT: String get() = SurahsListText.next

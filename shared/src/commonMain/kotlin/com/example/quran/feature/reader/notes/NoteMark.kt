@@ -16,6 +16,7 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.ReaderNotesText
 import com.example.quran.core.personal.Note
 
 /**
@@ -25,11 +26,11 @@ import com.example.quran.core.personal.Note
 @Composable
 fun NoteMark(notes: List<Note>, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = QuranTheme.colors
-    val text = if (notes.size == 1) notes.single().body.trim().lineSequence().first() else "${notes.size} notes"
+    val text = if (notes.size == 1) notes.single().body.trim().lineSequence().first() else ReaderNotesText.count(notes.size)
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clickable(role = Role.Button, onClickLabel = "Open the notes on this ayah", onClick = onClick)
+            .clickable(role = Role.Button, onClickLabel = ReaderNotesText.openNotes, onClick = onClick)
             .padding(horizontal = Spacing.l, vertical = Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),

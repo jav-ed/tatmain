@@ -28,6 +28,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.ReaderActionsText
 
 /**
  * What a tap on an ayah offers (feature R14), standing in the ayah's own card under its text (owner, 2026-12-11: no second bar over the player, no loud button, nothing covering the Arabic): a hairline,
@@ -53,9 +54,9 @@ fun AyahActionsRow(
         if (!startsAtAyah) NoWidowText(CANNOT_START_AT_AYAH, QuranTheme.typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = QuranTheme.colors.textSecondary, modifier = Modifier.padding(bottom = Spacing.xs))
         HairlineDivider()
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xl), verticalArrangement = Arrangement.Center, itemVerticalAlignment = Alignment.CenterVertically) {
-            Word(LucideIcons.PlayFilled, if (startsAtAyah) "Listen from here" else "Listen from the start", onListenFromHere, bold = true)
-            Word(if (saved) LucideIcons.StarFilled else LucideIcons.Star, if (saved) "Saved" else "Save", onToggleSaved, description = if (saved) "Remove from saved" else "Save this ayah")
-            Word(null, "More", onMore)
+            Word(LucideIcons.PlayFilled, if (startsAtAyah) ReaderActionsText.listenFromHere else ReaderActionsText.listenFromStart, onListenFromHere, bold = true)
+            Word(if (saved) LucideIcons.StarFilled else LucideIcons.Star, if (saved) ReaderActionsText.saved else ReaderActionsText.save, onToggleSaved, description = if (saved) ReaderActionsText.unsave else ReaderActionsText.saveAyah)
+            Word(null, ReaderActionsText.more, onMore)
         }
     }
 }

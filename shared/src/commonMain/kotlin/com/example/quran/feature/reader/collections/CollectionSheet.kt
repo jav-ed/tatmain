@@ -13,6 +13,7 @@ import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.fields.NameEditor
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.ReaderActionsText
 import com.example.quran.core.model.SavedPassage
 import com.example.quran.core.personal.AyahCollection
 import com.example.quran.feature.reader.sheets.WritingSheet
@@ -35,10 +36,10 @@ fun CollectionSheet(
     modifier: Modifier = Modifier,
 ) {
     var naming by remember { mutableStateOf(false) }
-    WritingSheet(title = "Add to a collection", place = where, onClose = onClose, modifier = modifier) {
+    WritingSheet(title = ReaderActionsText.addToCollection, place = where, onClose = onClose, modifier = modifier) {
         if (collections.isEmpty()) {
-            NoWidowText("You have no collection yet. Name the first one below.", QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr), color = QuranTheme.colors.textSecondary)
-            NameEditor("Name a new collection", "Create", onCreate)
+            NoWidowText(ReaderActionsText.noCollection, QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr), color = QuranTheme.colors.textSecondary)
+            NameEditor(ReaderActionsText.nameCollection, ReaderActionsText.create, onCreate)
             return@WritingSheet
         }
         // The rows and the hairlines between them are one list with no gap of the sheet's own, the rhythm of the rows of a single choice on a page.
@@ -50,12 +51,12 @@ fun CollectionSheet(
             }
         }
         if (naming) {
-            NameEditor("Name a new collection", "Create", onSave = { name ->
+            NameEditor(ReaderActionsText.nameCollection, ReaderActionsText.create, onSave = { name ->
                 onCreate(name)
                 naming = false
             }, focused = true)
         } else {
-            TextButton("New collection", { naming = true }, atStart = true)
+            TextButton(ReaderActionsText.newCollection, { naming = true }, atStart = true)
         }
     }
 }

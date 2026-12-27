@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.TranslationsChooseText
 import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.downloads.pack.PackRow
@@ -33,11 +35,11 @@ internal fun EditionList(
     val states = downloads?.states?.collectAsState()?.value
     LazyColumn(Modifier.fillMaxWidth()) {
         if (aids) item("explanation") {
-            QuranText(if (full) "Three lines are in use. Remove one before adding another."
-                else "Show how the Arabic sounds in Latin letters, with or without a translation.",
+            QuranText(if (full) TranslationsChooseText.full
+                else TranslationsChooseText.aidAbout,
                 QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
         }
-        if (local.isNotEmpty()) item("available") { SectionLabel("Available offline") }
+        if (local.isNotEmpty()) item("available") { SectionLabel(TranslationsChooseText.offline) }
         items(local, key = { it.choice.id }) { edition ->
             val choice = edition.choice
             val id = choice.id
@@ -46,12 +48,12 @@ internal fun EditionList(
                 else SwitchRow(choice.language, id in shown, { onToggle(id) })
             } else {
                 ChoiceRow(choice.name, id == settings.primaryTranslation, { onPick(id) }) {
-                    choice.version?.let { QuranText(choice.explained() + "Version $it", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary) }
+                    choice.version?.let { QuranText(choice.explained() + TranslationsChooseText.version(it), QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary) }
                 }
             }
             HairlineDivider()
         }
-        if (remote.isNotEmpty()) item("downloads") { SectionLabel("Available to download") }
+        if (remote.isNotEmpty()) item("downloads") { SectionLabel(TranslationsChooseText.toDownload) }
         items(remote, key = { it.choice.id }) { edition ->
             val pack = checkNotNull(edition.pack) { "Missing download for ${edition.choice.id}" }
             val state = checkNotNull(states).getValue(pack.id)
@@ -60,7 +62,7 @@ internal fun EditionList(
                 line = pack.rowWords(state, builtIn = false),
                 mark = state.mark(pack),
                 progress = state.fraction(pack),
-                action = if (state == PackState.NotYet) "Get" else "Details",
+                action = if (state == PackState.NotYet) SharedActionsText.get else SharedActionsText.details,
                 onAction = { onPack(pack.id) },
                 onClick = { onPack(pack.id) },
             )
@@ -72,8 +74,8 @@ internal fun EditionList(
 // Some texts explain a thousand ayat and more, others only a few places such as the letters that begin a surah, so the words do not promise more than there is.
 private fun TranslationChoice.explained(): String = when {
     explanations == 0 -> ""
-    explanations < MANY_EXPLANATIONS -> "With a few explanations · "
-    else -> "With explanations by the translators · "
+    explanations < MANY_EXPLANATIONS -> TranslationsChooseText.fewExplanations + " "
+    else -> TranslationsChooseText.withExplanations + " "
 }
 
 private const val MANY_EXPLANATIONS = 100

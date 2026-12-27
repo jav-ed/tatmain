@@ -1,5 +1,6 @@
 package com.example.quran.core.settings
 
+import com.example.quran.core.language.words.TranslationsChooseText
 import com.example.quran.core.model.translation.TranslationChoice
 
 // The catalogue stores reading aids alongside translations. Both use the same verified files and display slots.
@@ -10,17 +11,17 @@ internal val ReadingSettings.primaryTranslation: String?
 
 internal fun ReadingSettings.readingSummary(choices: List<TranslationChoice>): String {
     val ids = shownTranslationIds
-    if (ids.isEmpty()) return "Arabic only"
+    if (ids.isEmpty()) return TranslationsChooseText.arabicOnly
     val primary = primaryTranslation
     val labels = choices.associateBy { it.id }
     val parts = mutableListOf<String>()
     if (primary != null) {
         parts += labels.getValue(primary).label
         val more = ids.count { !it.isTransliteration() } - 1
-        if (more > 0) parts += "$more more"
+        if (more > 0) parts += TranslationsChooseText.more(more)
     }
     for (id in ids.filter { it.isTransliteration() }) {
-        parts += "Transliteration (${labels.getValue(id).language})"
+        parts += TranslationsChooseText.transliterationOf(labels.getValue(id).language)
     }
     return parts.joinToString(" · ")
 }

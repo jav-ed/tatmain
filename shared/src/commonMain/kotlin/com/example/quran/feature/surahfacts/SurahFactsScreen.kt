@@ -16,12 +16,10 @@ import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SurahsFactsText
 import com.example.quran.core.model.Quran
 
-private const val SOURCE_NOTE =
-    "The place, the order, the rukus, the juz, the pages and the prostrations are as the metadata source states them. " +
-        "The words are counted from the Arabic text, one word between two spaces. The Bismillah in front of the first ayah is not counted, " +
-        "except in Al-Faatiha, where it is the first ayah."
+private val SOURCE_NOTE: String get() = SurahsFactsText.about
 
 /**
  * What is known about one surah at a glance (feature S13): the surah's name, its counts (ayat, words, rukus) as large figures, then where and when it was revealed, where it lies in the juz and the
@@ -53,6 +51,6 @@ fun SurahFactsScreen(quran: Quran, surah: Int, onBack: () -> Unit) {
             FactCell(sheet.prostration, Modifier.padding(vertical = Spacing.l))
         }
         // No word alone on the last line and no break after the hyphen of "Al-Faatiha": NameText with noWidow does both.
-        PageSection("Where this comes from") { NameText(SOURCE_NOTE, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary, noWidow = true) }
+        PageSection(SurahsFactsText.source) { NameText(SOURCE_NOTE, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary, noWidow = true) }
     }
 }

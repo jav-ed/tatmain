@@ -45,13 +45,14 @@ import com.example.quran.core.design.feedback.rememberTicks
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SurahsListText
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.RevelationPlace
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /** What a screen reader calls the rail of the surahs; the surah it stands at is its state. */
-const val SURAH_RAIL = "Surah by number"
+val SURAH_RAIL: String get() = SurahsListText.byNumber
 
 /**
  * The hairline of [SurahRail] with its thumb, one cell of its width for each surah (the thumb stands in the middle of the cell). A tap picks the surah under it; a drag steers it like a seek bar that has a
@@ -114,7 +115,7 @@ internal fun RailTrack(metadata: QuranMetadata, current: Int, shown: Int, scrub:
             .semantics(mergeDescendants = true) {
                 val surah = metadata.surah(position().roundToInt())
                 contentDescription = SURAH_RAIL
-                stateDescription = "${surah.number}, ${surah.transliteratedName}, revealed in ${surah.revelationPlace.placeName}"
+                stateDescription = SurahsListText.spoken(surah.number, surah.transliteratedName, surah.revelationPlace.placeName)
                 progressBarRangeInfo = ProgressBarRangeInfo(surah.number.toFloat(), 1f..count.toFloat())
                 setProgress { target -> latestShow(target.roundToInt().coerceIn(1, count)); true }
             },

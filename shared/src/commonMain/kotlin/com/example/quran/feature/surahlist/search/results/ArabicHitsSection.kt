@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SurahsListText
 import com.example.quran.core.model.text.Passages
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.feature.surahlist.search.match.ArabicHit
@@ -33,7 +34,7 @@ fun LazyListScope.arabicHits(found: ArabicSearchFound, metadata: QuranMetadata, 
     if (results.total == 0) return
     item(key = "arabic-count") {
         val shown = results.hits.size
-        val note = if (results.total > shown) "Showing the first $shown of ${results.total} ayat. Add a word to narrow it down." else "${results.total} ayat in the Arabic text"
+        val note = if (results.total > shown) SurahsListText.firstArabic(shown, results.total) else SurahsListText.inArabic(results.total)
         QuranText(note, QuranTheme.typography.caption, Modifier.fillMaxWidth().padding(horizontal = Spacing.pageSide, vertical = Spacing.s).padding(top = Spacing.s), color = QuranTheme.colors.textSecondary)
     }
     val complete = results.total == results.hits.size

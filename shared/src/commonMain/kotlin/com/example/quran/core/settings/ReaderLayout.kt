@@ -1,18 +1,22 @@
 package com.example.quran.core.settings
 
+import com.example.quran.core.language.words.SettingsChoicesText
+
 /** How the Arabic text and its translation share the screen (feature R3). */
-enum class ReaderLayout(val displayName: String) {
+enum class ReaderLayout(private val displayNameWords: () -> String) {
     /** Only the Arabic text. */
-    ArabicOnly("Arabic"),
+    ArabicOnly({ SettingsChoicesText.arabic }),
 
     /** Only the translation. */
-    TranslationOnly("Translation"),
+    TranslationOnly({ SettingsChoicesText.translation }),
 
     /** The Arabic text with its translation underneath, ayah by ayah. */
-    Stacked("Stacked"),
+    Stacked({ SettingsChoicesText.stacked }),
 
     /** The Arabic text on the left and its translation on the right, ayah by ayah. */
-    SideBySide("Side by side");
+    SideBySide({ SettingsChoicesText.sideBySide });
+
+    val displayName: String get() = displayNameWords()
 
     /** Whether the Arabic text is shown in this layout. */
     val showsArabic: Boolean get() = this != TranslationOnly

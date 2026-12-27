@@ -21,6 +21,7 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedPagesText
 
 /**
  * The sheet over the reader in which the reader writes something (the notes on an ayah, the name of a collection): a [SheetSurface] that rises above the keyboard, so the field being written in stays in view,
@@ -40,7 +41,7 @@ internal fun WritingSheet(title: String, place: String, onClose: () -> Unit, mod
                 // The place holds a surah name, which never breaks after its hyphen.
                 NameText(place, typography.label.copy(textDirection = TextDirection.ContentOrLtr), color = colors.ornamentText)
             }
-            IconSymbolButton(LucideIcons.X, "Close", onClose, Modifier.size(Spacing.touchTarget))
+            IconSymbolButton(LucideIcons.X, SharedPagesText.close, onClose, Modifier.size(Spacing.touchTarget))
         }
         content()
     }

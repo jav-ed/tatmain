@@ -26,6 +26,11 @@ import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.ReaderPageText
+import com.example.quran.core.language.words.ReaderShareText
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.SharedPlacesText
+import com.example.quran.core.language.words.SharedTimeText
 import com.example.quran.core.model.SurahInfo
 import kotlinx.coroutines.launch
 
@@ -81,35 +86,35 @@ fun ShareCardSheet(
     // One action at the foot: the image, or the words where the image cannot hold them. Nothing is offered while the image is being written.
     val foot = when {
         busy -> null
-        tooMany || tooTall -> onShareText?.let { FootAction.Ready("Share as text", it) }
-        !recorded || waiting -> FootAction.Blocked("Share the image", "Drawing the card")
-        else -> FootAction.Ready("Share the image", { share() })
+        tooMany || tooTall -> onShareText?.let { FootAction.Ready(ReaderShareText.asText, it) }
+        !recorded || waiting -> FootAction.Blocked(ReaderShareText.shareImage, ReaderShareText.drawing)
+        else -> FootAction.Ready(ReaderShareText.shareImage, { share() })
     }
     SheetSurface(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.m), foot = foot) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
-                QuranText("Share as an image", typography.title)
-                val ayahs = if (passage.isSingleAyah) "ayah ${passage.first.ayah}" else "ayat ${passage.first.ayah} to ${passage.last.ayah}"
+                QuranText(ReaderShareText.asImage, typography.title)
+                val ayahs = if (passage.isSingleAyah) SharedPlacesText.ayahInSentence(passage.first.ayah) else SharedPlacesText.ayatInSentence(passage.first.ayah, passage.last.ayah)
                 QuranText("${surah.number}. ${surah.transliteratedName} · $ayahs", typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = colors.textSecondary)
             }
-            IconSymbolButton(LucideIcons.X, "Close", onClose)
+            IconSymbolButton(LucideIcons.X, SharedPagesText.close, onClose)
         }
-        if (waiting && !tooMany) LoadingBanner("Loading the translation…")
+        if (waiting && !tooMany) LoadingBanner(ReaderPageText.loadingTranslation)
         if (!tooMany && !waiting) key(shown, look) {
             CardPreview(shown, look, layer, onMeasured = { height = it }, onRecorded = { recorded = true })
         }
         if (tooMany || tooTall) {
-            QuranText("Too much for one image", typography.entry)
+            QuranText(ReaderShareText.tooMuch, typography.entry)
             QuranText(limitReason(shown, tooMany, onShareText != null), typography.body.copy(textDirection = TextDirection.ContentOrLtr), color = colors.textSecondary)
         }
         if (busy) {
             // Choices cannot change the recorded layer while the bitmap is being read or the PNG is being written.
-            LoadingBanner("Preparing the image…")
+            LoadingBanner(ReaderShareText.preparing)
         } else {
             if (!tooMany && !tooTall) LookChoices(look, onLook)
             // The card carries the translation the reader reads; an Arabic-only card can leave it off.
-            if ((content.translation != null || translationLoading) && !tooMany) SwitchRow("With the translation", withTranslation, onTranslation)
-            if (tooMany || tooTall) TextButton(if (passage.isSingleAyah) "Back to the ayah" else "Choose a smaller range", onClose, Modifier.fillMaxWidth())
+            if ((content.translation != null || translationLoading) && !tooMany) SwitchRow(ReaderShareText.withTranslation, withTranslation, onTranslation)
+            if (tooMany || tooTall) TextButton(if (passage.isSingleAyah) ReaderShareText.backToAyah else ReaderShareText.smallerRange, onClose, Modifier.fillMaxWidth())
         }
     }
 }
@@ -117,11 +122,11 @@ fun ShareCardSheet(
 /** An oversized single ayah cannot be made smaller by choosing fewer ayat; name only available recovery actions. */
 private fun limitReason(content: CardContent, tooMany: Boolean, canShareText: Boolean): String {
     val actions = buildList {
-        if (!tooMany && content.translation != null) add("leave off the translation")
-        if (!content.passage.isSingleAyah) add(if (tooMany) "choose $MAX_CARD_AYAHS ayat or fewer" else "choose fewer ayat")
-        if (canShareText) add(if (tooMany) "share this passage as text" else "share as text")
-        if (isEmpty()) add("close this preview")
+        if (!tooMany && content.translation != null) add(ReaderShareText.leaveTranslation)
+        if (!content.passage.isSingleAyah) add(if (tooMany) ReaderShareText.chooseAtMost(MAX_CARD_AYAHS) else ReaderShareText.chooseFewer)
+        if (canShareText) add(if (tooMany) ReaderShareText.passageAsText else ReaderShareText.orAsText)
+        if (isEmpty()) add(ReaderShareText.closePreview)
     }
-    val prefix = if (tooMany) "" else if (content.passage.isSingleAyah) "This ayah is too tall for one image. " else "These ayat are too tall for one image. "
-    return prefix + actions.joinToString(" or ").replaceFirstChar { it.uppercase() } + "."
+    val prefix = if (tooMany) "" else if (content.passage.isSingleAyah) ReaderShareText.ayahTooTall + " " else ReaderShareText.ayatTooTall + " "
+    return prefix + ReaderShareText.advice(actions.reduce(SharedTimeText::or).replaceFirstChar { it.uppercase() })
 }

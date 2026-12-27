@@ -21,6 +21,7 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.components.cards.paper
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.language.words.ReaderPageText
 
 /**
  * Shown over the bottom of the reader while the player recites another surah than the one on screen: it says which one plays and has two ways on, "Recite this one instead" (stops the other and
@@ -40,15 +41,15 @@ fun SwitchSurahBanner(playingName: String, thisName: String, showLabel: String, 
             .padding(horizontal = Spacing.l, vertical = Spacing.s),
         horizontalAlignment = Alignment.Start,
     ) {
-        QuranText("$playingName is being recited", typography.caption, color = colors.textSecondary, modifier = Modifier.padding(top = Spacing.xs))
+        QuranText(ReaderPageText.beingRecited(playingName), typography.caption, color = colors.textSecondary, modifier = Modifier.padding(top = Spacing.xs))
         // At a large text size the two do not fit side by side without breaking words ("Recite Al-" / "Kahf instead"), so they stand one under the other.
         if (LocalDensity.current.fontScale > STACK_FROM_TEXT_SCALE) {
-            Action("Recite $thisName instead", onSwitch, Modifier.fillMaxWidth())
+            Action(ReaderPageText.reciteInstead(thisName), onSwitch, Modifier.fillMaxWidth())
             Action(showLabel, onShow, Modifier.fillMaxWidth())
         } else {
             // The change of recitation takes the room it needs and the way to the playing ayah stands at the end, as short as its words are.
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.m), verticalAlignment = Alignment.CenterVertically) {
-                Action("Recite $thisName instead", onSwitch, Modifier.weight(1f))
+                Action(ReaderPageText.reciteInstead(thisName), onSwitch, Modifier.weight(1f))
                 Action(showLabel, onShow, Modifier.widthIn(max = SHOW_MAX_WIDTH))
             }
         }

@@ -26,6 +26,10 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.ReaderActionsText
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.SharedPlacesText
 
 /**
  * The four ways to listen from an ayah (feature A8) as one strip at the top of the sheet: from this ayah on, this ayah alone, the page it is on, the juz it is in. Each is a play button in the thin
@@ -36,19 +40,19 @@ import com.example.quran.core.design.theme.QuranTheme
 @Composable
 internal fun ListenStrip(facts: AyahSheetFacts, actions: AyahSheetActions, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-        QuranText("Listen", QuranTheme.typography.label, color = QuranTheme.colors.ornamentText, modifier = Modifier.semantics { heading() })
+        QuranText(SharedActionsText.listen, QuranTheme.typography.label, color = QuranTheme.colors.ornamentText, modifier = Modifier.semantics { heading() })
         if (facts.startsAtAyah) {
             Row(Modifier.fillMaxWidth()) {
-                ListenChoice("From here", "Listen from this ayah", actions.onPlayFromHere, Modifier.weight(1f))
-                ListenChoice("This ayah", "Listen to this ayah only", actions.onPlayThisOnly, Modifier.weight(1f))
-                ListenChoice("Page ${facts.page}", "Listen to page ${facts.page}", actions.onPlayPage, Modifier.weight(1f))
-                ListenChoice("Juz ${facts.juz}", "Listen to juz ${facts.juz}", actions.onPlayJuz, Modifier.weight(1f))
+                ListenChoice(ReaderActionsText.fromHere, ReaderActionsText.listenFromAyah, actions.onPlayFromHere, Modifier.weight(1f))
+                ListenChoice(ReaderActionsText.thisAyah, ReaderActionsText.listenAyahOnly, actions.onPlayThisOnly, Modifier.weight(1f))
+                ListenChoice(SharedPagesText.page(facts.page), ReaderActionsText.listenToPage(facts.page), actions.onPlayPage, Modifier.weight(1f))
+                ListenChoice(SharedPlacesText.juzNumber(facts.juz), ReaderActionsText.listenToJuz(facts.juz), actions.onPlayJuz, Modifier.weight(1f))
             }
         } else {
             RowGroup(title = null) {
                 // The same two ways as the first page of the player sheet for such a recording, with the same words.
-                row { MenuRow("Listen from the start", CANNOT_START_AT_AYAH, actions.onPlayFromHere, icon = LucideIcons.PlayFilled) }
-                row { MenuRow("Choose another reciter", "Ayah by ayah voices can start anywhere", actions.onChooseReciter, icon = LucideIcons.MicVocal) }
+                row { MenuRow(ReaderActionsText.listenFromStart, CANNOT_START_AT_AYAH, actions.onPlayFromHere, icon = LucideIcons.PlayFilled) }
+                row { MenuRow(ReaderActionsText.anotherReciter, ReaderActionsText.ayahByAyah, actions.onChooseReciter, icon = LucideIcons.MicVocal) }
             }
         }
     }

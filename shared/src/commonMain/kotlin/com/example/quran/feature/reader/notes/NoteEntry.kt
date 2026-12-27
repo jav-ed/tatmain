@@ -24,6 +24,9 @@ import com.example.quran.core.design.components.fields.WritingField
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerTimesText
+import com.example.quran.core.language.words.ReaderNotesText
+import com.example.quran.core.language.words.SharedActionsText
 
 /**
  * One note on the sheet: its words on the paper and under them what can be done with it, which is two words on the margin ([NoteActions]) or, after Delete, the question before it is taken away.
@@ -44,7 +47,7 @@ internal fun NoteEntry(
         NoWidowText(body, QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr))
         when {
             !actionsShown -> Unit
-            asking -> RemovalQuestion("Delete this note?", "Delete", onKeep, onDelete)
+            asking -> RemovalQuestion(ReaderNotesText.deleteAsk, SharedActionsText.delete, onKeep, onDelete)
             else -> NoteActions(onChange, onAsk)
         }
     }
@@ -53,9 +56,9 @@ internal fun NoteEntry(
 @Composable
 private fun NoteActions(onChange: () -> Unit, onDelete: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        TextButton("Change", onChange, atStart = true)
+        TextButton(PrayerTimesText.change, onChange, atStart = true)
         // Several notes can stand on the sheet, so a screen reader is told which one the word takes away.
-        TextButton("Delete", onDelete, Modifier.semantics { contentDescription = "Delete this note" })
+        TextButton(SharedActionsText.delete, onDelete, Modifier.semantics { contentDescription = ReaderNotesText.deleteThis })
     }
 }
 
@@ -65,10 +68,10 @@ internal fun NoteChanger(words: TextFieldValue, onWords: (TextFieldValue) -> Uni
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
     Column(Modifier.padding(top = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        WritingField(value = words, onValueChange = onWords, hint = "Change your note", modifier = Modifier.focusRequester(focus))
+        WritingField(value = words, onValueChange = onWords, hint = ReaderNotesText.changeYours, modifier = Modifier.focusRequester(focus))
         FlowRow(Modifier.fillMaxWidth(), itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            TextButton("Cancel", onCancel)
-            PrimaryButton("Save changes", enabled = words.text.isNotBlank(), onClick = onSave)
+            TextButton(SharedActionsText.cancel, onCancel)
+            PrimaryButton(ReaderNotesText.saveChanges, enabled = words.text.isNotBlank(), onClick = onSave)
         }
     }
 }

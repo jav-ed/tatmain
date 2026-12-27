@@ -1,6 +1,7 @@
 package com.example.quran.feature.reader.share
 
 import androidx.compose.ui.graphics.ImageBitmap
+import com.example.quran.core.language.words.ReaderShareText
 import com.example.quran.core.translations.mistakes.lineAt
 import com.example.quran.core.app.AppState
 import com.example.quran.core.model.AyahRef
@@ -72,6 +73,6 @@ fun cardArabicSize(letters: Int): Float = when {
 
 /** The credit lines under the card, the same as the ones of a copied text. */
 fun cardCredits(arabicSource: String, translation: CardTranslation?): List<String> = buildList {
-    add("Arabic text: $arabicSource")
-    if (translation != null) add("Translation: ${translation.credit}")
+    add(ReaderShareText.arabicText(arabicSource))
+    if (translation != null) add(ReaderShareText.translation(translation.credit))
 }

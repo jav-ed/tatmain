@@ -12,6 +12,8 @@ import com.example.quran.core.design.components.sheets.SheetSurface
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.ReaderShareText
+import com.example.quran.core.language.words.SharedPagesText
 
 /** Choose the range's format without adding another action to the existing six-action range bar. */
 @Composable
@@ -20,12 +22,12 @@ fun PassageShareSheet(place: String, onText: (() -> Unit)?, onImage: () -> Unit,
     SheetSurface {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                QuranText("Share this passage", typography.title)
+                QuranText(ReaderShareText.title, typography.title)
                 QuranText(place, typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = QuranTheme.colors.textSecondary)
             }
-            IconSymbolButton(LucideIcons.X, "Close", onClose)
+            IconSymbolButton(LucideIcons.X, SharedPagesText.close, onClose)
         }
-        if (onText != null) MenuRow("Share as text", "The ayat, reference and source credits", onText)
-        MenuRow("Share as an image", "Preview the card and choose its look", onImage)
+        if (onText != null) MenuRow(ReaderShareText.asText, ReaderShareText.asTextAbout, onText)
+        MenuRow(ReaderShareText.asImage, ReaderShareText.asImageAbout, onImage)
     }
 }

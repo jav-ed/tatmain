@@ -1,5 +1,7 @@
 package com.example.quran.feature.reader.marks
 
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.Sajdah
@@ -16,14 +18,14 @@ fun boundaryLabels(metadata: QuranMetadata, surah: Int, marks: Set<ReaderMark>):
     fun add(start: AyahRef, label: String) {
         if (start.surah == surah) found.getOrPut(start.ayah) { mutableListOf() } += label
     }
-    if (ReaderMark.Page in marks) metadata.pageStarts.forEachIndexed { index, start -> add(start, "Page ${index + 1}") }
-    if (ReaderMark.Juz in marks) metadata.juzStarts.forEachIndexed { index, start -> add(start, "Juz ${index + 1}") }
+    if (ReaderMark.Page in marks) metadata.pageStarts.forEachIndexed { index, start -> add(start, SharedPagesText.page(index + 1)) }
+    if (ReaderMark.Juz in marks) metadata.juzStarts.forEachIndexed { index, start -> add(start, SharedPlacesText.juzNumber(index + 1)) }
     if (ReaderMark.Hizb in marks) metadata.hizbQuarterStarts.forEachIndexed { index, start -> add(start, hizbQuarterLabel(index)) }
-    if (ReaderMark.Manzil in marks) metadata.manzilStarts.forEachIndexed { index, start -> add(start, "Manzil ${index + 1}") }
+    if (ReaderMark.Manzil in marks) metadata.manzilStarts.forEachIndexed { index, start -> add(start, SharedPlacesText.manzilNumber(index + 1)) }
     if (ReaderMark.Ruku in marks) {
         // A ruku is counted inside its surah, as the Mushaf counts it.
         val inSurah = metadata.rukuStarts.filter { it.surah == surah }
-        inSurah.forEachIndexed { index, start -> add(start, "Ruku ${index + 1} of ${inSurah.size}") }
+        inSurah.forEachIndexed { index, start -> add(start, SharedPlacesText.rukuOf(index + 1, inSurah.size)) }
     }
     return found.mapValues { it.value.joinToString(" · ") }
 }

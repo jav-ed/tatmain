@@ -1,0 +1,11 @@
+{
+  "ayat": "Ayat",
+  "words": "Wörter",
+  "rukus": "Rukus",
+  "revealedIn": "Offenbart in",
+  "order": "Reihenfolge der Offenbarung",
+  "pages": "Seiten im Mushaf",
+  "prostrationAt": "Ayah {ayah} ({kind})",
+  "about": "Ort, Reihenfolge, Rukus, Juz, Seiten und Niederwerfungen stehen so da, wie die Quelle der Metadaten sie nennt. Die Wörter sind im arabischen Text gezählt, ein Wort steht zwischen zwei Leerzeichen. Die Bismillah vor der ersten Ayah ist nicht mitgezählt, außer in Al-Faatiha, wo sie selbst die erste Ayah ist.",
+  "source": "Woher das kommt"
+}

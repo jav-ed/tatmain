@@ -41,6 +41,8 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedPlacesText
+import com.example.quran.core.language.words.SurahsListText
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.RevelationPlace
 import kotlin.math.abs
@@ -100,12 +102,12 @@ private fun LensCard(metadata: QuranMetadata, number: Int) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Row {
-                QuranText("Surah", typography.caption, color = colors.lensQuiet, modifier = Modifier.alignByBaseline())
+                QuranText(SharedPlacesText.surah, typography.caption, color = colors.lensQuiet, modifier = Modifier.alignByBaseline())
                 QuranText("$number", typography.figure.copy(fontSize = 40.sp, lineHeight = 46.sp), color = colors.onLens, modifier = Modifier.alignByBaseline().padding(horizontal = 8.dp))
-                QuranText("of ${metadata.surahs.size}", typography.caption, color = colors.lensQuiet, modifier = Modifier.alignByBaseline())
+                QuranText(SurahsListText.of(metadata.surahs.size), typography.caption, color = colors.lensQuiet, modifier = Modifier.alignByBaseline())
             }
             QuranText(surah.transliteratedName, typography.title.copy(fontSize = 24.sp, lineHeight = 30.sp), color = colors.lensGold)
-            QuranText("Revealed in ${surah.revelationPlace.placeName} · ${surah.ayahCount} ayat", typography.caption, color = colors.onLens)
+            QuranText(SurahsListText.revealedIn(surah.revelationPlace.placeName) + " · " + SharedPlacesText.ayatCount(surah.ayahCount), typography.caption, color = colors.onLens)
             Neighbours(metadata, number, Modifier.fillMaxWidth().padding(top = Spacing.s).height(STRIP))
         }
     }

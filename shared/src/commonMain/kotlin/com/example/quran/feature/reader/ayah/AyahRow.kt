@@ -48,6 +48,7 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.components.controls.HairlineDivider
+import com.example.quran.core.language.words.ReaderPageText
 import com.example.quran.core.model.Sajdah
 import com.example.quran.core.personal.HighlightColor
 import com.example.quran.core.personal.Note
@@ -128,10 +129,10 @@ fun AyahRow(
                 }
             }
             // A tap chooses the ayah (feature R14: the card offers to listen from it), or while a run of ayat is being chosen moves the end of the run. Holding opens its actions at once.
-            .combinedClickable(onClick = onClick ?: {}, onClickLabel = onClick?.let { "Choose this ayah" }, onLongClick = onLongClick, onLongClickLabel = "Ayah actions")
+            .combinedClickable(onClick = onClick ?: {}, onClickLabel = onClick?.let { ReaderPageText.chooseAyah }, onLongClick = onLongClick, onLongClickLabel = ReaderPageText.ayahActions)
             // A screen reader says which ayah is being recited and which colour it was marked with, and the flow tests find the followed ayah by it.
             .semantics {
-                val states = listOfNotNull(if (playing) "Being recited" else null, mark?.let { "Highlighted ${it.label.lowercase()}" })
+                val states = listOfNotNull(if (playing) ReaderPageText.reciting else null, mark?.let { ReaderPageText.highlighted(it.label.lowercase()) })
                 if (states.isNotEmpty()) stateDescription = states.joinToString(", ")
             },
     ) {

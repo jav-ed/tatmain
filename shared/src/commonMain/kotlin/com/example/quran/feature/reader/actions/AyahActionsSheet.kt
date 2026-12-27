@@ -26,6 +26,11 @@ import com.example.quran.core.design.feedback.rememberTicks
 import com.example.quran.core.design.icons.DrawOnIcon
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.language.words.ReaderActionsText
+import com.example.quran.core.language.words.ReaderShareText
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.SurahInfo
 import com.example.quran.core.model.SavedPassage
 import com.example.quran.core.personal.HighlightColor
@@ -98,10 +103,10 @@ fun AyahActionsSheet(facts: AyahSheetFacts, actions: AyahSheetActions, onClose: 
     SheetSurface(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
-                QuranText("Ayah ${facts.ayah}", typography.title)
+                QuranText(SharedPlacesText.ayah(facts.ayah), typography.title)
                 QuranText("${facts.surah.number}. ${facts.surah.transliteratedName}", typography.caption, color = colors.textSecondary)
             }
-            IconSymbolButton(LucideIcons.X, "Close", onClose)
+            IconSymbolButton(LucideIcons.X, SharedPagesText.close, onClose)
         }
         ListenStrip(facts, actions)
         // A hairline between the rows and none after the last: the sheet is one list, and the strip above is the one thing that stands out of it.
@@ -115,13 +120,13 @@ fun AyahActionsSheet(facts: AyahSheetFacts, actions: AyahSheetActions, onClose: 
                 }
             }
             row { HighlightRow(selected = facts.highlight, onPick = actions.onHighlight) }
-            row { ActionRow(label = if (facts.noteCount == 0) "Write a note" else "Notes on this ayah (${facts.noteCount})", onClick = actions.onNotes) { LucideIcon(LucideIcons.NotebookPen, colors.accent, size = IconSize.action) } }
+            row { ActionRow(label = if (facts.noteCount == 0) ReaderActionsText.writeNote else ReaderActionsText.notesHere(facts.noteCount), onClick = actions.onNotes) { LucideIcon(LucideIcons.NotebookPen, colors.accent, size = IconSize.action) } }
             row { ActionRow(label = collectLabel(facts.collectionCount), onClick = actions.onCollect) { LucideIcon(LucideIcons.FolderPlus, colors.accent, size = IconSize.action) } }
-            row { ActionRow(label = "Choose a range from here", onClick = actions.onChooseRange) { LucideIcon(LucideIcons.ListChecks, colors.accent, size = IconSize.action) } }
-            row { ActionRow(label = "Compare translations", onClick = actions.onCompare) { LucideIcon(LucideIcons.Languages, colors.accent, size = IconSize.action) } }
+            row { ActionRow(label = ReaderActionsText.chooseRange, onClick = actions.onChooseRange) { LucideIcon(LucideIcons.ListChecks, colors.accent, size = IconSize.action) } }
+            row { ActionRow(label = ReaderActionsText.compare, onClick = actions.onCompare) { LucideIcon(LucideIcons.Languages, colors.accent, size = IconSize.action) } }
             row {
                 ActionRow(
-                    label = if (copied) "Copied" else "Copy with reference",
+                    label = if (copied) SharedActionsText.copied else ReaderActionsText.copyWithReference,
                     onClick = {
                         if (copied) return@ActionRow
                         actions.onCopy()
@@ -132,24 +137,24 @@ fun AyahActionsSheet(facts: AyahSheetFacts, actions: AyahSheetActions, onClose: 
                     if (copied) DrawOnIcon(LucideIcons.Check, colors.accent, size = IconSize.action) else LucideIcon(LucideIcons.Copy, colors.accent, size = IconSize.action)
                 }
             }
-            actions.onShare?.let { share -> row { ActionRow(label = "Share", onClick = share) { LucideIcon(LucideIcons.Share2, colors.accent, size = IconSize.action) } } }
-            actions.onShareImage?.let { share -> row { ActionRow(label = "Share as an image", onClick = share) { LucideIcon(LucideIcons.Image, colors.accent, size = IconSize.action) } } }
+            actions.onShare?.let { share -> row { ActionRow(label = SharedActionsText.share, onClick = share) { LucideIcon(LucideIcons.Share2, colors.accent, size = IconSize.action) } } }
+            actions.onShareImage?.let { share -> row { ActionRow(label = ReaderShareText.asImage, onClick = share) { LucideIcon(LucideIcons.Image, colors.accent, size = IconSize.action) } } }
             row { ActionRow(label = SOMETHING_WRONG, onClick = actions.onReport) { LucideIcon(LucideIcons.MessageCircle, colors.accent, size = IconSize.action) } }
         }
     }
 }
 
 private fun collectLabel(count: Int): String = when (count) {
-    0 -> "Add to a collection"
-    1 -> "In 1 collection"
-    else -> "In $count collections"
+    0 -> ReaderActionsText.addToCollection
+    1 -> ReaderActionsText.inOneCollection
+    else -> ReaderActionsText.inCollections(count)
 }
 
 // A saved run says which ayat go when it is removed. Two saved places over one ayah are both taken out, so the row does not name one.
 private fun saveLabel(holding: List<SavedPassage>): String = when {
-    holding.isEmpty() -> "Save this ayah"
-    holding.size == 1 && !holding.single().isSingleAyah -> "Remove ayat ${holding.single().first.ayah} to ${holding.single().last.ayah} from saved ayat"
-    else -> "Remove from saved ayat"
+    holding.isEmpty() -> ReaderActionsText.saveAyah
+    holding.size == 1 && !holding.single().isSingleAyah -> ReaderActionsText.unsaveRange(holding.single().first.ayah, holding.single().last.ayah)
+    else -> ReaderActionsText.unsaveAyat
 }
 
 /** One thing to do with an ayah: its icon and its name. */

@@ -48,5 +48,13 @@
   "collectionsCount": {"zero": "Noch keine Sammlungen", "one": "{count} Sammlung", "other": "{count} Sammlungen"},
   "openPrayerTimes": "Gebetszeiten öffnen",
   "allPrayerTimes": "Alle Gebetszeiten",
-  "allPrayerTimesLine": "Der Monat, die Qibla, der Ort"
+  "allPrayerTimesLine": "Der Monat, die Qibla, der Ort",
+  "explore": "Hintergrund erkunden",
+  "hour": "Uhrzeit",
+  "fullScreen": "Vorschau im Vollbild",
+  "hideControls": "Bedienung der Vorschau ausblenden",
+  "showControls": "Bedienung der Vorschau zeigen",
+  "closePreview": "Vorschau schließen",
+  "resumePreview": "Vorschau fortsetzen",
+  "pausePreview": "Vorschau anhalten"
 }

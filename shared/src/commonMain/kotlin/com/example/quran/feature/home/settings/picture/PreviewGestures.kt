@@ -8,6 +8,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.*
+import com.example.quran.core.language.words.HomeText
 import com.example.quran.core.scene.ScenePicture
 
 /** This layer sits below the controls and draws the picture ([render]); a tap shows or hides the controls. A drag is consumed, so letting go after it does not toggle them. */
@@ -25,6 +26,6 @@ internal fun BoxScope.PreviewGestures(
         .pointerInput(Unit) { detectTapGestures { toggle() } }
         .semantics {
             contentDescription = picture.label
-            onClick(if (controls) "Hide preview controls" else "Show preview controls") { toggle(); true }
+            onClick(if (controls) HomeText.hideControls else HomeText.showControls) { toggle(); true }
         })
 }

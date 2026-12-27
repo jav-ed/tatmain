@@ -1,0 +1,11 @@
+{
+  "ayat": "Ayat",
+  "words": "Words",
+  "rukus": "Rukus",
+  "revealedIn": "Revealed in",
+  "order": "Order of revelation",
+  "pages": "Mushaf pages",
+  "prostrationAt": "Ayah {ayah} ({kind})",
+  "about": "The place, the order, the rukus, the juz, the pages and the prostrations are as the metadata source states them. The words are counted from the Arabic text, one word between two spaces. The Bismillah in front of the first ayah is not counted, except in Al-Faatiha, where it is the first ayah.",
+  "source": "Where this comes from"
+}

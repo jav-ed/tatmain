@@ -17,6 +17,7 @@ import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.Sajdah
 
 /**
@@ -47,7 +48,7 @@ private fun StripLine(modifier: Modifier) {
 fun SajdahNote(sajdah: Sajdah, modifier: Modifier = Modifier) {
     val colors = QuranTheme.colors
     QuranText(
-        text = "Prostration · ${if (sajdah.obligatory) "obligatory" else "recommended"}",
+        text = SharedPlacesText.prostrationKind(if (sajdah.obligatory) SharedPlacesText.obligatory else SharedPlacesText.recommended),
         style = QuranTheme.typography.caption,
         color = colors.ornamentText,
         modifier = modifier

@@ -52,5 +52,13 @@
   "collectionsCount": {"zero": "No collections yet", "one": "{count} collection", "other": "{count} collections"},
   "openPrayerTimes": "Open the prayer times",
   "allPrayerTimes": "All prayer times",
-  "allPrayerTimesLine": "The month, the qibla, the place"
+  "allPrayerTimesLine": "The month, the qibla, the place",
+  "explore": "Explore background",
+  "hour": "Hour",
+  "fullScreen": "Full-screen preview",
+  "hideControls": "Hide preview controls",
+  "showControls": "Show preview controls",
+  "closePreview": "Close preview",
+  "resumePreview": "Resume preview",
+  "pausePreview": "Pause preview"
 }

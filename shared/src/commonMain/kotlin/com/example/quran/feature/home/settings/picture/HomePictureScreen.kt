@@ -69,7 +69,7 @@ fun HomePictureScreen(control: HomeControl, sky: SkyNow, day: DateLines, prayerL
     val shownSky = remember(sky, tried) { sky.previewAt(tried) }
     // Every way in opens on the backgrounds: the finished looks that Settings opened on are the backgrounds themselves since 2026-12-18.
     var tabName by rememberSaveable { mutableStateOf(PictureTab.Picture.name) }
-    val tab = if (tabName == "Hour") PictureTab.Light else PictureTab.valueOf(tabName)
+    val tab = if (tabName == HomeText.hour) PictureTab.Light else PictureTab.valueOf(tabName)
     check(tab in tabs) { "The sheet is on the tab $tab, but ${settings.picture} with the light ${settings.light} offers only $tabs" }
     // How far the lines of the home stand above the foot: the head of the sheet, once it is measured (until then the height of the head at the normal text size).
     var lift by remember { mutableStateOf(PEEK_BEFORE_MEASURED) }
@@ -94,7 +94,7 @@ fun HomePictureScreen(control: HomeControl, sky: SkyNow, day: DateLines, prayerL
                 Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { gallery.dismiss(); expanded = !expanded } })
                 val button = Modifier.padding(Spacing.xs).size(Spacing.touchTarget)
                 IconSymbolButton(LucideIcons.ChevronLeft, SharedPagesText.back, onBack, button.align(Alignment.TopStart), tint = look.ink)
-                IconSymbolButton(LucideIcons.Maximize2, "Full-screen preview", { gallery.dismiss(); previewing = true }, button.align(Alignment.TopEnd), tint = look.ink)
+                IconSymbolButton(LucideIcons.Maximize2, HomeText.fullScreen, { gallery.dismiss(); previewing = true }, button.align(Alignment.TopEnd), tint = look.ink)
             }
             ChoicesSheet(tabs.map { it.label }, tabs.indexOf(tab), onSelect = { gallery.dismiss(); tabName = tabs[it].name }, expanded, { if (!it) gallery.dismiss(); expanded = it }, onPeekHeight = { lift = it }, short = short,
                 modifier = if (gallery.expanded.value) Modifier.clearAndSetSemantics {} else Modifier) { index ->

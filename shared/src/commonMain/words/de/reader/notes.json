@@ -1,0 +1,14 @@
+{
+  "deleteAsk": "Diese Notiz löschen?",
+  "deleteThis": "Diese Notiz löschen",
+  "changeYours": "Deine Notiz ändern",
+  "saveChanges": "Änderungen sichern",
+  "count": "{count} Notizen",
+  "openNotes": "Die Notizen zu dieser Ayah öffnen",
+  "save": "Notiz sichern",
+  "writeFirst": "Schreib zuerst etwas",
+  "title": "Notizen zu {place}",
+  "appliesTo": "Gilt für {place}",
+  "another": "Noch eine Notiz schreiben",
+  "writeYours": "Schreib deine Notiz"
+}

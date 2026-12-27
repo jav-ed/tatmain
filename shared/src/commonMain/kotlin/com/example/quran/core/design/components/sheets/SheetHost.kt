@@ -44,6 +44,7 @@ import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedPagesText
 
 /**
  * A sheet that slides up from the bottom over a dim layer, inside a [Box] that fills the screen. A tap on the dim layer
@@ -99,7 +100,7 @@ fun BoxScope.SheetHost(visible: Boolean, onDismiss: () -> Unit, onPullUp: Pair<S
                 )
                 // A screen reader's own way to close a sheet, and to open the place behind it, since it cannot pull one.
                 .semantics {
-                    dismiss(label = "Close") { onDismiss(); true }
+                    dismiss(label = SharedPagesText.close) { onDismiss(); true }
                     if (onPullUp != null) customActions = listOf(CustomAccessibilityAction(onPullUp.first) { onPullUp.second(); true })
                 },
         ) {

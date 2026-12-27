@@ -23,6 +23,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.ReaderActionsText
 import com.example.quran.core.personal.HighlightColor
 import com.example.quran.feature.reader.marks.CHECK_ON_HUE
 import com.example.quran.feature.reader.marks.hue
@@ -38,14 +39,14 @@ internal fun HighlightRow(selected: HighlightColor?, onPick: (HighlightColor?) -
     Column(Modifier.fillMaxWidth().padding(top = Spacing.m, bottom = Spacing.xs)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Box(Modifier.size(IconSize.large), contentAlignment = Alignment.Center) { LucideIcon(LucideIcons.Palette, colors.accent, size = IconSize.action) }
-            QuranText(text = "Highlight", style = QuranTheme.typography.body)
+            QuranText(text = ReaderActionsText.highlight, style = QuranTheme.typography.body)
         }
         // Align the first chip with the label using the same icon slot as the action rows.
         Row(Modifier.padding(start = Spacing.m + IconSize.large), horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             for (color in HighlightColor.entries) {
                 val chosen = color == selected
                 SymbolButton(
-                    description = if (chosen) "Remove the ${color.label.lowercase()} highlight" else "Highlight ${color.label.lowercase()}",
+                    description = if (chosen) ReaderActionsText.unhighlight(color.label.lowercase()) else ReaderActionsText.highlightWith(color.label.lowercase()),
                     onClick = { onPick(if (chosen) null else color) },
                 ) {
                     Box(

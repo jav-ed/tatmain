@@ -32,6 +32,7 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.ReaderPageText
 import com.example.quran.core.settings.AutoScrollSpeed
 
 /**
@@ -77,7 +78,7 @@ fun BoxScope.AutoScrollControl(listState: LazyListState, speed: AutoScrollSpeed,
             .clip(CircleShape)
             .background(if (started) colors.accent else colors.surface)
             .border(HAIRLINE, if (started) colors.accent else colors.divider, CircleShape)
-            .semantics { contentDescription = if (started) "Pause auto-scroll" else "Start auto-scroll" }
+            .semantics { contentDescription = if (started) ReaderPageText.pauseScroll else ReaderPageText.startScroll }
             .clickable(role = Role.Button) { started = !started },
         contentAlignment = Alignment.Center,
     ) {

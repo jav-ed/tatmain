@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.feature.reader.ayah.translation.TranslationLineText
 import com.example.quran.core.design.components.loading.rosettePath
 import com.example.quran.core.design.icons.LucideIcon
@@ -79,7 +80,7 @@ fun ShareCard(content: CardContent, look: CardLook, layer: GraphicsLayer, modifi
             Spacer(Modifier.height(20.dp))
             content.ayahs.forEachIndexed { index, ayah ->
                 if (!content.passage.isSingleAyah) {
-                    QuranText("Ayah ${ayah.ref.ayah}", typography.caption.copy(fontSize = 10.sp, textDirection = TextDirection.ContentOrLtr), color = look.ornament)
+                    QuranText(SharedPlacesText.ayah(ayah.ref.ayah), typography.caption.copy(fontSize = 10.sp, textDirection = TextDirection.ContentOrLtr), color = look.ornament)
                     Spacer(Modifier.height(8.dp))
                 }
                 val size = cardArabicSize(ayah.arabic.length)

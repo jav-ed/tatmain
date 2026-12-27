@@ -2,6 +2,7 @@ package com.example.quran.viewmodel
 
 import com.example.quran.core.language.InterfaceLanguages
 import com.example.quran.core.language.Words
+import com.example.quran.core.language.words.DownloadsWordsText
 import okio.Path.Companion.toPath
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -210,7 +211,7 @@ class AppViewModel(
             viewModelScope, builtIn, policy, catalogueComplete = false, backgrounds = backgrounds, timingSource = support.timingSource?.invoke())
         center.timings?.start(center, transport, viewModelScope)
         // The app reads this text: a removal of all downloads leaves it, and the page says why.
-        center.protect(mapOf(readingPack.id to "The app reads this text"), owner = "reading")
+        center.protect(mapOf(readingPack.id to DownloadsWordsText.inReadingUse), owner = "reading")
         downloadCenter = center
         // The faces of the reciters arrive by themselves, once (owner, 2026-12-02); the reader sees them in Downloads.
         ReciterFacesUpdate(ReciterFaceFiles(store), transport, center, viewModelScope) { _facesRevision.value += 1 }.start()

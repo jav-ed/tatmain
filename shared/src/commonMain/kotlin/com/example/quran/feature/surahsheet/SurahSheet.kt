@@ -18,6 +18,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.quran.QuranMark
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SurahsListText
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.SurahInfo
 import com.example.quran.feature.surahsheet.rail.SurahRail
@@ -57,6 +58,6 @@ fun SurahSheet(
         }
         SurahRail(metadata, current, door, onChoose)
         HairlineDivider()
-        JumpRow(SharedPagesText.allSurahs, "Search by name", null, onAllSurahs, chevron = true, mark = { QuranMark() })
+        JumpRow(SharedPagesText.allSurahs, SurahsListText.searchByName, null, onAllSurahs, chevron = true, mark = { QuranMark() })
     }
 }

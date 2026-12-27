@@ -19,6 +19,8 @@ import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.sheets.SheetHost
 import com.example.quran.core.design.components.sheets.SheetSurface
 import com.example.quran.core.design.components.rows.places.RowAudio
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.SurahsListText
 import com.example.quran.feature.surahlist.search.start.RecentPlacesSection
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
@@ -129,7 +131,7 @@ fun SurahListScreen(
 }
 
 /** What the field of the All surahs page says before anything is typed, and to a screen reader: one line that holds at the width of a phone. It is the name of the field and of its door in the tests. */
-internal const val SURAH_SEARCH_HINT = "Search, or go to 2:34"
+internal val SURAH_SEARCH_HINT: String get() = SurahsListText.searchHint
 
 /** What the field shows instead at the larger text sizes; what it can do beyond that is told by the search's own examples. */
-internal const val SURAH_SEARCH_SHORT_HINT = "Search"
+internal val SURAH_SEARCH_SHORT_HINT: String get() = SharedPagesText.search

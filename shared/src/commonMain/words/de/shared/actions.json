@@ -7,5 +7,14 @@
   "share": "Teilen",
   "tryAgain": "Noch einmal versuchen",
   "done": "Fertig",
-  "stop": "Anhalten"
+  "stop": "Anhalten",
+  "listen": "Anhören",
+  "play": "Abspielen",
+  "pause": "Anhalten",
+  "resume": "Weiter",
+  "open": "Öffnen",
+  "copy": "Kopieren",
+  "copied": "Kopiert",
+  "get": "Holen",
+  "details": "Details"
 }

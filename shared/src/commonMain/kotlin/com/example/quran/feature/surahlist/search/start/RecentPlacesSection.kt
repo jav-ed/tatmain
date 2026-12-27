@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.controls.selection.ActionChip
 import com.example.quran.core.design.components.controls.selection.ActionChips
 import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.language.words.SurahsListText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
 
@@ -20,9 +21,9 @@ import com.example.quran.core.model.QuranMetadata
 @Composable
 fun RecentPlacesSection(places: List<AyahRef>, metadata: QuranMetadata, onOpen: (AyahRef) -> Unit, onClear: () -> Unit, modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-        StartHead("Recent places", "Clear", onClear, actionDescription = "Clear places")
+        StartHead(SurahsListText.recentPlaces, SurahsListText.clear, onClear, actionDescription = SurahsListText.clearPlaces)
         ActionChips {
-            places.forEach { place -> ActionChip("${metadata.surah(place.surah).transliteratedName} · ayah ${place.ayah}", onClick = { onOpen(place) }) }
+            places.forEach { place -> ActionChip(SurahsListText.placeAt(metadata.surah(place.surah).transliteratedName, place.ayah), onClick = { onOpen(place) }) }
         }
     }
 }

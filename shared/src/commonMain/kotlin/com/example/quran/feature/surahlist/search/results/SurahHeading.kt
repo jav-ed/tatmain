@@ -13,6 +13,7 @@ import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedPlacesText
 
 /**
  * The surah that the results under it are from, said once over them as a book's index does, so each result says only its number (2:34). [count] is how many of them there are, or null while the list
@@ -24,7 +25,7 @@ internal fun SurahHeading(name: String, count: Int?) {
     Column(Modifier.fillMaxWidth().padding(horizontal = Spacing.pageSide).padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { heading() }, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
             QuranText(name, QuranTheme.typography.entry, Modifier.weight(1f).alignByBaseline())
-            if (count != null) QuranText(if (count == 1) "1 ayah" else "$count ayat", QuranTheme.typography.caption, Modifier.alignByBaseline(), color = colors.textSecondary)
+            if (count != null) QuranText(SharedPlacesText.ayatCount(count), QuranTheme.typography.caption, Modifier.alignByBaseline(), color = colors.textSecondary)
         }
         HairlineDivider(color = colors.text)
     }

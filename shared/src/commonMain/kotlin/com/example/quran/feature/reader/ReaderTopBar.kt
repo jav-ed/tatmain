@@ -1,5 +1,6 @@
 package com.example.quran.feature.reader
 
+import com.example.quran.core.language.words.ReaderPageText
 import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandHorizontally
@@ -41,6 +42,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.layout.AtMostTextScale
 import com.example.quran.core.design.icons.LucideIcon
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.SurahInfo
 
 /**
@@ -82,14 +84,14 @@ fun ReaderTopBar(
                 )
                 LucideIcon(LucideIcons.ChevronDown, colors.accent, size = IconSize.regular)
             }
-            QuranText("${surah.ayahCount} ayat · ${surah.revelationPlace.placeName}", typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = colors.textSecondary)
+            QuranText(SharedPlacesText.ayatCount(surah.ayahCount) + " · " + surah.revelationPlace.placeName, typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = colors.textSecondary)
         }
     }
     // Plain tools in their own capsule. The one that starts the recitation takes the accent, the one that opens the choices of the view is in the ink ("Aa" is the sign for text and view choices that
     // readers know from every reading app). The settings are not here: they are the foot of that sheet, so the capsules hold what is used while reading.
     val actions: @Composable () -> Unit = {
         AnimatedVisibility(showListen, enter = expandHorizontally(motionSpec()) + fadeIn(motionSpec()), exit = shrinkHorizontally(motionSpec()) + fadeOut(motionSpec())) {
-            IconSymbolButton(LucideIcons.PlayFilled, "Listen to this surah", onListen, tint = colors.accent)
+            IconSymbolButton(LucideIcons.PlayFilled, ReaderPageText.listenToSurah, onListen, tint = colors.accent)
         }
         AaButton(onOpenViewSwitch)
     }

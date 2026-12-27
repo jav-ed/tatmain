@@ -29,7 +29,9 @@ ROOT = Path(__file__).resolve().parents[3]
 WORDS = ROOT / "shared/src/commonMain/words"
 DESK = ROOT / "Scratch/Languages"
 LANGUAGES = ("en", "de", "ur")
-NOT_SHOWN = re.compile(r'\b(error|require|requireNotNull|check|checkNotNull|println|Json|Regex|stroke|fill|lucideIcon|SerialName|\w*PreferencesKey|Suppress|OptIn|Log\.\w)\s*[({]|label = "|Exception\(|^\s*@')
+# A label of an animation is for us; a label of a row or a button is for the reader.
+MOVES = re.compile(r'(animate\w+|AnimatedContent|Crossfade|transitionSpec).*label = "')
+NOT_SHOWN = re.compile(r'\b(error|require|requireNotNull|check|checkNotNull|println|Json|Regex|stroke|fill|lucideIcon|SerialName|\w*PreferencesKey|Suppress|OptIn|Log\.\w)\s*[({]|label = "[a-z]|Exception\(|^\s*@')
 ESCAPES = {"n": "\n", "t": "\t", '"': '"', "\\": "\\", "$": "$", "'": "'", "r": "\r", "b": "\b"}
 
 
@@ -123,9 +125,14 @@ def literals(nodes: list):
                 if not isinstance(part, str): yield from literals(part)
 
 
+def hidden(line: str) -> bool:
+    """A line whose words no reader sees. A `checkNotNull(…)` inside a shown sentence does not make the sentence a message to us."""
+    return bool(MOVES.search(line) or NOT_SHOWN.search(re.sub(r"\$\{checkNotNull\([^)]*\)+\}", "", line)))
+
+
 def is_text(sentence: str, line: str) -> bool:
     plain = re.sub(r"\{\d+\}", "", sentence)
-    if not re.search(r"[A-Za-z]", plain) or NOT_SHOWN.search(line): return False
+    if not re.search(r"[A-Za-z]", plain) or hidden(line): return False
     if " " not in plain.strip() and re.search(r"https?:|[/_]\w|^\.?[\w-]*\.\w{2,4}$", plain): return False
     if re.search(r"[A-Za-z]{2}", plain) and (" " in plain.strip() or re.match(r"\W*[A-Z][a-z]", plain)): return True
     if plain != plain.strip() and re.search(r"[A-Za-z]{2}", plain): return True  # " and ", a piece between two others
@@ -250,7 +257,7 @@ def rewrite(nodes: list, calls: dict, text: str, used: set[str]) -> str:
         if isinstance(node, str): out += node; continue
         call = calls.get(node.sentence())
         line = text[text.rfind("\n", 0, node.start) + 1: (text.find("\n", node.start) + 1 or len(text) + 1) - 1]
-        if call and not NOT_SHOWN.search(line) or call and "label = " in line and "error(" not in line and "Exception(" not in line:
+        if call and not hidden(line) or call and "label = " in line and "error(" not in line and "Exception(" not in line:
             given = [rewrite(p, calls, text, used).replace(OPEN, "").replace(CLOSE, "") for p in node.parts if not isinstance(p, str)]
             if len(call) == 1:
                 expression = call[0]

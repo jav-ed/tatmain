@@ -17,6 +17,8 @@ import androidx.compose.ui.text.style.TextAlign
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.ReaderPageText
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.SurahInfo
 
 /**
@@ -43,7 +45,7 @@ private fun SurahCard(surah: SurahInfo, onOpenFacts: () -> Unit) {
     PageCard(
         Modifier
             .fillMaxWidth()
-            .clickable(role = Role.Button, onClickLabel = "Facts about this surah", onClick = onOpenFacts),
+            .clickable(role = Role.Button, onClickLabel = ReaderPageText.facts, onClick = onOpenFacts),
     ) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(vertical = Spacing.l),
@@ -54,12 +56,12 @@ private fun SurahCard(surah: SurahInfo, onOpenFacts: () -> Unit) {
             QuranText(surah.arabicName, typography.surahTitle, textAlign = TextAlign.Center)
             QuranText("${surah.transliteratedName} · ${surah.englishName}", typography.entry, textAlign = TextAlign.Center)
             QuranText(
-                text = "${surah.revelationPlace.placeName} · ${surah.ayahCount} ayat",
+                text = surah.revelationPlace.placeName + " · " + SharedPlacesText.ayatCount(surah.ayahCount),
                 style = typography.caption,
                 color = colors.textSecondary,
                 textAlign = TextAlign.Center,
             )
-            QuranText("Facts about this surah ›", typography.caption, color = colors.ornamentText, textAlign = TextAlign.Center, modifier = Modifier.padding(top = Spacing.xs))
+            QuranText(ReaderPageText.factsMore, typography.caption, color = colors.ornamentText, textAlign = TextAlign.Center, modifier = Modifier.padding(top = Spacing.xs))
         }
     }
 }

@@ -20,10 +20,12 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.kinds.TranslationPacks
 import com.example.quran.core.download.model.AssetKind
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.TranslationsChooseText
 import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.*
 
-internal const val AIDS = "Transliteration"
+internal val AIDS: String get() = TranslationsChooseText.transliteration
 
 @Composable
 internal fun BoxScope.TranslationSheet(
@@ -67,17 +69,17 @@ internal fun BoxScope.TranslationSheet(
         val packs = downloads?.packsByKind?.get(AssetKind.Translation).orEmpty()
         val index = remember(installed, packs) { LanguageIndex(installed, packs) }
         val level = detail
-        val title = level ?: "Choose a translation"
+        val title = level ?: TranslationsChooseText.title
         SheetSurface(
             Modifier.fillMaxHeight(.88f).statusBarsPadding().semantics { paneTitle = title },
             scrolls = false, avoidKeyboard = true,
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 if (level != null) {
-                    IconSymbolButton(LucideIcons.ArrowLeft, "Back to languages", { detail = null }, Modifier.size(Spacing.touchTarget))
+                    IconSymbolButton(LucideIcons.ArrowLeft, TranslationsChooseText.backToLanguages, { detail = null }, Modifier.size(Spacing.touchTarget))
                 }
                 QuranText(title, QuranTheme.typography.barTitle, Modifier.weight(1f).semantics { heading() })
-                IconSymbolButton(LucideIcons.X, "Close", close, Modifier.size(Spacing.touchTarget))
+                IconSymbolButton(LucideIcons.X, SharedPagesText.close, close, Modifier.size(Spacing.touchTarget))
             }
             Box(Modifier.weight(1f).levelArrival(inDetail = level != null)) {
                 if (level == null) {
@@ -108,7 +110,7 @@ internal fun BoxScope.TranslationSheet(
             (detail != AIDS || settings.shownTranslationIds.size < MAX_SHOWN_TRANSLATIONS)
         PackSheetLayer(downloads, packId, onClose = { packId = null },
             onUse = if (usable) { pack -> choose(TranslationPacks.translationId(pack.id)) } else null,
-            useWords = if (detail == AIDS) "Show transliteration" else "Use this translation",
+            useWords = if (detail == AIDS) TranslationsChooseText.showTransliteration else TranslationsChooseText.use,
         )
     }
 }

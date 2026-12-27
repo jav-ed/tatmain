@@ -15,6 +15,8 @@ import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.fields.WritingField
 import com.example.quran.core.design.components.sheets.FootAction
 import com.example.quran.core.design.components.pages.PageSection
+import com.example.quran.core.language.words.ReaderNotesText
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.SurahInfo
 import com.example.quran.core.model.SavedPassage
 import com.example.quran.core.design.components.text.QuranText
@@ -55,14 +57,14 @@ fun NoteSheet(
     // Saving the new note is the one action of the sheet; while a note is being changed its own buttons stand with it and the foot is gone.
     val foot = when {
         beingChanged != null -> null
-        draft.text.isNotBlank() -> FootAction.Ready("Save note", save)
-        else -> FootAction.Blocked("Save note", "Write something first")
+        draft.text.isNotBlank() -> FootAction.Ready(ReaderNotesText.save, save)
+        else -> FootAction.Blocked(ReaderNotesText.save, ReaderNotesText.writeFirst)
     }
-    WritingSheet(title = "Notes on ${noteAyahs(passage)}", place = "${surah.number}. ${surah.transliteratedName}", onClose = onClose, modifier = modifier, foot = foot) {
+    WritingSheet(title = ReaderNotesText.title(noteAyahs(passage)), place = "${surah.number}. ${surah.transliteratedName}", onClose = onClose, modifier = modifier, foot = foot) {
         notes.forEachIndexed { index, note ->
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 if (note.passage != passage) QuranText(
-                    "Applies to ${noteAyahs(note.passage)}",
+                    ReaderNotesText.appliesTo(noteAyahs(note.passage)),
                     QuranTheme.typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = QuranTheme.colors.textSecondary,
                 )
                 if (note.id == beingChanged?.id) {
@@ -103,14 +105,14 @@ fun NoteSheet(
         }
         if (beingChanged != null) return@WritingSheet
         // With no note yet the field stands alone under the title; with notes it is a part of its own, under its own label.
-        if (notes.isEmpty()) NewNote(draft) { draft = it } else PageSection("Write another note") { NewNote(draft) { draft = it } }
+        if (notes.isEmpty()) NewNote(draft) { draft = it } else PageSection(ReaderNotesText.another) { NewNote(draft) { draft = it } }
     }
 }
 
 @Composable
 private fun NewNote(draft: TextFieldValue, onDraft: (TextFieldValue) -> Unit) {
-    WritingField(value = draft, onValueChange = onDraft, hint = "Write your note")
+    WritingField(value = draft, onValueChange = onDraft, hint = ReaderNotesText.writeYours)
 }
 
 private fun noteAyahs(passage: SavedPassage): String =
-    if (passage.isSingleAyah) "ayah ${passage.first.ayah}" else "ayat ${passage.first.ayah} to ${passage.last.ayah}"
+    if (passage.isSingleAyah) SharedPlacesText.ayahInSentence(passage.first.ayah) else SharedPlacesText.ayatInSentence(passage.first.ayah, passage.last.ayah)

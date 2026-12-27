@@ -13,6 +13,7 @@ import com.example.quran.core.design.components.text.NoticeLink
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.ReaderPageText
 import com.example.quran.feature.reader.ayah.explanations.ExplainedTranslation
 
 /** The translations of an ayah one under the other, each with its name above it when there are several. The reader and the player sheet draw them alike. [notice] opens the explanation of a known mistake, where the view has one. */
@@ -49,7 +50,7 @@ private fun TranslationText(line: TranslationLine, align: TextAlign, modifier: M
             color = colors.textSecondary,
             textAlign = align,
         )
-        TranslationSlot.Loading -> QuranText("Loading the translation…", typography.caption, modifier, colors.textSecondary)
-        TranslationSlot.NoneChosen -> QuranText("No translation chosen", typography.caption, modifier, colors.textSecondary)
+        TranslationSlot.Loading -> QuranText(ReaderPageText.loadingTranslation, typography.caption, modifier, colors.textSecondary)
+        TranslationSlot.NoneChosen -> QuranText(ReaderPageText.noTranslation, typography.caption, modifier, colors.textSecondary)
     }
 }

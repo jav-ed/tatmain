@@ -8,12 +8,6 @@ object EpochDay {
     /** The day that holds the moment [epochMillis], where [offsetMillis] is how far the reader's time zone is ahead of UTC at that moment. */
     fun of(epochMillis: Long, offsetMillis: Long): Long = (epochMillis + offsetMillis).floorDiv(MILLIS_PER_DAY)
 
-    /** The date of [day] written as "14 April 2027". */
-    fun text(day: Long): String {
-        val (year, month, dayOfMonth) = civil(day)
-        return "$dayOfMonth ${MONTHS[month - 1]} $year"
-    }
-
     /** The date of [day] written as "2027-04-14", for names of files. */
     fun iso(day: Long): String {
         val (year, month, dayOfMonth) = civil(day)
@@ -36,5 +30,4 @@ object EpochDay {
 
     private const val MILLIS_PER_DAY = 86_400_000L
 
-    private val MONTHS = listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 }

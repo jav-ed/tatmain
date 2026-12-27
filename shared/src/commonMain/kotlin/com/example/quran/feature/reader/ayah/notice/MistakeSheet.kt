@@ -13,6 +13,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
+import com.example.quran.core.language.words.ReaderMistakesText
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.translation.Translation
 import com.example.quran.feature.reader.actions.ActionRow
@@ -36,18 +39,18 @@ internal fun MistakeSheet(here: MistakeHere, translation: String, onUpdate: (() 
     SheetSurface {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                QuranText("A known mistake", typography.title, Modifier.semantics { heading() })
-                QuranText("Ayah ${here.ref} · $translation", typography.caption, color = QuranTheme.colors.textSecondary)
+                QuranText(ReaderMistakesText.title, typography.title, Modifier.semantics { heading() })
+                QuranText(SharedPlacesText.ayah(here.ref) + " · " + translation, typography.caption, color = QuranTheme.colors.textSecondary)
             }
-            IconSymbolButton(LucideIcons.X, "Close", onClose)
+            IconSymbolButton(LucideIcons.X, SharedPagesText.close, onClose)
         }
-        NoWidowText("${here.mistake.explainedAt(here.ref)} Arabic (Quran) is not affected.", typography.body)
-        QuranTheme.parts.sectionHeading("Why it is still here", Modifier.padding(top = Spacing.m).semantics { heading() })
+        NoWidowText(ReaderMistakesText.arabicNotAffected(here.mistake.explainedAt(here.ref)), typography.body)
+        QuranTheme.parts.sectionHeading(ReaderMistakesText.whyHere, Modifier.padding(top = Spacing.m).semantics { heading() })
         NoWidowText(WHY_IT_IS_STILL_HERE, typography.body)
         RowGroup(null, Modifier.fillMaxWidth()) {
-            if (onUpdate != null) row { ActionRow("Get the newer version", onUpdate) { SheetIcon(LucideIcons.RefreshCw) } }
-            row { ActionRow("Read this ayah in other translations", onCompare) { SheetIcon(LucideIcons.Languages) } }
-            row { ActionRow("All known mistakes", onAllMistakes) { SheetIcon(LucideIcons.ListChecks) } }
+            if (onUpdate != null) row { ActionRow(ReaderMistakesText.getNewer, onUpdate) { SheetIcon(LucideIcons.RefreshCw) } }
+            row { ActionRow(ReaderMistakesText.otherTranslations, onCompare) { SheetIcon(LucideIcons.Languages) } }
+            row { ActionRow(ReaderMistakesText.all, onAllMistakes) { SheetIcon(LucideIcons.ListChecks) } }
         }
     }
 }

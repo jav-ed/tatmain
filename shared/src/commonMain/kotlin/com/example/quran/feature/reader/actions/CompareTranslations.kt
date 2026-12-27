@@ -14,6 +14,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.language.words.ReaderActionsText
+import com.example.quran.core.language.words.ReaderPageText
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.core.translations.mistakes.MistakeHere
 import com.example.quran.core.design.components.text.MistakeNotice
 import com.example.quran.core.design.components.controls.HairlineDivider
@@ -56,10 +59,10 @@ fun CompareTranslationsSheet(
     SheetSurface(modifier, maxHeight = MAX_SHEET_HEIGHT, scrolls = false) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
-                QuranText("Translations of ayah $ayah", typography.title)
+                QuranText(ReaderActionsText.translationsOf(ayah), typography.title)
                 QuranText("${surah.number}. ${surah.transliteratedName}", typography.caption, color = colors.textSecondary)
             }
-            IconSymbolButton(LucideIcons.X, "Close", onClose)
+            IconSymbolButton(LucideIcons.X, SharedPagesText.close, onClose)
         }
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             QuranText(arabic, typography.arabic, modifier = Modifier.fillMaxWidth())
@@ -68,7 +71,7 @@ fun CompareTranslationsSheet(
                 QuranText(choice.label, typography.caption, color = colors.textSecondary)
                 val translation = loaded[choice.id]
                 if (translation == null) {
-                    QuranText("Loading the translation…", typography.caption, color = colors.textSecondary)
+                    QuranText(ReaderPageText.loadingTranslation, typography.caption, color = colors.textSecondary)
                 } else {
                     val ref = AyahRef(surah.number, ayah)
                     translation.mistakes.at(ref)?.let { MistakeNotice(MistakeHere(choice.id, ref, it), link = null) }

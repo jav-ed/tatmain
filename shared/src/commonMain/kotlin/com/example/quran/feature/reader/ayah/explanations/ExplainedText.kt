@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.em
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.ReaderPageText
 import com.example.quran.core.model.translation.ExplainedLine
 
 /**
@@ -61,7 +62,7 @@ internal fun ExplainedText(line: ExplainedLine, open: Int?, style: TextStyle, co
         // A screen reader cannot aim at a number inside a text, so each one is an action of the line.
         .semantics {
             customActions = places.map { (number, _) ->
-                CustomAccessibilityAction(if (number == open) "Close explanation $number" else "Read explanation $number") { tapped?.invoke(number); true }
+                CustomAccessibilityAction(if (number == open) ReaderPageText.closeExplanation(number) else ReaderPageText.readExplanation(number)) { tapped?.invoke(number); true }
             }
         }
     QuranText(
