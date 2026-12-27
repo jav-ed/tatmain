@@ -36,6 +36,7 @@ import com.example.quran.core.prayer.call.CallSettings
 import com.example.quran.core.settings.SettingsStore
 import com.example.quran.core.settings.translation.TranslationSizeChoices
 import com.example.quran.core.settings.withoutMissing
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -129,6 +130,8 @@ class AppViewModel(
         viewModelScope.launch {
             // The Quran's metadata needs none of the saved choices, so it is read beside them from the first moment.
             val metadataLoad = async { repository.loadMetadata() }
+            // Before anything looks into the downloads folder: an older start of the app may still be writing there (DownloadTurn).
+            val downloading = downloadSupport?.turn?.take(viewModelScope)
             // The saved choices are small and come first, so the splash already has the reader's theme while the Quran is read.
             val stored = settingsStore.load()
             // Before the first words are shown, so nobody sees them change from English.
@@ -160,8 +163,11 @@ class AppViewModel(
             stored.recentPlaces.forEach { check(metadata.contains(it)) { "The recent place $it does not exist" } }
             places.load(stored.lastPosition, stored.recentPlaces)
             // A newer list of faces waits for this moment: before the center holds the faces' pack, the faces a take-down removed leave the phone.
-            downloadStore?.let { ReciterFaceFiles(it).applyNext() }
-            val center = openDownloadCenter(readingPack)
+            // In the scope of the downloads, so a newer start of the app also stops this.
+            val center = downloading?.async {
+                downloadStore?.let { ReciterFaceFiles(it).applyNext() }
+                openDownloadCenter(readingPack, downloading)
+            }?.await()
             center?.let(fonts::follow)
             val choices = repository.translationChoices()
             // A downloaded translation the reader took away from outside the app (a file manager, the system's storage page) cannot be shown any more: it goes from what is shown, and that is saved.
@@ -171,9 +177,9 @@ class AppViewModel(
             holder.show(AppState.Ready(metadata, textLoad?.let { QuranTextState.Available(it.await()) } ?: QuranTextState.Coming, settings, choices, translation = null, extraTranslations = emptyMap(), stored.lastPosition, favorites, stored.recentSearches, firstRun = firstRun, downloads = center))
             center?.let(reading::followDownloads)
             if (textLoad == null) readingInstall = ReadingTextInstall(holder, repository, metadata, readingPack, viewModelScope, readingLoad).also { it.start(center) }
-            if (firstRun) center?.let { viewModelScope.bringFirstBackground(it, home) }
+            if (firstRun) center?.let { downloading.bringFirstBackground(it, home) }
             // The recitations are thousands of lines: the app is shown first, they join the center when they are read.
-            center?.let { viewModelScope.launch {
+            center?.let { downloading.launch {
                 val setup = checkNotNull(recitationSetup)
                 val (recitations, construction) = measureTimedValue { setup.packs(repository, metadata) }
                 reportCatalogue(CataloguePhase.Packs, construction, recitations)
@@ -194,7 +200,7 @@ class AppViewModel(
     }
 
     // The center of the downloads, built from the catalog the build shipped. The translations the build holds are part of it as ready packs that cannot be removed.
-    private suspend fun openDownloadCenter(readingPack: DownloadPack): DownloadCenter? {
+    private suspend fun openDownloadCenter(readingPack: DownloadPack, scope: CoroutineScope): DownloadCenter? {
         val support = downloadSupport ?: return null
         val store = downloadStore ?: return null
         store.removeWithdrawnAdhan()
@@ -203,7 +209,7 @@ class AppViewModel(
         val policy = checkNotNull(recitationSetup).policy()
         val transport = PolicyFileFetcher(support.fetcher, policy)
         val backgrounds = com.example.quran.core.scene.web.WebBackgrounds(
-            store, transport, settingsStore.adhanLook, viewModelScope,
+            store, transport, settingsStore.adhanLook, scope,
             // First use: the adhan stands on Al-Aqsa at sunset, as on the website.
             firstChoice = { place ->
                 val picture = com.example.quran.core.scene.ScenePicture.entries.single { it.place == place }
@@ -211,16 +217,16 @@ class AppViewModel(
             })
         val installer = PackInstaller(transport, store, freeBytes = support.freeBytes, alongside = { pack, onRetry -> support.qudTimes?.prepareFor(pack, onRetry) })
         val center = DownloadCenter(repository.downloadCatalog() + fonts.catalog.map { it.pack } + PaintedLandscape.entries.mapNotNull { it.pack } + backgrounds.restore() + readingPack, installer, store,
-            viewModelScope, builtIn, policy, catalogueComplete = false, backgrounds = backgrounds, timingSource = support.timingSource?.invoke())
-        center.timings?.start(center, transport, viewModelScope)
+            scope, builtIn, policy, catalogueComplete = false, backgrounds = backgrounds, timingSource = support.timingSource?.invoke())
+        center.timings?.start(center, transport, scope)
         // The app reads this text: a removal of all downloads leaves it, and the page says why.
         center.protect(mapOf(readingPack.id to DownloadsWordsText.inReadingUse), owner = "reading")
         downloadCenter = center
         // The faces of the reciters arrive by themselves, once (owner, 2026-12-02); the reader sees them in Downloads.
-        ReciterFacesUpdate(ReciterFaceFiles(store), transport, center, viewModelScope) { _facesRevision.value += 1 }.start()
+        ReciterFacesUpdate(ReciterFaceFiles(store), transport, center, scope) { _facesRevision.value += 1 }.start()
         val list = repository.translationList()
-        TranslationListUpdate(TranslationListFiles(store), transport, viewModelScope) { deviceZonedClock().run { dayAt(deviceZoneId, nowUtcSeconds()).epochDay } }.start(list)
-        _contentUpdates.value = Updates(listOf(TranslationUpdates(list, center, store, viewModelScope)), viewModelScope, settingsStore.closedUpdates, center::update)
+        TranslationListUpdate(TranslationListFiles(store), transport, scope) { deviceZonedClock().run { dayAt(deviceZoneId, nowUtcSeconds()).epochDay } }.start(list)
+        _contentUpdates.value = Updates(listOf(TranslationUpdates(list, center, store, scope)), scope, settingsStore.closedUpdates, center::update)
         return center
     }
 

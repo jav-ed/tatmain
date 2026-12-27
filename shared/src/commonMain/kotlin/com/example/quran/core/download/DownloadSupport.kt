@@ -35,4 +35,7 @@ class DownloadSupport(
 ) {
     /** One disk owner per platform support instance, shared by the UI queue and background audio validation. */
     val store: com.example.quran.core.download.install.DownloadStore by lazy { com.example.quran.core.download.install.DownloadStore(root) }
+
+    /** Who may work in the folder of [store]: one start of the app at a time. */
+    val turn = com.example.quran.core.download.install.center.DownloadTurn()
 }
