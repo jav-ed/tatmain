@@ -25,7 +25,7 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.language.words.PrayerPlayerText
+import com.example.quran.core.language.words.PrayerAdhanPlayerText
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.adhanClock
 import com.example.quran.core.prayer.call.PrayerTest
@@ -49,7 +49,7 @@ internal fun CallControls(
                         contentAlignment = Alignment.Center) {
                         LucideIcon(LucideIcons.RefreshCw, Dusk.sky, size = IconSize.large)
                     }
-                    QuranText(PrayerPlayerText.replay, type.label, color = Dusk.ink)
+                    QuranText(PrayerAdhanPlayerText.replay, type.label, color = Dusk.ink)
                 }
             } else CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,

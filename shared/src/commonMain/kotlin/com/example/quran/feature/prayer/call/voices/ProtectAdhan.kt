@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import com.example.quran.core.download.install.DownloadCenter
-import com.example.quran.core.language.words.PrayerCallText
+import com.example.quran.core.language.words.PrayerCallPageText
 import com.example.quran.core.prayer.adhan.AdhanPlayback
 import com.example.quran.core.prayer.adhan.AdhanPlayer
 import com.example.quran.core.prayer.call.CallKind
@@ -24,6 +24,6 @@ fun ProtectAdhan(calls: CallSettings, saved: CallSettings, center: DownloadCente
             is AdhanPlayback.Paused -> audio.voiceId
             else -> null
         }
-        center?.protect((selected + listOfNotNull(playing)).associate { "adhan:$it" to PrayerCallText.inUse }, owner = "adhan")
+        center?.protect((selected + listOfNotNull(playing)).associate { "adhan:$it" to PrayerCallPageText.inUse }, owner = "adhan")
     }
 }

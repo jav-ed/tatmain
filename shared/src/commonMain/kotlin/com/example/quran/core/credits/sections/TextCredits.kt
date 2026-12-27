@@ -12,20 +12,20 @@ import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.download.model.License
 import com.example.quran.core.download.model.joinedWithAnd
 import com.example.quran.core.language.words.DownloadsKindsText
-import com.example.quran.core.language.words.SettingsThanksText
+import com.example.quran.core.language.words.SettingsAboutThanksText
 import com.example.quran.core.model.translation.TranslationChoice
 
-internal fun textCredits(translations: List<TranslationChoice>) = CreditSection("text", SettingsThanksText.arabicText, listOfNotNull(
+internal fun textCredits(translations: List<TranslationChoice>) = CreditSection("text", SettingsAboutThanksText.arabicText, listOfNotNull(
     CreditEntry(
-        id = "text:arabic", name = SettingsThanksText.arabicAndDetails, providerId = DataProvider.Tanzil.creditId,
-        facts = listOf(SettingsThanksText.arabicHow),
-        notice = CreditNotice(SettingsThanksText.arabicLicence),
+        id = "text:arabic", name = SettingsAboutThanksText.arabicAndDetails, providerId = DataProvider.Tanzil.creditId,
+        facts = listOf(SettingsAboutThanksText.arabicHow),
+        notice = CreditNotice(SettingsAboutThanksText.arabicLicence),
         address = DataProvider.Tanzil.address,
     ),
     CreditEntry(
         id = "text:translations", name = DownloadsKindsText.translations, providerId = DataProvider.Tanzil.creditId,
-        facts = listOf(SettingsThanksText.translationsHow),
-        notice = CreditNotice(SettingsThanksText.terms(License.TanzilTranslation.short), License.TanzilTranslation.long, moreLabel = SettingsThanksText.readTerms, lessLabel = SettingsThanksText.hideTerms),
+        facts = listOf(SettingsAboutThanksText.translationsHow),
+        notice = CreditNotice(SettingsAboutThanksText.terms(License.TanzilTranslation.short), License.TanzilTranslation.long, moreLabel = SettingsAboutThanksText.readTerms, lessLabel = SettingsAboutThanksText.hideTerms),
         address = "${DataProvider.Tanzil.address}/trans", translations = translations.filterNot { it.fromQuranEnc },
     ),
     quranEncCredit(translations.filter { it.fromQuranEnc }),
@@ -36,18 +36,18 @@ private fun quranEncCredit(translations: List<TranslationChoice>): CreditEntry? 
     if (translations.isEmpty()) return null
     val versions = translations.joinToString(", ") { "${it.languageName} ${it.version}" }
     return CreditEntry(
-        id = "text:quranenc", name = SettingsThanksText.withExplanations, providerId = DataProvider.QuranEnc.creditId,
-        facts = listOf(SettingsThanksText.withExplanationsHow, SettingsThanksText.versions(versions)),
-        notice = CreditNotice(SettingsThanksText.quranEncFree),
+        id = "text:quranenc", name = SettingsAboutThanksText.withExplanations, providerId = DataProvider.QuranEnc.creditId,
+        facts = listOf(SettingsAboutThanksText.withExplanationsHow, SettingsAboutThanksText.versions(versions)),
+        notice = CreditNotice(SettingsAboutThanksText.quranEncFree),
         address = DataProvider.QuranEnc.address, translations = translations,
     )
 }
 
-internal fun recitationCredits() = CreditSection("recitations", SettingsThanksText.theRecitations, AudioSource.entries.map { source ->
+internal fun recitationCredits() = CreditSection("recitations", SettingsAboutThanksText.theRecitations, AudioSource.entries.map { source ->
     val reciters = Reciters.all.filter { it.source == source }.map { it.name }
     CreditEntry(
-        id = "audio:${source.name}", name = SettingsThanksText.recitationsFrom(source.displayName), providerId = source.provider.creditId,
-        facts = listOf(source.credit, (if (reciters.size == 1) SettingsThanksText.reciterLead + " " else SettingsThanksText.recitersLead + " ") + reciters.joinedWithAnd() + "."), address = source.address,
+        id = "audio:${source.name}", name = SettingsAboutThanksText.recitationsFrom(source.displayName), providerId = source.provider.creditId,
+        facts = listOf(source.credit, (if (reciters.size == 1) SettingsAboutThanksText.reciterLead + " " else SettingsAboutThanksText.recitersLead + " ") + reciters.joinedWithAnd() + "."), address = source.address,
     )
 } + listOfNotNull(ayahTimesCredit()))
 
@@ -57,8 +57,8 @@ internal fun ayahTimesCredit(): CreditEntry? {
     if (voices == 0) return null
     return CreditEntry(
         id = AYAH_TIMES_CREDIT, name = QudVoice.CREDIT, providerId = QUD_CREDIT_ID,
-        facts = listOf(SettingsThanksText.qudTimes(voices)),
-        notice = CreditNotice(SettingsThanksText.qudLicence),
+        facts = listOf(SettingsAboutThanksText.qudTimes(voices)),
+        notice = CreditNotice(SettingsAboutThanksText.qudLicence),
         address = QudVoice.LICENSE_ADDRESS,
     )
 }

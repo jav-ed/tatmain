@@ -8,7 +8,7 @@ import androidx.compose.ui.semantics.semantics
 import com.example.quran.core.design.components.cards.NoticeCard
 import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.icons.LucideIcons
-import com.example.quran.core.language.words.PrayerPermissionsText
+import com.example.quran.core.language.words.PrayerCallPermissionsText
 import com.example.quran.core.language.words.PrayerTimesText
 import com.example.quran.core.notifications.NoticeAnswer
 import com.example.quran.core.prayer.call.CallKind
@@ -25,8 +25,8 @@ internal fun CallSettings.nextSetup(
     hasPlace: Boolean, permissions: CallPermissions, answer: NoticeAnswer?,
 ): CallSetup? = when {
     !anyOn -> null
-    !hasPlace -> CallSetup(SetupAction.Place, PrayerPermissionsText.placeFirst,
-        PrayerPermissionsText.placeWhy, PrayerTimesText.choosePlace, PrayerTimesText.choosePlace)
+    !hasPlace -> CallSetup(SetupAction.Place, PrayerCallPermissionsText.placeFirst,
+        PrayerCallPermissionsText.placeWhy, PrayerTimesText.choosePlace, PrayerTimesText.choosePlace)
     else -> deliveryIssue(permissions, answer)
 }
 
@@ -37,24 +37,24 @@ internal fun CallSettings.deliveryIssue(permissions: CallPermissions, answer: No
 // A test has no place or enabled-prayer requirement. Share every Android permission decision with setup.
 internal fun permissionSetup(permissions: CallPermissions, answer: NoticeAnswer?, sound: Boolean): CallSetup? = when {
     !permissions.noticesAllowed && permissions.blockedCategory != null ->
-        CallSetup(SetupAction.Notifications, PrayerPermissionsText.paused,
-            PrayerPermissionsText.turnOnCategory(permissions.blockedCategory), PrayerPermissionsText.openNotifications,
-            PrayerPermissionsText.categoryOff(permissions.blockedCategory))
+        CallSetup(SetupAction.Notifications, PrayerCallPermissionsText.paused,
+            PrayerCallPermissionsText.turnOnCategory(permissions.blockedCategory), PrayerCallPermissionsText.openNotifications,
+            PrayerCallPermissionsText.categoryOff(permissions.blockedCategory))
     !permissions.noticesAllowed && answer == NoticeAnswer.Blocked ->
-        CallSetup(SetupAction.Notifications, PrayerPermissionsText.paused,
-            PrayerPermissionsText.turnOnApp, PrayerPermissionsText.openNotifications,
-            PrayerPermissionsText.notificationsOff)
-    !permissions.noticesAllowed -> CallSetup(SetupAction.Ask, PrayerPermissionsText.paused, when {
-        answer == NoticeAnswer.Denied -> PrayerPermissionsText.whenReady
-        !permissions.exactAlarmsAllowed -> PrayerPermissionsText.bothNeeded
-        else -> PrayerPermissionsText.noticesNeeded
-    }, PrayerPermissionsText.allowNotices, PrayerPermissionsText.notificationsOff)
-    !permissions.exactAlarmsAllowed -> CallSetup(SetupAction.Alarms, PrayerPermissionsText.paused,
-        PrayerPermissionsText.alarmsNeeded, PrayerPermissionsText.allowAlarms,
-        PrayerPermissionsText.alarmsOff)
-    !permissions.adhanAllowed && sound -> CallSetup(SetupAction.Playback, PrayerPermissionsText.playbackPaused,
-        PrayerPermissionsText.playbackNeeded, PrayerPermissionsText.openPlayback,
-        PrayerPermissionsText.playbackOff)
+        CallSetup(SetupAction.Notifications, PrayerCallPermissionsText.paused,
+            PrayerCallPermissionsText.turnOnApp, PrayerCallPermissionsText.openNotifications,
+            PrayerCallPermissionsText.notificationsOff)
+    !permissions.noticesAllowed -> CallSetup(SetupAction.Ask, PrayerCallPermissionsText.paused, when {
+        answer == NoticeAnswer.Denied -> PrayerCallPermissionsText.whenReady
+        !permissions.exactAlarmsAllowed -> PrayerCallPermissionsText.bothNeeded
+        else -> PrayerCallPermissionsText.noticesNeeded
+    }, PrayerCallPermissionsText.allowNotices, PrayerCallPermissionsText.notificationsOff)
+    !permissions.exactAlarmsAllowed -> CallSetup(SetupAction.Alarms, PrayerCallPermissionsText.paused,
+        PrayerCallPermissionsText.alarmsNeeded, PrayerCallPermissionsText.allowAlarms,
+        PrayerCallPermissionsText.alarmsOff)
+    !permissions.adhanAllowed && sound -> CallSetup(SetupAction.Playback, PrayerCallPermissionsText.playbackPaused,
+        PrayerCallPermissionsText.playbackNeeded, PrayerCallPermissionsText.openPlayback,
+        PrayerCallPermissionsText.playbackOff)
     else -> null
 }
 

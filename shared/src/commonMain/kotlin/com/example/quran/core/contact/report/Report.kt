@@ -4,8 +4,8 @@ import com.example.quran.core.audio.spoken.ListenTo
 import com.example.quran.core.contact.MailDraft
 import com.example.quran.core.contact.SupportContact
 import com.example.quran.core.language.words.PlayerSpokenText
-import com.example.quran.core.language.words.SettingsContactText
-import com.example.quran.core.language.words.SettingsReportText
+import com.example.quran.core.language.words.SettingsAboutContactText
+import com.example.quran.core.language.words.SettingsAboutReportText
 import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
@@ -15,18 +15,18 @@ import com.example.quran.core.settings.ReadingSettings
  * [subject] goes into the subject of the letter. It stays English in every language, because we sort the letters by it; the letter itself is in the language of the reader, who must know what they send.
  */
 enum class ReportReason(private val labelWords: () -> String, val subject: String) {
-    WordsMissing({ SettingsReportText.wordsMissing }, "words are missing"),
-    OtherWords({ SettingsReportText.otherWords }, "it says something else than the text"),
-    Sound({ SettingsReportText.sound }, "the sound is not good"),
-    Written({ SettingsReportText.written }, "a mistake in the written text"),
-    Other({ SettingsReportText.other }, "something else");
+    WordsMissing({ SettingsAboutReportText.wordsMissing }, "words are missing"),
+    OtherWords({ SettingsAboutReportText.otherWords }, "it says something else than the text"),
+    Sound({ SettingsAboutReportText.sound }, "the sound is not good"),
+    Written({ SettingsAboutReportText.written }, "a mistake in the written text"),
+    Other({ SettingsAboutReportText.other }, "something else");
 
     val label: String get() = labelWords()
 }
 
 /** The place a report is about. [ayah] is null for a recording that does not say which ayah is heard. */
 data class ReportPlace(val surah: Int, val surahName: String, val ayah: Int?) {
-    val words: String get() = if (ayah == null) SettingsReportText.surah(surah) else SharedPlacesText.ayah("$surah:$ayah")
+    val words: String get() = if (ayah == null) SettingsAboutReportText.surah(surah) else SharedPlacesText.ayah("$surah:$ayah")
 
     /** For the subject of the letter, which is English in every language. */
     val inSubject: String get() = if (ayah == null) "surah $surah" else "ayah $surah:$ayah"
@@ -39,8 +39,8 @@ data class ReportFacts(val reciter: String, val readAloud: String?, val written:
         fun of(settings: ReadingSettings, choices: List<TranslationChoice>, version: String?): ReportFacts = ReportFacts(
             reciter = settings.reciter.name,
             readAloud = settings.translationVoice.takeIf { settings.listenTo != ListenTo.Arabic }?.let { voice ->
-                voice.reader?.let { SettingsReportText.readBy(voice.languageName, it, voice.translation, voice.provider.displayName) }
-                    ?: SettingsReportText.readUnnamed(voice.languageName, voice.translation, voice.provider.displayName)
+                voice.reader?.let { SettingsAboutReportText.readBy(voice.languageName, it, voice.translation, voice.provider.displayName) }
+                    ?: SettingsAboutReportText.readUnnamed(voice.languageName, voice.translation, voice.provider.displayName)
             },
             written = (listOfNotNull(settings.translationId) + settings.extraTranslationIds).mapNotNull { id ->
                 choices.firstOrNull { it.id == id }?.let { it.label + (it.version?.let { version -> PlayerSpokenText.version(version) } ?: "") }
@@ -53,13 +53,13 @@ data class ReportFacts(val reciter: String, val readAloud: String?, val written:
 /** The letter, finished but for what the reader wants to add. No word of the Quran or of a translation is in it, only where it is. */
 fun reportDraft(reason: ReportReason, place: ReportPlace, facts: ReportFacts): MailDraft {
     val body = buildString {
-        append(SettingsContactText.hello).append("\n\n").append(SettingsReportText.foundWrong(reason.label)).append("\n\n")
+        append(SettingsAboutContactText.hello).append("\n\n").append(SettingsAboutReportText.foundWrong(reason.label)).append("\n\n")
         append("${place.words} (${place.surahName})\n")
-        append(SettingsReportText.reciter(facts.reciter)).append("\n")
-        facts.readAloud?.let { append(SettingsReportText.readAloud(it)).append("\n") }
-        facts.written.forEach { append(SettingsReportText.translation(it)).append("\n") }
-        facts.app?.let { append(SettingsReportText.app(it)).append("\n") }
-        append("\n").append(SettingsReportText.noticed).append("\n")
+        append(SettingsAboutReportText.reciter(facts.reciter)).append("\n")
+        facts.readAloud?.let { append(SettingsAboutReportText.readAloud(it)).append("\n") }
+        facts.written.forEach { append(SettingsAboutReportText.translation(it)).append("\n") }
+        facts.app?.let { append(SettingsAboutReportText.app(it)).append("\n") }
+        append("\n").append(SettingsAboutReportText.noticed).append("\n")
     }
     return MailDraft(SupportContact.EMAIL, "Tatmain: ${reason.subject}, ${place.inSubject}", body)
 }

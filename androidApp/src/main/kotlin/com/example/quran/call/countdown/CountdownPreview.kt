@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
 import com.example.quran.R
 import com.example.quran.QuranApplication
 import com.example.quran.core.design.scene.SkyNow
-import com.example.quran.core.language.words.PrayerCountdownText
+import com.example.quran.core.language.words.PrayerCallCountdownText
 import com.example.quran.core.scene.painted.readyPlaces
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.theme.QuranTheme
@@ -50,15 +50,15 @@ internal fun CountdownPreview(window: PrayerWindow, style: CountdownStyle, sky: 
     val left = if (active) (window.end - now).toInt() else window.duration * 2 / 3
     val shown = when {
         style == CountdownStyle.PrayerTime -> window.time
-        style == CountdownStyle.Progress && left > 60 -> PrayerCountdownText.minutes((left+59)/60)
+        style == CountdownStyle.Progress && left > 60 -> PrayerCallCountdownText.minutes((left+59)/60)
         else -> (left / 60).toString().padStart(2, '0') + ":" + (left % 60).toString().padStart(2, '0')
     }
     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Color(0xff072529))) {
         scene?.let { Image(it, null, Modifier.matchParentSize(), contentScale = ContentScale.Crop) }
         Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color(0xc3071c20),Color.Transparent,Color(0x7008151a)))))
         Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(36.dp)) {
-            val heading = if (active) PrayerCountdownText.live else PrayerCountdownText.previewWord
-            QuranText(PrayerCountdownText.previewLine(heading, window.name, window.time), type.caption, color = Color.White)
+            val heading = if (active) PrayerCallCountdownText.live else PrayerCallCountdownText.previewWord
+            QuranText(PrayerCallCountdownText.previewLine(heading, window.name, window.time), type.caption, color = Color.White)
             // Reserve the track height across styles so changing tabs never moves the controls.
             val track = style == CountdownStyle.Progress
             Column(Modifier.fillMaxWidth().background(Color(0xf3091519), RoundedCornerShape(28.dp))

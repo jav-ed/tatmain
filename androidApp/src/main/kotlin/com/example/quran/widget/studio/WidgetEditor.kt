@@ -28,7 +28,7 @@ import com.example.quran.core.design.scene.choice.gallery.BackgroundSelection
 import com.example.quran.core.design.scene.choice.gallery.BackgroundStrip
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.language.words.DownloadsKindsText
-import com.example.quran.core.language.words.PrayerTimetableText
+import com.example.quran.core.language.words.PrayerCallTimetableText
 import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.language.words.WidgetsLooksText
 import com.example.quran.core.language.words.WidgetsStudioText
@@ -73,7 +73,7 @@ internal fun WidgetEditor(
                         QuranText(choice.label,style.label,edge.padding(horizontal=9.dp,vertical=7.dp),if(selected) color.ornamentText else color.textSecondary)
                     }
                 }
-                IconSymbolButton(LucideIcons.Maximize2,PrayerTimetableText.expand,{ expanded=true },Modifier.size(48.dp))
+                IconSymbolButton(LucideIcons.Maximize2,PrayerCallTimetableText.expand,{ expanded=true },Modifier.size(48.dp))
             }
         }
         val controls = @Composable {
@@ -129,7 +129,7 @@ private fun LayoutPanel(data: WidgetData, kind: WidgetKind, look: Appearance, ch
     val type = QuranTheme.typography
     val looks = if (kind == WidgetKind.Player) listOf(Treatment.Halo, Treatment.Madinah, Treatment.Folio)
         else listOf(Treatment.Paper,Treatment.Arch,Treatment.Picture)
-    QuranText(PrayerTimetableText.design,type.entry)
+    QuranText(PrayerCallTimetableText.design,type.entry)
     SegmentedTabs(looks.map { it.title },if(look.treatment==Treatment.Home) 2 else looks.indexOf(look.treatment),{
         change(look.copy(treatment=looks[it]))
     })

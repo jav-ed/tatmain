@@ -4,11 +4,11 @@
 
 ## Where it goes
 
-The subject folders carry the names of the app's features, so `feature/home` has its words in `en/home.json` and the prayer times have theirs in `en/prayer/times.json`.
+The subject folders carry the names of the app's features, so `feature/home` has its words in `en/home.json`, the prayer times have theirs in `en/prayer/times.json` and the pages about the app in `en/settings/about/`.
 
 - A sentence goes to the subject that owns it. The file is found by the screen the reader sees it on.
 - A word that several subjects use (the name of a page, "Back") goes to `en/shared/`. It is there once, so a page and every door to it say the same.
-- A subject starts as one file. When it passes about 150 sentences, or two clear parts show, it becomes a folder with a file per part.
+- A subject starts as one file. When it passes about 150 sentences, or two clear parts show, it becomes a folder with a file per part. A folder with more than about nine files is grouped the same way, by the folders of the feature.
 
 Errors that only a developer sees (`error("...")`, `require`) stay in the code, in English.
 
@@ -39,7 +39,9 @@ HomeText.slideFor(way, content)
 HomeText.slides(count)
 ```
 
-Read the sentence where it is shown. Do not keep it in a `const`, in the constructor of an enum or in a `remember` without a key: it would stay in the old language when the reader changes it. An enum gets `val label: String get() = when (this) { ... }`.
+Read the sentence where it is shown. Do not keep it in a `const`, in the constructor of an enum or in a `remember` without a key: it would stay in the old language when the reader changes it. An enum gets `val label: String get() = when (this) { ... }`, or takes its words as a function: `Off({ SettingsText.off })` with `private val labelWords: () -> String`.
+
+A name the code compares or saves (`"Horizon" ->`, `== "Rainfall"`, a route, a file value) is never a word, even when the reader sees the same word elsewhere: translated, it would lose what the reader saved.
 
 ## When English changes
 

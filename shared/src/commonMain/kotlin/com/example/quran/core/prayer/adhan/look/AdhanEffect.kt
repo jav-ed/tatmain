@@ -1,6 +1,6 @@
 package com.example.quran.core.prayer.adhan.look
 
-import com.example.quran.core.language.words.PrayerPlayerText
+import com.example.quran.core.language.words.PrayerAdhanPlayerText
 
 
 /**
@@ -8,7 +8,7 @@ import com.example.quran.core.language.words.PrayerPlayerText
  * these effects"). The picture, its light and its movement are the drawn scenes of the home (core/home); these are the adhan's own.
  */
 enum class AdhanEffect(private val labelWords: () -> String, private val lineWords: () -> String) {
-    LightFromTheCall({ PrayerPlayerText.lightFromCall }, { PrayerPlayerText.lightAbout });
+    LightFromTheCall({ PrayerAdhanPlayerText.lightFromCall }, { PrayerAdhanPlayerText.lightAbout });
 
     val label: String get() = labelWords()
     val line: String get() = lineWords()

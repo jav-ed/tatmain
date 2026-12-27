@@ -9,7 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.example.quran.core.language.words.SettingsNewsText
+import com.example.quran.core.language.words.SettingsAboutNewsText
 import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.release.releasePage
 import com.example.quran.feature.settings.about.credits.source.LinkText
@@ -49,9 +49,9 @@ fun BoxScope.HomeNotice(
                 NoWidowText(updateReady(update), QuranTheme.typography.entry)
                 LinkText(releasePage(update), label = UPDATE_LINK)
             } else {
-                NoWidowText(SettingsNewsText.howHasItBeen, QuranTheme.typography.entry)
-                NoWidowText(SettingsNewsText.loveToHear, QuranTheme.typography.body)
-                PrimaryButton(SettingsNewsText.shareFeedback, { close(); onOpen() }, Modifier.fillMaxWidth())
+                NoWidowText(SettingsAboutNewsText.howHasItBeen, QuranTheme.typography.entry)
+                NoWidowText(SettingsAboutNewsText.loveToHear, QuranTheme.typography.body)
+                PrimaryButton(SettingsAboutNewsText.shareFeedback, { close(); onOpen() }, Modifier.fillMaxWidth())
             }
             TextButton(SharedActionsText.notNow, close)
         }

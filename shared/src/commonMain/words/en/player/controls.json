@@ -51,5 +51,7 @@
   "stopsAtEnd": "Stops at the end of this surah.",
   "pausesIn": "Pauses in {time}.",
   "cancelTimer": "Cancel the timer",
-  "backToPlayer": "Back to the player"
+  "backToPlayer": "Back to the player",
+  "reciting": "Reciting now",
+  "afterThis": "After the ayah that is recited"
 }

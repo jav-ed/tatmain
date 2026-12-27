@@ -12,7 +12,7 @@ import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.download.model.joinedWithAnd
 import com.example.quran.core.language.words.DownloadsKindsText
 import com.example.quran.core.language.words.PlayerSpokenText
-import com.example.quran.core.language.words.SettingsThanksText
+import com.example.quran.core.language.words.SettingsAboutThanksText
 import com.example.quran.core.language.words.SharedCountsText
 
 /**
@@ -51,16 +51,16 @@ private val LATE_GIVERS = setOf(DataProvider.AlAdhan.creditId, DataProvider.TwoH
 private fun giverLines(reciters: List<Reciter>): Map<String, String> {
     fun voices(provider: DataProvider) = SharedCountsText.voices(reciters.count { it.source.provider == provider })
     return linkedMapOf(
-        DataProvider.Tanzil.creditId to SettingsThanksText.gaveArabic,
-        "king-fahd" to SettingsThanksText.gaveLetters,
-        DataProvider.MP3Quran.creditId to SettingsThanksText.gaveRecitations(voices(DataProvider.MP3Quran)),
-        DataProvider.IslamicNetwork.creditId to SettingsThanksText.gaveRecitations(voices(DataProvider.IslamicNetwork)),
-        DataProvider.QuranEnc.creditId to SettingsThanksText.withExplanations,
-        QUD_CREDIT_ID to SettingsThanksText.gaveTimes,
-        "quranwbw" to SettingsThanksText.gaveIndoPak,
-        DataProvider.IslamHouse.creditId to SettingsThanksText.gaveSpoken,
-        DataProvider.AlAdhan.creditId to SettingsThanksText.gaveAdhan,
-        DataProvider.TwoHolyMosques.creditId to SettingsThanksText.gaveImams,
+        DataProvider.Tanzil.creditId to SettingsAboutThanksText.gaveArabic,
+        "king-fahd" to SettingsAboutThanksText.gaveLetters,
+        DataProvider.MP3Quran.creditId to SettingsAboutThanksText.gaveRecitations(voices(DataProvider.MP3Quran)),
+        DataProvider.IslamicNetwork.creditId to SettingsAboutThanksText.gaveRecitations(voices(DataProvider.IslamicNetwork)),
+        DataProvider.QuranEnc.creditId to SettingsAboutThanksText.withExplanations,
+        QUD_CREDIT_ID to SettingsAboutThanksText.gaveTimes,
+        "quranwbw" to SettingsAboutThanksText.gaveIndoPak,
+        DataProvider.IslamHouse.creditId to SettingsAboutThanksText.gaveSpoken,
+        DataProvider.AlAdhan.creditId to SettingsAboutThanksText.gaveAdhan,
+        DataProvider.TwoHolyMosques.creditId to SettingsAboutThanksText.gaveImams,
     )
 }
 
@@ -70,14 +70,14 @@ private fun giftsOf(providerId: String, section: CreditSection): List<Gift> {
     return when (section.id) {
         // Of a source of recitations the page says what they share and where they are found. The reciters it also names are a long list, so they are a row that opens it.
         "recitations" -> entries.flatMap {
-            if (it.id.startsWith("audio:")) listOf(inShort(it.copy(name = DownloadsKindsText.recitations)), Gift.Kind(SettingsThanksText.theReciters, SettingsThanksText.everyVoice, "recitations"))
+            if (it.id.startsWith("audio:")) listOf(inShort(it.copy(name = DownloadsKindsText.recitations)), Gift.Kind(SettingsAboutThanksText.theReciters, SettingsAboutThanksText.everyVoice, "recitations"))
             // QUD's licence asks for its credit in its own words, so this one stands whole.
             else listOf(Gift.Block(it))
         }
         // The permission for the Indo-Pak letters asks for every name of its credit (FontCredits.kt), so it is never shown in part: a row opens the whole of it.
-        "fonts" -> entries.map { if (it.id == INDO_PAK_CREDIT) Gift.Kind(SettingsThanksText.gaveIndoPak, SettingsThanksText.indoPakLine, "fonts") else inShort(it) }
+        "fonts" -> entries.map { if (it.id == INDO_PAK_CREDIT) Gift.Kind(SettingsAboutThanksText.gaveIndoPak, SettingsAboutThanksText.indoPakLine, "fonts") else inShort(it) }
         // However few, these are pictures of people: the page of the kind has them with their faces.
-        "reciter-faces" -> listOf(Gift.Kind(SettingsThanksText.picturesKind, SettingsThanksText.picturesLine, "photographs"))
+        "reciter-faces" -> listOf(Gift.Kind(SettingsAboutThanksText.picturesKind, SettingsAboutThanksText.picturesLine, "photographs"))
         "translation-readings" -> if (entries.size <= SHOWN_WHOLE) entries.map(::inShort) else listOf(Gift.Kind(PlayerSpokenText.title, SharedCountsText.languages(entries.size), "readings"))
         else -> entries.map(::inShort)
     }

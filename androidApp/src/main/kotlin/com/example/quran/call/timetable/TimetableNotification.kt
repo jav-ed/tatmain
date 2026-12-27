@@ -17,7 +17,7 @@ import androidx.core.app.NotificationCompat
 import com.example.quran.R
 import com.example.quran.call.CallNotifications
 import com.example.quran.call.countdown.CountdownNotification
-import com.example.quran.core.language.words.PrayerTimetableText
+import com.example.quran.core.language.words.PrayerCallTimetableText
 import com.example.quran.core.language.words.SharedPagesText
 
 internal enum class TimetableIssue { Notifications, Channel }
@@ -32,8 +32,8 @@ internal class TimetableNotification(private val context: Context) {
         if (Build.VERSION.SDK_INT >= 26) {
             val channel = manager.getNotificationChannel(CHANNEL)
             if (channel == null) {
-                manager.createNotificationChannel(NotificationChannel(CHANNEL, PrayerTimetableText.title, NotificationManager.IMPORTANCE_LOW).apply {
-                    description = PrayerTimetableText.channelLine
+                manager.createNotificationChannel(NotificationChannel(CHANNEL, PrayerCallTimetableText.title, NotificationManager.IMPORTANCE_LOW).apply {
+                    description = PrayerCallTimetableText.channelLine
                     setSound(null, null)
                     enableVibration(false)
                     setShowBadge(false)

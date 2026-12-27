@@ -14,7 +14,7 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.language.words.SettingsThanksText
+import com.example.quran.core.language.words.SettingsAboutThanksText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.words.BrandName
 
@@ -43,11 +43,11 @@ fun NameMeaning(onOpenAyah: (AyahRef) -> Unit) {
     val colors = QuranTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         NameText(
-            SettingsThanksText.name,
+            SettingsAboutThanksText.name,
             typography.body,
             color = colors.textSecondary,
             noWidow = true,
         )
-        TextButton(SettingsThanksText.readAyah, onClick = { onOpenAyah(BrandName.AYAH) }, atStart = true)
+        TextButton(SettingsAboutThanksText.readAyah, onClick = { onOpenAyah(BrandName.AYAH) }, atStart = true)
     }
 }

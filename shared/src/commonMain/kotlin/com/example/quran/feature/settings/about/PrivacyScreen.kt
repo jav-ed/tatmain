@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.language.words.SettingsPrivacyText
+import com.example.quran.core.language.words.SettingsAboutPrivacyText
 
 /**
  * What the app keeps and what leaves the phone (feature SD10), in plain words. About the internet it states principles and never when the app goes online (owner, 2026-12-11):
@@ -19,96 +19,96 @@ import com.example.quran.core.language.words.SettingsPrivacyText
  */
 @Composable
 fun PrivacyScreen(onBack: () -> Unit) {
-    PageScaffold(title = SettingsPrivacyText.title, onBack = onBack) {
-        NoWidowText(SettingsPrivacyText.lead, QuranTheme.typography.entry)
+    PageScaffold(title = SettingsAboutPrivacyText.title, onBack = onBack) {
+        NoWidowText(SettingsAboutPrivacyText.lead, QuranTheme.typography.entry)
 
         VerdictCard(
-            title = SettingsPrivacyText.leavesPhone,
-            headline = SettingsPrivacyText.noTracking,
-            text = SettingsPrivacyText.notSent,
+            title = SettingsAboutPrivacyText.leavesPhone,
+            headline = SettingsAboutPrivacyText.noTracking,
+            text = SettingsAboutPrivacyText.notSent,
         )
         PrivacySection(
-            title = SettingsPrivacyText.internet,
+            title = SettingsAboutPrivacyText.internet,
             paragraphs = listOf(
-                SettingsPrivacyText.fetches,
-                SettingsPrivacyText.gitHub,
-                SettingsPrivacyText.whatPlacesSee,
-                SettingsPrivacyText.checked,
-                SettingsPrivacyText.wifiOnly,
-                SettingsPrivacyText.wifiCheck,
+                SettingsAboutPrivacyText.fetches,
+                SettingsAboutPrivacyText.gitHub,
+                SettingsAboutPrivacyText.whatPlacesSee,
+                SettingsAboutPrivacyText.checked,
+                SettingsAboutPrivacyText.wifiOnly,
+                SettingsAboutPrivacyText.wifiCheck,
             ),
         )
         PrivacySection(
-            title = SettingsPrivacyText.staysPhone,
+            title = SettingsAboutPrivacyText.staysPhone,
             paragraphs = listOf(
-                SettingsPrivacyText.choicesInside,
-                SettingsPrivacyText.recitationsLocal,
-                SettingsPrivacyText.downloadsLocal,
-                SettingsPrivacyText.androidBackup,
+                SettingsAboutPrivacyText.choicesInside,
+                SettingsAboutPrivacyText.recitationsLocal,
+                SettingsAboutPrivacyText.downloadsLocal,
+                SettingsAboutPrivacyText.androidBackup,
             ),
             first = { KeptList(KEPT) },
         )
         PrivacySection(
-            title = SettingsPrivacyText.prayerTimes,
+            title = SettingsAboutPrivacyText.prayerTimes,
             paragraphs = listOf(
-                SettingsPrivacyText.prayerPlace,
-                SettingsPrivacyText.usePlace,
-                SettingsPrivacyText.placeStays,
-                SettingsPrivacyText.qibla,
-                SettingsPrivacyText.savedPlaces,
+                SettingsAboutPrivacyText.prayerPlace,
+                SettingsAboutPrivacyText.usePlace,
+                SettingsAboutPrivacyText.placeStays,
+                SettingsAboutPrivacyText.qibla,
+                SettingsAboutPrivacyText.savedPlaces,
             ),
         )
         PrivacySection(
-            title = SettingsPrivacyText.call,
+            title = SettingsAboutPrivacyText.call,
             paragraphs = listOf(
-                SettingsPrivacyText.callIs,
-                SettingsPrivacyText.callAsks,
-                SettingsPrivacyText.countdown,
-                SettingsPrivacyText.recordingPlays,
-                SettingsPrivacyText.allowed,
-                SettingsPrivacyText.lockScreen,
-                SettingsPrivacyText.overApps,
-                SettingsPrivacyText.callList,
-                SettingsPrivacyText.callListGone,
+                SettingsAboutPrivacyText.callIs,
+                SettingsAboutPrivacyText.callAsks,
+                SettingsAboutPrivacyText.countdown,
+                SettingsAboutPrivacyText.recordingPlays,
+                SettingsAboutPrivacyText.allowed,
+                SettingsAboutPrivacyText.lockScreen,
+                SettingsAboutPrivacyText.overApps,
+                SettingsAboutPrivacyText.callList,
+                SettingsAboutPrivacyText.callListGone,
             ),
         )
         PrivacySection(
-            title = SettingsPrivacyText.calendar,
+            title = SettingsAboutPrivacyText.calendar,
             paragraphs = listOf(
-                SettingsPrivacyText.calendarLocal,
-                SettingsPrivacyText.calendarNotices,
-                SettingsPrivacyText.calendarChoices,
+                SettingsAboutPrivacyText.calendarLocal,
+                SettingsAboutPrivacyText.calendarNotices,
+                SettingsAboutPrivacyText.calendarChoices,
             ),
         )
-        PrivacySection(title = SettingsPrivacyText.copy, paragraphs = listOf(SettingsPrivacyText.copyTo))
+        PrivacySection(title = SettingsAboutPrivacyText.copy, paragraphs = listOf(SettingsAboutPrivacyText.copyTo))
         PrivacySection(
-            title = SettingsPrivacyText.share,
-            paragraphs = listOf(SettingsPrivacyText.shareTo),
+            title = SettingsAboutPrivacyText.share,
+            paragraphs = listOf(SettingsAboutPrivacyText.shareTo),
         )
         PrivacySection(
-            title = SettingsPrivacyText.shareImage,
+            title = SettingsAboutPrivacyText.shareImage,
             paragraphs = listOf(
-                SettingsPrivacyText.shareImageTo,
-            ),
-        )
-        PrivacySection(
-            title = SettingsPrivacyText.backup,
-            paragraphs = listOf(
-                SettingsPrivacyText.backupHolds,
-                SettingsPrivacyText.backupWhere,
-                SettingsPrivacyText.backupLeavesOut,
-                SettingsPrivacyText.plainBackup,
+                SettingsAboutPrivacyText.shareImageTo,
             ),
         )
         PrivacySection(
-            title = SettingsPrivacyText.writing,
+            title = SettingsAboutPrivacyText.backup,
             paragraphs = listOf(
-                SettingsPrivacyText.gitHubPublic,
-                SettingsPrivacyText.emailVersions,
-                SettingsPrivacyText.contactPage,
-                SettingsPrivacyText.letterHolds,
-                SettingsPrivacyText.letterFromAyah,
-                SettingsPrivacyText.letterReaches,
+                SettingsAboutPrivacyText.backupHolds,
+                SettingsAboutPrivacyText.backupWhere,
+                SettingsAboutPrivacyText.backupLeavesOut,
+                SettingsAboutPrivacyText.plainBackup,
+            ),
+        )
+        PrivacySection(
+            title = SettingsAboutPrivacyText.writing,
+            paragraphs = listOf(
+                SettingsAboutPrivacyText.gitHubPublic,
+                SettingsAboutPrivacyText.emailVersions,
+                SettingsAboutPrivacyText.contactPage,
+                SettingsAboutPrivacyText.letterHolds,
+                SettingsAboutPrivacyText.letterFromAyah,
+                SettingsAboutPrivacyText.letterReaches,
             ),
         )
     }
@@ -116,16 +116,16 @@ fun PrivacyScreen(onBack: () -> Unit) {
 
 // What the app writes on the phone, one row each. The words are those of the sentence of fifteen lines that stood here, cut at its commas; the three "if you use" rows keep theirs.
 private val KEPT get() = listOf(
-    SettingsPrivacyText.keepsChoices,
-    SettingsPrivacyText.keepsWelcome,
-    SettingsPrivacyText.keepsPlace,
-    SettingsPrivacyText.keepsSaved,
-    SettingsPrivacyText.keepsColours,
-    SettingsPrivacyText.keepsNotes,
-    SettingsPrivacyText.keepsCollections,
-    SettingsPrivacyText.keepsGoal,
-    SettingsPrivacyText.keepsSearches,
-    SettingsPrivacyText.keepsPrayer,
-    SettingsPrivacyText.keepsCalendar,
-    SettingsPrivacyText.keepsCall,
+    SettingsAboutPrivacyText.keepsChoices,
+    SettingsAboutPrivacyText.keepsWelcome,
+    SettingsAboutPrivacyText.keepsPlace,
+    SettingsAboutPrivacyText.keepsSaved,
+    SettingsAboutPrivacyText.keepsColours,
+    SettingsAboutPrivacyText.keepsNotes,
+    SettingsAboutPrivacyText.keepsCollections,
+    SettingsAboutPrivacyText.keepsGoal,
+    SettingsAboutPrivacyText.keepsSearches,
+    SettingsAboutPrivacyText.keepsPrayer,
+    SettingsAboutPrivacyText.keepsCalendar,
+    SettingsAboutPrivacyText.keepsCall,
 )

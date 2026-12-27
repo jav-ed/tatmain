@@ -20,7 +20,7 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.language.words.DownloadsKindsText
 import com.example.quran.core.language.words.DownloadsPageText
 import com.example.quran.core.language.words.DownloadsTimingsText
-import com.example.quran.core.language.words.PrayerCallText
+import com.example.quran.core.language.words.PrayerCallPageText
 import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.prayer.adhan.words.TimingStatus
 import com.example.quran.core.prayer.adhan.words.TimingUpdates
@@ -34,7 +34,7 @@ internal fun TimingNotice(updates: TimingUpdates) {
     val message = state.notice ?: return
     NoticeCard(LucideIcons.AudioLines, DownloadsKindsText.adhanVoices, message,
         Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
-        TextButton(PrayerCallText.dismiss, updates::dismiss, atStart = true)
+        TextButton(PrayerCallPageText.dismiss, updates::dismiss, atStart = true)
     }
 }
 

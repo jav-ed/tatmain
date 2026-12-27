@@ -1,7 +1,7 @@
 package com.example.quran.feature.settings.about.credits.people
 
 import com.example.quran.core.language.words.PlayerRecitersText
-import com.example.quran.core.language.words.SettingsThanksText
+import com.example.quran.core.language.words.SettingsAboutThanksText
 import com.example.quran.feature.settings.about.credits.rememberCreditTree
 import com.example.quran.feature.settings.about.credits.CreditsLoading
 import androidx.compose.foundation.layout.Arrangement
@@ -39,17 +39,17 @@ fun CreditReciterScreen(translations: List<TranslationChoice>, reciterId: String
     val tree = rememberCreditTree(translations)
     if (tree == null) { CreditsLoading(onBack); return }
     val credit = tree.reciter(reciterId)
-    PageScaffold(title = SettingsThanksText.credits, onBack = onBack) {
+    PageScaffold(title = SettingsAboutThanksText.credits, onBack = onBack) {
         ReciterHead(credit)
-        CreditGroup(SettingsThanksText.theVoice) {
+        CreditGroup(SettingsAboutThanksText.theVoice) {
             credit.voices.forEach { block ->
                 val entry = block.entry
                 SourceBlock(entry.name, block.thanks, entry.facts, entry.notice, entry.address)
             }
         }
-        CreditGroup(if (credit.photographs.size > 1) SettingsThanksText.thePhotographs else SettingsThanksText.thePhotograph) {
+        CreditGroup(if (credit.photographs.size > 1) SettingsAboutThanksText.thePhotographs else SettingsAboutThanksText.thePhotograph) {
             if (credit.photographs.isEmpty()) {
-                NameText(SettingsThanksText.noPhotograph, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary, noWidow = true)
+                NameText(SettingsAboutThanksText.noPhotograph, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary, noWidow = true)
             } else {
                 Column { credit.photographs.forEach { PhotographRow(it) { onPhotograph(it) } } }
             }

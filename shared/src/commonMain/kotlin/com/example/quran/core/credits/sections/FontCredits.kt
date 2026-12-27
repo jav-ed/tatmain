@@ -3,29 +3,29 @@ package com.example.quran.core.credits.sections
 import com.example.quran.core.credits.CreditEntry
 import com.example.quran.core.credits.CreditNotice
 import com.example.quran.core.credits.CreditSection
-import com.example.quran.core.language.words.SettingsThanksText
+import com.example.quran.core.language.words.SettingsAboutThanksText
 
 /** Quranic/Urdu fonts are credited. Latin interface faces stay internal under the owner's thanks rule and font-download contract. */
-internal fun fontCredits() = CreditSection("fonts", SettingsThanksText.theFonts, listOf(
+internal fun fontCredits() = CreditSection("fonts", SettingsAboutThanksText.theFonts, listOf(
     CreditEntry(
         id = "font:amiri-quran", name = "Amiri Quran font", providerId = "amiri",
-        facts = listOf(SettingsThanksText.amiriCopyright),
-        notice = CreditNotice(SettingsThanksText.licenceOfl), address = "github.com/aliftype/amiri",
+        facts = listOf(SettingsAboutThanksText.amiriCopyright),
+        notice = CreditNotice(SettingsAboutThanksText.licenceOfl), address = "github.com/aliftype/amiri",
     ),
     CreditEntry(
         id = "font:noto-nastaliq-urdu", name = "Noto Nastaliq Urdu font", providerId = "noto-nastaliq",
-        facts = listOf(SettingsThanksText.notoCopyright),
-        notice = CreditNotice(SettingsThanksText.licenceOfl), address = "github.com/notofonts/nastaliq",
+        facts = listOf(SettingsAboutThanksText.notoCopyright),
+        notice = CreditNotice(SettingsAboutThanksText.licenceOfl), address = "github.com/notofonts/nastaliq",
     ),
     CreditEntry(
         id = "font:uthmanic-hafs", name = "Uthmanic Hafs font", providerId = "king-fahd",
         facts = listOf("King Fahd Glorious Quran Printing Complex, Al Madinah Al Munawwarah, version 0.09."),
-        notice = CreditNotice(SettingsThanksText.fontFree),
+        notice = CreditNotice(SettingsAboutThanksText.fontFree),
     ),
     CreditEntry(
         id = "font:indopak-nastaleeq", name = "Hafs Nastaleeq font", providerId = "king-fahd",
         facts = listOf("King Fahd Glorious Quran Printing Complex, Al Madinah Al Munawwarah, Hafs Nastaleeq, version 1.0. Used for names and headings in the Indo-Pak style."),
-        notice = CreditNotice(SettingsThanksText.fontFree),
+        notice = CreditNotice(SettingsAboutThanksText.fontFree),
     ),
     CreditEntry(
         // Every name below and the sentence about the permission are a condition of it (Quran_Resources: Project_Manag/Docs/External/Permissions/Granted/quran_Wbw.md), copied from the README of the package: never shorten them.

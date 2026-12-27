@@ -2,7 +2,7 @@ package com.example.quran.feature.settings.about.contact
 
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.quran.core.design.icons.LucideIcons
-import com.example.quran.core.language.words.SettingsContactText
+import com.example.quran.core.language.words.SettingsAboutContactText
 
 /**
  * Why a person writes to us. The title and the summary are the words of the page, [subjectPart] goes after the app's name in the subject of the draft (English in every language, because we sort by it), [opening] is the first thing the draft says in
@@ -11,17 +11,17 @@ import com.example.quran.core.language.words.SettingsContactText
  */
 enum class ContactReason(private val titleWords: () -> String, private val summaryWords: () -> String, val subjectPart: String, private val openingWords: () -> String, private val questionWords: () -> List<String>) {
     Ask(
-        { SettingsContactText.ask }, { SettingsContactText.askLine }, "hello", { SettingsContactText.askOpening },
-        { listOf(SettingsContactText.askQuestion) },
+        { SettingsAboutContactText.ask }, { SettingsAboutContactText.askLine }, "hello", { SettingsAboutContactText.askOpening },
+        { listOf(SettingsAboutContactText.askQuestion) },
     ),
     Mistake(
-        { SettingsContactText.mistake }, { SettingsContactText.mistakeLine }, "a mistake", { SettingsContactText.mistakeOpening },
-        { listOf(SettingsContactText.mistakeQuestion) },
+        { SettingsAboutContactText.mistake }, { SettingsAboutContactText.mistakeLine }, "a mistake", { SettingsAboutContactText.mistakeOpening },
+        { listOf(SettingsAboutContactText.mistakeQuestion) },
     ),
     Source(
-        { SettingsContactText.source }, { SettingsContactText.sourceLine }, "about a source or credit",
-        { SettingsContactText.sourceOpening },
-        { listOf(SettingsContactText.sourceWhat, SettingsContactText.sourceWish, SettingsContactText.sourceWho) },
+        { SettingsAboutContactText.source }, { SettingsAboutContactText.sourceLine }, "about a source or credit",
+        { SettingsAboutContactText.sourceOpening },
+        { listOf(SettingsAboutContactText.sourceWhat, SettingsAboutContactText.sourceWish, SettingsAboutContactText.sourceWho) },
     );
 
     val title: String get() = titleWords()

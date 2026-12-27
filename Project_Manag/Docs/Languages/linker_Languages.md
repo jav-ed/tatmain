@@ -10,6 +10,7 @@ shared/src/commonMain/words/
 ├── en/                 the source
 │   ├── shared/         words that several screens use: names of pages, buttons
 │   ├── home.json
+│   ├── phone.json      what the phone shows of us without starting the app
 │   └── settings/
 ├── de/                 the same files as en/
 └── ur/                 the same files as en/
@@ -27,8 +28,8 @@ The build turns the files into Kotlin, checks every translation against English 
 ## Doing something
 
 - [Add or change a sentence](Workflow/add_A_Sentence.md): which file it goes into, how to name it, names in braces, counted sentences, notes for the translator, and how the code says it. Read it before writing any text a reader sees.
-- [Translate](Workflow/translate.md): the steps from the English sentence to a checked translation, and where a correction goes. Read it before writing or changing a sentence in another language.
-- [Move the texts of a page](Workflow/move_A_Page.md): most pages still have their English in the code. How to find the next ones and move them.
+- [Translate](Workflow/translate.md): the steps from the English sentence to a checked translation, many sentences at once with a sheet, what waits for the owner, and where a correction goes. Read it before writing or changing a sentence in another language.
+- [Move texts out of the code](Workflow/move_A_Page.md): for a page that was written with its English in the code. How to find such texts and move them.
 - [Add a language](Workflow/add_A_Language.md): the row in the list, the plural rule, the font, right to left, the language page, and when a language counts as complete.
 
 ## Knowing the rules

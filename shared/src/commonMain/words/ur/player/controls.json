@@ -51,5 +51,7 @@
   "stopsAtEnd": "اس سورت کے آخر میں رک جائے گا۔",
   "pausesIn": "{time} میں رک جائے گا۔",
   "cancelTimer": "ٹائمر منسوخ کریں",
-  "backToPlayer": "پلیئر پر واپس"
+  "backToPlayer": "پلیئر پر واپس",
+  "reciting": "ابھی تلاوت ہو رہی ہے",
+  "afterThis": "تلاوت ہونے والی آیت کے بعد"
 }

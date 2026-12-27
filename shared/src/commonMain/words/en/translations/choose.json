@@ -20,5 +20,6 @@
   "showTransliteration": "Show transliteration",
   "use": "Use this translation",
   "more": "{count} more",
-  "transliterationOf": "Transliteration ({language})"
+  "transliterationOf": "Transliteration ({language})",
+  "language": "Translation language"
 }

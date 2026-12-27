@@ -20,5 +20,6 @@
   "showTransliteration": "نقل حرفی دکھائیں",
   "use": "یہ ترجمہ استعمال کریں",
   "more": "مزید {count}",
-  "transliterationOf": "نقل حرفی ({language})"
+  "transliterationOf": "نقل حرفی ({language})",
+  "language": "ترجمے کی زبان"
 }

@@ -1,6 +1,7 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.io.File
 import java.net.URI
+import quran.build.words.GeneratePhoneLabels
 
 plugins {
     alias(libs.plugins.androidApplication)
@@ -163,8 +164,14 @@ val copyLocalDuas = tasks.register<CopyLocalDuas>("copyLocalDuas") {
     source.from(duasFile)
     outputDir.set(layout.buildDirectory.dir("generated/localDuas/assets"))
 }
+// What the launcher and the settings of the phone show of us, in every language of the word files. Project_Manag/Docs/Languages/linker_Languages.md
+val generatePhoneLabels = tasks.register<GeneratePhoneLabels>("generatePhoneLabels") {
+    wordsDir.set(rootProject.layout.projectDirectory.dir("shared/src/commonMain/words"))
+    outputDir.set(layout.buildDirectory.dir("generated/phoneLabels/res"))
+}
 androidComponents {
     onVariants { variant ->
+        variant.sources.res?.addGeneratedSourceDirectory(generatePhoneLabels, GeneratePhoneLabels::outputDir)
         if (variant.buildType in setOf("debug", "releaseCheck")) variant.sources.assets?.addGeneratedSourceDirectory(copyLocalDuas, CopyLocalDuas::outputDir)
     }
 }

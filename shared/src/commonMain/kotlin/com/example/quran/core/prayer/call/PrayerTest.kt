@@ -1,6 +1,6 @@
 package com.example.quran.core.prayer.call
 
-import com.example.quran.core.language.words.PrayerCallText
+import com.example.quran.core.language.words.PrayerCallPageText
 import com.example.quran.core.prayer.adhan.AdhanVolume
 import kotlinx.coroutines.flow.StateFlow
 
@@ -26,10 +26,10 @@ sealed interface PrayerTest {
         const val SAMPLE_ID = "sample"
 
         fun notification(id: String, dueMillis: Long, voiceId: String?, volume: AdhanVolume, scheduled: Boolean) =
-            CallNotice(id, dueMillis / 1000, PrayerCallText.testTitle, when {
-                voiceId != null -> PrayerCallText.testAdhan
-                scheduled -> PrayerCallText.testArrived
-                else -> PrayerCallText.testWorks
+            CallNotice(id, dueMillis / 1000, PrayerCallPageText.testTitle, when {
+                voiceId != null -> PrayerCallPageText.testAdhan
+                scheduled -> PrayerCallPageText.testArrived
+                else -> PrayerCallPageText.testWorks
             }, reminder = false, voiceId = voiceId, volume = volume)
     }
 }

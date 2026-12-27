@@ -51,5 +51,7 @@
   "stopsAtEnd": "Hält am Ende dieser Sure an.",
   "pausesIn": "Hält in {time} an.",
   "cancelTimer": "Timer abbrechen",
-  "backToPlayer": "Zurück zum Player"
+  "backToPlayer": "Zurück zum Player",
+  "reciting": "Wird gerade rezitiert",
+  "afterThis": "Nach der Ayah, die gerade rezitiert wird"
 }

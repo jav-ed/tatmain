@@ -2,7 +2,7 @@ package com.example.quran.widget.player
 
 import com.example.quran.core.language.words.LookScenesText
 import com.example.quran.core.language.words.PlayerControlsText
-import com.example.quran.core.language.words.PrayerCallText
+import com.example.quran.core.language.words.PrayerCallPageText
 import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.QuranApplication
@@ -83,7 +83,7 @@ internal data class PlayerCard(
                     state.ayah, if (state.retryable) Command.Retry else null, false, false, false, if (state.retryable) WidgetsLooksText.couldNotPlay else WidgetsLooksText.openForDetails,
                     app.player.mode.value.heard.aloneVoice)
             }
-            return if (adhanActive()) card.copy(action = null, previous = false, next = false, status = PrayerCallText.adhan)
+            return if (adhanActive()) card.copy(action = null, previous = false, next = false, status = PrayerCallPageText.adhan)
             else card
         }
     }

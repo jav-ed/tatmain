@@ -1,6 +1,6 @@
 package com.example.quran.core.prayer.call
 
-import com.example.quran.core.language.words.PrayerCallText
+import com.example.quran.core.language.words.PrayerCallPageText
 import com.example.quran.core.language.words.SharedStatesText
 import com.example.quran.core.prayer.adhan.AdhanVoices
 import com.example.quran.core.prayer.model.Prayer
@@ -11,8 +11,8 @@ import com.example.quran.core.prayer.adhan.AdhanVolume
  */
 enum class CallKind(private val labelWords: () -> String) {
     Off({ SharedStatesText.off }),
-    Notice({ PrayerCallText.notice }),
-    Adhan({ PrayerCallText.adhan });
+    Notice({ PrayerCallPageText.notice }),
+    Adhan({ PrayerCallPageText.adhan });
 
     val label: String get() = labelWords()
 }

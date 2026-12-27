@@ -1,11 +1,11 @@
 package com.example.quran.core.prayer.adhan
 
-import com.example.quran.core.language.words.PrayerCallText
+import com.example.quran.core.language.words.PrayerCallPageText
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.core.prayer.call.CallNotice
 import kotlinx.coroutines.flow.StateFlow
 
-enum class AdhanVolume(private val labelWords: () -> String) { Alarm({ PrayerCallText.alarmVolume }), Media({ PrayerCallText.mediaVolume });
+enum class AdhanVolume(private val labelWords: () -> String) { Alarm({ PrayerCallPageText.alarmVolume }), Media({ PrayerCallPageText.mediaVolume });
 
     val label: String get() = labelWords()
 }

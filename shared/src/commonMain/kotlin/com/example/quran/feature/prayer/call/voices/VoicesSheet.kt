@@ -1,7 +1,7 @@
 package com.example.quran.feature.prayer.call.voices
 
 import androidx.compose.foundation.layout.fillMaxSize
-import com.example.quran.core.language.words.PrayerCallText
+import com.example.quran.core.language.words.PrayerCallPageText
 import com.example.quran.core.language.words.SharedStatesText
 import com.example.quran.core.prayer.model.Prayer
 import androidx.compose.ui.platform.LocalFocusManager
@@ -135,18 +135,18 @@ private fun ColumnScope.VoiceList(
             }
             if (voices.isEmpty()) {
                 val empty = when {
-                    library.searching -> PrayerCallText.noMatch
-                    library.filter == VoiceFilter.Saved -> PrayerCallText.noneSaved
-                    library.filter == VoiceFilter.Offline -> PrayerCallText.noneOffline
-                    else -> PrayerCallText.noneForPrayer
+                    library.searching -> PrayerCallPageText.noMatch
+                    library.filter == VoiceFilter.Saved -> PrayerCallPageText.noneSaved
+                    library.filter == VoiceFilter.Offline -> PrayerCallPageText.noneOffline
+                    else -> PrayerCallPageText.noneForPrayer
                 }
                 QuranText(empty, typography.body, Modifier.padding(vertical = Spacing.l))
             }
             if (prayer != null) {
                 ChoiceRow(SharedStatesText.off, call.settings.kindOf(prayer) == CallKind.Off, { call.change { it.with(prayer, CallKind.Off) }; sheets.close() })
                 HairlineDivider()
-                ChoiceRow(PrayerCallText.quietNotice, call.settings.kindOf(prayer) == CallKind.Notice, { change { it.with(prayer, CallKind.Notice) } }) {
-                    QuranText(PrayerCallText.quietAbout, typography.caption, color = colors.textSecondary)
+                ChoiceRow(PrayerCallPageText.quietNotice, call.settings.kindOf(prayer) == CallKind.Notice, { change { it.with(prayer, CallKind.Notice) } }) {
+                    QuranText(PrayerCallPageText.quietAbout, typography.caption, color = colors.textSecondary)
                 }
                 HairlineDivider()
             }

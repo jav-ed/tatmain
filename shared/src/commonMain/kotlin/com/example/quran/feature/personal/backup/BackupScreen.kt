@@ -27,7 +27,7 @@ import com.example.quran.core.design.components.fields.WritingField
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.language.words.PersonalBackupText
-import com.example.quran.core.language.words.SettingsNewsText
+import com.example.quran.core.language.words.SettingsAboutNewsText
 import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.personal.RestoreResult
 import kotlinx.coroutines.launch
@@ -65,7 +65,7 @@ fun BackupScreen(
     // What happened to the last file the reader saved, shown under the buttons that make a backup.
     var saveNote by remember { mutableStateOf<String?>(null) }
 
-    PageScaffold(title = SettingsNewsText.backupAndRestore, onBack = onBack) {
+    PageScaffold(title = SettingsAboutNewsText.backupAndRestore, onBack = onBack) {
         // The sections are in the serif of an entry: at the size of the page title the three names stood side by side with the same weight.
         QuranText(PersonalBackupText.title, typography.entry, modifier = Modifier.semantics { heading() })
         QuranText(

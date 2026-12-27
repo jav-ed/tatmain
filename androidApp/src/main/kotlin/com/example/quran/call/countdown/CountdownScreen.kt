@@ -1,6 +1,6 @@
 package com.example.quran.call.countdown
 
-import com.example.quran.core.language.words.PrayerCountdownText
+import com.example.quran.core.language.words.PrayerCallCountdownText
 import com.example.quran.core.prayer.model.PrayerNames
 import android.app.NotificationManager
 import android.content.ActivityNotFoundException
@@ -27,7 +27,7 @@ import com.example.quran.core.prayer.call.CallSettings
 import com.example.quran.notifications.NoticeAccess
 import kotlinx.coroutines.launch
 
-internal val COUNTDOWN_TITLE: String get() = PrayerCountdownText.title
+internal val COUNTDOWN_TITLE: String get() = PrayerCallCountdownText.title
 
 @RequiresApi(36)
 @Composable
@@ -42,31 +42,31 @@ internal fun CountdownScreen(access: NoticeAccess, exactSettings: () -> Unit, sk
         val model = state ?: return@PageScaffold
         val saved = model.choices
         if (model.next != null) CountdownPreview(model.next, saved.style, sky, saved.enabled && model.issue == null)
-        SwitchRow(PrayerCountdownText.show, saved.enabled, { enabled -> owner.change { it.copy(enabled = enabled) } },
+        SwitchRow(PrayerCallCountdownText.show, saved.enabled, { enabled -> owner.change { it.copy(enabled = enabled) } },
             description = when {
                 model.active && saved.enabled && model.issue == null ->
-                    PrayerCountdownText.countingTo(checkNotNull(model.next).name)
+                    PrayerCallCountdownText.countingTo(checkNotNull(model.next).name)
                 model.next != null && saved.enabled && model.issue == null ->
-                    PrayerCountdownText.starts(model.next.startLabel)
-                else -> PrayerCountdownText.where
+                    PrayerCallCountdownText.starts(model.next.startLabel)
+                else -> PrayerCallCountdownText.where
             })
         when {
-            model.missingPlace -> PrimaryButton(PrayerCountdownText.choosePlace, { CallNotifications(context).opensPrayerTimes().send() })
-            saved.prayers.isEmpty() -> QuranText(PrayerCountdownText.chooseOne, type.body)
-            model.next == null -> QuranText(PrayerCountdownText.noTimes, type.body)
+            model.missingPlace -> PrimaryButton(PrayerCallCountdownText.choosePlace, { CallNotifications(context).opensPrayerTimes().send() })
+            saved.prayers.isEmpty() -> QuranText(PrayerCallCountdownText.chooseOne, type.body)
+            model.next == null -> QuranText(PrayerCallCountdownText.noTimes, type.body)
             saved.enabled && model.issue != null -> CountdownSetup(model.issue, access, exactSettings)
         }
         HairlineDivider()
-        QuranText(PrayerCountdownText.style, type.entry)
+        QuranText(PrayerCallCountdownText.style, type.entry)
         SegmentedTabs(CountdownStyle.entries.map { it.title }, saved.style.ordinal, { index ->
             owner.change { it.copy(style = CountdownStyle.entries[index]) }
         })
-        QuranText(PrayerCountdownText.minutesBefore, type.entry)
+        QuranText(PrayerCallCountdownText.minutesBefore, type.entry)
         val windows = CountdownChoices.windows
         SegmentedTabs(windows.map { it.toString() }, windows.indexOf(saved.minutes), { index ->
             owner.change { it.copy(minutes = windows[index]) }
         })
-        QuranText(PrayerCountdownText.prayers, type.entry)
+        QuranText(PrayerCallCountdownText.prayers, type.entry)
         Column {
             for (prayer in CallSettings.CALLED) {
                 SwitchRow(PrayerNames.title(prayer), prayer in saved.prayers, { checked ->
@@ -74,7 +74,7 @@ internal fun CountdownScreen(access: NoticeAccess, exactSettings: () -> Unit, sk
                 })
             }
         }
-        QuranText(PrayerCountdownText.unpinLine,
+        QuranText(PrayerCallCountdownText.unpinLine,
             type.caption, color = colors.textSecondary)
     }
 }
@@ -87,20 +87,20 @@ private fun CountdownSetup(issue: CountdownIssue, access: NoticeAccess, exactSet
     val owner = (context.applicationContext as QuranApplication).countdown
     var unavailable by rememberSaveable(issue) { mutableStateOf(false) }
     val message = when (issue) {
-        CountdownIssue.Unsupported -> PrayerCountdownText.unsupported
-        CountdownIssue.Notifications -> PrayerCountdownText.allowNotices
-        CountdownIssue.Channel -> PrayerCountdownText.enableChannel
-        CountdownIssue.Promotion -> PrayerCountdownText.allowLive
-        CountdownIssue.Alarms -> PrayerCountdownText.allowAlarms
+        CountdownIssue.Unsupported -> PrayerCallCountdownText.unsupported
+        CountdownIssue.Notifications -> PrayerCallCountdownText.allowNotices
+        CountdownIssue.Channel -> PrayerCallCountdownText.enableChannel
+        CountdownIssue.Promotion -> PrayerCallCountdownText.allowLive
+        CountdownIssue.Alarms -> PrayerCallCountdownText.allowAlarms
     }
     QuranText(message, QuranTheme.typography.body)
     if (issue == CountdownIssue.Unsupported) return
     if (unavailable) {
-        QuranText(PrayerCountdownText.noShortcut,
+        QuranText(PrayerCallCountdownText.noShortcut,
             QuranTheme.typography.caption)
         return
     }
-    PrimaryButton(if (issue == CountdownIssue.Notifications) PrayerCountdownText.allow else PrayerCountdownText.openSettings, {
+    PrimaryButton(if (issue == CountdownIssue.Notifications) PrayerCallCountdownText.allow else PrayerCallCountdownText.openSettings, {
         when (issue) {
             CountdownIssue.Alarms -> exactSettings()
             CountdownIssue.Notifications -> scope.launch {

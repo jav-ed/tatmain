@@ -17,7 +17,7 @@ import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.language.words.PrayerCallText
+import com.example.quran.core.language.words.PrayerCallPageText
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.AdhanVoices
 import com.example.quran.feature.prayer.call.CallControl
@@ -35,9 +35,9 @@ internal fun DefaultVoiceRow(call: CallControl, onOpen: () -> Unit) {
 internal fun ColumnScope.DefaultVoiceChoices(call: CallControl, voices: List<AdhanVoice>, close: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         QuranText(CallPageWords.DEFAULT_VOICE, QuranTheme.typography.title, modifier = Modifier.weight(1f))
-        IconSymbolButton(LucideIcons.X, PrayerCallText.closeDefault, close)
+        IconSymbolButton(LucideIcons.X, PrayerCallPageText.closeDefault, close)
     }
-    QuranText(PrayerCallText.defaultAbout,
+    QuranText(PrayerCallPageText.defaultAbout,
         QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
     Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
         voices.filter { it.canBeDefault }.forEachIndexed { index, voice ->

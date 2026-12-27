@@ -31,7 +31,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.language.words.SettingsContactText
+import com.example.quran.core.language.words.SettingsAboutContactText
 import com.example.quran.core.language.words.SettingsTextcheckText
 
 private val RING_SIZE = 44.dp
@@ -81,7 +81,7 @@ private fun DifferCard(checked: TextCheck, onContact: (found: String) -> Unit) {
         // A fault is never only "something is wrong": what was found is said in plain words, and the exact place goes with the letter.
         (checked.arabic as? ArabicCheck.Broken)?.let { NoWidowText(faultSentence(it.found.fault), typography.body) }
         NoWidowText(SettingsTextcheckText.doNotRely, typography.body.copy(fontWeight = FontWeight.SemiBold))
-        TextButton(SettingsContactText.title, { onContact(faultReport(checked)) }, atStart = true)
+        TextButton(SettingsAboutContactText.title, { onContact(faultReport(checked)) }, atStart = true)
     }
 }
 

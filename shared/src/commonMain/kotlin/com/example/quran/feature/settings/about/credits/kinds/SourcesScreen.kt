@@ -11,7 +11,7 @@ import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.quran.QuranMark
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.language.words.SettingsThanksText
+import com.example.quran.core.language.words.SettingsAboutThanksText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.feature.settings.about.credits.CreditsLoading
@@ -30,7 +30,7 @@ fun SourcesScreen(translations: List<TranslationChoice>, arabicName: String?, on
     if (tree == null) { CreditsLoading(onBack); return }
     PageScaffold(title = SOURCES_TITLE, onBack = onBack) {
         // A plain thank you to all: the du'a is made only for an Islamic institution (Project_Manag/Docs/Brand/thanks_And_Dua.md), and this line also reaches people and companies.
-        NoWidowText(SettingsThanksText.toEveryone, QuranTheme.typography.entry, Modifier.padding(vertical = Spacing.s))
+        NoWidowText(SettingsAboutThanksText.toEveryone, QuranTheme.typography.entry, Modifier.padding(vertical = Spacing.s))
         Column {
             tree.categories.forEach { category ->
                 val quran = hasQuranMark(category.id)

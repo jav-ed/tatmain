@@ -1,0 +1,15 @@
+{
+  "// playerChannelName": "The name of the notices of the player in the settings of the phone.",
+  "playerChannelName": "Recitation",
+  "// prayerWidgetLabel": "The widget's name in the list of the home screen, under the name of the app.",
+  "prayerWidgetLabel": "Prayer times",
+  "// prayerWidgetDescription": "Shown under the widget in that list.",
+  "prayerWidgetDescription": "The next prayer with the time left, and the times of the day",
+  "readingWidgetLabel": "Continue reading",
+  "readingWidgetDescription": "The surah, ayah and page where you stopped reading",
+  "dateWidgetLabel": "Hijri date",
+  "dateWidgetDescription": "Today in both calendars, and the next day that matters",
+  "nextPrayerLabel": "Next prayer",
+  "nextPrayerDescription": "The next prayer and the time left",
+  "playerWidgetDescription": "Listen to a recitation, pause or move between ayahs"
+}

@@ -3,7 +3,7 @@ package com.example.quran.call.timetable
 import android.content.Context
 import android.os.Build
 import android.graphics.*
-import com.example.quran.core.language.words.PrayerTimetableText
+import com.example.quran.core.language.words.PrayerCallTimetableText
 import com.example.quran.core.scene.ScenePicture
 import com.example.quran.widget.appearance.Appearance
 import com.example.quran.widget.design.drawing.Inks
@@ -97,7 +97,7 @@ private fun Page.list(plan: TimetablePlan) {
         else if (end > nameWidth+50) line(nameWidth+42,y,end,y,quiet,.7f,53)
     }
     plan.times.forEachIndexed { i, time -> entry(i,time.name,time.clock,plan.selected?.takeIf { it.index == i }?.label) }
-    if (extra) entry(6, PrayerTimetableText.tomorrowName(plan.next.name),plan.next.clock, if (plan.selected == plan.next) PrayerTimetableText.next else null)
+    if (extra) entry(6, PrayerCallTimetableText.tomorrowName(plan.next.name),plan.next.clock, if (plan.selected == plan.next) PrayerCallTimetableText.next else null)
 }
 
 private fun Page.pair(plan: TimetablePlan, roomy: Boolean) {

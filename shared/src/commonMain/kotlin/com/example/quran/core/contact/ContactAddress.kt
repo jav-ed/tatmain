@@ -24,7 +24,7 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.language.words.SettingsContactText
+import com.example.quran.core.language.words.SettingsAboutContactText
 import com.example.quran.core.language.words.SharedActionsText
 
 /**
@@ -45,7 +45,7 @@ internal fun AddressCopy(modifier: Modifier = Modifier, inline: Boolean = false)
     val address = SupportContact.EMAIL.replace("@", "@\u200B")
     val spoken = Modifier.semantics { contentDescription = SupportContact.EMAIL }
     if (inline) {
-        Row(modifier.clickable(role = Role.Button, onClickLabel = SettingsContactText.copyAddress, onClick = copy)
+        Row(modifier.clickable(role = Role.Button, onClickLabel = SettingsAboutContactText.copyAddress, onClick = copy)
             .heightIn(min = Spacing.touchTarget), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             QuranText(address, QuranTheme.typography.body, spoken.weight(1f), color = QuranTheme.colors.ornamentText)
@@ -55,7 +55,7 @@ internal fun AddressCopy(modifier: Modifier = Modifier, inline: Boolean = false)
     } else {
         Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             QuranText(address, QuranTheme.typography.entry, spoken)
-            TextButton(if (copied) SharedActionsText.copied else SettingsContactText.copyAddress, copy, atStart = true)
+            TextButton(if (copied) SharedActionsText.copied else SettingsAboutContactText.copyAddress, copy, atStart = true)
         }
     }
 }
@@ -67,8 +67,8 @@ internal fun AddressCopy(modifier: Modifier = Modifier, inline: Boolean = false)
 internal fun NoMailNotice(modifier: Modifier = Modifier) {
     NoticeCard(
         LucideIcons.Mail,
-        SettingsContactText.noMail,
-        SettingsContactText.noMailLine,
+        SettingsAboutContactText.noMail,
+        SettingsAboutContactText.noMailLine,
         modifier,
     )
 }

@@ -7,19 +7,19 @@ import com.example.quran.core.credits.CreditSection
 import com.example.quran.core.credits.creditProviderId
 import com.example.quran.core.credits.photographerId
 import com.example.quran.core.language.words.PlayerRecitersText
-import com.example.quran.core.language.words.SettingsThanksText
+import com.example.quran.core.language.words.SettingsAboutThanksText
 
 /** Attribution comes from the imported manifest, never a second manually maintained photographer/licence list. */
 internal fun pictureCredits(all: Collection<PictureCredit>): CreditSection? {
     val pictures = all.filterNot { it.isFace }
     if (pictures.isEmpty()) return null
     return CreditSection(
-        "reciter-pictures", SettingsThanksText.pictures,
+        "reciter-pictures", SettingsAboutThanksText.pictures,
         pictures.map { picture -> CreditEntry(
             id = "picture:${picture.reciterId}:${picture.file}", name = Reciters.byId(picture.reciterId).name, providerId = picture.photographerId(),
             facts = listOf(PlayerRecitersText.photographer(picture.author)), picture = picture,
         ) },
-        intro = SettingsThanksText.picturesHow,
+        intro = SettingsAboutThanksText.picturesHow,
         address = "commons.wikimedia.org",
     )
 }
@@ -32,12 +32,12 @@ internal fun faceCredits(all: Collection<PictureCredit>): CreditSection? {
     val faces = all.filter { it.isFace }
     if (faces.isEmpty()) return null
     return CreditSection(
-        "reciter-faces", SettingsThanksText.faces,
+        "reciter-faces", SettingsAboutThanksText.faces,
         faces.sortedBy { Reciters.byId(it.reciterId).name }.map { face -> CreditEntry(
             id = "face:${face.reciterId}", name = Reciters.byId(face.reciterId).name, providerId = face.creditProviderId(),
-            facts = listOf(SettingsThanksText.fromAuthor(face.author), face.changes), picture = face,
+            facts = listOf(SettingsAboutThanksText.fromAuthor(face.author), face.changes), picture = face,
         ) },
-        intro = SettingsThanksText.facesHow,
+        intro = SettingsAboutThanksText.facesHow,
         address = "assets.tatmain.javedab.com",
     )
 }

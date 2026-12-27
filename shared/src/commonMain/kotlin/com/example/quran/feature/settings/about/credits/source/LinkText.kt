@@ -26,7 +26,7 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.language.words.SettingsThanksText
+import com.example.quran.core.language.words.SettingsAboutThanksText
 
 /**
  * A web address in the accent color with the arrow that says it leaves the app. Tapping it opens `https://[address]` in the browser of the device.
@@ -56,7 +56,7 @@ internal fun InspectableLink(address: String, label: String) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
         LinkText(address, label = label)
         TextButton(
-            if (expanded) SettingsThanksText.hideAddress else SettingsThanksText.showAddress,
+            if (expanded) SettingsAboutThanksText.hideAddress else SettingsAboutThanksText.showAddress,
             { expanded = !expanded },
             Modifier.heightIn(min = Spacing.touchTarget),
             atStart = true,
@@ -72,4 +72,4 @@ internal fun InspectableLink(address: String, label: String) {
 private fun webAddress(address: String) = "https://$address"
 
 /** The attribution and the destination belong to the credit record. Only the visible link of an address too long to read is shortened, on every page that shows the credit. */
-internal fun linkLabelOf(entry: CreditEntry): String? = if (entry.id == AYAH_TIMES_CREDIT) SettingsThanksText.readLicence else null
+internal fun linkLabelOf(entry: CreditEntry): String? = if (entry.id == AYAH_TIMES_CREDIT) SettingsAboutThanksText.readLicence else null

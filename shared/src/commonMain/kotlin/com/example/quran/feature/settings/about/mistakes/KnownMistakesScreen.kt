@@ -1,7 +1,7 @@
 package com.example.quran.feature.settings.about.mistakes
 
-import com.example.quran.core.language.words.SettingsContactText
-import com.example.quran.core.language.words.SettingsMistakesText
+import com.example.quran.core.language.words.SettingsAboutContactText
+import com.example.quran.core.language.words.SettingsAboutMistakesText
 import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -44,13 +44,13 @@ fun KnownMistakesScreen(onThisPhone: List<TranslationChoice>, surahName: (Int) -
         item(key = "why") { WhyStillHere() }
         rows?.let { all ->
             val (here, elsewhere) = all.partition { it.onThisPhone }
-            section(SettingsMistakesText.inYours, here) { row ->
+            section(SettingsAboutMistakesText.inYours, here) { row ->
                 if (row.mistakes.all.size > IN_SIGHT) PlacesRow(row, surahName) else Column(Modifier.padding(vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     QuranText(row.name, QuranTheme.typography.body)
                     Places(row.mistakes, surahName)
                 }
             }
-            section(if (here.isEmpty()) SettingsMistakesText.byTranslation else SettingsMistakesText.inOthers, elsewhere) { row -> PlacesRow(row, surahName) }
+            section(if (here.isEmpty()) SettingsAboutMistakesText.byTranslation else SettingsAboutMistakesText.inOthers, elsewhere) { row -> PlacesRow(row, surahName) }
             item(key = "contact") { TellUs(onContact) }
         }
     }
@@ -63,7 +63,7 @@ private const val IN_SIGHT = 12
 private fun PlacesRow(row: MistakeRow, surahName: (Int) -> String) {
     val ayat = if (row.mistakes.ayahCount == 1) SharedPlacesText.ayatCount(1) else SharedPlacesText.ayatCount(row.mistakes.ayahCount)
     val surahs = row.mistakes.all.distinctBy { it.first.surah }.size
-    ExpandableRow(row.name, if (surahs == 1) ayat else SettingsMistakesText.inSurahs(ayat, surahs), icon = null) { Places(row.mistakes, surahName) }
+    ExpandableRow(row.name, if (surahs == 1) ayat else SettingsAboutMistakesText.inSurahs(ayat, surahs), icon = null) { Places(row.mistakes, surahName) }
 }
 
 private fun LazyListScope.section(title: String, rows: List<MistakeRow>, row: @Composable (MistakeRow) -> Unit) {
@@ -104,15 +104,15 @@ private fun WhyStillHere() {
     val typography = QuranTheme.typography
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         NoWidowText(
-            SettingsMistakesText.serious,
+            SettingsAboutMistakesText.serious,
             typography.entry,
         )
         Column {
             HairlineDivider()
-            ExpandableRow(SettingsMistakesText.whyHere, summary = null, icon = null) { REASONS.forEach { NoWidowText(it, typography.body, Modifier.padding(bottom = Spacing.s)) } }
+            ExpandableRow(SettingsAboutMistakesText.whyHere, summary = null, icon = null) { REASONS.forEach { NoWidowText(it, typography.body, Modifier.padding(bottom = Spacing.s)) } }
             HairlineDivider()
         }
-        NoWidowText(SettingsMistakesText.arabicNotAffected, typography.body)
+        NoWidowText(SettingsAboutMistakesText.arabicNotAffected, typography.body)
     }
 }
 
@@ -121,14 +121,14 @@ private fun TellUs(onContact: () -> Unit) {
     val typography = QuranTheme.typography
     Column(Modifier.padding(top = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         Column {
-            NoWidowText(SettingsMistakesText.tellUs, typography.body)
-            TextButton(SettingsContactText.title, onContact, atStart = true)
+            NoWidowText(SettingsAboutMistakesText.tellUs, typography.body)
+            TextButton(SettingsAboutContactText.title, onContact, atStart = true)
         }
-        NoWidowText(SettingsMistakesText.mostMerciful, typography.body)
+        NoWidowText(SettingsAboutMistakesText.mostMerciful, typography.body)
     }
 }
 
 private val REASONS get() = listOf(
-    SettingsMistakesText.stillOffer,
-    SettingsMistakesText.notCorrected,
+    SettingsAboutMistakesText.stillOffer,
+    SettingsAboutMistakesText.notCorrected,
 )

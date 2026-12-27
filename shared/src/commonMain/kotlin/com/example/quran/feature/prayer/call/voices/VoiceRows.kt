@@ -22,7 +22,7 @@ import com.example.quran.core.download.formatBytes
 import com.example.quran.core.download.model.PackState
 import com.example.quran.core.download.model.joinedWithAnd
 import com.example.quran.core.download.rowWords
-import com.example.quran.core.language.words.PrayerCallText
+import com.example.quran.core.language.words.PrayerCallPageText
 import com.example.quran.core.prayer.adhan.AdhanPlayback
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.adhanClock
@@ -50,7 +50,7 @@ internal fun voiceRowState(voice: AdhanVoice, state: PackState, removing: Boolea
     val length = adhanClock(voice.lengthMs)
     if (state == PackState.Ready && !removing) {
         val names = usedFor.map { PrayerNames.title(it) }
-        return VoiceRowState(if (names.isEmpty()) length else PrayerCallText.inUseFor(length, names.joinedWithAnd()), ringOf(voice.id, playback), null, null)
+        return VoiceRowState(if (names.isEmpty()) length else PrayerCallPageText.inUseFor(length, names.joinedWithAnd()), ringOf(voice.id, playback), null, null)
     }
     val offered = if (state == PackState.Ready) PackState.NotYet else state
     val line = if (offered == PackState.NotYet) "$length · ${formatBytes(voice.pack.bytes)}" else "$length · ${voice.pack.rowWords(offered, builtIn = false)}"
@@ -68,10 +68,10 @@ internal fun voicesToGet(voices: List<AdhanVoice>, states: Map<String, PackState
 
 /** What a press on the ring does, in the words a screen reader says. The row and the player of a voice have the same ring, so they say the same thing. */
 internal fun ringWords(voice: AdhanVoice, ring: PlayRingState): String = when (ring) {
-    PlayRingState.Ready, PlayRingState.Paused -> PrayerCallText.play(voice.name)
-    PlayRingState.Playing -> PrayerCallText.pause(voice.name)
-    is PlayRingState.Getting -> PrayerCallText.stop(voice.name)
-    PlayRingState.Problem -> PrayerCallText.tryVoice(voice.name)
+    PlayRingState.Ready, PlayRingState.Paused -> PrayerCallPageText.play(voice.name)
+    PlayRingState.Playing -> PrayerCallPageText.pause(voice.name)
+    is PlayRingState.Getting -> PrayerCallPageText.stop(voice.name)
+    PlayRingState.Problem -> PrayerCallPageText.tryVoice(voice.name)
 }
 
 /**
@@ -83,12 +83,12 @@ internal fun VoiceRow(voice: AdhanVoice, row: VoiceRowState, canPlay: Boolean, o
     if (!canPlay && row.ring != null) {
         Column(Modifier.padding(vertical = Spacing.m)) {
             QuranText(voice.name, QuranTheme.typography.body)
-            QuranText(PrayerCallText.afterCall, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+            QuranText(PrayerCallPageText.afterCall, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
         }
         return
     }
     val ring = row.ring
-    val description = if (ring == null) PrayerCallText.get(voice.name) else ringWords(voice, ring)
+    val description = if (ring == null) PrayerCallPageText.get(voice.name) else ringWords(voice, ring)
     PackRow(
         title = voice.name,
         line = row.line,

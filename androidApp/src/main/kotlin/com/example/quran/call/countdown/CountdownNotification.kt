@@ -13,7 +13,7 @@ import androidx.annotation.RequiresApi
 import com.example.quran.R
 import com.example.quran.call.CallAlarms
 import com.example.quran.call.CallNotifications
-import com.example.quran.core.language.words.PrayerCountdownText
+import com.example.quran.core.language.words.PrayerCallCountdownText
 import com.example.quran.core.language.words.SharedPagesText
 
 internal enum class CountdownIssue { Notifications, Channel, Promotion, Alarms, Unsupported }
@@ -38,8 +38,8 @@ internal class CountdownNotification(private val context: Context) {
     }
 
     private fun createChannel(): NotificationChannel =
-        NotificationChannel(CHANNEL, PrayerCountdownText.title, NotificationManager.IMPORTANCE_LOW).apply {
-            description = PrayerCountdownText.channelLine
+        NotificationChannel(CHANNEL, PrayerCallCountdownText.title, NotificationManager.IMPORTANCE_LOW).apply {
+            description = PrayerCallCountdownText.channelLine
             setSound(null, null)
             enableVibration(false)
             setShowBadge(false)
@@ -66,7 +66,7 @@ internal class CountdownNotification(private val context: Context) {
         val gap = if (seconds) "\u2002" else ""
         val builder = Notification.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_countdown)
-            .setContentTitle(PrayerCountdownText.nameAt(window.name, window.time) + gap)
+            .setContentTitle(PrayerCallCountdownText.nameAt(window.name, window.time) + gap)
             .setContentIntent(open)
             .setDeleteIntent(unpin)
             .setColor(style.tint)
@@ -76,17 +76,17 @@ internal class CountdownNotification(private val context: Context) {
             .setShowWhen(seconds)
             .setTimeoutAfter(remaining)
             .addAction(Notification.Action.Builder(null, SharedPagesText.prayerTimes, open).build())
-            .addAction(Notification.Action.Builder(null, PrayerCountdownText.unpin, unpin).build())
+            .addAction(Notification.Action.Builder(null, PrayerCallCountdownText.unpin, unpin).build())
             // Android 16 uses the extras key. The platform builder method arrived in Android 17.
             .addExtras(Bundle().apply { putBoolean(Notification.EXTRA_REQUEST_PROMOTED_ONGOING, true) })
 
         builder.setUsesChronometer(seconds).setChronometerCountDown(seconds)
         when (style) {
-            CountdownStyle.Timer -> builder.setContentTitle(PrayerCountdownText.countdownTo(window.name) + gap)
-                .setContentText(PrayerCountdownText.at(window.time))
+            CountdownStyle.Timer -> builder.setContentTitle(PrayerCallCountdownText.countdownTo(window.name) + gap)
+                .setContentText(PrayerCallCountdownText.at(window.time))
             CountdownStyle.PrayerTime -> {
                 builder.setShortCriticalText(window.time.replace(" ", ""))
-                window.following?.let { builder.setContentText(PrayerCountdownText.next(it)) }
+                window.following?.let { builder.setContentText(PrayerCallCountdownText.next(it)) }
             }
             CountdownStyle.Progress -> {
                 val elapsed = window.duration - ((remaining + 999) / 1000).toInt()
@@ -96,7 +96,7 @@ internal class CountdownNotification(private val context: Context) {
                 builder.setStyle(track)
                 if (!seconds) {
                     val minutes = (remaining + 59_999) / 60_000
-                    builder.setShortCriticalText(PrayerCountdownText.minutes(minutes)).setContentText(PrayerCountdownText.minutesLeft(minutes))
+                    builder.setShortCriticalText(PrayerCallCountdownText.minutes(minutes)).setContentText(PrayerCallCountdownText.minutesLeft(minutes))
                 }
             }
         }

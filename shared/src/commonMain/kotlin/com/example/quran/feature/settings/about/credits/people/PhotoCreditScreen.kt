@@ -2,7 +2,7 @@ package com.example.quran.feature.settings.about.credits.people
 
 import com.example.quran.core.language.words.DownloadsKindsText
 import com.example.quran.core.language.words.PlayerRecitersText
-import com.example.quran.core.language.words.SettingsThanksText
+import com.example.quran.core.language.words.SettingsAboutThanksText
 import com.example.quran.feature.settings.about.credits.CreditsLoading
 import com.example.quran.core.credits.thanks
 import androidx.compose.foundation.Image
@@ -38,7 +38,7 @@ fun PhotoCreditScreen(reciterId: String, file: String, onGallery: () -> Unit, on
         if (credit.licenceUrl.isEmpty()) NameText(credit.licence, typography.body)
         // Older Commons grants use HTTP; LinkText opens the same deed over HTTPS. Keep the imported credit unchanged.
         else LinkText(credit.licenceUrl.removePrefix("https://").removePrefix("http://"), label = credit.licence)
-        LinkText(credit.page.removePrefix("https://"), label = SettingsThanksText.originalPhotograph)
+        LinkText(credit.page.removePrefix("https://"), label = SettingsAboutThanksText.originalPhotograph)
         TextButton(DownloadsKindsText.photographUse, onGallery, atStart = true)
     }
 }

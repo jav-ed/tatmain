@@ -24,8 +24,8 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.model.PackState
-import com.example.quran.core.language.words.PrayerPermissionsText
-import com.example.quran.core.language.words.PrayerTestText
+import com.example.quran.core.language.words.PrayerCallPermissionsText
+import com.example.quran.core.language.words.PrayerCallTestText
 import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.core.language.words.SharedStatesText
@@ -39,7 +39,7 @@ import com.example.quran.feature.prayer.call.CallControl
 import kotlinx.coroutines.delay
 import kotlin.time.Clock
 
-internal val TEST_TITLE: String get() = PrayerTestText.title
+internal val TEST_TITLE: String get() = PrayerCallTestText.title
 
 @Composable
 internal fun BoxScope.PrayerTestSheet(
@@ -63,7 +63,7 @@ internal fun BoxScope.PrayerTestSheet(
                 when {
                     pending != null -> Countdown(pending, test)
                     // The full-screen player owns Stop while a sound check is playing.
-                    playback?.testing == true -> Result(PrayerTestText.testing)
+                    playback?.testing == true -> Result(PrayerCallTestText.testing)
                     else -> Options(call, voices, answer, status, playback, resolve, onVoices)
                 }
             }
@@ -91,19 +91,19 @@ private fun ColumnScope.Options(
     when {
         status is PrayerTest.Failed -> Result(status.message)
         status is PrayerTest.Sent && status.sound && playback is AdhanPlayback.Failed -> Result(playback.reason)
-        status is PrayerTest.Sent && status.sound -> Result(PrayerTestText.soundFinished)
-        status is PrayerTest.Sent && !status.scheduled -> Result(PrayerTestText.noticeSent)
-        status is PrayerTest.Sent -> Result(PrayerTestText.alarmReceived)
-        else -> QuranText(PrayerTestText.callsStay, type.body, color = colors.textSecondary)
+        status is PrayerTest.Sent && status.sound -> Result(PrayerCallTestText.soundFinished)
+        status is PrayerTest.Sent && !status.scheduled -> Result(PrayerCallTestText.noticeSent)
+        status is PrayerTest.Sent -> Result(PrayerCallTestText.alarmReceived)
+        else -> QuranText(PrayerCallTestText.callsStay, type.body, color = colors.textSecondary)
     }
     Spacer(Modifier.height(Spacing.xs))
-    PermissionLine(LucideIcons.Bell, permissions.blockedCategory ?: PrayerPermissionsText.notifications, permissions.noticesAllowed)
-    PermissionLine(LucideIcons.Clock, PrayerPermissionsText.alarms, permissions.exactAlarmsAllowed)
+    PermissionLine(LucideIcons.Bell, permissions.blockedCategory ?: PrayerCallPermissionsText.notifications, permissions.noticesAllowed)
+    PermissionLine(LucideIcons.Clock, PrayerCallPermissionsText.alarms, permissions.exactAlarmsAllowed)
     if (call.audio != null && call.downloads != null) {
         HairlineDivider()
-        SwitchRow(PrayerTestText.withSound, sound, { sound = it },
-            description = if (sound && voice != null) PrayerTestText.soundLine(voice.name, PrayerTest.SOUND_SECONDS, call.settings.volume.label) else null)
-        if (sound) PermissionLine(LucideIcons.Volume2, PrayerPermissionsText.playback, permissions.adhanAllowed)
+        SwitchRow(PrayerCallTestText.withSound, sound, { sound = it },
+            description = if (sound && voice != null) PrayerCallTestText.soundLine(voice.name, PrayerTest.SOUND_SECONDS, call.settings.volume.label) else null)
+        if (sound) PermissionLine(LucideIcons.Volume2, PrayerCallPermissionsText.playback, permissions.adhanAllowed)
     }
     fun send(scheduled: Boolean) {
         scheduler.refresh()
@@ -119,16 +119,16 @@ private fun ColumnScope.Options(
             }
         }
         sound && !ready -> {
-            QuranText(PrayerTestText.getDefault, type.caption)
-            PrimaryButton(PrayerTestText.openVoices, onVoices, Modifier.fillMaxWidth())
+            QuranText(PrayerCallTestText.getDefault, type.caption)
+            PrimaryButton(PrayerCallTestText.openVoices, onVoices, Modifier.fillMaxWidth())
         }
-        sound && busy -> Result(PrayerTestText.finishFirst)
-        else -> TestActions(sound, PrayerTestText.inSeconds(PrayerTest.DELAY_SECONDS),
+        sound && busy -> Result(PrayerCallTestText.finishFirst)
+        else -> TestActions(sound, PrayerCallTestText.inSeconds(PrayerTest.DELAY_SECONDS),
             onSecondary = { send(scheduled = true) }, onNow = { send(scheduled = false) })
     }
 }
 
-private fun nowLabel(sound: Boolean) = if (sound) PrayerTestText.playNow else PrayerTestText.testNow
+private fun nowLabel(sound: Boolean) = if (sound) PrayerCallTestText.playNow else PrayerCallTestText.testNow
 
 @Composable
 private fun TestActions(sound: Boolean, secondary: String, onSecondary: () -> Unit, onNow: () -> Unit) {
@@ -143,7 +143,7 @@ private fun PermissionLine(icon: ImageVector, label: String, allowed: Boolean) {
     Row(Modifier.fillMaxWidth().heightIn(min = Spacing.compactTarget).semantics(mergeDescendants = true) {},
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
         LucideIcon(icon, colors.textSecondary)
-        val status = if (allowed) PrayerPermissionsText.allowed else SharedStatesText.off
+        val status = if (allowed) PrayerCallPermissionsText.allowed else SharedStatesText.off
         val ink = if (allowed) colors.accent else colors.textSecondary
         if (isLargeText()) Column(Modifier.weight(1f)) {
             QuranText(label, type.body)
@@ -169,9 +169,9 @@ private fun Countdown(pending: PrayerTest.Pending, test: PrayerTestControl) {
         }
     }
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        QuranText(if (left == 0) PrayerTestText.waiting else PrayerTestText.left(left),
+        QuranText(if (left == 0) PrayerCallTestText.waiting else PrayerCallTestText.left(left),
             QuranTheme.typography.title, color = QuranTheme.colors.accent, textAlign = TextAlign.Center)
-        QuranText(if (pending.voiceId == null) PrayerTestText.silent else PrayerTestText.soundSeconds(PrayerTest.SOUND_SECONDS),
+        QuranText(if (pending.voiceId == null) PrayerCallTestText.silent else PrayerCallTestText.soundSeconds(PrayerTest.SOUND_SECONDS),
             QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
         Spacer(Modifier.height(Spacing.l))
         TestActions(pending.voiceId != null, SharedActionsText.cancel,

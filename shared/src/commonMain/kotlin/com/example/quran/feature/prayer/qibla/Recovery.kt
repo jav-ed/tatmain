@@ -15,7 +15,7 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.language.words.PrayerPlayerText
+import com.example.quran.core.language.words.PrayerAdhanPlayerText
 import com.example.quran.core.language.words.PrayerQiblaText
 import com.example.quran.core.prayer.qibla.CompassReading.Issue
 import com.example.quran.core.prayer.qibla.QiblaBearing
@@ -66,7 +66,7 @@ internal fun Recovery(issue: Issue, bearing: QiblaBearing, viewport: Dp, onDiagr
             when {
                 retryable -> TextButton(PrayerQiblaText.retry, onRetry, Modifier.heightIn(min = Spacing.touchTarget))
                 lesson == Lesson.Away -> TextButton(PrayerQiblaText.showCalibration, { calibrating = true }, Modifier.heightIn(min = Spacing.touchTarget))
-                lesson != null && !reduced -> TextButton(PrayerPlayerText.replay, { replay++ }, Modifier.heightIn(min = Spacing.touchTarget))
+                lesson != null && !reduced -> TextButton(PrayerAdhanPlayerText.replay, { replay++ }, Modifier.heightIn(min = Spacing.touchTarget))
             }
         }
     }

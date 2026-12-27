@@ -1,0 +1,12 @@
+{
+  "playerChannelName": "Rezitation",
+  "prayerWidgetLabel": "Gebetszeiten",
+  "prayerWidgetDescription": "Das nächste Gebet mit der Zeit bis dahin, und die Zeiten des Tages",
+  "readingWidgetLabel": "Weiterlesen",
+  "readingWidgetDescription": "Die Sure, Ayah und Seite, bei der du aufgehört hast",
+  "dateWidgetLabel": "Datum nach der Hijra",
+  "dateWidgetDescription": "Heute in beiden Kalendern, und der nächste besondere Tag",
+  "nextPrayerLabel": "Nächstes Gebet",
+  "nextPrayerDescription": "Das nächste Gebet und die Zeit bis dahin",
+  "playerWidgetDescription": "Eine Rezitation hören, anhalten oder zwischen den Ayat wechseln"
+}

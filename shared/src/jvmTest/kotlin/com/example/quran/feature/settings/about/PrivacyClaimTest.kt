@@ -15,6 +15,9 @@ class PrivacyClaimTest {
     // The tests run from the shared module folder, the Android app sits beside it.
     private val manifest = File("../androidApp/src/main/AndroidManifest.xml").readText()
 
+    // What the page says is in its word file. The translations are checked against the English by reading, not here.
+    private val page = File("src/commonMain/words/en/settings/about/privacy.json").readText()
+
     private fun permissions(): List<String> = Regex("""<uses-permission\s+android:name="([^"]+)"""").findAll(manifest).map { it.groupValues[1] }.toList()
 
     @Test
@@ -43,7 +46,6 @@ class PrivacyClaimTest {
 
     @Test
     fun thePrivacyPageNoLongerSaysTheAppCannotReachTheInternet() {
-        val page = File("src/commonMain/kotlin/com/example/quran/feature/settings/about/PrivacyScreen.kt").readText()
         assertFalse("no way to reach the internet" in page, "the privacy page still says the app cannot reach the internet")
         assertTrue("When the app uses the internet" in page, "the privacy page has no part about the internet")
         assertTrue("from their sources or from Tatmain's own server" in page, "the page says who is asked for files")
@@ -55,13 +57,11 @@ class PrivacyClaimTest {
     // The page states principles, never when the app goes online (owner, 2026-12-11): such a promise breaks with the next feature without anyone noticing.
     @Test
     fun thePrivacyPageMakesNoPromiseAboutWhenTheAppGoesOnline() {
-        val page = File("src/commonMain/kotlin/com/example/quran/feature/settings/about/PrivacyScreen.kt").readText()
         assertEquals(emptyList(), listOf("only when you ask", "on its own", "on the first start", "at every start").filter { it in page })
     }
 
     @Test
     fun thePrivacyPageSaysWhatIsKeptOfTheCalendarChoices() {
-        val page = File("src/commonMain/kotlin/com/example/quran/feature/settings/about/PrivacyScreen.kt").readText()
         assertTrue("When you use the calendar" in page, "the calendar keeps choices of the reader, so the privacy page has to say where and that no server is asked")
         assertTrue("with no internet and without asking a server" in page)
         assertTrue("If you use the calendar, the way you count the months and the days you adjust them by" in page, "the list of what stays on the phone names the calendar choices")
@@ -69,7 +69,6 @@ class PrivacyClaimTest {
 
     @Test
     fun thePrivacyPageSaysWhatTheAppDoesWithThePlaceOfThePrayerTimes() {
-        val page = File("src/commonMain/kotlin/com/example/quran/feature/settings/about/PrivacyScreen.kt").readText()
         assertTrue("When you use the prayer times" in page, "the prayer times read a place, so the privacy page has to say what happens to it")
         assertTrue("On the Qibla page" in page && "does not change your prayer times" in page)
         assertTrue("Use my place asks your phone where it is when you tap it" in page, "the app asks for the place of the phone, so the privacy page has to say when and what is kept")
@@ -78,7 +77,6 @@ class PrivacyClaimTest {
 
     @Test
     fun thePrivacyPageSaysWhatTheCallToPrayerAsksForAndKeeps() {
-        val page = File("src/commonMain/kotlin/com/example/quran/feature/settings/about/PrivacyScreen.kt").readText()
         assertTrue("live prayer countdown" in page && "live notification" in page)
         assertTrue("When you use the call to prayer" in page, "the call to prayer asks for notices and alarms and keeps a list, so the privacy page has to say so")
         assertTrue("to show notices, to set an alarm at the exact minute, and to set the alarms again after your phone restarts" in page, "the privacy page names the three permissions of the call")
@@ -101,7 +99,6 @@ class PrivacyClaimTest {
 
     @Test
     fun thePrivacyPageSaysWhatWritingToUsSendsAndWhatTheAppNamesItselfInDownloads() {
-        val page = File("src/commonMain/kotlin/com/example/quran/feature/settings/about/PrivacyScreen.kt").readText()
         assertTrue("When you write to us" in page && "The app does not send the letter" in page && "when you press send" in page, "the contact page opens the reader's email app, so the privacy page has to say who sends the letter")
         // The internet part says the app names itself with the contact address; that must really be the user agent of both ways to fetch a file.
         assertTrue("the name of the app with our contact address" in page)

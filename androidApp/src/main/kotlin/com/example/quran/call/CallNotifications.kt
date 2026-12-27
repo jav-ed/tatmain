@@ -10,7 +10,7 @@ import com.example.quran.MainActivity
 import com.example.quran.R
 import com.example.quran.START_ROUTE_EXTRA
 import com.example.quran.OPEN_NOTICE_ACTION
-import com.example.quran.core.language.words.PrayerNoticesText
+import com.example.quran.core.language.words.PrayerCallNoticesText
 import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.core.prayer.call.CallNotice
 
@@ -24,9 +24,9 @@ class CallNotifications(context: Context) {
 
     init {
         // Idempotent: the phone keeps the channel it already has, so this is safe at every start and in a receiver that runs in a fresh process.
-        manager.createNotificationChannel(channel(CALL_CHANNEL, NotificationManagerCompat.IMPORTANCE_HIGH, SharedPagesText.callToPrayer, PrayerNoticesText.callChannelLine))
-        manager.createNotificationChannel(channel(REMINDER_CHANNEL, NotificationManagerCompat.IMPORTANCE_LOW, PrayerNoticesText.reminderChannel, PrayerNoticesText.reminderChannelLine))
-        manager.createNotificationChannel(channel(ADHAN_CHANNEL, NotificationManagerCompat.IMPORTANCE_HIGH, PrayerNoticesText.playbackChannel, PrayerNoticesText.playbackChannelLine))
+        manager.createNotificationChannel(channel(CALL_CHANNEL, NotificationManagerCompat.IMPORTANCE_HIGH, SharedPagesText.callToPrayer, PrayerCallNoticesText.callChannelLine))
+        manager.createNotificationChannel(channel(REMINDER_CHANNEL, NotificationManagerCompat.IMPORTANCE_LOW, PrayerCallNoticesText.reminderChannel, PrayerCallNoticesText.reminderChannelLine))
+        manager.createNotificationChannel(channel(ADHAN_CHANNEL, NotificationManagerCompat.IMPORTANCE_HIGH, PrayerCallNoticesText.playbackChannel, PrayerCallNoticesText.playbackChannelLine))
     }
 
     fun blockedCategory(): NotificationChannelCompat? {

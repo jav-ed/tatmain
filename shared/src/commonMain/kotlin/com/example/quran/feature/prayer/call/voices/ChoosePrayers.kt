@@ -1,7 +1,7 @@
 package com.example.quran.feature.prayer.call.voices
 
 import com.example.quran.core.prayer.model.PrayerNames
-import com.example.quran.core.language.words.PrayerCallText
+import com.example.quran.core.language.words.PrayerCallPageText
 import com.example.quran.feature.prayer.call.CallPageWords
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -56,15 +56,15 @@ internal fun ColumnScope.ChoosePrayersStep(
     val allTicked = remaining.isNotEmpty() && remaining.all { it in ticked }
     // The voice is the title and the question is under it: "Use Adam-synagda for" in the title left "for" alone on a second line.
     Row(verticalAlignment = Alignment.CenterVertically) {
-        IconSymbolButton(LucideIcons.ArrowLeft, PrayerCallText.backToVoices, onBack)
+        IconSymbolButton(LucideIcons.ArrowLeft, PrayerCallPageText.backToVoices, onBack)
         NameText(voice.name, typography.title, modifier = Modifier.weight(1f))
-        IconSymbolButton(LucideIcons.X, PrayerCallText.closeVoices, onClose)
+        IconSymbolButton(LucideIcons.X, PrayerCallPageText.closeVoices, onClose)
     }
-    QuranText(PrayerCallText.useForWhich, typography.caption, color = colors.textSecondary)
+    QuranText(PrayerCallPageText.useForWhich, typography.caption, color = colors.textSecondary)
     Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
         if (group.size >= 2) {
             PickRow(
-                if (group.size < fits.size) PrayerCallText.allButFajr else PrayerCallText.allItFits(group.size),
+                if (group.size < fits.size) PrayerCallPageText.allButFajr else PrayerCallPageText.allItFits(group.size),
                 group.map { PrayerNames.title(it) }.joinedWithAnd(), picked = allTicked,
                 onToggle = if (remaining.isEmpty()) null else ({
                     ticks = pickable.filter { if (it in remaining) !allTicked else it in ticked }.joinToString(",") { it.name }
@@ -74,7 +74,7 @@ internal fun ColumnScope.ChoosePrayersStep(
         }
         fits.forEachIndexed { index, prayer ->
             val uses = prayer in usedNow
-            val current = if (uses) PrayerCallText.usesNow(voice.name) else PrayerCallText.now(settings.nowWords(prayer, voices))
+            val current = if (uses) PrayerCallPageText.usesNow(voice.name) else PrayerCallPageText.now(settings.nowWords(prayer, voices))
             PickRow(
                 PrayerNames.title(prayer), if (voice.optionalForFajr(prayer)) "${CallPageWords.FAJR_NOTE}\n$current" else current,
                 picked = uses || prayer in ticked,
@@ -84,8 +84,8 @@ internal fun ColumnScope.ChoosePrayersStep(
             if (index < fits.lastIndex) HairlineDivider()
         }
         val without = CallSettings.CALLED - fits.toSet()
-        if (without.isNotEmpty()) QuranText(PrayerCallText.notFor(voice.name, without.map { PrayerNames.title(it) }.joinedWithAnd()), typography.caption, color = colors.textSecondary, modifier = Modifier.padding(top = Spacing.m))
+        if (without.isNotEmpty()) QuranText(PrayerCallPageText.notFor(voice.name, without.map { PrayerNames.title(it) }.joinedWithAnd()), typography.caption, color = colors.textSecondary, modifier = Modifier.padding(top = Spacing.m))
     }
     val (chosen, detail) = chosenWords(ticked, settings, voices)
-    PickBar(chosen, detail, if (ticked.size > 1) PrayerCallText.useFor(ticked.size) else PrayerCallText.use, enabled = ticked.isNotEmpty(), onGet = { onUse(ticked) }, sidePadding = 0.dp)
+    PickBar(chosen, detail, if (ticked.size > 1) PrayerCallPageText.useFor(ticked.size) else PrayerCallPageText.use, enabled = ticked.isNotEmpty(), onGet = { onUse(ticked) }, sidePadding = 0.dp)
 }

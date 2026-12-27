@@ -7,7 +7,7 @@ import com.example.quran.core.credits.sections.TRANSLATIONS_READ_ALOUD
 import com.example.quran.core.download.model.joinedWithAnd
 import com.example.quran.core.language.words.DownloadsKindsText
 import com.example.quran.core.language.words.PlayerRecitersText
-import com.example.quran.core.language.words.SettingsThanksText
+import com.example.quran.core.language.words.SettingsAboutThanksText
 import com.example.quran.core.language.words.SharedCountsText
 import com.example.quran.core.language.words.SharedPagesText
 
@@ -28,11 +28,11 @@ internal fun creditCategories(inventory: CreditInventory, reciters: List<Reciter
     // The readings have a kind of their own: a reader who opens the reciters wants to see reciters, not fifteen blocks on translations first (owner, 2026-12-24: not much text).
     val readings = sections.take("translation-readings")
     val categories = listOf(
-        CreditCategory("text", SettingsThanksText.arabicKind, SettingsThanksText.arabicKindLine, null, listOf(sections.blocks("text"))),
+        CreditCategory("text", SettingsAboutThanksText.arabicKind, SettingsAboutThanksText.arabicKindLine, null, listOf(sections.blocks("text"))),
         CreditCategory(
-            "recitations", DownloadsKindsText.recitations, SettingsThanksText.recitersAndSources(SharedCountsText.reciters(reciters.size)),
-            SettingsThanksText.thankReciters(reciters.flatMap { it.sources }.distinct().map { it.displayName }.joinedWithAnd()),
-            listOf(CreditPart.ReciterList(null, reciters)) + (if (times.isEmpty()) emptyList() else listOf(CreditPart.Blocks(SettingsThanksText.ayahTimes, times))),
+            "recitations", DownloadsKindsText.recitations, SettingsAboutThanksText.recitersAndSources(SharedCountsText.reciters(reciters.size)),
+            SettingsAboutThanksText.thankReciters(reciters.flatMap { it.sources }.distinct().map { it.displayName }.joinedWithAnd()),
+            listOf(CreditPart.ReciterList(null, reciters)) + (if (times.isEmpty()) emptyList() else listOf(CreditPart.Blocks(SettingsAboutThanksText.ayahTimes, times))),
         ),
         CreditCategory("readings", TRANSLATIONS_READ_ALOUD, SharedCountsText.languages(readings.entries.size), null, listOf(sections.blocks(readings))),
         CreditCategory(
@@ -40,9 +40,9 @@ internal fun creditCategories(inventory: CreditInventory, reciters: List<Reciter
             listOf(CreditPart.ReciterList(null, withPhotographs, ReciterCaption.Photographs, note = markWords(reciters.size - withPhotographs.size), address = photographSection.address)),
         ),
         CreditCategory("adhan", DownloadsKindsText.adhanVoices, SharedCountsText.voices(adhan.entries.size), null, listOf(sections.blocks(adhan))),
-        CreditCategory("fonts", DownloadsKindsText.fonts, SettingsThanksText.fontsLine, null, listOf(sections.blocks("fonts"))),
-        CreditCategory("prayer", SharedPagesText.prayerTimes, SettingsThanksText.prayerTimesLine, null, listOf(sections.blocks("prayer"))),
-        CreditCategory("software", SettingsThanksText.softwareAndIcons, SettingsThanksText.softwareLine, null, listOf(sections.blocks("software"))),
+        CreditCategory("fonts", DownloadsKindsText.fonts, SettingsAboutThanksText.fontsLine, null, listOf(sections.blocks("fonts"))),
+        CreditCategory("prayer", SharedPagesText.prayerTimes, SettingsAboutThanksText.prayerTimesLine, null, listOf(sections.blocks("prayer"))),
+        CreditCategory("software", SettingsAboutThanksText.softwareAndIcons, SettingsAboutThanksText.softwareLine, null, listOf(sections.blocks("software"))),
     )
     sections.requireAllPlaced()
     return categories
@@ -51,8 +51,8 @@ internal fun creditCategories(inventory: CreditInventory, reciters: List<Reciter
 /** The line under the list of photographs: honest about the reciters that show their mark instead. Nothing to say when every reciter has one. */
 private fun markWords(marked: Int): String? = when (marked) {
     0 -> null
-    1 -> SettingsThanksText.oneMark
-    else -> SettingsThanksText.marks(marked)
+    1 -> SettingsAboutThanksText.oneMark
+    else -> SettingsAboutThanksText.marks(marked)
 }
 
 /** Reads the sections of the inventory by id and remembers which were placed. */

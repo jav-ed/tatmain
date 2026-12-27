@@ -1,8 +1,8 @@
 package com.example.quran.feature.prayer.adhan.player
 
 import com.example.quran.core.design.scene.web.Dusk
-import com.example.quran.core.language.words.PrayerCallText
-import com.example.quran.core.language.words.PrayerPlayerText
+import com.example.quran.core.language.words.PrayerCallPageText
+import com.example.quran.core.language.words.PrayerAdhanPlayerText
 import com.example.quran.core.scene.web.RequestBackgrounds
 import com.example.quran.core.design.theme.ClaimFullScreen
 import androidx.compose.animation.*
@@ -90,7 +90,7 @@ internal fun ListeningScreen(
     val fit = fitWords(voice, context)
     val type = QuranTheme.typography
     NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = panel || options, onBackCompleted = ::back)
-    val observe = controlsState.observe.semantics { paneTitle = PrayerPlayerText.listening }
+    val observe = controlsState.observe.semantics { paneTitle = PrayerAdhanPlayerText.listening }
     AdhanStage(AdhanScene(downloads, call.look, call.home, sky), quiet, playing && !panel, observe, flag = FlagLayout.Listener) {
         if (panel) Spacer(Modifier.fillMaxSize().background(Dusk.sky.copy(alpha = .91f)))
         BoxWithConstraints(Modifier.safeDrawingPadding().widthIn(max = Spacing.readingColumn).fillMaxSize()
@@ -117,9 +117,9 @@ internal fun ListeningScreen(
             Column(Modifier.fillMaxSize()) {
                 Row(Modifier.fillMaxWidth().heightIn(min = Spacing.controlHeight), verticalAlignment = Alignment.CenterVertically) {
                     val closeLabel = when {
-                        choosing -> PrayerPlayerText.closeBackgrounds
-                        browsing -> PrayerPlayerText.closePhrases
-                        else -> PrayerPlayerText.backToVoices
+                        choosing -> PrayerAdhanPlayerText.closeBackgrounds
+                        browsing -> PrayerAdhanPlayerText.closePhrases
+                        else -> PrayerAdhanPlayerText.backToVoices
                     }
                     AnimatedVisibility(!quiet, enter = fadeIn(motionSpec()), exit = fadeOut(motionSpec(Motion.SLOW_MILLIS))) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -129,7 +129,7 @@ internal fun ListeningScreen(
                             // The player itself needs no title: the arrow says it closes and the adhan's words say what plays (owner, 2026-12-17).
                             // A panel is another page, so it names itself.
                             if (panel && !options) Column(Modifier.weight(1f).padding(vertical = Spacing.s)) {
-                                QuranText(if (choosing) PrayerPlayerText.backgrounds else PrayerPlayerText.phrases, type.entry, Modifier.semantics { heading() }, color = Dusk.ink)
+                                QuranText(if (choosing) PrayerAdhanPlayerText.backgrounds else PrayerAdhanPlayerText.phrases, type.entry, Modifier.semantics { heading() }, color = Dusk.ink)
                             }
                         }
                     }
@@ -159,7 +159,7 @@ internal fun ListeningScreen(
             }
             // The first tap belongs to reveal, even if a transport button appears under the finger.
             if (quiet || options) Box(Modifier.fillMaxSize().semantics {
-                contentDescription = if (quiet) PrayerPlayerText.showControls else PrayerPlayerText.closeOptions
+                contentDescription = if (quiet) PrayerAdhanPlayerText.showControls else PrayerAdhanPlayerText.closeOptions
             }.clickable(role = Role.Button) {
                 controlsState.reveal()
                 options = false
@@ -167,7 +167,7 @@ internal fun ListeningScreen(
             if (!panel) PlayerOptions(options, { options = !options; controlsState.reveal() },
                 backgrounds = if (call.changeLook != null) ({ options = false; choosing = true }) else null,
                 phrases = if (cues != null && ready) ({ options = false; browsing = true }) else null,
-                saved = favourite, saveLabel = if (favourite) PrayerCallText.unsave(voice.name) else PrayerCallText.saveVoice(voice.name),
+                saved = favourite, saveLabel = if (favourite) PrayerCallPageText.unsave(voice.name) else PrayerCallPageText.saveVoice(voice.name),
                 onSave = { onFavourite(); options = false },
                 modifier = Modifier.align(Alignment.TopEnd).padding(top = Spacing.s))
         }

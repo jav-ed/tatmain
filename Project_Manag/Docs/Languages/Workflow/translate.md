@@ -12,3 +12,19 @@
 8. **Have it read** by someone who speaks the language. The side-by-side page from step 2 is made for that. Put each correction into the word file, and the rule behind it on the language page under "Learned".
 
 When a new word for a recurring thing is chosen, it goes into the word list of the language page in the same change.
+
+## Many sentences at once
+
+For a new language, or after a change that brought many new sentences:
+
+```bash
+uv run Code/Development/Languages/translate.py sheet tr            # everything Turkish lacks; add prayer or prayer/times for a part
+uv run Code/Development/Languages/translate.py fill tr             # brings the filled lines into the word files
+uv run Code/Development/Languages/translate.py count
+```
+
+The sheet is `Scratch/Languages/<tag>.sheet`: the key, the note for the translator, the English, and an empty line to fill. A line left empty stays missing and shows English. A wrong key or name in braces is named, and then nothing is written. A counted sentence needs all its forms.
+
+## What waits for the owner
+
+Sentences that hold a dua ("May Allah ...", "JazakAllahu khairan") are not translated into Urdu by an agent: the wording comes from the owner. `missing.txt` lists them, and they show in English until then.

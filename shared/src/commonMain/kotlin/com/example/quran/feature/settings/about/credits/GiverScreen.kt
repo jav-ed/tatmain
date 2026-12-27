@@ -1,6 +1,6 @@
 package com.example.quran.feature.settings.about.credits
 
-import com.example.quran.core.language.words.SettingsThanksText
+import com.example.quran.core.language.words.SettingsAboutThanksText
 import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -36,7 +36,7 @@ import com.example.quran.feature.settings.about.credits.source.linkLabelOf
 @Composable
 fun GiverScreen(translations: List<TranslationChoice>, giverId: String, onKind: (String) -> Unit, onBack: () -> Unit) {
     val tree = rememberCreditTree(translations)
-    if (tree == null) { UnderTheLeaves(onBack) { LoadingBanner(SettingsThanksText.gathering) }; return }
+    if (tree == null) { UnderTheLeaves(onBack) { LoadingBanner(SettingsAboutThanksText.gathering) }; return }
     val giver = tree.giver(giverId)
     val typography = QuranTheme.typography
     UnderTheLeaves(onBack) {

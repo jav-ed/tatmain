@@ -19,7 +19,7 @@ import com.example.quran.core.design.components.sheets.SheetSurface
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.language.words.SettingsNewsText
+import com.example.quran.core.language.words.SettingsAboutNewsText
 import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.core.release.REPORT_BUG
 import com.example.quran.feature.settings.about.credits.source.LinkText
@@ -46,11 +46,11 @@ internal fun EarlyReleaseNotice(onFeedback: () -> Unit, content: @Composable (on
             SheetSurface(foot = action) {
                 val type = QuranTheme.typography
                 ReleaseDawn()
-                NoWidowText(SettingsNewsText.backupAndRestore, type.title, Modifier.semantics { heading() })
-                NoWidowText(SettingsNewsText.backupHow, type.body)
-                NoWidowText(SettingsNewsText.ideasWelcome, type.body)
-                NoWidowText(SettingsNewsText.jazakAllah, type.compactEntry, color = QuranTheme.colors.ornamentText)
-                PrimaryButton(SettingsNewsText.openFeedback, {
+                NoWidowText(SettingsAboutNewsText.backupAndRestore, type.title, Modifier.semantics { heading() })
+                NoWidowText(SettingsAboutNewsText.backupHow, type.body)
+                NoWidowText(SettingsAboutNewsText.ideasWelcome, type.body)
+                NoWidowText(SettingsAboutNewsText.jazakAllah, type.compactEntry, color = QuranTheme.colors.ornamentText)
+                PrimaryButton(SettingsAboutNewsText.openFeedback, {
                     dismiss()
                     onFeedback()
                 }, Modifier.fillMaxWidth(), icon = LucideIcons.Mail)

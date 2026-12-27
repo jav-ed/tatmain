@@ -1,6 +1,6 @@
 package com.example.quran.adhan
 
-import com.example.quran.core.language.words.PrayerNoticesText
+import com.example.quran.core.language.words.PrayerCallNoticesText
 import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.prayer.model.PrayerNames
 import android.app.Notification
@@ -35,7 +35,7 @@ internal fun adhanNotification(
     }
     val player = PendingIntent.getActivity(context, token.toInt(), open, FLAGS)
     val stop = Intent(context, AdhanPlaybackService::class.java).setAction("stop").putExtra("token", token)
-    val title = if (scheduled) PrayerNoticesText.adhanOf(PrayerNames.title(checkNotNull(prayer))) else notice.title
+    val title = if (scheduled) PrayerCallNoticesText.adhanOf(PrayerNames.title(checkNotNull(prayer))) else notice.title
     return NotificationCompat.Builder(context, CallNotifications.ADHAN_CHANNEL)
         .setSmallIcon(R.drawable.ic_notice).setContentTitle(title).setContentText(detail)
         .setCategory(NotificationCompat.CATEGORY_ALARM).setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -45,7 +45,7 @@ internal fun adhanNotification(
             if (scheduled) {
                 setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
                 setColor(0xFF42BBA7.toInt())
-                addAction(0, PrayerNoticesText.openPlayer, player)
+                addAction(0, PrayerCallNoticesText.openPlayer, player)
             }
             if (alert && locked) setFullScreenIntent(player, true)
         }

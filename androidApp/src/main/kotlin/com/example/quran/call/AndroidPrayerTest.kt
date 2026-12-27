@@ -3,7 +3,7 @@ package com.example.quran.call
 import android.util.Log
 import com.example.quran.QuranApplication
 import com.example.quran.adhan.AdhanPlaybackService
-import com.example.quran.core.language.words.PrayerNoticesText
+import com.example.quran.core.language.words.PrayerCallNoticesText
 import com.example.quran.core.prayer.adhan.AdhanPlayback
 import com.example.quran.core.prayer.adhan.AdhanVolume
 import com.example.quran.core.prayer.call.CallNotice
@@ -39,7 +39,7 @@ internal class AndroidPrayerTest(private val app: QuranApplication) : PrayerTest
         } catch (failure: SecurityException) {
             store.saveTest(null)
             Log.w("PrayerTest", "Exact alarm refused for $id", failure)
-            current.value = PrayerTest.Failed(PrayerNoticesText.testRefused)
+            current.value = PrayerTest.Failed(PrayerCallNoticesText.testRefused)
         }
     }
 
@@ -55,16 +55,16 @@ internal class AndroidPrayerTest(private val app: QuranApplication) : PrayerTest
         val pending = current.value as? PrayerTest.Pending ?: return
         if (pending.expired(System.currentTimeMillis()) || !notifications.permissions(alarms).permitsTest(pending.voiceId)) {
             cancel(pending.id)
-            current.value = PrayerTest.Failed(PrayerNoticesText.testMissing)
+            current.value = PrayerTest.Failed(PrayerCallNoticesText.testMissing)
         }
     }
 
     private fun allowed(voiceId: String?, scheduled: Boolean): Boolean {
         val audio = app.adhanPlayer.state.value
         val reason = when {
-            !notifications.permissions(alarms).permitsTest(voiceId, scheduled) -> PrayerNoticesText.testCheck
+            !notifications.permissions(alarms).permitsTest(voiceId, scheduled) -> PrayerCallNoticesText.testCheck
             voiceId != null && audio != AdhanPlayback.Idle && audio !is AdhanPlayback.Failed && audio !is AdhanPlayback.Finished ->
-                PrayerNoticesText.testBusy
+                PrayerCallNoticesText.testBusy
             else -> return true
         }
         current.value = PrayerTest.Failed(reason)
@@ -78,7 +78,7 @@ internal class AndroidPrayerTest(private val app: QuranApplication) : PrayerTest
         check(notice.id == id) { "Prayer test alarm $id differs from stored ticket ${notice.id}" }
         store.saveTest(null)
         if (!pending.accepts(id, System.currentTimeMillis())) {
-            current.value = PrayerTest.Failed(PrayerNoticesText.testLate)
+            current.value = PrayerTest.Failed(PrayerCallNoticesText.testLate)
             return
         }
         deliver(notice, scheduled = true)
@@ -93,7 +93,7 @@ internal class AndroidPrayerTest(private val app: QuranApplication) : PrayerTest
             current.value = PrayerTest.Sent(notice.voiceId != null, scheduled)
         } catch (failure: SecurityException) {
             Log.w("PrayerTest", "Notification refused for ${notice.id}", failure)
-            current.value = PrayerTest.Failed(PrayerNoticesText.testBlocked)
+            current.value = PrayerTest.Failed(PrayerCallNoticesText.testBlocked)
         }
     }
 }

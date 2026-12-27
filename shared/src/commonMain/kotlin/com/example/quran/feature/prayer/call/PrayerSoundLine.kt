@@ -18,7 +18,7 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.model.PackState
-import com.example.quran.core.language.words.PrayerCallText
+import com.example.quran.core.language.words.PrayerCallPageText
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.call.CallKind
 import com.example.quran.core.prayer.call.CallSettings
@@ -32,8 +32,8 @@ internal fun CallSettings.soundChoice(
 ): SoundChoice {
     if (kindOf(prayer) == CallKind.Notice) {
         val note = if (prayer in retiredChoices)
-            PrayerCallText.retired else null
-        return SoundChoice(PrayerCallText.quietNotice, false, note)
+            PrayerCallPageText.retired else null
+        return SoundChoice(PrayerCallPageText.quietNotice, false, note)
     }
     check(kindOf(prayer) == CallKind.Adhan) { "Cannot show a sound for a disabled prayer: $prayer" }
     val id = voiceIds.getValue(prayer)
@@ -42,7 +42,7 @@ internal fun CallSettings.soundChoice(
     val missing = installed?.get(voice.pack.id) != PackState.Ready
     val note = listOfNotNull(
         CallPageWords.FAJR_NOTE.takeIf { voice.optionalForFajr(prayer) },
-        if (missing) PrayerCallText.downloadAgain(voice.name) else null,
+        if (missing) PrayerCallPageText.downloadAgain(voice.name) else null,
     ).joinToString("\n").ifEmpty { null }
     // Fajr is always an explicit choice, even when the same recording is the regular default.
     val matchesDefault = prayer in CallSettings.REGULAR && id == defaultVoiceId && !missing
@@ -52,11 +52,11 @@ internal fun CallSettings.soundChoice(
 @Composable
 internal fun PrayerSoundPicker(prayer: Prayer, sound: SoundChoice, onOpen: () -> Unit) {
     val colors = QuranTheme.colors
-    val label = PrayerCallText.soundOf(PrayerNames.title(prayer), sound.name)
+    val label = PrayerCallPageText.soundOf(PrayerNames.title(prayer), sound.name)
     Row(Modifier.heightIn(min = Spacing.touchTarget).clickable(role = Role.Button, onClick = onOpen)
         .clearAndSetSemantics { contentDescription = label }.padding(horizontal = Spacing.s),
         horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
-        QuranText(if (sound.matchesDefault) PrayerCallText.default else sound.name, QuranTheme.typography.label,
+        QuranText(if (sound.matchesDefault) PrayerCallPageText.default else sound.name, QuranTheme.typography.label,
             Modifier.weight(1f, fill = false), color = colors.accent, textAlign = TextAlign.End)
         LucideIcon(LucideIcons.ChevronDown, colors.accent, size = IconSize.small)
     }
@@ -71,7 +71,7 @@ internal fun PrayerSoundLine(called: Prayer, call: CallControl, voices: List<Adh
     val name = PrayerNames.title(called)
     val large = isLargeText()
     Row(Modifier.fillMaxWidth().heightIn(min = Spacing.touchTarget)
-        .clickable(role = Role.Button, onClickLabel = PrayerCallText.changeSound(name), onClick = onOpen),
+        .clickable(role = Role.Button, onClickLabel = PrayerCallPageText.changeSound(name), onClick = onOpen),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
         Column(Modifier.weight(1f)) {
             QuranText(name, type.body)

@@ -1,7 +1,7 @@
 package com.example.quran.feature.settings.about.news
 
-import com.example.quran.core.language.words.SettingsContactText
-import com.example.quran.core.language.words.SettingsNewsText
+import com.example.quran.core.language.words.SettingsAboutContactText
+import com.example.quran.core.language.words.SettingsAboutNewsText
 import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -33,8 +33,8 @@ import com.example.quran.core.contact.rememberMailOpener
 import com.example.quran.feature.settings.about.credits.source.LinkText
 import kotlinx.coroutines.launch
 
-internal val BUG_LABEL: String get() = SettingsNewsText.reportBugGitHub
-internal val PUBLIC_REPORTS: String get() = SettingsNewsText.gitHubPublic
+internal val BUG_LABEL: String get() = SettingsAboutNewsText.reportBugGitHub
+internal val PUBLIC_REPORTS: String get() = SettingsAboutNewsText.gitHubPublic
 
 @Composable
 fun AppNewsScreen(version: String?, onBack: () -> Unit) {
@@ -46,13 +46,13 @@ fun AppNewsScreen(version: String?, onBack: () -> Unit) {
     PageScaffold(title = SharedPagesText.feedback, onBack = onBack, panelScroll = scroll) {
         Column {
             FeedbackLetter()
-            QuranText(SettingsContactText.writeToUs, type.title, Modifier.padding(vertical = Spacing.xs).semantics { heading() })
-            NoWidowText(SettingsNewsText.chooseTopic, type.body, color = colors.textSecondary)
+            QuranText(SettingsAboutContactText.writeToUs, type.title, Modifier.padding(vertical = Spacing.xs).semantics { heading() })
+            NoWidowText(SettingsAboutNewsText.chooseTopic, type.body, color = colors.textSecondary)
             if (mail.failed) NoMailNotice()
             AddressCopy(Modifier.fillMaxWidth(), inline = true)
         }
         Column {
-            SectionRule(SettingsNewsText.emailTeam)
+            SectionRule(SettingsAboutNewsText.emailTeam)
             FeedbackTopic.entries.forEachIndexed { index, topic ->
                 if (index > 0) HairlineDivider(Modifier.padding(start = Spacing.xxl))
                 Row(
@@ -71,15 +71,15 @@ fun AppNewsScreen(version: String?, onBack: () -> Unit) {
                 }
             }
             if (version != null) {
-                NoWidowText(SettingsNewsText.draftIncludes(version), type.caption, color = colors.textSecondary)
+                NoWidowText(SettingsAboutNewsText.draftIncludes(version), type.caption, color = colors.textSecondary)
             }
         }
         Column {
-            SectionRule(SettingsNewsText.onGitHub)
+            SectionRule(SettingsAboutNewsText.onGitHub)
             NoWidowText(PUBLIC_REPORTS, type.caption, Modifier.padding(top = Spacing.s), color = colors.textSecondary)
-            PublicLinks(REPORT_BUG, SettingsNewsText.reportBug, SUGGEST_CHANGE, SettingsNewsText.suggestIdea)
+            PublicLinks(REPORT_BUG, SettingsAboutNewsText.reportBug, SUGGEST_CHANGE, SettingsAboutNewsText.suggestIdea)
             HairlineDivider()
-            PublicLinks(ISSUES_PAGE, SettingsNewsText.knownIssues, RELEASE_PAGE, SettingsNewsText.releases)
+            PublicLinks(ISSUES_PAGE, SettingsAboutNewsText.knownIssues, RELEASE_PAGE, SettingsAboutNewsText.releases)
         }
     }
 }

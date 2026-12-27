@@ -20,5 +20,6 @@
   "showTransliteration": "Umschrift zeigen",
   "use": "Diese Übersetzung nehmen",
   "more": "{count} weitere",
-  "transliterationOf": "Umschrift ({language})"
+  "transliterationOf": "Umschrift ({language})",
+  "language": "Sprache der Übersetzung"
 }

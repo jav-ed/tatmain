@@ -1,6 +1,6 @@
 package com.example.quran.feature.prayer.adhan
 
-import com.example.quran.core.language.words.PrayerPlayerText
+import com.example.quran.core.language.words.PrayerAdhanPlayerText
 import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.prayer.adhan.words.ours.AdhanPhrase
 import com.example.quran.core.prayer.adhan.words.ours.AdhanText
@@ -21,8 +21,8 @@ internal sealed interface AdhanShown {
 }
 
 object AdhanWords {
-    val CALL: String get() = PrayerPlayerText.theCall
-    val STOP: String get() = PrayerPlayerText.stopAndClose
+    val CALL: String get() = PrayerAdhanPlayerText.theCall
+    val STOP: String get() = PrayerAdhanPlayerText.stopAndClose
     val CLOSE: String get() = SharedActionsText.done
-    val ENDED: String get() = PrayerPlayerText.ended
+    val ENDED: String get() = PrayerAdhanPlayerText.ended
 }

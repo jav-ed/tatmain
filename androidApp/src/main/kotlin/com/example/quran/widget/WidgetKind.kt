@@ -2,7 +2,7 @@ package com.example.quran.widget
 
 import androidx.glance.appwidget.GlanceAppWidget
 import com.example.quran.core.language.words.DownloadsKindsText
-import com.example.quran.core.language.words.PrayerTimetableText
+import com.example.quran.core.language.words.PrayerCallTimetableText
 import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.core.language.words.WidgetsLooksText
 import com.example.quran.widget.player.PlayerWidget
@@ -30,7 +30,7 @@ internal enum class WidgetKind(val widgetClass: Class<out GlanceAppWidget>, val 
 
 internal val WidgetKind.title get() = when (this) {
     WidgetKind.Prayer -> SharedPagesText.prayerTimes
-    WidgetKind.Next -> PrayerTimetableText.nextPrayer
+    WidgetKind.Next -> PrayerCallTimetableText.nextPrayer
     WidgetKind.Date -> WidgetsLooksText.hijriDate
     WidgetKind.Player -> DownloadsKindsText.recitation
     WidgetKind.Reading -> SharedPagesText.continueReading
