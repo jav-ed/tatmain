@@ -21,5 +21,5 @@ data class TranslationChoice(
     val fromQuranEnc: Boolean get() = version != null
 
     /** The language and the translator in one line, how a translation is named wherever it is listed. */
-    val label: String get() = "$language · $name"
+    val label: String get() = "$languageName · $name"
 }

@@ -37,7 +37,7 @@ These are the words as Urdu writes them in an everyday sentence. The Bismillah t
 ## Special to Urdu
 
 - **Right to left.** The whole page is mirrored. Up, down, left and right stay what the finger does on the glass.
-- **Names in Latin letters** inside a sentence are kept apart by two invisible marks, which the app adds (`Words.kt`). Do not add marks by hand. This works only for a name that is put into a sentence of the word files: pieces joined in the code ("Ebru · 4 slides") come out in the wrong order.
+- **Names in Latin letters** inside a sentence are kept apart by two invisible marks, which the app adds (`Words.kt`). Do not add marks by hand. A sentence that begins with a Latin name gets a mark for its direction, and the parts of a line joined by " · " ("Ebru · 4 slides") are kept apart where the line is drawn (`QuranText.kt`). Pieces joined in the code in any other way come out in the wrong order: make them one sentence of the word files.
 - **A noun before کے لیے changes its form:** سورتیں becomes سورتوں. That is why a phrase that is put into a sentence has a key of its own.
 - **The font** is the phone's own, because Figtree has no Arabic letters. Noto Nastaliq Urdu is in the app for the translation of the Quran; its lines are much taller, so it is not used for buttons and rows.
 

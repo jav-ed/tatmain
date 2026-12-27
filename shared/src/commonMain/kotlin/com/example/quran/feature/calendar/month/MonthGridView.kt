@@ -35,6 +35,7 @@ import com.example.quran.core.calendar.MoonPhase
 import com.example.quran.core.calendar.SpecialDay
 import com.example.quran.core.calendar.WeekStart
 import com.example.quran.core.design.layout.ControlStyle
+import com.example.quran.core.design.components.text.FitText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.AtMostTextScale
 import com.example.quran.core.design.layout.Spacing
@@ -92,11 +93,13 @@ internal fun WeekdayHeads(weekStart: WeekStart, modifier: Modifier = Modifier) =
     Row(modifier.fillMaxWidth()) {
         (0 until MonthGrid.DAYS_IN_WEEK).forEach { offset ->
             val isoDay = (weekStart.isoDay - 1 + offset) % MonthGrid.DAYS_IN_WEEK + 1
-            QuranText(
+            FitText(
                 TimeText.weekdayShort(isoDay),
                 QuranTheme.typography.caption.copy(fontWeight = if (isoDay == FRIDAY) FontWeight.SemiBold else FontWeight.Normal),
                 color = if (isoDay == FRIDAY) colors.accent else colors.textSecondary,
                 textAlign = TextAlign.Center,
+                // An Urdu day has no short form, and "Thursday" is wider than its column on a phone of 360 dp.
+                smallest = SMALLEST_WEEKDAY,
                 modifier = Modifier.weight(1f).padding(vertical = Spacing.xs).semantics { contentDescription = TimeText.weekdayName(isoDay) },
             )
         }
@@ -144,3 +147,5 @@ private fun Figures(cell: DayCell, isToday: Boolean, matters: Boolean) {
 
 // The two numbers of a day are one pair, closer than two lines of a text.
 private const val FIGURE_LINE = 1.2f
+
+private val SMALLEST_WEEKDAY = 10.dp

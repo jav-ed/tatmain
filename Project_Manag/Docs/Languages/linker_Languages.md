@@ -32,6 +32,8 @@ The build turns the files into Kotlin, checks every translation against English 
 - [Move texts out of the code](Workflow/move_A_Page.md): for a page that was written with its English in the code. How to find such texts and move them.
 - [Add a language](Workflow/add_A_Language.md): the row in the list, the plural rule, the font, right to left, the language page, and when a language counts as complete.
 
+- **Look at the pages in every language.** One command draws the main pages in German and Urdu, about a minute: `uv run Code/Development/Preview/pages_parallel.py Code/Development/Preview/Pages/languages.toml Scratch/Screenshots/languages after`. Look for cut words, English left over, and lines in the wrong order in Urdu. A new language is one more block of pages in [the list](../../../Code/Development/Preview/Pages/languages.toml). The computer picks its own Arabic letters, so the letters themselves are judged on a phone.
+
 ## Knowing the rules
 
 - [Rules for every language](Rules/every_Language.md): how a translation sounds, the Muslim words, what is never translated, and the marks and digits.

@@ -15,6 +15,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import com.example.quran.core.design.layout.forTextScale
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.Words
 
 /**
  * Text in a theme style and color. The app builds on `foundation`, so there is no ready-made Text with a
@@ -37,7 +38,8 @@ fun QuranText(
         LocalLayoutDirection.current == LayoutDirection.Rtl
     ) TextAlign.Right else textAlign
     BasicText(
-        text = text, modifier = modifier, style = style.forTextScale(LocalDensity.current.fontScale).copy(color = color, textAlign = alignment),
+        text = (if (style.textDirection == TextDirection.ContentOrLtr) Words.partsFromTheRight(text) else null) ?: text, modifier = modifier,
+        style = style.forTextScale(LocalDensity.current.fontScale).copy(color = color, textAlign = alignment),
         maxLines = maxLines, overflow = overflow,
     )
 }

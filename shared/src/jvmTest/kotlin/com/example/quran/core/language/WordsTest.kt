@@ -2,10 +2,12 @@ package com.example.quran.core.language
 
 import com.example.quran.core.language.words.HomeText
 import com.example.quran.core.language.words.InterfaceLanguage
+import com.example.quran.core.language.words.SharedTimeText
 import kotlinx.coroutines.runBlocking
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 /** What the build cannot check about the words: that a missing sentence is said in English, and the forms and marks a sentence gets when it is spoken. */
 class WordsTest {
@@ -32,5 +34,19 @@ class WordsTest {
     fun aNameIsKeptApartInARightToLeftSentence() {
         runBlocking { Words.speak(InterfaceLanguage.Urdu) }
         assertEquals("\u2068Ali\u2069 7", Words.say("home.notThere", "{name} {count}", "name" to "Ali", "count" to 7))
+    }
+
+    @Test
+    fun aRightToLeftSentenceMadeOfNamesSaysItsDirection() {
+        runBlocking { Words.speak(InterfaceLanguage.Urdu) }
+        assertEquals("\u200F\u2068Sunday\u2069، \u2068Rajab\u2069", SharedTimeText.weekdayDate("Sunday", "Rajab"))
+    }
+
+    @Test
+    fun thePartsOfARightToLeftLineAreKeptApart() {
+        assertNull(Words.partsFromTheRight("The Opening · 7"))
+        runBlocking { Words.speak(InterfaceLanguage.Urdu) }
+        assertEquals("\u200F\u2068The Opening\u2069 ·\u00A0\u20687\u2069", Words.partsFromTheRight("The Opening ·\u00A07"))
+        assertNull(Words.partsFromTheRight("The Opening"))
     }
 }

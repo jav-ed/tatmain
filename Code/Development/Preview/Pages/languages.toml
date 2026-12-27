@@ -1,0 +1,134 @@
+# The main pages in German and Urdu, for pages_parallel.py: is anything cut, is anything still English?
+common = ["now: 2026-12-27T14:10:00Z", "downloads: instant", "prayer: place=Madinah"]
+
+[[page]]
+name = "de_menu"
+width = 360
+height = 900
+lines = ["language: German", "route: menu"]
+
+[[page]]
+name = "de_prayer"
+width = 360
+height = 900
+lines = ["language: German", "route: prayer"]
+
+[[page]]
+name = "de_calendar"
+width = 360
+height = 900
+lines = ["language: German", "route: calendar"]
+
+[[page]]
+name = "de_settings"
+width = 360
+height = 900
+lines = ["language: German", "route: settings:topics"]
+
+[[page]]
+name = "de_reading"
+width = 360
+height = 900
+lines = ["language: German", "route: settings"]
+
+[[page]]
+name = "de_downloads"
+width = 360
+height = 900
+lines = ["language: German", "route: downloads"]
+
+[[page]]
+name = "de_reciters"
+width = 360
+height = 900
+lines = ["language: German", "route: reciters"]
+
+[[page]]
+name = "de_privacy"
+width = 360
+height = 900
+lines = ["language: German", "route: privacy"]
+
+[[page]]
+name = "de_backup"
+width = 360
+height = 900
+lines = ["language: German", "route: backup"]
+
+[[page]]
+name = "de_goal"
+width = 360
+height = 900
+lines = ["language: German", "route: goal"]
+
+[[page]]
+name = "de_list"
+width = 360
+height = 900
+lines = ["language: German", "route: list"]
+
+[[page]]
+name = "ur_menu"
+width = 360
+height = 900
+lines = ["language: Urdu", "route: menu"]
+
+[[page]]
+name = "ur_prayer"
+width = 360
+height = 900
+lines = ["language: Urdu", "route: prayer"]
+
+[[page]]
+name = "ur_calendar"
+width = 360
+height = 900
+lines = ["language: Urdu", "route: calendar"]
+
+[[page]]
+name = "ur_settings"
+width = 360
+height = 900
+lines = ["language: Urdu", "route: settings:topics"]
+
+[[page]]
+name = "ur_reading"
+width = 360
+height = 900
+lines = ["language: Urdu", "route: settings"]
+
+[[page]]
+name = "ur_downloads"
+width = 360
+height = 900
+lines = ["language: Urdu", "route: downloads"]
+
+[[page]]
+name = "ur_reciters"
+width = 360
+height = 900
+lines = ["language: Urdu", "route: reciters"]
+
+[[page]]
+name = "ur_privacy"
+width = 360
+height = 900
+lines = ["language: Urdu", "route: privacy"]
+
+[[page]]
+name = "ur_backup"
+width = 360
+height = 900
+lines = ["language: Urdu", "route: backup"]
+
+[[page]]
+name = "ur_goal"
+width = 360
+height = 900
+lines = ["language: Urdu", "route: goal"]
+
+[[page]]
+name = "ur_list"
+width = 360
+height = 900
+lines = ["language: Urdu", "route: list"]
