@@ -79,6 +79,8 @@ After changing the contract, verify unchanged reuse, deleted-output restoration,
 
 ## Known limits
 
+`CityListFileTest.everyTimeZoneOfTheListIsKnownToThisJava` fails with the Java of Android Studio 21.0.6, whose zone data (2024b) is older than the city list (`America/Coyhaique`, 2025). It says nothing about a phone. With a Java whose zone data is newer it passes (checked 2026-12-27 with 2026f).
+
 The fast group's cache works as described above: an identical repeat is `UP-TO-DATE`, and after its reports are moved aside the results are restored `FROM-CACHE`. A second test command while one runs is refused by the lock unless it queues with `--wait-lock`. **The full UI group has not completed:** a run on 2026-10-21 was stopped by the memory guard when the available RAM fell to 896 MiB (the private daemon and its workers reached about 1.25 GiB RSS), so the complete UI execution and the group coverage audit are still pending.
 
 - [Caching investigation](../Investigation/Tooling/Test_Caching/linker_Test_Caching.md): the earlier frozen baseline, measured Gradle/Moon/Nx comparison, original defect and limits of those measurements.
