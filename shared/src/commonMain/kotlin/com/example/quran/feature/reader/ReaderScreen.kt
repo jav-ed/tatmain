@@ -73,6 +73,8 @@ import com.example.quran.feature.reader.list.rememberReaderWindow
 import com.example.quran.feature.reader.list.visibleRef
 import com.example.quran.feature.reader.list.FollowRecitation
 import com.example.quran.feature.reader.list.travelToTop
+import com.example.quran.feature.reader.offer.TranslationOffer
+import com.example.quran.feature.reader.offer.TranslationOfferCard
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -110,6 +112,8 @@ fun ReaderScreen(
     device: ReaderDevice,
     /** Where the notice at a wrong ayah leads. */
     mistakes: ReaderMistakes,
+    /** A translation in the language of the phone, offered once to a reader who reads another, or null. */
+    offer: TranslationOffer?,
     /** Opens the facts of a surah, from its header. */
     onOpenFacts: (surah: Int) -> Unit,
     /** Reads a bundled translation by its id, for comparing an ayah in all of them (feature S2). */
@@ -289,7 +293,9 @@ fun ReaderScreen(
                 val held = audio.held
                 val recitesElsewhere = held != null && held.surah !in sections.firstSurah..sections.lastSurah
                 // One thing at a time over the foot of the page, and none while somebody listens or reads on.
-                CorrectionCard(correction, visible = focus.shown && !audio.isPlaying && !recitesElsewhere && selection == null && tapped == null, Modifier.align(Alignment.BottomCenter))
+                val footIsFree = focus.shown && !audio.isPlaying && !recitesElsewhere && selection == null && tapped == null
+                CorrectionCard(correction, visible = footIsFree, Modifier.align(Alignment.BottomCenter))
+                TranslationOfferCard(offer, visible = footIsFree && correction.shown == null, Modifier.align(Alignment.BottomCenter))
                 if (held != null && recitesElsewhere) {
                     SwitchSurahBanner(
                         playingName = metadata.surah(held.surah).transliteratedName,

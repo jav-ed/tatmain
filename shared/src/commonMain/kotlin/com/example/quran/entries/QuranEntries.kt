@@ -107,6 +107,7 @@ internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>
                                 onOpenAll = { open(KnownMistakesPage) },
                                 corrections = corrections,
                             ),
+                            offer = translationOffer,
                             loadTranslation = actions.loadTranslation,
                             // The reader follows the player into the next surah by itself (R12), so the app only says what the player holds.
                             audio = ReaderAudio(

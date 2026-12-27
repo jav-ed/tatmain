@@ -1,5 +1,10 @@
 package com.example.quran.entries
 
+import com.example.quran.core.language.Words
+import com.example.quran.core.settings.translation.languageTag
+import com.example.quran.core.settings.translation.translationToOffer
+import com.example.quran.core.settings.withReadingSource
+import com.example.quran.feature.reader.offer.TranslationOffer
 import com.example.quran.feature.settings.about.news.waitingUpdate
 import com.example.quran.core.design.components.overview.OverviewSlides
 import com.example.quran.core.home.HomeContent
@@ -70,5 +75,14 @@ internal fun rememberScreenWiring(
     // The home and every page that draws it get the scene the drawings on the phone can draw; a change still goes to the saved choices.
     val home = remember(homeSettings, drawn, slides) { HomeControl(homeSettings.drawableWith(drawn), slides, viewModel.home::update, chosen = homeSettings.picture) }
     val adhanLook = remember(adhanLookSettings) { com.example.quran.feature.prayer.adhan.AdhanLookControl(adhanLookSettings, viewModel.adhanLook::update) }
-    return rememberUpdatedState(ScreenWiring(state, position, recentPlaces, personal, player, playerState, actions, platform, prayer, calendar, home, adhanLook, needs, { need, missing -> viewModel.needs.update { it.declining(need, missing) } }, waitingUpdate(platform.updatePreview, platform.githubVersion, viewModel.updates), contentUpdates, waitingUpdates, backStack))
+    val pastOffers by viewModel.translationOffers.past.collectAsState()
+    val translationOffer = remember(state.settings, state.translationChoices, pastOffers, Words.language) {
+        state.settings.translationToOffer(Words.language, state.translationChoices, pastOffers)?.let { choice ->
+            TranslationOffer(choice, onSeen = { viewModel.translationOffers.seen(choice.languageTag) }, onClose = { viewModel.translationOffers.answered(choice.languageTag) }, onTake = {
+                viewModel.translationOffers.answered(choice.languageTag)
+                actions.changeSettings { it.withReadingSource(choice.id) }
+            })
+        }
+    }
+    return rememberUpdatedState(ScreenWiring(state, position, recentPlaces, personal, player, playerState, actions, platform, prayer, calendar, home, adhanLook, needs, { need, missing -> viewModel.needs.update { it.declining(need, missing) } }, waitingUpdate(platform.updatePreview, platform.githubVersion, viewModel.updates), contentUpdates, waitingUpdates, translationOffer, backStack))
 }

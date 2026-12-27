@@ -24,6 +24,7 @@ The build turns the files into Kotlin, checks every translation against English 
 - **Later** it is changed in Settings, in the second row, which has a globe so it is found in a language one cannot read. "Like the phone" follows the phone, but only into a complete language.
 - **Notices and widgets** are made without the app being open, so Android keeps the name of the language in a small file and speaks it at the start of the process (`SpokenLanguage.kt`).
 - **The translations of the Quran** stay a choice of their own. The list offers the language of the app first.
+- **Readers from before their language was there** (owner, 2026-12-27): the app follows their phone into its language after an update, and their translation stays. While they read, a card offers the translation in that language that is already on the phone, once. Once it stood there long enough to be read, it does not come back after the next start, answered or not. Nothing is offered to a reader who chose the language of the app by hand, or who reads the Arabic alone (`OfferedTranslation.kt`). To see it in a picture, give the offscreen host `phoneLanguage: de`.
 
 ## Doing something
 

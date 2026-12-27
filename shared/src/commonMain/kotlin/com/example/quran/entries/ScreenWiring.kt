@@ -6,6 +6,7 @@ import com.example.quran.AppActions
 import com.example.quran.PlatformServices
 import com.example.quran.core.app.AppState
 import com.example.quran.core.app.PersonalState
+import com.example.quran.feature.reader.offer.TranslationOffer
 import com.example.quran.navigation.goOnTo
 import com.example.quran.navigation.replaceTopWith
 import com.example.quran.navigation.showAllSurahs
@@ -69,6 +70,8 @@ internal class ScreenWiring(
     val contentUpdates: Updates?,
     /** Those that wait now, so a page can say so without following them itself. */
     val waitingUpdates: List<Update>,
+    /** The translation in the language of the phone that is offered while reading, or null. */
+    val translationOffer: TranslationOffer?,
     private val backStack: MutableList<NavKey>,
 ) {
     fun open(route: Route) {

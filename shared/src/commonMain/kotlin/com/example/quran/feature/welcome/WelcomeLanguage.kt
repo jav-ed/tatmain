@@ -26,6 +26,7 @@ import com.example.quran.core.language.words.InterfaceLanguage
 import com.example.quran.core.language.words.WelcomeText
 import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
+import com.example.quran.core.settings.translation.firstIn
 
 /** The first question of the app. The language of the phone is selected where we have it, so most readers only go on. A tap changes the page at once. */
 @Composable
@@ -52,6 +53,6 @@ internal fun WelcomeLanguage(settings: ReadingSettings, translations: List<Trans
 
 // Only here, before the first reading, the translation comes along with the language: one that is on the phone already. The next page shows it and lets the reader choose another. Later the two are apart.
 private fun ReadingSettings.speaking(language: InterfaceLanguage, translations: List<TranslationChoice>): ReadingSettings {
-    val translation = if (language == InterfaceLanguage.English) ReadingSettings().translationId else translations.firstOrNull { it.id.substringBefore('.') == language.tag }?.id ?: translationId
+    val translation = if (language == InterfaceLanguage.English) ReadingSettings().translationId else translations.firstIn(language)?.id ?: translationId
     return copy(interfaceLanguage = language, translationId = translation, extraTranslationIds = extraTranslationIds.filter { it != translation })
 }

@@ -21,5 +21,8 @@
   "loadingTranslation": "ترجمہ لوڈ ہو رہا ہے…",
   "noTranslation": "کوئی ترجمہ منتخب نہیں",
   "facts": "اس سورت کے بارے میں",
-  "factsMore": "اس سورت کے بارے میں ›"
+  "factsMore": "اس سورت کے بارے میں ›",
+  "alsoInLanguage": "{language} میں بھی ترجمہ موجود ہے",
+  "alsoInLanguageLine": "آپ اسے بعد میں ترتیبات میں بدل سکتے ہیں۔",
+  "readInLanguage": "{language} میں پڑھیں"
 }

@@ -123,6 +123,7 @@ class AppViewModel(
     val calendar = SavedChoice(CalendarSettings(), viewModelScope) { settingsStore.calendar.save(it) }
     val calendarNotices = SavedChoice(com.example.quran.core.calendar.notices.CalendarNoticeSettings(), viewModelScope) { settingsStore.calendarNotices.save(it) }
     val needs = SavedChoice(com.example.quran.core.download.need.NeedMemory(), viewModelScope) { settingsStore.needs.save(it) }
+    val translationOffers = TranslationOffers(settingsStore.offeredTranslations, viewModelScope)
 
     init {
         viewModelScope.launch {
@@ -145,6 +146,7 @@ class AppViewModel(
             calendar.load(settingsStore.calendar.load())
             calendarNotices.load(settingsStore.calendarNotices.load())
             needs.load(settingsStore.needs.load())
+            translationOffers.load()
             home.load(settingsStore.home.load())
             adhanLook.load(settingsStore.adhanLook.load())
             stored.lastPosition?.let { check(metadata.contains(it)) { "The saved position $it does not exist" } }

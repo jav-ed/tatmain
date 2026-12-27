@@ -65,6 +65,8 @@ fun main(args: Array<String>) {
     val lines = script.readLines().map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }.map(::toStep)
     val (setupLines, actions) = lines.partition { it.name in SETUP_NAMES }
     val setup = parseSetup(setupLines.associate { it.name to it.value })
+    // The language the phone itself is set to ("phoneLanguage: de"), for a reader who chose none in the app.
+    setupLines.firstOrNull { it.name == "phoneLanguage" }?.let { com.example.quran.core.language.InterfaceLanguages.phoneTag = it.value }
     val calendarNoticeService = when (val mode = setupLines.lastOrNull { it.name == "calendarNotices" }?.value) {
         null -> null
         "allowed" -> com.example.quran.core.calendar.notices.FixedCalendarNoticeScheduler(true)

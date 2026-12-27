@@ -21,5 +21,8 @@
   "loadingTranslation": "Loading the translation…",
   "noTranslation": "No translation chosen",
   "facts": "Facts about this surah",
-  "factsMore": "Facts about this surah ›"
+  "factsMore": "Facts about this surah ›",
+  "alsoInLanguage": "There is a translation in {language} too",
+  "alsoInLanguageLine": "You can change it later in the settings.",
+  "readInLanguage": "Read in {language}"
 }

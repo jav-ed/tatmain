@@ -21,5 +21,8 @@
   "loadingTranslation": "Übersetzung wird geladen…",
   "noTranslation": "Keine Übersetzung gewählt",
   "facts": "Über diese Sure",
-  "factsMore": "Über diese Sure ›"
+  "factsMore": "Über diese Sure ›",
+  "alsoInLanguage": "Es gibt auch eine Übersetzung auf {language}",
+  "alsoInLanguageLine": "Du kannst sie später in den Einstellungen ändern.",
+  "readInLanguage": "Auf {language} lesen"
 }
