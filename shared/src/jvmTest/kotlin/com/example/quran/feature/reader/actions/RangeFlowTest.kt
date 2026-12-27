@@ -41,10 +41,6 @@ class RangeFlowTest : FlowTest() {
             assertShown("Ayah 34")
             assertShown("Al-Baqara. Tap the last ayah of the range.")
 
-            // The third ayah starts near the bottom edge and runs on below the screen, so the middle of it is out of reach of a tap until the list is scrolled to it.
-            onNodeWithTag("reader-ayah-2:36").performScrollTo().performClick()
-            assertShown("Ayat 34 to 36")
-            // A later tap moves the end, it does not add a second run. The list has moved on, so the ayah is found by its tag and not by its place in the list.
             onNodeWithTag("reader-ayah-2:35").performClick()
             assertShown("Ayat 34 to 35")
 

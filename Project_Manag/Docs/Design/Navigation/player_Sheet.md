@@ -88,7 +88,7 @@ Swipe up anywhere on the bar for the menu, including over Play or Pause. The fir
 | D. A swipe up anywhere on the sheet | Fights the scroll of the ayat |
 
 - **The corner holds the way down** (2026-12-11; "All surahs" with the Quran mark stood there from 2026-12-04, now it is the first quiet row of "Other surahs" on "Go to"). The sheet closes by that button, by a pull down, a tap on the dim layer and Back, and a screen reader has "Close" and "Open in the reader" as actions of the sheet (`SheetHost`: `dismiss` and a custom action). Back is taken by the sheet itself (`NavigationBackHandler` in `PlayerSheet`), so it does not leave the screen under it.
-- **Where the code is.** The pull is `SheetPull` (an offset below zero, only with `onPullUp`) and `SheetHost(onPullUp = label to action)`, so any sheet with a larger place behind it can have it; the player passes it in `App.kt` (`readerPlace()` in `PlayerLayer.kt` is the one rule for the place: the recited ayah, or the first of the surah for a recording played whole). `SheetPullTest` holds the rise, the opening and the sinking back.
+- **Where the code is.** The pull is `SheetPull` (an offset below zero, only with `onPullUp`) and `SheetHost(onPullUp = label to action)`, so any sheet with a larger place behind it can have it; the player passes it in `App.kt` (`readerPlace()` in `PlayerLayer.kt` is the one rule for the place: the recited ayah, or the first of the surah for a recording played whole).
 
 ## A scene in the player (2026-12-05)
 

@@ -22,27 +22,7 @@ class ShareFlowTest : FlowTest() {
     }
 
     @Test
-    fun sharingHandsTheArabicAndTheCreditToTheShareSheetAndClosesTheActions() {
-        val shared = mutableListOf<String>()
-        runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34"), shareText = { shared += it }) {
-            holdFirstAyah()
-            onNodeWithText("Share").performClick()
-
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { shared.isNotEmpty() }
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Share").isEmpty() }
-        }
-
-        val text = shared.single()
-        // The place the text names is the ayah that was held, and the Arabic at the start is that ayah of the imported file, as it is.
-        val ayah = Regex("\nAl-Baqara 2:(\\d+)\n").find(text)!!.groupValues[1].toInt()
-        val imported = File(System.getProperty("quran.assets.dir"), "Text/Tanzil/quran-uthmani.txt").readLines(Charsets.UTF_8)
-            .first { it.startsWith("2|$ayah|") }.substringAfter("2|$ayah|")
-        assertTrue(text.startsWith(imported), "the shared text does not start with the imported Arabic of 2:$ayah")
-        assertTrue(text.contains("Arabic text: Tanzil Project, tanzil.net"), "the credit line is missing")
-    }
-
-    @Test
-    fun theSharedTextCarriesTheChosenTranslationAndItsCredit() {
+    fun theSharedTextIsTheImportedArabicWithTheChosenTranslationAndBothCredits() {
         val shared = mutableListOf<String>()
         runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34"), shareText = { shared += it }) {
             // The translation is read in the background, and a text shared before it is there has no translation in it.
@@ -52,8 +32,15 @@ class ShareFlowTest : FlowTest() {
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { shared.isNotEmpty() }
         }
 
+        // The place the text names is the ayah that was held, and the Arabic at the start is that ayah of the imported file, as it is.
+        val text = shared.single()
+        val ayah = Regex("\nAl-Baqara 2:(\\d+)\n").find(text)!!.groupValues[1].toInt()
+        val imported = File(System.getProperty("quran.assets.dir"), "Text/Tanzil/quran-uthmani.txt").readLines(Charsets.UTF_8)
+            .first { it.startsWith("2|$ayah|") }.substringAfter("2|$ayah|")
+        assertTrue(text.startsWith(imported), "the shared text does not start with the imported Arabic of 2:$ayah")
+        assertTrue(text.contains("Arabic text: Tanzil Project, tanzil.net"), "the credit line is missing")
         // The chosen translation is part of it once it is loaded, and the line after it names the translation and where it comes from.
-        assertTrue(shared.single().contains("\nTranslation: "), "the translation credit is missing")
-        assertTrue(shared.single().contains(", QuranEnc.com, version "), "the source of the translation is missing")
+        assertTrue(text.contains("\nTranslation: "), "the translation credit is missing")
+        assertTrue(text.contains(", QuranEnc.com, version "), "the source of the translation is missing")
     }
 }

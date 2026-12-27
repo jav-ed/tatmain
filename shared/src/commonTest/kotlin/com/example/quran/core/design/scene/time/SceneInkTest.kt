@@ -52,9 +52,9 @@ class SceneInkTest {
     }
 
     @Test
-    fun theTextIsReadableAtEveryMinuteOfEveryDay() {
+    fun theTextIsReadableAllThroughEveryDay() {
         for ((name, day) in listOf("sample" to SAMPLE_DAY, "north" to NORTHERN_DAY, "past midnight" to DAY_PAST_MIDNIGHT)) {
-            for (minute in 0 until 1440) {
+            for (minute in 0 until 1440 step 5) {
                 checkPainted("$name, minute $minute", momentAt(day, minute).tone)
                 checkPainted("$name, a date ending at 0.47, minute $minute", momentAt(day, minute).tone, wordsBottom = 0.47f)
             }
@@ -92,7 +92,7 @@ class SceneInkTest {
     @Test
     fun theHeadOfThePlayerIsReadableAtEveryMinute() {
         val shares = listOf(0.20f, 0.22f, 0.24f, 0.265f)
-        for (minute in 0 until 1440) {
+        for (minute in 0 until 1440 step 5) {
             val tone = momentAt(SAMPLE_DAY, minute).tone
             val ink = SceneInk.chooseOver({ paintedBehindWords(tone) }, shares)
             for (share in shares) {

@@ -103,11 +103,14 @@ class ImportedTextTest {
                         val sign = "[${numbers[number]}]"
                         at = content.indexOf(sign, at) + sign.length
                         assertTrue(at >= sign.length, "$place: $sign is not in the explanations")
-                        val start = at + content.substring(at).takeWhile { it.isWhitespace() }.length
+                        var start = at
+                        while (content[start].isWhitespace()) start++
                         assertTrue(content.startsWith(inFile(note), start), "$place: explanation $sign is not in the file as it is")
                         at = start + inFile(note).length
                         // What follows is the next explanation or the end of the record, so no letter was left behind.
-                        assertTrue(content.substring(at).trimStart().let { it.startsWith("[") || it.startsWith("\"") || content[at] == '\r' || content[at] == '\n' }, "$place: something follows explanation $sign")
+                        var next = at
+                        while (next < content.length && content[next].isWhitespace()) next++
+                        assertTrue(content.getOrNull(next) == '[' || content.getOrNull(next) == '"' || content[at] == '\r' || content[at] == '\n', "$place: something follows explanation $sign")
                     }
                     explained += notes.size
                     found++

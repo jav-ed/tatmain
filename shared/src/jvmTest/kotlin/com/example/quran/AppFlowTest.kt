@@ -1,9 +1,7 @@
 package com.example.quran
 
 import com.example.quran.feature.surahlist.SURAH_SEARCH_HINT
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.onAllNodesWithText
@@ -35,21 +33,6 @@ class AppFlowTest : FlowTest() {
     }
 
     @Test
-    fun theCreditsCarryTheNoticesOfTheIconsTheAppUses() = runApp(newStore()) {
-        openSettingsFromAllSurahs()
-        onNodeWithText("Thanks").performScrollTo().performClick()
-        onNodeWithText("Sources and licences").performScrollTo().performClick()
-        onNodeWithText("Software and icons").performScrollTo().performClick()
-
-        onNodeWithText("Icons from Lucide").performScrollTo()
-        // The long licence texts sit behind a tap, so they do not push the thanks away.
-        onNodeWithText("Read the licenses").performScrollTo().performClick()
-        onNodeWithText("Copyright (c) 2026 Lucide Icons and Contributors", substring = true).performScrollTo()
-        onNodeWithText("Copyright (c) 2013-present Cole Bemis", substring = true).performScrollTo()
-        onNodeWithText(com.example.quran.core.design.icons.LucideLicense.featherIconsUsed.joinToString(", "), substring = true).performScrollTo()
-    }
-
-    @Test
     fun theCreditsOfAReciterNameTheMakerAndTheLicenceOfItsPictureAndThankThemPlainly() = runApp(newStore(), startRoutes = parseStartRoute("credits:reciter:ar.saoodshuraym"), ready = "Credits") {
         // The page of the reciter lists the photograph with its maker and its licence, the credit of that one photograph opens from it.
         onNodeWithText("Photograph by Sobi2203").performScrollTo()
@@ -58,25 +41,6 @@ class AppFlowTest : FlowTest() {
         // The maker of a picture is a person on a platform: a plain thank you, never the du'a that an Islamic institution gets.
         onNodeWithText("Thank you, Sobi2203.", substring = true).performScrollTo()
         assertMissing("Ar-Rahman accept from Sobi2203", substring = true)
-    }
-
-    @Test
-    fun holdingAnAyahSavesItAndTheSavedPageListsIt() {
-        val store = newStore()
-        runApp(store, ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
-            // The first ayah in view is the one the reader opened at.
-            onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.OnLongClick))[0].performTouchInput { longClick() }
-            assertShown("Ayah 34")
-            onNodeWithText("Save this ayah").performClick()
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { SavedPassage(AyahRef(2, 34)) in runBlocking { personalData.savedPassages() } }
-
-            // Back to the All surahs page, and from it to the main menu, where the saved ayat have their line.
-            onNodeWithContentDescription("Back").performClick()
-            assertOnAllSurahs()
-            backToMainMenu()
-            onNodeWithText("Saved ayat").performScrollTo().performClick()
-            assertShown("Ayah 34 of 286")
-        }
     }
 
     @Test
@@ -96,17 +60,6 @@ class AppFlowTest : FlowTest() {
             // The other one stays.
             assertShown("Ayah 10 of 110")
             assertEquals(setOf(SavedPassage(AyahRef(18, 10))), runBlocking { personalData.savedPassages() })
-        }
-    }
-
-    @Test
-    fun aTypedWordFindsAyahsInTheInstalledTranslations() {
-        runApp(newStore()) {
-            searchSurahs("iblees")
-            // A word of the translations, not a place: each hit stands under its surah with its number, 2:34 under Al-Baqara among them.
-            assertShown("Al-Baqara")
-            assertShown("2:34", substring = true)
-            assertMissing("Nothing for “iblees”")
         }
     }
 

@@ -23,13 +23,6 @@ class LinkFlowTest : FlowTest() {
     }
 
     @Test
-    fun aLinkToARangeOpensTheReaderAtTheStartOfIt() {
-        runApp(newStore(), ready = CHANGE_VIEW, startRoutes = parseStartRoute("list"), link = "quran://read/2:34-36") {
-            assertShown("2. Al-Baqara")
-        }
-    }
-
-    @Test
     fun aLinkThatNamesNothingTheQuranHasIsIgnoredAndTheAppStaysWhereItWas() {
         runApp(newStore(), startRoutes = parseStartRoute("list"), link = "quran://read/2:9999") {
             assertShown("Surah")

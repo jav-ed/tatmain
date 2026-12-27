@@ -61,12 +61,14 @@ class NoteFlowTest : FlowTest() {
     }
 
     @Test
-    fun theMarkUnderAnAyahOpensItsNotesAndTheWordsCanBeChanged() {
+    fun theMarkUnderAnAyahOpensItsNotesAndChangingOneKeepsTheWordsOfANewOne() {
         runBlocking { personalData.addNote(ayah34, "First thought") }
         runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
             assertShown("First thought")
             onNodeWithText("First thought").performClick()
             assertShown("Notes on ayah 34")
+            // Words typed for a new note used to be replaced by the words of the note that was changed.
+            onNodeWithContentDescription("Write your note").performTextInput("Draft words")
 
             onNodeWithText("Change").performClick()
             // The field holds the words to change, and the button says what it does now.
@@ -75,27 +77,7 @@ class NoteFlowTest : FlowTest() {
             onNodeWithText("Save changes").performClick()
 
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { notes().singleOrNull()?.body == "First thought and more" }
-            assertShown("Save note")
-        }
-    }
-
-    // Words typed for a new note used to be replaced by the old words of the note that was changed; the new field now waits and keeps them.
-    @Test
-    fun wordsTypedForANewNoteAreStillThereAfterAnotherNoteWasChangedAndGivenUp() {
-        runBlocking { personalData.addNote(ayah34, "First thought") }
-        runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
-            onNodeWithText("First thought").performClick()
-            assertShown("Notes on ayah 34")
-            onNodeWithContentDescription("Write your note").performTextInput("Draft words")
-
-            onNodeWithText("Change").performClick()
-            // The note's own field takes the place of the note, and the field of the new note waits out of sight.
-            assertShown("Save changes")
-            assertNotDescribed("Write your note")
-            onNodeWithText("Cancel").performClick()
-
             assertShown("Draft words")
-            assertEquals("First thought", notes().single().body)
         }
     }
 

@@ -8,8 +8,11 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.example.quran.FlowTest
+import com.example.quran.core.model.AyahRef
+import com.example.quran.core.model.SavedPassage
 import com.example.quran.navigation.parseStartRoute
 import kotlin.test.Test
+import kotlinx.coroutines.runBlocking
 
 /** What a tap on an ayah offers, in the ayah's own card (feature R14): the words, that one card holds them at a time, and what each word does. */
 @OptIn(ExperimentalTestApi::class)
@@ -24,6 +27,7 @@ class AyahActionsRowFlowTest : FlowTest() {
         onNodeWithText("Save").performClick()
 
         assertShown("Saved")
+        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { personalData.savedPassages() } == setOf(SavedPassage(AyahRef(1, 1))) }
         assertShown("Listen from here")
     }
 

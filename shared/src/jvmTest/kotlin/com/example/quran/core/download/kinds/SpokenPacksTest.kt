@@ -33,7 +33,8 @@ class SpokenPacksTest {
             val packs = packs(voice)
             val surahs = packs.filterNot { SpokenPacks.isJuz(it.id) }
             assertEquals((1..114).map { SpokenPacks.packId(voice.id, it) }, surahs.map { it.id })
-            val played = metadata.surahs.flatMap { list(voice).placesOf(it.number, 1..it.ayahCount) }.associate { it.path to it.source }
+            val list = list(voice)
+            val played = metadata.surahs.flatMap { list.placesOf(it.number, 1..it.ayahCount) }.associate { it.path to it.source }
             val files = surahs.flatMap { it.files }
             assertEquals(played.mapValues { it.value.url to it.value.bytes }, files.associate { it.path to (it.url to it.bytes) }, voice.id)
             assertEquals(files.size, played.size, "${voice.id}: no file is in two surahs")

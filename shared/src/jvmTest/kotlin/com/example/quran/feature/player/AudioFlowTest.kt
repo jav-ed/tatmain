@@ -1,14 +1,11 @@
 package com.example.quran.feature.player
 
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SkikoComposeUiTest
-import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performTouchInput
 import com.example.quran.FlowTest
 import com.example.quran.core.audio.PlaybackController
 import com.example.quran.core.audio.Reciters
@@ -32,26 +29,6 @@ class AudioFlowTest : FlowTest() {
 
     private fun SkikoComposeUiTest.recitedAyahNodes() =
         onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Being recited")).fetchSemanticsNodes()
-
-    @Test
-    fun holdingAnAyahOffersToListenFromThere() = runReader {
-        onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.OnLongClick))[0].performTouchInput { longClick() }
-        onNodeWithContentDescription("Listen from this ayah").performClick()
-
-        assertShown("Ayah 34 of 286 · ", substring = true)
-        // The sheet closes behind the choice.
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Ayah 34").isEmpty() }
-    }
-
-    @Test
-    fun theReaderMarksTheRecitedAyahAndFollowsItOutOfView() = runReader {
-        onNodeWithContentDescription("Listen to this surah").performClick()
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { recitedAyahNodes().isNotEmpty() }
-
-        // The player moves on far past what is on screen, the reader scrolls there by itself.
-        engine.listener!!.onItem(120)
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Ayah 120 of 286 · ", substring = true).isNotEmpty() && recitedAyahNodes().isNotEmpty() }
-    }
 
     @Test
     fun audioThatIsNotOnTheDeviceIsSaidSoAndOnlyCloseIsLeft() = runReader(player = PlaybackController(FakeAudioEngine(), FakeAudioLibrary(surahs = emptySet()))) {

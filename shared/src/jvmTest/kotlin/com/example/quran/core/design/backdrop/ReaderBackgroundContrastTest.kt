@@ -30,7 +30,7 @@ class ReaderBackgroundContrastTest {
     fun primaryInkStaysReadableOnEveryVeiledPage() {
         for (theme in AppTheme.entries) for (picture in ReaderBackground.entries - setOf(ReaderBackground.HomeScene, ReaderBackground.Stillwater)) {
             val colors = theme.colors
-            val window = ImageComposeScene(WIDTH, HEIGHT, Density(1f), LayoutDirection.Ltr) {
+            val window = ImageComposeScene(WIDTH, HEIGHT, Density(DENSITY), LayoutDirection.Ltr) {
                 QuranTheme(theme, quranTypography(FontFamily.Default, 32f, 17f, TranslationFace.Default)) {
                     // The two scenes are measured in SceneVeilTest.
                     CompositionLocalProvider(LocalPageScenes provides PageScenes(home = null, lake = null)) {
@@ -56,7 +56,9 @@ class ReaderBackgroundContrastTest {
     }
 
     private companion object {
-        const val WIDTH = 360
-        const val HEIGHT = 780
+        // Half of the pixels of each side: the same layout and the same colours in a quarter of the time.
+        const val DENSITY = 0.5f
+        const val WIDTH = 180
+        const val HEIGHT = 390
     }
 }

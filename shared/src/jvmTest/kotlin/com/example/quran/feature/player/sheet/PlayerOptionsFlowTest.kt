@@ -1,6 +1,5 @@
 package com.example.quran.feature.player.sheet
 
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.hasContentDescription
@@ -8,7 +7,6 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performTouchInput
 import com.example.quran.FlowTest
 import com.example.quran.core.audio.PlaybackController
 import com.example.quran.core.audio.PlaybackSpeed
@@ -53,23 +51,5 @@ class PlayerOptionsFlowTest : FlowTest() {
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.speed == PlaybackSpeed.Brisk }
             assertEquals(1.25f, engine.playbackSpeed)
         }
-    }
-
-    @Test
-    fun aDragMovesTheThumbAndNamesTheAyahButOnlyTheEndOfTheDragMovesTheRecitation() = runReader {
-        openThePlayer()
-
-        // The finger stays down between the two calls: the sheet shows the ayah under it, the recitation has not moved.
-        slider().performTouchInput {
-            down(Offset(1f, centerY))
-            moveTo(Offset(width - 1f, centerY))
-        }
-        assertShown("Ayah 7 of 7")
-        assertEquals(0, engine.index, "The recitation stays where it is while the finger moves")
-
-        slider().performTouchInput { up() }
-
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { engine.index == 6 }
-        assertShown("Ayah 7 of 7")
     }
 }

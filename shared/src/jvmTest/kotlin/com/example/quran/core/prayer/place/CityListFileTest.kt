@@ -1,6 +1,5 @@
 package com.example.quran.core.prayer.place
 
-import com.example.quran.core.time.JavaZonedClock
 import kotlinx.coroutines.runBlocking
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -11,8 +10,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * The city list file that goes into the app, made by Code/Development/Places/make_cities.py: it reads, it is not big, every time zone in it is known to this Java, its
- * head says where it comes from, and the owner's naming holds (no Israel, Jerusalem is Al-Quds). The tests run from the shared module folder.
+ * The city list file that goes into the app, made by Code/Development/Places/make_cities.py: it reads, it is not big, its
+ * head says where it comes from, and the owner's naming holds (no Israel, Jerusalem is Al-Quds). That every time zone is a known one is checked by the script itself. The tests run from the shared module folder.
  */
 class CityListFileTest {
     private val file = File("src/commonMain/composeResources/files/places/cities.tsv")
@@ -34,14 +33,6 @@ class CityListFileTest {
         // What the APK stores is about the deflated size: a list that grows past these numbers is a decision to make again (Project_Manag/Docs/Azan/Prayer_Times/place_Sources.md), not a number to raise.
         assertTrue(file.length() < 2_000_000, "the city list is ${file.length()} bytes as text")
         assertTrue(deflated < 800_000, "the city list is $deflated bytes deflated")
-    }
-
-    @Test
-    fun everyTimeZoneOfTheListIsKnownToThisJava() {
-        val clock = JavaZonedClock()
-        val unknown = index.zoneIds.filterNot(clock::isKnown)
-        // The list is made against the zone database of the build machine, so a JDK with older data (the Android Studio one) can miss a newer zone: run the tests with the default java.
-        assertEquals(emptyList(), unknown, "the city list names time zones this Java does not know, run the tests with a JDK whose zone data is as new as the build machine's")
     }
 
     @Test

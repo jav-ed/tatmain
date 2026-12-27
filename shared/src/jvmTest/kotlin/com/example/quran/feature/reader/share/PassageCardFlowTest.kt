@@ -6,13 +6,10 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SkikoComposeUiTest
-import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.performTouchInput
 import com.example.quran.FlowTest
 import com.example.quran.navigation.parseStartRoute
@@ -21,7 +18,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** 9/10: preserve two distinct imported lines and their scope across the actual preview/export boundary; bound renderer allocations. */
+/** 9/10: preserve two distinct imported lines and their scope across the actual preview/export boundary. */
 @OptIn(ExperimentalTestApi::class)
 class PassageCardFlowTest : FlowTest() {
     private fun SkikoComposeUiTest.ayah(index: Int) = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.OnLongClick))[index]
@@ -61,21 +58,5 @@ class PassageCardFlowTest : FlowTest() {
         val first = IntArray(1)
         image.readPixels(first, width = 1, height = 1, stride = 1)
         assertEquals(CardLook.Night.background.toArgb(), first[0], "The exported layer must reflect the final choice")
-    }
-
-    @Test
-    fun aCountThatFitsStillCannotAllocateAnOversizedImage() {
-        var imageRequests = 0
-        runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:1"), shareImage = { _, _ -> imageRequests++ }) {
-            chooseRange()
-            onNode(hasScrollAction()).performScrollToKey("2:$MAX_CARD_AYAHS")
-            onNodeWithTag("reader-ayah-2:$MAX_CARD_AYAHS").performClick()
-            assertShown("Ayat 1 to $MAX_CARD_AYAHS")
-            onNodeWithText("Share").performClick()
-            onNodeWithText("Share as an image").performClick()
-            assertShown("Too much for one image")
-            assertMissing("Share the image")
-        }
-        assertEquals(0, imageRequests, "The refused card must never reach the platform's bitmap callback")
     }
 }

@@ -48,8 +48,8 @@ class DuaFlowTest : FlowTest() {
     private val recitation = PlaybackController(recitationEngine, FakeAudioLibrary(surahs = setOf(1, 2)))
     private val secondPlayer = SecondPlayer(recitation, PlaybackController(duaEngine, FakeAudioLibrary(surahs = setOf(1, 2))), CoroutineScope(Dispatchers.Unconfined))
 
-    private fun runListening(route: String, ready: String, duas: String = file, flow: SkikoComposeUiTest.() -> Unit) =
-        runApp(perAyahStore(), ready = ready, startRoutes = parseStartRoute(route), duasFile = duas, player = recitation, secondPlayer = secondPlayer, flow = flow)
+    private fun runListening(route: String, ready: String, duas: String = file, reducedMotion: Boolean = true, flow: SkikoComposeUiTest.() -> Unit) =
+        runApp(perAyahStore(), ready = ready, startRoutes = parseStartRoute(route), duasFile = duas, player = recitation, secondPlayer = secondPlayer, reducedMotion = reducedMotion, flow = flow)
 
     private fun heardFiles() = duaEngine.files.map { it.substringAfterLast('/') }
 
@@ -64,25 +64,10 @@ class DuaFlowTest : FlowTest() {
     // The recitation that the reader was listening to before the dua was opened.
     private fun startRecitation() = recitation.playFrom(perAyahVoice, surah = 2, surahName = "Al-Baqara", ayah = 1, ayahCount = 286)
 
-    // A short topic: the header says how many duas it holds and how much of the Quran they hold, each row says what its dua is, there is no search field, and a row opens its dua.
-    @Test
-    fun aTopicShowsWhatItHoldsAndItsRowsAndOpensADua() = runDuas("duas:essentials", ready = "2 duas · 2 passages · 3 ayat") {
-        assertShown("2 duas · 2 passages · 3 ayat")
-        assertShown("Al-Baqara · ayat 5 to 6")
-        assertShown("Al-Baqara · ayah 8")
-        assertNotDescribed("Search in Made up topic")
-
-        onNodeWithText("Made up two").performClick()
-        assertShown("Open in the reader")
-
-        onNodeWithContentDescription("Back").performClick()
-        assertShown("2 duas · 2 passages · 3 ayat")
-    }
-
     // D2 of the feature table: "Open in the reader" shows the passage in the reader, and the way back returns to the dua.
     @Test
     fun aDuaOpensTheReaderAtItsPassageAndBackComesBackToTheDua() = runDuas("duas:essentials:one", ready = "Made up one") {
-        onNodeWithText("Open in the reader").performClick()
+        onNodeWithText("Open in the reader").performScrollTo().performClick()
         assertShown("2. Al-Baqara")
 
         onNodeWithContentDescription("Back").performClick()
@@ -114,8 +99,9 @@ class DuaFlowTest : FlowTest() {
     }
 
     // The whole dua is heard from its hero, passage after passage, and each card says that it is the one that sounds.
+    // With motion: the jump to the next card would start inside the composition here, because the dispatcher of a Compose test runs an effect at once. A phone posts it (2026-12-27).
     @Test
-    fun theWholeDuaIsHeardPassageAfterPassage() = runListening("duas:essentials:many", ready = "Made up many", duas = manyPassages) {
+    fun theWholeDuaIsHeardPassageAfterPassage() = runListening("duas:essentials:many", ready = "Made up many", duas = manyPassages, reducedMotion = false) {
         onNodeWithText("Listen to the whole dua").performClick()
         assertDescribed("Pause, passage 1")
         // The first ayah of a surah is led by the Bismillah.

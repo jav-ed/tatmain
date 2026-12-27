@@ -2,6 +2,7 @@ package com.example.quran
 
 import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -46,6 +47,7 @@ import com.example.quran.navigation.Route
 import com.example.quran.navigation.SurahList
 import kotlinx.coroutines.runBlocking
 import java.io.File
+import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.test.assertEquals
 
 /**
@@ -91,7 +93,9 @@ open class FlowTest {
         ready: String? = null,
         startRoutes: List<Route>? = ALL_SURAHS_PAGE,
         systemDark: Boolean = false,
-        reducedMotion: Boolean = false,
+        // The app as on a phone with animations turned off: a flow asks what happens and not how it moves, and every frame of a sheet that slides in is drawn on the processor. A test of a motion
+        // itself passes false.
+        reducedMotion: Boolean = true,
         onThemeBrightness: (Boolean) -> Unit = {},
         onThemeMode: (ThemeMode) -> Unit = {},
         player: PlaybackController = PlaybackController(FakeAudioEngine(), FakeAudioLibrary(surahs = setOf(1, 2, 18))),
@@ -139,7 +143,7 @@ open class FlowTest {
             duasFile = duasFile,
             secondPlayer = secondPlayer,
         )
-        runSkikoComposeUiTest(size = Size(824f, 1784f), density = Density(2f)) {
+        runSkikoComposeUiTest(size = Size(824f, 1784f), density = Density(2f), effectContext = if (reducedMotion) NoMotion else EmptyCoroutineContext) {
             setContent {
                 val dispatcher = checkNotNull(LocalNavigationEventDispatcherOwner.current) {
                     "The test scene needs a navigation dispatcher to deliver Back to the active screen"
@@ -215,6 +219,11 @@ open class FlowTest {
         assertShown("Choose your language")
         onNodeWithText("Continue").performClick()
         waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Choose your language").isEmpty() && onAllNodesWithText("Skip").isNotEmpty() }
+    }
+
+    // What Android hands to Compose when the animations of the phone are off: every animation ends with its first frame.
+    private object NoMotion : MotionDurationScale {
+        override val scaleFactor = 0f
     }
 
     protected companion object {

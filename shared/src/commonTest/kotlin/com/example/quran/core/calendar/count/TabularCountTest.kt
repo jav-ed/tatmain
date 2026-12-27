@@ -5,6 +5,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import kotlin.test.fail
 
 /** The tabular rule: the 30 year cycle, the epochs and a round trip over thousands of years. Against Aladhan's conversion it is in [HijriConverterTest]. */
 class TabularCountTest {
@@ -46,9 +47,10 @@ class TabularCountTest {
             var previous: HijriDate? = null
             for (epochDay in first..last) {
                 val hijri = TabularCount.toHijri(epochDay, epoch)
-                assertEquals(epochDay, TabularCount.toEpochDay(hijri, epoch), "$epoch: round trip of epoch day $epochDay ($hijri)")
-                assertTrue(hijri.day <= TabularCount.monthLength(hijri.year, hijri.month), "$epoch: $hijri has more days than its month")
-                previous?.let { assertTrue(hijri > it, "$epoch: $hijri does not come after $it") }
+                // Over a million days: the message is only written for a day that fails.
+                if (TabularCount.toEpochDay(hijri, epoch) != epochDay) fail("$epoch: round trip of epoch day $epochDay ($hijri)")
+                if (hijri.day > TabularCount.monthLength(hijri.year, hijri.month)) fail("$epoch: $hijri has more days than its month")
+                previous?.let { if (hijri <= it) fail("$epoch: $hijri does not come after $it") }
                 previous = hijri
             }
         }

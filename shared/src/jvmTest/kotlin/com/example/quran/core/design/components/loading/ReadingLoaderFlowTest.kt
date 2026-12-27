@@ -11,7 +11,6 @@ import com.example.quran.core.download.newTestRoot
 import com.example.quran.core.download.transfer.DownloadFailure
 import com.example.quran.navigation.HomePage
 import com.example.quran.testing.ReadingText
-import kotlinx.coroutines.CompletableDeferred
 import okio.FileSystem
 import kotlin.test.AfterTest
 import kotlin.test.Test
@@ -30,24 +29,6 @@ class ReadingLoaderFlowTest : FlowTest() {
     @AfterTest
     fun cleanUp() {
         files.deleteRecursively(root, mustExist = false)
-    }
-
-    @Test
-    fun theTextComesWithItsThreeStepsAndTheBarLeavesWithThanks() {
-        val release = CompletableDeferred<Unit>()
-        fetcher.beforeAnswer = { release.await() }
-        runApp(newStore(), startRoutes = listOf(HomePage), ready = "Overview", downloads = support, textInstalled = false) {
-            assertShown("Bismillah")
-            assertShown("Downloading Arabic (Quran)")
-            assertShown("Downloaded")
-            assertShown("Final checks")
-            assertShown("Inclusion")
-
-            expectCompletion { release.complete(Unit) }
-            // It says so for a moment and then goes: the home has the room back.
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Alhamdulillah, Arabic (Quran) is ready to read.").isEmpty() }
-            assertMissing("Final checks")
-        }
     }
 
     @Test

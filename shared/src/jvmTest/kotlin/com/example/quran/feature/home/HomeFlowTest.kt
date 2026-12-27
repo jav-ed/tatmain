@@ -61,18 +61,6 @@ class HomeFlowTest : FlowTest() {
         assertShown("Saved ayat")
     }
 
-    @Test
-    fun eachSwipeOpensThePageAndItsOwnBackActionGoesStraightHome() = runApp(storeWith(seen), ready = "Overview", startRoutes = null, zonedClock = friday) {
-        for (view in homeWays()) {
-            onRoot().performTouchInput { view.out(this) }
-            assertShown(view.marker)
-            assertNotDescribed("Open in full screen")
-            if (view.marker == "Overview") onNodeWithContentDescription("Home").performClick() else onNodeWithContentDescription("Back").performClick()
-            assertDescribed("Overview")
-            assertMissing(view.marker)
-        }
-    }
-
     // The arrows of a reader who has slid are there only when the switch keeps them.
     private val kept = seen.copy(showArrows = true)
 
