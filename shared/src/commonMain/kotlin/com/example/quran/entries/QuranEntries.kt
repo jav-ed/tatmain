@@ -9,6 +9,7 @@ import androidx.navigation3.runtime.NavKey
 import com.example.quran.feature.reader.ReaderMistakes
 import com.example.quran.feature.reader.correction.CorrectionSource
 import com.example.quran.navigation.KnownMistakesPage
+import com.example.quran.core.design.backdrop.ReaderBackground
 import com.example.quran.core.app.AppState
 import com.example.quran.core.design.backdrop.scene.OnBackground
 import com.example.quran.core.design.components.loading.QuranTextPage
@@ -63,9 +64,11 @@ internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>
                     onShown = actions.markWelcomed,
                     releaseNotice = { content -> EarlyReleaseNotice(onFeedback = { open(AppNews) }, content) },
                     background = state.downloads?.let { center ->
-                        {
-                            WelcomeBackground(home.chosen, center, rememberHomeMoment(prayer, calendar).sky,
-                                onChoose = { picture -> home.change { it.withPicture(picture) } }, onOpenAll = { open(HomePicturePage()) })
+                        { onBack, onContinue, onSkip ->
+                            WelcomeBackground(home.chosen, state.settings.background == ReaderBackground.HomeScene, center, rememberHomeMoment(prayer, calendar).sky,
+                                onChoose = { picture -> home.change { it.withPicture(picture) } },
+                                onBehindReading = { on -> actions.changeSettings { it.copy(background = if (on) ReaderBackground.HomeScene else ReaderBackground.Plain) } },
+                                onOpenAll = { open(HomePicturePage()) }, onBack, onContinue, onSkip)
                         }
                     },
                     // "Start reading" does what it says: the Quran opens at its first ayah with the home under it. "Skip" goes to the home.

@@ -6,7 +6,6 @@
   "readingPreferences": "پڑھنے کی ترجیحات",
   "releaseLine": "نیا کیا ہے اور اپنی رائے کیسے بھیجیں۔",
   "reciter": "قاری",
-  "homeBackground": "ہوم کا پس منظر",
   "pictureHere": "{name} آپ کی ہوم پر ہے۔ بدلنے کے لیے کسی اور پر ٹیپ کریں۔",
   "pictureComing": "{name} ڈاؤن لوڈ ہو رہا ہے ({size})۔ آپ آگے بڑھ سکتے ہیں: یہ خود آپ کی ہوم پر آ جائے گا۔",
   "pictureWifi": "{name} ({size}) وائی فائی ملنے پر آئے گا۔",
@@ -17,5 +16,10 @@
   "resumeAnimation": "اینیمیشن جاری رکھیں",
   "pauseAnimation": "اینیمیشن روکیں",
   "reflection": "ہمارا خیال",
-  "replayWelcome": "خوش آمدید دوبارہ چلائیں"
+  "replayWelcome": "خوش آمدید دوبارہ چلائیں",
+  "chooseBackground": "اپنا پس منظر منتخب کریں",
+  "behindReading": "پڑھتے وقت بھی پیچھے",
+  "behindReadingLine": "ہلکا اور ساکن، تاکہ الفاظ صاف رہیں۔ دونوں آپ ترتیبات میں بدل سکتے ہیں۔",
+  "hearTranslation": "ترجمہ بھی سنیں",
+  "hearTranslationLine": "ہر آیت عربی میں سننے کے بعد اس کا ترجمہ {language} میں سنیں۔"
 }

@@ -6,7 +6,6 @@
   "readingPreferences": "So möchtest du lesen",
   "releaseLine": "Was neu ist und wie du uns Rückmeldung gibst.",
   "reciter": "Rezitator",
-  "homeBackground": "Hintergrund der Startseite",
   "pictureHere": "{name} ist auf deiner Startseite. Tippe auf ein anderes Bild, um es zu ändern.",
   "pictureComing": "{name} wird geladen ({size}). Du kannst weitermachen: Es erscheint von selbst auf deiner Startseite.",
   "pictureWifi": "{name} ({size}) kommt, sobald du im WLAN bist.",
@@ -18,5 +17,10 @@
   "resumeAnimation": "Animation fortsetzen",
   "pauseAnimation": "Animation anhalten",
   "reflection": "Unser Gedanke",
-  "replayWelcome": "Willkommen noch einmal abspielen"
+  "replayWelcome": "Willkommen noch einmal abspielen",
+  "chooseBackground": "Wähle deinen Hintergrund",
+  "behindReading": "Auch beim Lesen dahinter",
+  "behindReadingLine": "Zart und ruhig, damit die Worte klar bleiben. Beides kannst du in den Einstellungen ändern.",
+  "hearTranslation": "Auch die Übersetzung hören",
+  "hearTranslationLine": "Nach jeder Ayah auf Arabisch hörst du ihre Übersetzung auf {language}."
 }

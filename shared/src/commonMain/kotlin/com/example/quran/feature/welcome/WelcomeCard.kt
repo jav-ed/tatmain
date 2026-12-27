@@ -26,7 +26,7 @@ fun WelcomeCard(bismillah: String?, modifier: Modifier = Modifier) {
     val typography = QuranTheme.typography
     PageCard(modifier.fillMaxWidth()) {
         Column(
-            Modifier.fillMaxWidth().padding(vertical = Spacing.xs),
+            Modifier.fillMaxWidth().padding(vertical = Spacing.m),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Spacing.s),
         ) {

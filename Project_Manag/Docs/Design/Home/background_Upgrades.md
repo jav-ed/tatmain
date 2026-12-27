@@ -23,7 +23,7 @@
 
 A new reader gets Mountain lake without asking (owner, 2026-12-24). It becomes the choice of the home at the first start and its download (about 200 KB) runs right after the Quran text, so Home shows Ebru first and the painting as soon as it is here. On an iPhone this matters most: Ebru needs a shader the iOS app does not have yet, so the home is plain until a painting arrives.
 
-- **It is said, not silent.** The [welcome page](../Navigation/welcome_Page.md#reading-preferences) names it with its progress and offers three other paintings. A reader who skips that page sees it in Downloads.
+- **It is said, not silent.** The [welcome](../Navigation/welcome_Page.md#the-background) shows it on the whole screen with its progress and offers three other paintings. It stands behind the reading of a new reader too. A reader who skips that page sees it in Downloads.
 - **Only a new reader.** Someone who had the app before keeps the home as it is, and a choice from a restored backup stays.
 - **"Wi-Fi only" holds it** like every other download. Without a connection the page says it is not here and a tap asks again; the app does not ask again by itself at the next start.
 - **To change it:** `FIRST_PICTURE` and `WELCOME_PICTURES` in [Scene.kt](../../../../shared/src/commonMain/kotlin/com/example/quran/core/scene/Scene.kt). Paintings only: the website's backgrounds need their list from the server first.

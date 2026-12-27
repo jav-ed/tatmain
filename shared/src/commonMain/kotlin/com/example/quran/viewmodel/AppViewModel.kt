@@ -47,6 +47,7 @@ import com.example.quran.viewmodel.arriving.ReadingTextInstall
 import com.example.quran.viewmodel.arriving.ReciterFacesUpdate
 import com.example.quran.viewmodel.arriving.TranslationListUpdate
 import com.example.quran.viewmodel.arriving.bringFirstBackground
+import com.example.quran.viewmodel.arriving.withFirstBackground
 import kotlinx.coroutines.launch
 import kotlin.time.Duration
 import kotlin.time.measureTimedValue
@@ -162,9 +163,9 @@ class AppViewModel(
             center?.let(fonts::follow)
             val choices = repository.translationChoices()
             // A downloaded translation the reader took away from outside the app (a file manager, the system's storage page) cannot be shown any more: it goes from what is shown, and that is saved.
-            val settings = stored.settings.withoutMissing(choices)
-            if (settings != stored.settings) settingsStore.saveSettings(settings)
             val firstRun = !stored.welcomed && stored.lastPosition == null
+            val settings = stored.settings.withoutMissing(choices).let { if (firstRun && center != null) it.withFirstBackground() else it }
+            if (settings != stored.settings) settingsStore.saveSettings(settings)
             holder.show(AppState.Ready(metadata, textLoad?.let { QuranTextState.Available(it.await()) } ?: QuranTextState.Coming, settings, choices, translation = null, extraTranslations = emptyMap(), stored.lastPosition, favorites, stored.recentSearches, firstRun = firstRun, downloads = center))
             center?.let(reading::followDownloads)
             if (textLoad == null) readingInstall = ReadingTextInstall(holder, repository, metadata, readingPack, viewModelScope, readingLoad).also { it.start(center) }

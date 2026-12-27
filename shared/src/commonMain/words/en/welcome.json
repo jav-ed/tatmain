@@ -7,7 +7,6 @@
   "readingPreferences": "Reading preferences",
   "releaseLine": "What’s new and how to send feedback.",
   "reciter": "Reciter",
-  "homeBackground": "Home background",
   "pictureHere": "{name} is on your home. Tap another one to change it.",
   "pictureComing": "{name} is downloading ({size}). You can go on: it opens on your home by itself.",
   "pictureWifi": "{name} ({size}) comes when you are on Wi-Fi.",
@@ -19,5 +18,10 @@
   "resumeAnimation": "Resume animation",
   "pauseAnimation": "Pause animation",
   "reflection": "Our reflection",
-  "replayWelcome": "Replay welcome"
+  "replayWelcome": "Replay welcome",
+  "chooseBackground": "Choose your background",
+  "behindReading": "Behind your reading too",
+  "behindReadingLine": "Soft and still, so the words stay clear. You can change both in the settings.",
+  "hearTranslation": "Hear the translation too",
+  "hearTranslationLine": "After each ayah in Arabic you hear its translation in {language}."
 }

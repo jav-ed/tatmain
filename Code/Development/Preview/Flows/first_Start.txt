@@ -1,0 +1,21 @@
+# The first start of the app, step by step, with a server that answers at once. Other conditions: add systemDark: on, fontScale: 1.5 or language: German (then the buttons are named in German),
+# or use `downloads: offline` with `text: none`. offscreen.py --script this --output-dir Scratch/Screenshots/First_Start
+size: 360x780
+now: 2026-12-27T14:10:00Z
+downloads: instant
+shot: 1_language.png
+tap: Continue
+wait: 7500
+shot: 2_introduction.png
+tap: Continue
+wait: 3000
+shot: 3_background.png
+tap: Olive tree
+wait: 3000
+shot: 4_another.png
+tap: Continue
+wait: 3500
+shot: 5_preferences.png
+tap: Start reading
+wait: 3000
+shot: 6_reader.png

@@ -1,7 +1,9 @@
 package com.example.quran.viewmodel.arriving
 
 import com.example.quran.core.download.install.DownloadCenter
+import com.example.quran.core.design.backdrop.ReaderBackground
 import com.example.quran.core.home.HomeSettings
+import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.scene.FIRST_PICTURE
 import com.example.quran.core.scene.STARTING_SCENE
 import com.example.quran.viewmodel.SavedChoice
@@ -20,3 +22,10 @@ internal fun CoroutineScope.bringFirstBackground(center: DownloadCenter, home: S
         center.get(checkNotNull(FIRST_PICTURE.packId) { "The first background $FIRST_PICTURE has no download" })
     }
 }
+
+/**
+ * The same picture behind the reading of a new reader (owner, 2026-12-27: the plain page was all they met). It stands still there: nothing moves behind the words and it costs no battery.
+ * The welcome shows the switch, and a reader who skips it finds it in the settings. A background that is already chosen stays.
+ */
+internal fun ReadingSettings.withFirstBackground(): ReadingSettings =
+    if (background == ReaderBackground.Plain) copy(background = ReaderBackground.HomeScene, animateBackground = false) else this

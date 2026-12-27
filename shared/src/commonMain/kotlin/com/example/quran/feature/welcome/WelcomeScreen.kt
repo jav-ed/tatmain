@@ -14,7 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
-import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.components.text.QuranText
@@ -36,7 +35,10 @@ import com.example.quran.core.settings.ReadingSettings
 typealias ReleaseNotice = @Composable (content: @Composable (onOpenRelease: (() -> Unit)?) -> Unit) -> Unit
 
 // The language comes first, because every later step is words (owner, 2026-12-25).
-private enum class WelcomeStep { Language, Introduction, Preferences }
+private enum class WelcomeStep { Language, Introduction, Background, Preferences }
+
+/** The page of the background with its ways on: back, on to the next step and out. */
+typealias BackgroundStep = @Composable (onBack: () -> Unit, onContinue: () -> Unit, onSkip: () -> Unit) -> Unit
 
 /** The steps share one first-run entry so Skip and Start reading leave Home underneath. */
 @Composable
@@ -48,8 +50,8 @@ fun WelcomeScreen(
     onOpenReciters: () -> Unit,
     onShown: () -> Unit,
     releaseNotice: ReleaseNotice,
-    /** The choice of the home background ([WelcomeBackground]), or null on a device that downloads nothing. */
-    background: (@Composable () -> Unit)?,
+    /** The step that asks for the background ([WelcomeBackground]), or null on a device that downloads nothing: then it is not asked. */
+    background: BackgroundStep?,
     onStart: () -> Unit,
     onSkip: () -> Unit,
     onChange: ((ReadingSettings) -> ReadingSettings) -> Unit,
@@ -57,16 +59,19 @@ fun WelcomeScreen(
     LaunchedEffect(Unit) { onShown() }
     // Returning from the reciter picker must leave the reader on the choices step.
     var step by rememberSaveable { mutableStateOf(WelcomeStep.Language) }
-    val back = { step = WelcomeStep.entries[step.ordinal - 1] }
+    val steps = WelcomeStep.entries.filter { it != WelcomeStep.Background || background != null }
+    val back = { step = steps[steps.indexOf(step) - 1] }
+    val next = { step = steps[steps.indexOf(step) + 1] }
     NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = step != WelcomeStep.Language, onBackCompleted = back)
     val quran = (text as? QuranTextState.Available)?.quran
     Crossfade(step, animationSpec = motionSpec(), label = "Welcome steps") { shown ->
         when (shown) {
-            WelcomeStep.Language -> WelcomeLanguage(settings, translations, onChange, onContinue = { step = WelcomeStep.Introduction })
-            WelcomeStep.Introduction -> WelcomeIntroduction(settings.welcomeScene, quran, onContinue = { step = WelcomeStep.Preferences }, onSkip = onSkip)
+            WelcomeStep.Language -> WelcomeLanguage(settings, translations, onChange, onContinue = next)
+            WelcomeStep.Introduction -> WelcomeIntroduction(settings.welcomeScene, quran, onContinue = next, onSkip = onSkip)
+            WelcomeStep.Background -> checkNotNull(background) { "The background is asked only where there is a step for it" }(back, next, onSkip)
             WelcomeStep.Preferences -> releaseNotice { onRelease ->
-                ReadingPreferences(quran?.bismillah, settings, translations, onOpenTranslations, onOpenReciters,
-                    onRelease, background, back, onStart, onSkip)
+                ReadingPreferences(quran?.bismillah, settings, translations, onOpenTranslations, onOpenReciters, onChange,
+                    onRelease, back, onStart, onSkip)
             }
         }
     }
@@ -79,8 +84,8 @@ private fun ReadingPreferences(
     translations: List<TranslationChoice>,
     onOpenTranslations: () -> Unit,
     onOpenReciters: () -> Unit,
+    onChange: ((ReadingSettings) -> ReadingSettings) -> Unit,
     onRelease: (() -> Unit)?,
-    background: (@Composable () -> Unit)?,
     onBack: () -> Unit,
     onStart: () -> Unit,
     onSkip: () -> Unit,
@@ -102,11 +107,7 @@ private fun ReadingPreferences(
                     Modifier.align(Alignment.CenterHorizontally).width(QURAN_BOOK_WIDTH),
                     startDelaySeconds = QURAN_BOOK_WAIT_SECONDS,
                 )
-                WelcomeChoices(settings, translations, onOpenTranslations, onOpenReciters)
-                if (background != null) {
-                    HairlineDivider()
-                    background()
-                }
+                WelcomeChoices(settings, translations, onOpenTranslations, onOpenReciters, onChange)
                 if (onRelease != null) {
                     MenuRow(SharedPagesText.aboutThisRelease, WelcomeText.releaseLine,
                         onRelease, icon = LucideIcons.ScrollText)

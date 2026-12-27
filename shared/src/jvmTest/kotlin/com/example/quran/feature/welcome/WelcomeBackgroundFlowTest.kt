@@ -5,7 +5,9 @@ import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.example.quran.FlowTest
+import com.example.quran.core.design.backdrop.ReaderBackground
 import com.example.quran.core.download.DownloadSupport
 import com.example.quran.core.download.FakeFetcher
 import com.example.quran.core.download.newTestRoot
@@ -39,13 +41,14 @@ class WelcomeBackgroundFlowTest : FlowTest() {
 
     private fun addressOf(picture: ScenePicture) = checkNotNull(picture.pack).files.first().url
     private fun asked(picture: ScenePicture) = fetcher.requests.any { it.url == addressOf(picture) }
+    private fun readingBackground(store: SettingsStore) = runBlocking { store.load() }.settings.background
     private fun homeOf(store: SettingsStore): HomeSettings = runBlocking { store.home.load() }
 
     private fun choices(store: SettingsStore, textInstalled: Boolean = true, check: SkikoComposeUiTest.() -> Unit) =
         runApp(store, reducedMotion = true, ready = "Continue", startRoutes = null, downloads = support, textInstalled = textInstalled) {
             passLanguage()
             onNodeWithText("Continue").performClick()
-            assertShown("Home background")
+            assertShown("Choose your background")
             check()
         }
 
@@ -57,6 +60,12 @@ class WelcomeBackgroundFlowTest : FlowTest() {
             assertShown("${FIRST_PICTURE.label} is downloading", substring = true)
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { asked(FIRST_PICTURE) }
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { homeOf(store).picture == FIRST_PICTURE }
+            // It stands behind the reading too, until the switch says otherwise, and the way goes on to the preferences.
+            assertEquals(ReaderBackground.HomeScene, readingBackground(store))
+            onNodeWithText("Behind your reading too").performScrollTo().performClick()
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { readingBackground(store) == ReaderBackground.Plain }
+            onNodeWithText("Continue").performClick()
+            assertShown("Start reading")
         }
         val order = fetcher.requests.map { it.url }
         val text = order.indexOfLast { it in ReadingText.served() }
@@ -71,6 +80,7 @@ class WelcomeBackgroundFlowTest : FlowTest() {
             assertShown("Feedback")
         }
         assertEquals(STARTING_SCENE.picture, homeOf(store).picture)
+        assertEquals(ReaderBackground.Plain, readingBackground(store))
         assertTrue(WELCOME_PICTURES.none(::asked), "no background may be fetched for a reader who had the app")
     }
 }

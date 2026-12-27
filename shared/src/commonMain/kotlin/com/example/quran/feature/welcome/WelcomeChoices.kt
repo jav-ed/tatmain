@@ -6,6 +6,8 @@ import com.example.quran.core.audio.Reciters
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.pickers.TranslationPicker
 import com.example.quran.core.design.components.rows.MenuRow
+import com.example.quran.core.design.components.rows.SwitchRow
+import com.example.quran.core.audio.spoken.ListenTo
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
@@ -22,8 +24,16 @@ fun WelcomeChoices(
     translations: List<TranslationChoice>,
     onOpenTranslations: () -> Unit,
     onOpenReciters: () -> Unit,
+    onChange: ((ReadingSettings) -> ReadingSettings) -> Unit,
 ) {
     TranslationPicker(translations, settings, onOpenTranslations)
     HairlineDivider()
     MenuRow(WelcomeText.reciter, Reciters.byId(settings.reciterId).name, onOpenReciters, icon = LucideIcons.MicVocal)
+    // Off until the reader wants it. It is offered only where a voice reads in the language of the chosen translation, never another language instead.
+    val voice = settings.translationVoice.takeIf { it.translationId.substringBefore('.') == settings.translationId?.substringBefore('.') }
+    if (voice != null) {
+        HairlineDivider()
+        SwitchRow(WelcomeText.hearTranslation, settings.listenTo == ListenTo.Both, { on -> onChange { it.copy(listenTo = if (on) ListenTo.Both else ListenTo.Arabic) } },
+            description = WelcomeText.hearTranslationLine(voice.languageName))
+    }
 }
