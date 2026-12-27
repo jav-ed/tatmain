@@ -34,9 +34,10 @@ import com.example.quran.core.design.layout.AtMostTextScale
 import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedControlsText
 
-internal const val CANCEL_HINT = "Release to cancel"
-internal const val CANCEL_TAG = "Cancel ayah selection"
+internal val CANCEL_HINT: String get() = SharedControlsText.releaseToCancel
+internal val CANCEL_TAG: String get() = SharedControlsText.cancelSelection
 internal val gold = Color(0xFFFFDA91)
 internal val cream = Color(0xFFFFF3DB)
 internal val sea = Color(0xFF0B2023)
@@ -54,12 +55,12 @@ internal fun SelectorFace(seek: SlideSeek, background: SelectorBackground, previ
     val zoom = ScrubGear.canZoom(seek.coarseDpPerStep)
     val hint = when {
         cancel && bookmark -> CANCEL_HINT
-        cancel -> "Slide back to keep choosing"
-        bookmark && zoom && !fine -> "Slide up to fine-tune · Slide to × to cancel"
-        bookmark -> "Slide to the × to cancel"
-        seek.style == SelectorStyle.Dusk && (fine || !zoom) -> "Slide to Keep ${seek.value} to cancel"
-        !zoom -> "Slide sideways to choose an ayah"
-        fine -> "One ayah at a time"
+        cancel -> SharedControlsText.slideBack
+        bookmark && zoom && !fine -> SharedControlsText.fineOrCancel
+        bookmark -> SharedControlsText.slideToX
+        seek.style == SelectorStyle.Dusk && (fine || !zoom) -> SharedControlsText.slideToKeep(seek.value)
+        !zoom -> SharedControlsText.slideSideways
+        fine -> SharedControlsText.oneAtATime
         else -> seek.words.hint
     }
     AtMostTextScale(1.15f) {
@@ -112,8 +113,8 @@ private fun BoxScope.HorizonCue(cancel: Boolean, fine: Boolean, ink: Color, acce
             if (cancel) LucideIcon(LucideIcons.Undo2, accent, Modifier.testTag(CANCEL_TAG), size = IconSize.inline)
             val label = when {
                 cancel -> CANCEL_HINT
-                fine -> "Slide higher to cancel"
-                else -> "Slide above this line to cancel"
+                fine -> SharedControlsText.slideHigher
+                else -> SharedControlsText.slideAbove
             }
             QuranText(label, QuranTheme.typography.body.copy(fontSize = if (cancel) 16.sp else 14.sp), color = if (cancel) ink else accent)
         }
@@ -131,6 +132,6 @@ private fun BoxScope.KeepPlace(current: Int, cancel: Boolean, accent: Color) {
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         LucideIcon(LucideIcons.Undo2, accent, size = IconSize.inline)
-        QuranText(if (cancel) CANCEL_HINT else "Keep $current", QuranTheme.typography.body, color = accent)
+        QuranText(if (cancel) CANCEL_HINT else SharedControlsText.keepNumber(current), QuranTheme.typography.body, color = accent)
     }
 }

@@ -25,6 +25,7 @@ import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SettingsReadingText
 import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.settings.withTranslationMovedUp
@@ -79,7 +80,7 @@ internal fun ReadingOrder(
                                 QuranText("${index + 1}. $label", QuranTheme.typography.body, Modifier.padding(vertical = Spacing.s))
                             }
                             if (index > 0) {
-                                RingButton(LucideIcons.ChevronUp, "Move $label up", {
+                                RingButton(LucideIcons.ChevronUp, SettingsReadingText.moveUp(label), {
                                     lifted = id
                                     onChange { it.withTranslationMovedUp(id) }
                                 })
@@ -87,7 +88,7 @@ internal fun ReadingOrder(
                                 // Keep the label width unchanged as the first place trades with the second.
                                 Spacer(Modifier.width(SYMBOL_BUTTON_SIZE))
                             }
-                            RingButton(LucideIcons.X, "Remove $label", {
+                            RingButton(LucideIcons.X, SettingsReadingText.remove(label), {
                                 lifted = null
                                 onChange { it.withTranslationRemoved(id) }
                             }, atEnd = true)

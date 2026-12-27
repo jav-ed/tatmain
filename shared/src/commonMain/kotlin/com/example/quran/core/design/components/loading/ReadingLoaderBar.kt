@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.language.words.PlayerQueueText
 import kotlinx.coroutines.flow.MutableStateFlow
 import com.example.quran.core.design.components.cards.paper
 import com.example.quran.core.design.components.controls.buttons.TextButton
@@ -103,13 +104,13 @@ internal fun LoaderContent(load: ReadingLoad, stacked: Boolean, onAction: (Loade
             if (stacked) {
                 // No room beside each other: the Bismillah and the bytes share a line, the words have the next one to themselves.
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                    QuranText("Bismillah", typography.caption, Modifier.loadingLight(), color = colors.ornament)
+                    QuranText(PlayerQueueText.bismillah, typography.caption, Modifier.loadingLight(), color = colors.ornament)
                     load.numbers?.let { QuranText(it, numbers, color = colors.textSecondary) }
                 }
                 ReadingNameText(load.step.words, words)
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    QuranText("Bismillah", typography.caption, Modifier.loadingLight(), color = colors.ornament)
+                    QuranText(PlayerQueueText.bismillah, typography.caption, Modifier.loadingLight(), color = colors.ornament)
                     ReadingNameText(load.step.words, words, Modifier.weight(1f))
                     load.numbers?.let { QuranText(it, numbers, color = colors.textSecondary) }
                 }

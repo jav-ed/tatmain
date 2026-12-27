@@ -16,5 +16,22 @@
   "copy": "Kopieren",
   "copied": "Kopiert",
   "get": "Holen",
-  "details": "Details"
+  "details": "Details",
+  "openInReader": "Im Leser öffnen",
+  "back": "Zurück",
+  "download": "Herunterladen",
+  "goOn": "Fortsetzen",
+  "notNow": "Jetzt nicht",
+  "getIt": "Holen",
+  "getThese": "{what} holen",
+  "hide": "Ausblenden",
+  "manage": "Verwalten",
+  "browse": "Ansehen",
+  "clear": "Leeren",
+  "select": "Auswählen",
+  "selectAll": "Alle auswählen",
+  "readMore": "Mehr lesen",
+  "readLess": "Weniger",
+  "keep": "Behalten",
+  "show": "Zeigen"
 }

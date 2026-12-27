@@ -32,6 +32,8 @@ import com.example.quran.core.download.model.PackState
 import com.example.quran.core.download.rowWords
 import com.example.quran.core.fonts.FontCatalog
 import com.example.quran.core.fonts.LocalDownloadedFonts
+import com.example.quran.core.language.words.SettingsChoicesText
+import com.example.quran.core.language.words.SettingsReadingText
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.feature.settings.reading.TextSample
 
@@ -42,7 +44,7 @@ fun LatinFontChoice(settings: ReadingSettings, onChange: ((ReadingSettings) -> R
     var tab by rememberSaveable { mutableIntStateOf(INTERFACE) }
     val forTranslation = tab == TRANSLATION
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        TabsSection("Latin script", listOf("Interface", "Translation"), tab, { tab = it })
+        TabsSection(SettingsReadingText.latin, listOf(SettingsReadingText.interfaceFont, SettingsChoicesText.translation), tab, { tab = it })
         LatinFontRows(settings, forTranslation, onChange, sample = null)
     }
 }
@@ -86,7 +88,7 @@ internal fun LatinFontRows(
             }
         }
         if (pending.isNotEmpty()) {
-            QuranText("More fonts", typography.label, color = colors.ornamentText)
+            QuranText(SettingsReadingText.moreFonts, typography.label, color = colors.ornamentText)
             Column {
                 pending.forEachIndexed { index, font ->
                     if (index > 0) HairlineDivider()
@@ -94,17 +96,17 @@ internal fun LatinFontRows(
                     val state = pack?.let { states?.getValue(it.id) }
                     if (pack != null && state != null) PackRow(
                         title = font.displayName,
-                        line = if (state == PackState.NotYet) formatBytes(pack.bytes) else if (state == PackState.Ready) "Checking the installed font" else pack.rowWords(state, builtIn = false),
+                        line = if (state == PackState.NotYet) formatBytes(pack.bytes) else if (state == PackState.Ready) SettingsReadingText.checkingFont else pack.rowWords(state, builtIn = false),
                         mark = state.mark(pack), progress = state.fraction(pack), action = state.actionWord(),
                         onClick = { downloads.open(font, forTranslation) }, onAction = { downloads.action(font, forTranslation) },
                         lineStyle = typography.caption.copy(textDirection = TextDirection.ContentOrLtr),
-                    ) else QuranText("${font.displayName} · Download unavailable on this device", typography.body)
+                    ) else QuranText(SettingsReadingText.unavailable(font.displayName), typography.body)
                 }
             }
         }
         QuranText(
-            if (forTranslation) "Used for translations in Latin script. Other scripts keep the font made for them."
-            else "Used for the buttons, notes and labels of the app. The titles keep the serif of the app.",
+            if (forTranslation) SettingsReadingText.translationFontLine
+            else SettingsReadingText.interfaceFontLine,
             typography.caption.copy(textDirection = TextDirection.ContentOrLtr),
             color = colors.textSecondary,
         )

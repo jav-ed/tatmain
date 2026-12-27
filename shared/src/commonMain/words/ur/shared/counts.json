@@ -1,0 +1,13 @@
+{
+  "surahs": {"one": "{count} سورت", "other": "{count} سورتیں"},
+  "juz": {"one": "{count} پارہ", "other": "{count} پارے"},
+  "languages": {"one": "{count} زبان", "other": "{count} زبانیں"},
+  "reciters": {"one": "{count} قاری", "other": "{count} قاری"},
+  "voices": {"one": "{count} آواز", "other": "{count} آوازیں"},
+  "photographs": {"one": "{count} تصویر", "other": "{count} تصاویر"},
+  "translations": {"one": "{count} ترجمہ", "other": "{count} تراجم"},
+  "fonts": {"one": "{count} فونٹ", "other": "{count} فونٹس"},
+  "backgrounds": {"one": "{count} پس منظر", "other": "{count} پس منظر"},
+  "texts": {"one": "{count} متن", "other": "{count} متون"},
+  "downloads": {"one": "{count} ڈاؤن لوڈ", "other": "{count} ڈاؤن لوڈز"}
+}

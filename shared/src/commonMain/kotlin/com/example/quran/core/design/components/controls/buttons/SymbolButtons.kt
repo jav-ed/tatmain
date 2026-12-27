@@ -23,6 +23,8 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedControlsText
+import com.example.quran.core.language.words.SharedPagesText
 
 /** The side of a [SymbolButton]: a finger's width. A symbol that stands where a button would, without answering a tap (a picture of a screen), takes the same room. */
 val SYMBOL_BUTTON_SIZE = Spacing.compactTarget
@@ -59,7 +61,7 @@ fun AaButton(onClick: () -> Unit, modifier: Modifier = Modifier, description: St
 }
 
 /** What a screen reader says for the [AaButton]: the choices change how the Quran is shown. */
-const val CHANGE_VIEW = "Change how the Quran is shown"
+val CHANGE_VIEW: String get() = SharedControlsText.changeLook
 
 private val AA_SIZE = 17.sp
 private val AA_LINE = 22.sp
@@ -67,7 +69,7 @@ private val AA_LINE = 22.sp
 /** A chevron pointing back (towards the start of the line). */
 @Composable
 fun BackButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    IconSymbolButton(LucideIcons.ChevronLeft, "Back", onClick, modifier, tint = QuranTheme.colors.text)
+    IconSymbolButton(LucideIcons.ChevronLeft, SharedPagesText.back, onClick, modifier, tint = QuranTheme.colors.text)
 }
 
 /**
@@ -93,7 +95,7 @@ private val NO_PULL: () -> Float = { 0f }
 private const val PULL_GROWTH = 0.35f
 
 /** What a screen reader says for [FullScreenButton] unless the caller names the view more closely. */
-const val FULL_SCREEN = "Open in full screen"
+val FULL_SCREEN: String get() = SharedControlsText.fullScreen
 
 /**
  * An arrow that steps to the month or year before or after. Without a place to go it stays, dimmed and switched off for a screen reader, so the name beside it does not move.

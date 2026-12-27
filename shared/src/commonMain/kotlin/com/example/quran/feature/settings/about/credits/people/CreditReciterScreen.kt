@@ -1,5 +1,7 @@
 package com.example.quran.feature.settings.about.credits.people
 
+import com.example.quran.core.language.words.PlayerRecitersText
+import com.example.quran.core.language.words.SettingsThanksText
 import com.example.quran.feature.settings.about.credits.rememberCreditTree
 import com.example.quran.feature.settings.about.credits.CreditsLoading
 import androidx.compose.foundation.layout.Arrangement
@@ -37,17 +39,17 @@ fun CreditReciterScreen(translations: List<TranslationChoice>, reciterId: String
     val tree = rememberCreditTree(translations)
     if (tree == null) { CreditsLoading(onBack); return }
     val credit = tree.reciter(reciterId)
-    PageScaffold(title = "Credits", onBack = onBack) {
+    PageScaffold(title = SettingsThanksText.credits, onBack = onBack) {
         ReciterHead(credit)
-        CreditGroup("The voice") {
+        CreditGroup(SettingsThanksText.theVoice) {
             credit.voices.forEach { block ->
                 val entry = block.entry
                 SourceBlock(entry.name, block.thanks, entry.facts, entry.notice, entry.address)
             }
         }
-        CreditGroup(if (credit.photographs.size > 1) "The photographs" else "The photograph") {
+        CreditGroup(if (credit.photographs.size > 1) SettingsThanksText.thePhotographs else SettingsThanksText.thePhotograph) {
             if (credit.photographs.isEmpty()) {
-                NameText("No photograph of this reciter is in the app, so a mark is shown in its place.", QuranTheme.typography.body, color = QuranTheme.colors.textSecondary, noWidow = true)
+                NameText(SettingsThanksText.noPhotograph, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary, noWidow = true)
             } else {
                 Column { credit.photographs.forEach { PhotographRow(it) { onPhotograph(it) } } }
             }
@@ -70,7 +72,7 @@ private fun ReciterHead(credit: ReciterCredit) {
 @Composable
 private fun PhotographRow(credit: PictureCredit, onClick: () -> Unit) {
     Column {
-        PortraitRow("Photograph by ${credit.author}", onClick, portrait = { PhotographFace(credit, it) }) {
+        PortraitRow(PlayerRecitersText.photographer(credit.author), onClick, portrait = { PhotographFace(credit, it) }) {
             NoWidowText(credit.licence, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
         }
         HairlineDivider()

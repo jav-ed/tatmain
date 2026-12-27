@@ -45,6 +45,7 @@ import com.example.quran.core.design.components.controls.selection.UnderlinedStr
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedControlsText
 
 private val CORNER = 24.dp
 private val GRIP_AREA = 24.dp
@@ -128,8 +129,8 @@ private fun Header(tabs: List<String>, selected: Int, expanded: Boolean, onSelec
 private fun Grip(expanded: Boolean, alone: Boolean, onToggle: () -> Unit) {
     Box(
         Modifier.fillMaxWidth().height(if (alone) Spacing.touchTarget else GRIP_AREA)
-            .semantics { contentDescription = "Choices" }
-            .clickable(onClickLabel = if (expanded) "Hide the choices" else "Show the choices", role = Role.Button, onClick = onToggle),
+            .semantics { contentDescription = SharedControlsText.choices }
+            .clickable(onClickLabel = if (expanded) SharedControlsText.hideChoices else SharedControlsText.showChoices, role = Role.Button, onClick = onToggle),
         contentAlignment = Alignment.Center,
     ) {
         Box(Modifier.width(GRIP_LENGTH).height(GRIP_THICKNESS).clip(CircleShape).background(QuranTheme.colors.divider))

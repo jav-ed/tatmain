@@ -32,6 +32,7 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.actionWord
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.model.PackState
+import com.example.quran.core.language.words.PlayerRecitersText
 import com.example.quran.feature.reciters.surahLine
 
 /** A small, explicitly requested gallery. Original framing and per-image rights stay visible; no background image fetching. */
@@ -42,35 +43,35 @@ fun PortraitsScreen(reciter: Reciter, center: DownloadCenter?, onCredits: (Pictu
     var selected by rememberSaveable(reciter.id) { mutableStateOf<String?>(null) }
     var openPack by rememberSaveable { mutableStateOf<String?>(null) }
     Box {
-        PageScaffold(title = "Photographs", onBack = onBack) {
+        PageScaffold(title = PlayerRecitersText.photographs, onBack = onBack) {
             NameText(reciter.name, QuranTheme.typography.entry)
             if (images == null) {
-                QuranText(if (pictures.loaded) "There are no reviewed photographs of this reciter yet." else "Loading photographs…", QuranTheme.typography.body)
+                QuranText(if (pictures.loaded) PlayerRecitersText.noPhotographs else PlayerRecitersText.loadingPhotographs, QuranTheme.typography.body)
                 return@PageScaffold
             }
             val credit = if (selected == null) images.first() else images.single { it.file == selected }
             val index = images.indexOf(credit)
             // Keep selection above the changing image height. Shared tabs fit short names and scroll at large text sizes.
-            if (images.size > 1) UnderlineTabs(images.indices.map { "Photo ${it + 1}" }, index, { selected = images[it].file })
-            QuranText("Photograph ${index + 1} of ${images.size}", QuranTheme.typography.label)
+            if (images.size > 1) UnderlineTabs(images.indices.map { PlayerRecitersText.photo(it + 1) }, index, { selected = images[it].file })
+            QuranText(PlayerRecitersText.photographOf(index + 1, images.size), QuranTheme.typography.label)
             val bitmap = rememberPortraitBitmap(credit)
             if (bitmap != null) {
-                Image(bitmap, "Photograph of ${reciter.name}, by ${credit.author}",
+                Image(bitmap, PlayerRecitersText.photographSpoken(reciter.name, credit.author),
                     Modifier.fillMaxWidth().aspectRatio((bitmap.width.toFloat() / bitmap.height).coerceIn(0.8f, 1.6f)), contentScale = ContentScale.Fit)
             } else {
-                QuranText("This photograph is not on this phone yet. Get the photographs below to view it.", QuranTheme.typography.body)
+                QuranText(PlayerRecitersText.photographNotHere, QuranTheme.typography.body)
             }
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                NameText("Photograph by ${credit.author}", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
-                TextButton("Photo credits", { onCredits(credit) }, atStart = true)
+                NameText(PlayerRecitersText.photographer(credit.author), QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+                TextButton(PlayerRecitersText.photoCredits, { onCredits(credit) }, atStart = true)
             }
             val pack = pictures.packOf(reciter.id)
             if (pack != null && center != null) {
                 val states by center.states.collectAsState()
                 val state = states[pack.id]
-                if (state == null) QuranText("Loading photographs…", QuranTheme.typography.caption)
+                if (state == null) QuranText(PlayerRecitersText.loadingPhotographs, QuranTheme.typography.caption)
                 else PackRow(
-                    title = "More photographs", line = surahLine(pack, state), mark = state.mark(pack), progress = state.fraction(pack),
+                    title = PlayerRecitersText.morePhotographs, line = surahLine(pack, state), mark = state.mark(pack), progress = state.fraction(pack),
                     action = state.actionWord(), onClick = { openPack = pack.id }, onAction = {
                         when (state) {
                             PackState.NotYet, PackState.Ready -> openPack = pack.id
@@ -79,7 +80,7 @@ fun PortraitsScreen(reciter: Reciter, center: DownloadCenter?, onCredits: (Pictu
                         }
                     },
                 )
-            } else if (pack != null) QuranText("Photograph downloads are unavailable on this device.", QuranTheme.typography.caption)
+            } else if (pack != null) QuranText(PlayerRecitersText.photographsUnavailable, QuranTheme.typography.caption)
         }
         if (center != null) PackSheetLayer(center, openPack, { openPack = null }, onUse = { openPack = null })
     }

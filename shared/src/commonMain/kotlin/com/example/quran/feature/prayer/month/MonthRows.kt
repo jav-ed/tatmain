@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.month
 
+import com.example.quran.core.prayer.model.PrayerNames
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.foundation.background
@@ -30,7 +31,6 @@ import com.example.quran.core.language.words.PrayerMonthText
 import com.example.quran.core.prayer.schedule.MonthDay
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.core.time.TimeText
-import com.example.quran.feature.prayer.PrayerNames
 import kotlin.math.abs
 
 internal val DAY_WIDTH = 40.dp

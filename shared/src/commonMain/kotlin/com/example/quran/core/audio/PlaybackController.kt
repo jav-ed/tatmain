@@ -17,6 +17,7 @@ import com.example.quran.core.audio.sleep.SleepTimer
 import com.example.quran.core.audio.spoken.SpokenLibrary
 import com.example.quran.core.audio.spoken.Heard
 import com.example.quran.core.audio.timing.AyahTimes
+import com.example.quran.core.language.words.PlayerQueueText
 import com.example.quran.core.model.AyahRef
 import kotlinx.coroutines.CoroutineScope
 import kotlin.concurrent.Volatile
@@ -177,7 +178,7 @@ class PlaybackController(
                     val ayah = if (playing.queuedPerAyah) playing.atQueueIndex(index).ayah else playing.ayah
                     lastRequest = PlaybackRequest.of(playing).copy(ayah = ayah.ayah)
                     lastPlayWhenReady = playing.isPlaying
-                    PlayerState.Problem(playing.reciter, ayah, "Could not play $ayah: $reason", retryable = true)
+                    PlayerState.Problem(playing.reciter, ayah, PlayerQueueText.couldNotPlay(ayah, reason), retryable = true)
                 }
             }
         }

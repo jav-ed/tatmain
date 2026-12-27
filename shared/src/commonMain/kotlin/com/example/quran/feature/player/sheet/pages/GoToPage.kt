@@ -1,5 +1,6 @@
 package com.example.quran.feature.player.sheet.pages
 
+import com.example.quran.core.language.words.PlayerControlsText
 import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -31,6 +32,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.marks.quran.QuranMark
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.feature.player.sheet.PlayerActions
 import kotlin.math.abs
 
@@ -46,18 +48,18 @@ private val SkipSteps = listOf(-10, -5, 5, 10)
 internal fun GoToPage(state: PlayerState.Playing, surahName: String, steps: SurahSteps, actions: PlayerActions) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         // A recitation that cannot say which ayah it is at leads to its surah.
-        ReaderDoor(if (state.following) "$surahName · ayah ${state.ayah.ayah}" else surahName, state.progress, actions.onShowInReader)
+        ReaderDoor(if (state.following) SharedPlacesText.surahAyah(surahName, state.ayah.ayah) else surahName, state.progress, actions.onShowInReader)
 
-        if (state.following) RowGroup("Skip ayat") { row { SkipRow(actions.onSkipBy) } }
+        if (state.following) RowGroup(PlayerControlsText.skip) { row { SkipRow(actions.onSkipBy) } }
 
         val nextTo = listOfNotNull(
-            steps.previous?.let { Triple("Previous surah", it, LucideIcons.SkipBack) },
-            steps.next?.let { Triple("Next surah", it, LucideIcons.SkipForward) },
+            steps.previous?.let { Triple(PlayerControlsText.previousSurah, it, LucideIcons.SkipBack) },
+            steps.next?.let { Triple(PlayerControlsText.nextSurah, it, LucideIcons.SkipForward) },
         )
         // It is a quiet row, so the reader's door above stays the strong one (owner, 2026-12-05).
-        RowGroup("Other surahs") {
+        RowGroup(PlayerControlsText.otherSurahs) {
             row {
-                JumpRow(SharedPagesText.goToASurah, "Next, by place, or any surah", null, actions.onGoToASurah, chevron = true, mark = { QuranMark() }, stacked = true)
+                JumpRow(SharedPagesText.goToASurah, PlayerControlsText.otherSurahsLine, null, actions.onGoToASurah, chevron = true, mark = { QuranMark() }, stacked = true)
             }
             nextTo.forEach { (title, surah, icon) -> row { JumpRow(title, "${surah.number}. ${surah.transliteratedName}", icon, { actions.onGoToSurah(surah) }) } }
         }
@@ -75,7 +77,7 @@ private fun SkipRow(onSkipBy: (Int) -> Unit) {
                 Modifier
                     .weight(1f)
                     .heightIn(min = 52.dp)
-                    .semantics { contentDescription = "${if (step < 0) "Back" else "Forward"} ${abs(step)} ayat" }
+                    .semantics { contentDescription = SharedPlacesText.ayatCount(abs(step)).let { if (step < 0) PlayerControlsText.backBy(it) else PlayerControlsText.forwardBy(it) } }
                     .clickable(role = Role.Button) { onSkipBy(step) },
                 contentAlignment = Alignment.Center,
             ) {

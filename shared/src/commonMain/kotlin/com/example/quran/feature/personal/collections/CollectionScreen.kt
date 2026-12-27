@@ -32,6 +32,8 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.rowMotion
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PersonalSavedText
+import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.SavedPassage
 import com.example.quran.core.personal.AyahCollection
@@ -63,14 +65,14 @@ fun CollectionScreen(
             item(key = "name") {
                 if (!renaming) {
                     Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.pageSide), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End) {
-                        TextButton("Rename", { renaming = true })
-                        IconSymbolButton(LucideIcons.Trash, "Delete this collection", {
-                            asked = RemoveAsk(collection.name, "Delete", "Delete this collection?", onDelete)
+                        TextButton(SharedActionsText.rename, { renaming = true })
+                        IconSymbolButton(LucideIcons.Trash, PersonalSavedText.deleteCollection, {
+                            asked = RemoveAsk(collection.name, SharedActionsText.delete, PersonalSavedText.deleteCollectionAsk, onDelete)
                         })
                     }
                 } else {
                     NameEditor(
-                        "Name of the collection", "Save name",
+                        PersonalSavedText.nameOfCollection, PersonalSavedText.saveName,
                         onSave = { onRename(it); renaming = false },
                         modifier = Modifier.padding(horizontal = Spacing.pageSide),
                         initial = collection.name, focused = true, onCancel = { renaming = false },
@@ -80,7 +82,7 @@ fun CollectionScreen(
             if (collection.passages.isEmpty()) {
                 item(key = "empty") {
                     QuranText(
-                        "Nothing in this collection yet. Hold an ayah while you read and choose Add to a collection.",
+                        PersonalSavedText.emptyCollection,
                         QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr),
                         color = QuranTheme.colors.textSecondary,
                         modifier = Modifier.padding(horizontal = Spacing.pageSide).padding(top = Spacing.l),
@@ -91,8 +93,8 @@ fun CollectionScreen(
                 val surah = metadata.surah(passage.surah)
                 val place = placeWords(surah, passage)
                 Column(rowMotion()) {
-                    RemovableRow(word = "Remove", description = "Remove $place from ${collection.name}", onRemove = { onRemove(passage) }) {
-                        PassageRow(surah, passage, onClick = { onOpen(passage) }, onLongClick = { asked = RemoveAsk(placeLine(surah, passage), "Remove", question = null) { onRemove(passage) } }, longClickLabel = "Remove from ${collection.name}")
+                    RemovableRow(word = SharedActionsText.remove, description = PersonalSavedText.removePlaceFrom(place, collection.name), onRemove = { onRemove(passage) }) {
+                        PassageRow(surah, passage, onClick = { onOpen(passage) }, onLongClick = { asked = RemoveAsk(placeLine(surah, passage), SharedActionsText.remove, question = null) { onRemove(passage) } }, longClickLabel = PersonalSavedText.removeFrom(collection.name))
                     }
                 }
             }

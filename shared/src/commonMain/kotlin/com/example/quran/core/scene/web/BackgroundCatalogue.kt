@@ -7,6 +7,7 @@ import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.License
 import com.example.quran.core.download.model.PackFile
 import com.example.quran.core.download.transfer.DownloadFailure
+import com.example.quran.core.language.words.LookScenesText
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -18,7 +19,7 @@ internal object BackgroundCatalogue {
     const val DEFAULT = "background:aqsa"
     private val idPattern = Regex("[a-z][a-z0-9-]{0,40}")
     private val digest = Regex("[a-f0-9]{64}")
-    private val names = mapOf("aqsa" to "Al-Aqsa at sunset", "aqsa-blue" to "Al-Aqsa at blue hour")
+    private val names get() = mapOf("aqsa" to LookScenesText.aqsaSunset, "aqsa-blue" to LookScenesText.aqsaBlue)
 
     @Serializable
     private class Index(
@@ -69,8 +70,8 @@ internal object BackgroundCatalogue {
                 requireNotNull(images[key]?.takeIf { it.scene == id }) { "Missing adhan background frame $key" }
             }
             DownloadPack(
-                "background:$id", AssetKind.Background, names[id] ?: id.replace('-', ' ').replaceFirstChar { it.uppercase() },
-                "Portrait and wide", DataProvider.OurDrawings, License.PlayerArtwork,
+                "background:$id", AssetKind.Background, { names[id] ?: id.replace('-', ' ').replaceFirstChar { it.uppercase() } },
+                { LookScenesText.portraitAndWide }, DataProvider.OurDrawings, License.PlayerArtwork,
                 pair.map { PackFile(BASE + it.file, "$FOLDER/${it.file}", it.sha256, it.bytes) },
                 thanked = emptyList(), check = { files -> pair.forEachIndexed { i, frame -> frame.check(files[i].bytes) } },
             )

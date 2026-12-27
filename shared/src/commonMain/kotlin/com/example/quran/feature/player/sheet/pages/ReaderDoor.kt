@@ -22,6 +22,7 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PlayerControlsText
 
 /**
  * The first door of the Go to page, and the strongest: the reader at the ayah that plays ([line] says which), as the one card of the page, with how far through the surah the recitation is as the
@@ -39,7 +40,7 @@ internal fun ReaderDoor(line: String, progress: Float, onShowInReader: () -> Uni
                 horizontalArrangement = Arrangement.spacedBy(Spacing.m),
             ) {
                 Column(Modifier.weight(1f)) {
-                    QuranText("Show in the reader", typography.entry)
+                    QuranText(PlayerControlsText.showInReader, typography.entry)
                     QuranText(line, typography.caption, color = colors.textSecondary)
                 }
                 LucideIcon(LucideIcons.ArrowRight, colors.text, size = IconSize.large)

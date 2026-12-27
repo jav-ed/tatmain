@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.call
 
+import com.example.quran.core.prayer.model.PrayerNames
 import com.example.quran.core.language.words.PrayerCallText
 import com.example.quran.core.language.words.PrayerTimesText
 import com.example.quran.core.language.words.SharedPagesText
@@ -10,7 +11,6 @@ import com.example.quran.core.prayer.call.CallPermissions
 import com.example.quran.feature.prayer.call.setup.deliveryIssue
 import com.example.quran.core.prayer.call.CallSettings
 import com.example.quran.core.prayer.model.Prayer
-import com.example.quran.feature.prayer.PrayerNames
 
 /** The words of the page of the call to prayer, in one place. Plain sentences about what the phone does; none of them carries text of the Quran. */
 object CallPageWords {

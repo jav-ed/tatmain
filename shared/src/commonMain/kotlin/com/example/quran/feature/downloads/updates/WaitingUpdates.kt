@@ -13,6 +13,8 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.formatBytes
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.model.PackState
+import com.example.quran.core.language.words.DownloadsPageText
+import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.updates.Update
 import com.example.quran.core.updates.Updates
 import com.example.quran.feature.downloads.hub.AdhanTimings
@@ -22,7 +24,7 @@ import com.example.quran.feature.downloads.hub.SectionLabel
 import com.example.quran.feature.downloads.hub.TimingNotice
 
 @Composable
-internal fun UpdatesHeading() = SectionLabel("Updates")
+internal fun UpdatesHeading() = SectionLabel(DownloadsPageText.updates)
 
 /** What the app keeps current by itself: the times of the adhan words, with the choice of it. */
 @Composable
@@ -49,17 +51,17 @@ internal fun WaitingUpdates(updates: Updates, open: List<Update>, center: Downlo
                 icon = LucideIcons.RefreshCw,
                 name = update.name,
                 line = when {
-                    failed -> "The new version did not arrive. What you have is still here."
-                    else -> update.change ?: "A newer version from ${update.publisher}."
+                    failed -> DownloadsPageText.updateFailed
+                    else -> update.change ?: DownloadsPageText.newerFrom(update.publisher)
                 },
-                end = KindEnd.Word(if (failed) "Try again" else "Update"),
+                end = KindEnd.Word(if (failed) SharedActionsText.tryAgain else DownloadsPageText.update),
                 onClick = { updates.take(update) },
             )
             HairlineDivider()
         }
-        if (open.size > 1) TextButton(if (open.size == 2) "Update both" else "Update all ${open.size}", { open.forEach(updates::take) }, atStart = true)
+        if (open.size > 1) TextButton(if (open.size == 2) DownloadsPageText.updateBoth else DownloadsPageText.updateAll(open.size), { open.forEach(updates::take) }, atStart = true)
         NoWidowText(
-            "${formatBytes(open.sumOf { center.pack(it.packId).bytes })}. What you have stays in use until the new ${if (open.size == 1) "one is" else "ones are"} here and checked.",
+            formatBytes(open.sumOf { center.pack(it.packId).bytes }).let { if (open.size == 1) DownloadsPageText.oneStays(it) else DownloadsPageText.manyStay(it) },
             QuranTheme.typography.caption, Modifier.padding(top = Spacing.s, bottom = Spacing.l), color = QuranTheme.colors.textSecondary,
         )
     }

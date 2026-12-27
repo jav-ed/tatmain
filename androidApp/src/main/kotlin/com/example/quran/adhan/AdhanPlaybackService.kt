@@ -12,9 +12,11 @@ import com.example.quran.QuranApplication
 import com.example.quran.call.CallNotifications
 import com.example.quran.call.readCallNotice
 import com.example.quran.call.writeCallNotice
+import com.example.quran.core.language.words.PrayerNoticesText
 import com.example.quran.core.prayer.adhan.AdhanPlayback
 import com.example.quran.core.prayer.adhan.AdhanVoices
 import com.example.quran.core.prayer.call.CallNotice
+import com.example.quran.core.prayer.model.PrayerNames
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -68,9 +70,9 @@ class AdhanPlaybackService : Service() {
         token = requestedToken
         // The foreground deadline also covers validation. No sound starts until the exact installed bytes are proved.
         try {
-            startForeground(ADHAN_NOTICE_ID, adhanNotification(this, notice, token, "Preparing the recording · Stop is available"))
+            startForeground(ADHAN_NOTICE_ID, adhanNotification(this, notice, token, PrayerNoticesText.preparingRecording))
         } catch (problem: RuntimeException) {
-            fail(notice, "The phone refused foreground adhan playback: ${problem.message ?: problem::class.simpleName}", startId, requestedToken)
+            fail(notice, PrayerNoticesText.refusedForeground(problem.message ?: problem.toString()), startId, requestedToken)
             return START_NOT_STICKY
         }
         work = scope.launch {
@@ -78,7 +80,7 @@ class AdhanPlaybackService : Service() {
             try {
                 // A call at prayer time sounds while the phone is in a pocket or on a table, so its Stop must be reachable from the lock screen: it needs the notices. A preview is a press on
                 // the open screen, whose own Stop button is right there, and Android asks no notice permission to run a foreground service (its notice then shows in the Task Manager only).
-                if (!preview) check(CallNotifications(this@AdhanPlaybackService).adhanAllowed()) { "Allow Adhan playback notices in this app's phone settings so the Stop action stays available." }
+                if (!preview) check(CallNotifications(this@AdhanPlaybackService).adhanAllowed()) { PrayerNoticesText.allowPlayback }
                 if (!preview) com.example.quran.core.prayer.adhan.requireTimelyAdhan(notice.utcSeconds, System.currentTimeMillis() / 1000)
                 val voice = AdhanVoices.byId(voiceId)
                 check(preview || notice.isTest || voice.canChooseFor(checkNotNull(notice.prayer))) { "Adhan '$voiceId' is not verified for ${notice.prayer}" }
@@ -90,14 +92,14 @@ class AdhanPlaybackService : Service() {
                     val current = (application as QuranApplication).settingsStore.call.load()
                     val prayer = checkNotNull(notice.prayer)
                     check(current.kindOf(prayer) == com.example.quran.core.prayer.call.CallKind.Adhan && current.voiceIds[prayer] == voiceId) {
-                        "The sound choice for $prayer changed before delivery; the old adhan was not played."
+                        PrayerNoticesText.choiceChanged(PrayerNames.title(prayer))
                     }
                     current.volume
                 }
                 check(voice.pack.bytes in 1..8_000_000) { "Adhan '$voiceId' exceeds the bounded playback input: ${voice.pack.bytes} bytes" }
                 val bytes = withContext(Dispatchers.IO) {
                     val store = (application as QuranApplication).downloads.store
-                    check(store.isReady(voice.pack)) { "The recording for ${voice.name} is not installed. Download it again in Call to prayer." }
+                    check(store.isReady(voice.pack)) { PrayerNoticesText.notInstalled(voice.name) }
                     store.readVerified(voice.pack, voice.pack.files.single())
                 }
                 if (token != AdhanStatus.generation) { stopSelfResult(startId); return@launch }
@@ -107,7 +109,7 @@ class AdhanPlaybackService : Service() {
                     if (token == requestedToken && AdhanStatus.generation == requestedToken) stopCurrent(startId)
                 }
                 focus = audioFocus
-                check(audioFocus.acquire()) { "The phone did not give the adhan audio focus. Another call or app may be using sound." }
+                check(audioFocus.acquire()) { PrayerNoticesText.noAudioFocus }
                 source = ByteAudio(bytes)
                 val media = MediaPlayer()
                 player = media
@@ -146,7 +148,7 @@ class AdhanPlaybackService : Service() {
                             adhanNotification(this@AdhanPlaybackService, notice, token, detail, scheduled, locked, opened))
                         (application as QuranApplication).timetable.refresh()
                     } catch (problem: Exception) {
-                        fail(notice, "Adhan '$voiceId' could not start playback: ${problem.message ?: problem::class.simpleName}", startId, requestedToken)
+                        fail(notice, PrayerNoticesText.notStarted(voiceId, problem.message ?: problem.toString()), startId, requestedToken)
                     }
                 }
                 media.setOnSeekCompleteListener { startReady(it) }
@@ -159,19 +161,19 @@ class AdhanPlaybackService : Service() {
                         else if (Build.VERSION.SDK_INT >= 26) it.seekTo(voice.startMs.toLong(), MediaPlayer.SEEK_CLOSEST)
                         else it.seekTo(voice.startMs)
                     } catch (problem: Exception) {
-                        fail(notice, "Adhan '$voiceId' could not reach its reviewed opening: ${problem.message ?: problem::class.simpleName}", startId, requestedToken)
+                        fail(notice, PrayerNoticesText.notReached(voiceId, problem.message ?: problem.toString()), startId, requestedToken)
                     }
                 }
                 media.setOnCompletionListener {
                     if (requestedToken != token || token != AdhanStatus.generation || it !== player) return@setOnCompletionListener
                     if (session?.repeatAtEnd() != true) stopCurrent(startId, completed = notice.takeUnless { preview })
                 }
-                media.setOnErrorListener { _, what, extra -> fail(notice, "The phone could not decode adhan '$voiceId' (player=$what, detail=$extra). Download it again or choose another voice.", startId, requestedToken); true }
+                media.setOnErrorListener { _, what, extra -> fail(notice, PrayerNoticesText.notDecoded(voiceId, what, extra), startId, requestedToken); true }
                 media.prepareAsync()
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (problem: Exception) {
-                fail(notice, "Adhan '$voiceId' could not play: ${problem.message ?: problem::class.simpleName}", startId, requestedToken)
+                fail(notice, PrayerNoticesText.notPlayed(voiceId, problem.message ?: problem.toString()), startId, requestedToken)
             }
         }
         return START_NOT_STICKY
@@ -181,7 +183,7 @@ class AdhanPlaybackService : Service() {
         if (requestedToken != token || token != AdhanStatus.generation) return
         Log.e("AdhanPlayback", reason)
         AdhanStatus.state.value = AdhanPlayback.Failed(checkNotNull(notice.voiceId), reason)
-        CallNotifications(this).show(notice.copy(id = "adhan-failed-${notice.id}", title = "Adhan could not play", text = reason, voiceId = null))
+        CallNotifications(this).show(notice.copy(id = "adhan-failed-${notice.id}", title = PrayerNoticesText.couldNotPlay, text = reason, voiceId = null))
         cleanup()
         stopSelfResult(maxOf(startId, latestStart))
     }
@@ -242,10 +244,10 @@ class AdhanPlaybackService : Service() {
             try {
                 if (Build.VERSION.SDK_INT >= 26) context.startForegroundService(intent) else context.startService(intent)
             } catch (problem: RuntimeException) {
-                val reason = "The phone refused to start adhan '$voice': ${problem.message}"
+                val reason = PrayerNoticesText.refusedStart(voice, problem.message ?: problem.toString())
                 Log.e("AdhanPlayback", reason, problem)
                 AdhanStatus.state.value = AdhanPlayback.Failed(voice, reason)
-                CallNotifications(context).show(notice.copy(id = "adhan-start-failed-${notice.id}", title = "Adhan could not start", text = reason, voiceId = null))
+                CallNotifications(context).show(notice.copy(id = "adhan-start-failed-${notice.id}", title = PrayerNoticesText.couldNotStart, text = reason, voiceId = null))
             }
         }
     }

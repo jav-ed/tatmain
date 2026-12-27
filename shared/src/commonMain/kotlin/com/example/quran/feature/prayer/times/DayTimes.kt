@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.times
 
+import com.example.quran.core.prayer.model.PrayerNames
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,7 +37,6 @@ import com.example.quran.core.prayer.schedule.PrayerOutlook
 import com.example.quran.core.prayer.schedule.TimedPrayer
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.core.time.TimeText
-import com.example.quran.feature.prayer.PrayerNames
 import com.example.quran.feature.prayer.PrayerWords
 
 private val TIME_WIDTH = 96.dp

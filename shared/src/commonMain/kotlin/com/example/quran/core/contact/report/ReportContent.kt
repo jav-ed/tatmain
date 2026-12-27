@@ -35,12 +35,16 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SettingsContactText
+import com.example.quran.core.language.words.SettingsReportText
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedPagesText
 
 /** The row that opens it, in the actions of an ayah and under what is heard. */
-const val SOMETHING_WRONG = "Something wrong here?"
+val SOMETHING_WRONG: String get() = SettingsReportText.door
 
 /** The name of the sheet and of the page. */
-const val WHAT_IS_WRONG = "What is wrong?"
+val WHAT_IS_WRONG: String get() = SettingsReportText.title
 
 /** The sheet over the reader, for the ayah that was held. */
 @Composable
@@ -51,7 +55,7 @@ fun ReportSheet(place: ReportPlace, facts: ReportFacts, onClose: () -> Unit) {
                 QuranText(WHAT_IS_WRONG, QuranTheme.typography.title)
                 QuranText("${place.words} · ${place.surahName}", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
             }
-            IconSymbolButton(LucideIcons.X, "Close", onClose)
+            IconSymbolButton(LucideIcons.X, SharedPagesText.close, onClose)
         }
         ReportReasons(place, facts)
     }
@@ -72,11 +76,11 @@ fun ReportHeard(start: ReportPlace, ayat: IntRange, facts: ReportFacts, lacking:
                 QuranText(place.surahName, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
             }
             ayah?.let { now ->
-                if (now > ayat.first) IconSymbolButton(LucideIcons.ChevronLeft, "The ayah before", { ayah = now - 1 })
-                if (now < ayat.last) IconSymbolButton(LucideIcons.ChevronRight, "The next ayah", { ayah = now + 1 })
+                if (now > ayat.first) IconSymbolButton(LucideIcons.ChevronLeft, SettingsReportText.ayahBefore, { ayah = now - 1 })
+                if (now < ayat.last) IconSymbolButton(LucideIcons.ChevronRight, SettingsReportText.ayahAfter, { ayah = now + 1 })
             }
         }
-        if (ayah?.let(lacking) == true) NoWidowText("We know that this reading does not have this ayah.", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+        if (ayah?.let(lacking) == true) NoWidowText(SettingsReportText.knownLacking, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
         ReportReasons(place, facts)
     }
 }
@@ -97,14 +101,14 @@ private fun ReportReasons(place: ReportPlace, facts: ReportFacts) {
         CopyLetter(letter)
         AddressCopy(Modifier.fillMaxWidth(), inline = true)
     } else {
-        NoWidowText("Your email app opens with the letter already written. It is sent only when you press send.", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+        NoWidowText(SettingsReportText.letterReady, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
     }
 }
 
 @Composable
 private fun ReasonRow(label: String, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = "Write to us", onClick = onClick).heightIn(min = Spacing.touchTarget).padding(vertical = Spacing.s),
+        Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = SettingsContactText.writeToUs, onClick = onClick).heightIn(min = Spacing.touchTarget).padding(vertical = Spacing.s),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         QuranText(label, QuranTheme.typography.body, Modifier.weight(1f))
@@ -118,7 +122,7 @@ private fun CopyLetter(letter: MailDraft) {
     @Suppress("DEPRECATION")
     val clipboard = LocalClipboardManager.current
     var copied by rememberCopyFeedback()
-    TextButton(if (copied) "Copied" else "Copy the letter", {
+    TextButton(if (copied) SharedActionsText.copied else SettingsReportText.copyLetter, {
         clipboard.setText(AnnotatedString("${letter.subject}\n\n${letter.body}"))
         copied = true
     }, atStart = true)

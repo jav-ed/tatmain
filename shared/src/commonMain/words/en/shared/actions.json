@@ -16,5 +16,22 @@
   "copy": "Copy",
   "copied": "Copied",
   "get": "Get",
-  "details": "Details"
+  "details": "Details",
+  "openInReader": "Open in the reader",
+  "back": "Back",
+  "download": "Download",
+  "goOn": "Continue",
+  "notNow": "Not now",
+  "getIt": "Get it",
+  "getThese": "Get {what}",
+  "hide": "Hide",
+  "manage": "Manage",
+  "browse": "Browse",
+  "clear": "Clear",
+  "select": "Select",
+  "selectAll": "Select all",
+  "readMore": "Read more",
+  "readLess": "Read less",
+  "keep": "Keep",
+  "show": "Show"
 }

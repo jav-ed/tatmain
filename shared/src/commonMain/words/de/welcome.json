@@ -5,5 +5,18 @@
   "continueOn": "Weiter",
   "readingPreferences": "So möchtest du lesen",
   "releaseLine": "Was neu ist und wie du uns Rückmeldung gibst.",
-  "reciter": "Rezitator"
+  "reciter": "Rezitator",
+  "homeBackground": "Hintergrund der Startseite",
+  "pictureHere": "{name} ist auf deiner Startseite. Tippe auf ein anderes Bild, um es zu ändern.",
+  "pictureComing": "{name} wird geladen ({size}). Du kannst weitermachen: Es erscheint von selbst auf deiner Startseite.",
+  "pictureWifi": "{name} ({size}) kommt, sobald du im WLAN bist.",
+  "pictureTap": "{name} ist noch nicht geladen ({size}). Tippe darauf, um es zu holen.",
+  "pictureNotYet": "{name} ist noch nicht geladen.",
+  "salam": "Assalamu alaikum",
+  "baraka": "Möge Allah Baraka in dein Lesen legen.",
+  "replayAnimation": "Animation noch einmal abspielen",
+  "resumeAnimation": "Animation fortsetzen",
+  "pauseAnimation": "Animation anhalten",
+  "reflection": "Unser Gedanke",
+  "replayWelcome": "Willkommen noch einmal abspielen"
 }

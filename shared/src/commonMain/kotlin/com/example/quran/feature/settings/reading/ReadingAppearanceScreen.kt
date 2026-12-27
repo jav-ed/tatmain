@@ -21,6 +21,7 @@ import com.example.quran.core.design.components.rows.SettingRow
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.levelArrival
+import com.example.quran.core.language.words.SettingsReadingText
 import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.feature.settings.SettingsTopic
@@ -30,8 +31,10 @@ import com.example.quran.feature.settings.reading.controls.typography.LatinFontR
 
 private enum class ReadingTab { Text, Layout, Theme, Translations }
 
-private enum class FontUse(val title: String) {
-    Arabic("Arabic style"), Interface("App font"), Translation("Translation font"),
+private enum class FontUse(private val titleWords: () -> String) {
+    Arabic({ SettingsReadingText.arabicStyle }), Interface({ SettingsReadingText.appFont }), Translation({ SettingsReadingText.translationFont });
+
+    val title: String get() = titleWords()
 }
 
 /** Aa opens a page over the reader or a dua. Only the current choice scrolls, so the tabs stay within reach. */
@@ -58,10 +61,10 @@ fun ReadingAppearanceScreen(
             panelKey = tab,
             panelScroll = textScroll.takeIf { choosing == null && tab == ReadingTab.Text },
             panelModifier = arrival,
-            title = choosing?.title ?: "How you read",
+            title = choosing?.title ?: SettingsReadingText.howYouRead,
             onBack = if (choosing == null) onBack else returnToText,
             actions = {
-                if (choosing == null) IconSymbolButton(LucideIcons.Settings, "All settings", onOpenSettings)
+                if (choosing == null) IconSymbolButton(LucideIcons.Settings, SettingsReadingText.allSettings, onOpenSettings)
             },
             pinned = {
                 if (choosing == null) {

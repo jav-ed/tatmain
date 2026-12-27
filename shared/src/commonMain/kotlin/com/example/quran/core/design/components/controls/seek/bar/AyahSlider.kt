@@ -4,9 +4,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.controls.seek.lens.SeekRuler
+import com.example.quran.core.language.words.SharedControlsText
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.SurahsListText
 
 /** The test tag and description of the seek bar, see [AyahSlider]. The toggle that shows the bar in the reader has a name of its own, close to this one, so a screen reader tells the two apart. */
-const val AYAH_SLIDER_DESCRIPTION = "Go to an ayah"
+val AYAH_SLIDER_DESCRIPTION: String get() = SharedControlsText.goToAyah
 
 /**
  * A seek bar over the ayat of a surah (feature A1): from the first ayah to number [count], with its thumb at [ayah]. The bar itself, its tap, its drag and its set-progress action for the
@@ -20,9 +23,9 @@ const val AYAH_SLIDER_DESCRIPTION = "Go to an ayah"
 @Composable
 fun AyahSlider(ayah: Int, count: Int, onSeek: (Int) -> Unit, modifier: Modifier = Modifier, onDrag: (Int?) -> Unit = {}, keepsPlace: Boolean = false) {
     val ruler = rememberAyahWords(count)
-    SeekBar({ ayah }, min = 1, max = count, onSeek = onSeek, description = AYAH_SLIDER_DESCRIPTION, stateText = { "Ayah $it of $count" }, modifier = modifier, onDrag = onDrag, ruler = ruler, keepsPlace = keepsPlace)
+    SeekBar({ ayah }, min = 1, max = count, onSeek = onSeek, description = AYAH_SLIDER_DESCRIPTION, stateText = { SharedPagesText.ayahOf(it, count) }, modifier = modifier, onDrag = onDrag, ruler = ruler, keepsPlace = keepsPlace)
 }
 
 /** The words of the lens over the ayat of a surah of [count] ayat, one wording wherever a finger steers through ayat (the slider, the slide on the player bar, [SlideSeek], the reader's edge slider). */
 @Composable
-fun rememberAyahWords(count: Int): SeekRuler = remember(count) { SeekRuler(caption = "Ayah", total = "of $count", hint = "Slide up to go ayah by ayah") }
+fun rememberAyahWords(count: Int): SeekRuler = remember(count) { SeekRuler(caption = SharedControlsText.ayah, total = SurahsListText.of(count), hint = SharedControlsText.slideUp) }

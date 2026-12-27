@@ -24,6 +24,10 @@ import com.example.quran.core.design.components.controls.RemoveWithConfirm
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PersonalGoalText
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.AyahNumbering
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
@@ -57,7 +61,7 @@ fun ReadingGoalScreen(
 ) {
     val numbering = remember(metadata) { AyahNumbering(metadata) }
     var changing by rememberSaveable { mutableStateOf(false) }
-    PageScaffold(title = "Reading goal", onBack = onBack) {
+    PageScaffold(title = SharedPagesText.readingGoal, onBack = onBack) {
         if (goal == null || changing) {
             GoalSetup(numbering, metadata, position, hasGoal = goal != null, onCancel = { changing = false }) { perDay, start ->
                 onStart(perDay, start)
@@ -70,37 +74,37 @@ fun ReadingGoalScreen(
         val celebrating = rememberCelebrating(celebrate, plan.todayDone || plan.finished)
         if (celebrating) DayCelebration()
         if (next == null) {
-            GoalHero("Alhamdulillah, you read the whole Quran with this goal. May Allah put baraka in it.", primary = "Start a new goal", onPrimary = { changing = true })
+            GoalHero(PersonalGoalText.finished, primary = PersonalGoalText.startNew, onPrimary = { changing = true })
             GoalProgress(plan, numbering, metadata)
             return@PageScaffold
         }
         GoalHero(
             headline = portionHeadline(next, metadata),
-            primary = if (plan.todayDone) "I read another portion" else "I read this portion",
+            primary = if (plan.todayDone) PersonalGoalText.readAnother else PersonalGoalText.readThis,
             onPrimary = { onMarkDay(today, plan.doneToday + next.count) },
-            label = "Today's portion",
+            label = PersonalGoalText.todaysPortion,
             line = portionLine(next),
-            note = if (plan.todayDone) "Mashallah, today's portion is done." else null,
-            secondary = "Open in the reader",
+            note = if (plan.todayDone) PersonalGoalText.done else null,
+            secondary = SharedActionsText.openInReader,
             onSecondary = { onOpenReader(next.first) },
         )
         GoalProgress(plan, numbering, metadata)
-        plan.finishDay?.let { QuranText("At this pace you inshallah finish on ${dateText(it)}.", QuranTheme.typography.body, color = QuranTheme.colors.textSecondary) }
+        plan.finishDay?.let { QuranText(PersonalGoalText.finishOn(dateText(it)), QuranTheme.typography.body, color = QuranTheme.colors.textSecondary) }
         WeekMarks(weekOf(today, weekStart, goal.ayahsPerDay, days), Modifier.padding(top = Spacing.xs))
         Column(Modifier.padding(top = Spacing.s)) {
             if (plan.doneToday > 0) {
-                QuietAction("Take today's marks back", QuranTheme.colors.accent, onClick = { onMarkDay(today, 0) })
+                QuietAction(PersonalGoalText.takeBack, QuranTheme.colors.accent, onClick = { onMarkDay(today, 0) })
                 HairlineDivider()
             }
-            QuietAction("Change the goal", QuranTheme.colors.accent, onClick = { changing = true })
+            QuietAction(PersonalGoalText.change, QuranTheme.colors.accent, onClick = { changing = true })
             HairlineDivider()
             RemoveWithConfirm(
-                description = "Stop this goal",
-                question = "Stop this goal? Your marks go with it.",
+                description = PersonalGoalText.stop,
+                question = PersonalGoalText.stopAsk,
                 onConfirm = onStop,
-                action = "Stop goal",
+                action = PersonalGoalText.stopIt,
                 modifier = Modifier.fillMaxWidth().heightIn(min = Spacing.controlHeight),
-                trigger = { ask -> QuietAction("Stop this goal", QuranTheme.colors.textSecondary, onClick = ask) },
+                trigger = { ask -> QuietAction(PersonalGoalText.stop, QuranTheme.colors.textSecondary, onClick = ask) },
             )
         }
     }
@@ -118,15 +122,15 @@ private fun QuietAction(label: String, color: Color, onClick: () -> Unit) {
 internal fun portionHeadline(portion: Portion, metadata: QuranMetadata): String {
     val first = metadata.surah(portion.first.surah).transliteratedName
     if (portion.first.surah == portion.last.surah) return first
-    return "$first ${portion.first} to ${metadata.surah(portion.last.surah).transliteratedName} ${portion.last}"
+    return SharedPlacesText.range(first + " " + portion.first, metadata.surah(portion.last.surah).transliteratedName + " " + portion.last)
 }
 
 /** What stands under the headline: "Ayat 1 to 201 · 201 ayat" inside one surah, "Ayah 255" for one ayah, only how many across two surahs (the ayat are in the headline then). */
 internal fun portionLine(portion: Portion): String {
-    val count = "${portion.count} ${if (portion.count == 1) "ayah" else "ayat"}"
+    val count = SharedPlacesText.ayatCount(portion.count)
     return when {
-        portion.count == 1 -> "Ayah ${portion.first.ayah}"
-        portion.first.surah == portion.last.surah -> "Ayat ${portion.first.ayah} to ${portion.last.ayah} · $count"
+        portion.count == 1 -> SharedPlacesText.ayah(portion.first.ayah)
+        portion.first.surah == portion.last.surah -> SharedPlacesText.ayat(portion.first.ayah, portion.last.ayah) + " · " + count
         else -> count
     }
 }

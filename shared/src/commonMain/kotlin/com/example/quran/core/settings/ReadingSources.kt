@@ -21,7 +21,7 @@ internal fun ReadingSettings.readingSummary(choices: List<TranslationChoice>): S
         if (more > 0) parts += TranslationsChooseText.more(more)
     }
     for (id in ids.filter { it.isTransliteration() }) {
-        parts += TranslationsChooseText.transliterationOf(labels.getValue(id).language)
+        parts += TranslationsChooseText.transliterationOf(labels.getValue(id).languageName)
     }
     return parts.joinToString(" · ")
 }

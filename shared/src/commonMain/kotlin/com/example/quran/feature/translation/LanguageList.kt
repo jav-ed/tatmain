@@ -53,7 +53,7 @@ internal fun LanguageList(
             }
             if (showAids) item("aids") {
                 val active = index.aids.filter { it.choice.id in settings.shownTranslationIds }
-                SettingRow(AIDS, { onOpen(AIDS) }, value = if (active.isEmpty()) SharedStatesText.off else active.joinToString { it.choice.language })
+                SettingRow(AIDS, { onOpen(AIDS) }, value = if (active.isEmpty()) SharedStatesText.off else active.joinToString { it.choice.languageName })
                 HairlineDivider()
             }
             if (suggested != null) section(TranslationsChooseText.deviceLanguage, listOf(suggested), selected, onOpen)
@@ -77,7 +77,7 @@ private fun LazyListScope.section(title: String, languages: List<Language>, sele
             language.offline -> TranslationsChooseText.offline
             else -> TranslationsChooseText.downloadNeeded
         }
-        MenuRow(language.name, language.summary(chosen), { open(language.name) }, Modifier.semantics { stateDescription = status }, preview = {
+        MenuRow(language.shownName, language.summary(chosen), { open(language.name) }, Modifier.semantics { stateDescription = status }, preview = {
             if (chosen != null) LucideIcon(LucideIcons.Check, QuranTheme.colors.accent, size = IconSize.regular)
             else if (!language.offline) LucideIcon(LucideIcons.Download, QuranTheme.colors.textSecondary, size = IconSize.inline)
         })

@@ -30,6 +30,7 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.ReciterPortrait
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PlayerRecitersText
 import com.example.quran.feature.reciters.sample.SampleButton
 import com.example.quran.feature.reciters.sample.SampleState
 
@@ -45,7 +46,7 @@ internal fun ListStage(reciter: Reciter, standing: String?, sample: SampleState,
     val start = with(LocalDensity.current) { Spacing.l.toPx() } + radius
     Row(
         modifier.fillMaxWidth().stage({ Offset(start, it.height / 2) }, radius, wordsAt = Offset(1f, 0f))
-            .clickable(onClickLabel = "Open the page of ${reciter.name}", role = Role.Button, onClick = onOpen)
+            .clickable(onClickLabel = PlayerRecitersText.openPage(reciter.name), role = Role.Button, onClick = onOpen)
             // Two lines of a name fit, so another voice does not move the faces under the finger.
             .heightIn(min = HEIGHT).padding(start = Spacing.l, end = Spacing.s, top = Spacing.m, bottom = Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
@@ -57,7 +58,7 @@ internal fun ListStage(reciter: Reciter, standing: String?, sample: SampleState,
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
                     // The arrow stands on the short line, where it never wraps away from its word.
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                        QuranText("Your reciter", typography.label, color = colors.heroOrnament)
+                        QuranText(PlayerRecitersText.yours, typography.label, color = colors.heroOrnament)
                         LucideIcon(LucideIcons.ChevronRight, colors.heroOrnament, size = IconSize.small)
                     }
                     NameText(shown.name, typography.barTitle, color = colors.onHero)

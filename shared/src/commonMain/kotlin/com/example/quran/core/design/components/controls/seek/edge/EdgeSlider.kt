@@ -43,11 +43,13 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedControlsText
+import com.example.quran.core.language.words.SharedPagesText
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /** The test tag of the reader's edge slider, see [EdgeSlider]. */
-const val EDGE_SLIDER_TAG = "Ayah slider"
+val EDGE_SLIDER_TAG: String get() = SharedControlsText.ayahSlider
 
 private val StripWidth = 40.dp
 
@@ -192,7 +194,7 @@ fun BoxScope.EdgeSlider(listState: LazyListState, value: Int, min: Int, max: Int
                     val shown = if (hold.holding) hold.step else latestValue.coerceIn(latestMin, latestMax)
                     val last = if (hold.holding) hold.max else latestMax
                     contentDescription = AYAH_SLIDER_DESCRIPTION
-                    stateDescription = "Ayah $shown of $last"
+                    stateDescription = SharedPagesText.ayahOf(shown, last)
                     progressBarRangeInfo = ProgressBarRangeInfo(shown.toFloat(), (if (hold.holding) hold.min else latestMin).toFloat()..last.toFloat())
                     setProgress { target -> latestSeek(target.roundToInt().coerceIn(latestMin, latestMax)); true }
                 }

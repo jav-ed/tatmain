@@ -5,7 +5,7 @@ import com.example.quran.core.audio.Reciter
 import com.example.quran.core.credits.CreditEntry
 import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.download.model.joinedWithAnd
-import com.example.quran.core.model.words.plural
+import com.example.quran.core.language.words.SharedCountsText
 
 /**
  * One source block as a page shows it: the entry's facts and the thanks worded for it. The words come from `thanksWords`, so a page and the
@@ -29,7 +29,7 @@ class ReciterCredit(val reciter: Reciter, val sources: List<DataProvider>, val v
     fun caption(shows: ReciterCaption): String = when (shows) {
         // Who shares the voice. The recitation the source names ("Rewayat Hafs A'n Assem - Murattal") is on the page of the reciter: down a list of ninety rows it would be the same line over and over.
         ReciterCaption.Voice -> sources.map { it.displayName }.joinedWithAnd()
-        ReciterCaption.Photographs -> plural(photographs.size, "photograph", "photographs")
+        ReciterCaption.Photographs -> SharedCountsText.photographs(photographs.size)
     }
 }
 

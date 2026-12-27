@@ -1,5 +1,6 @@
 package com.example.quran.feature.personal.notes
 
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.SavedPassage
 import com.example.quran.core.personal.Note
@@ -22,5 +23,5 @@ fun List<Note>.matching(query: String, metadata: QuranMetadata): List<Note> {
 /** Where a note lies, in words: "Al-Baqara · ayah 34", or "Al-Baqara · ayat 5 to 9". */
 fun placeOf(passage: SavedPassage, metadata: QuranMetadata): String {
     val name = metadata.surah(passage.surah).transliteratedName
-    return if (passage.isSingleAyah) "$name · ayah ${passage.first.ayah}" else "$name · ayat ${passage.first.ayah} to ${passage.last.ayah}"
+    return if (passage.isSingleAyah) SharedPlacesText.surahAyah(name, passage.first.ayah) else SharedPlacesText.surahAyat(name, passage.first.ayah, passage.last.ayah)
 }

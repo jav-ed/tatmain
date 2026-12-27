@@ -34,6 +34,8 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerCountdownText
+import com.example.quran.core.language.words.PrayerTimetableText
 import com.example.quran.core.notifications.NoticeAnswer
 import com.example.quran.feature.prayer.widget.PrayerWidgetState
 import com.example.quran.notifications.NoticeAccess
@@ -46,39 +48,39 @@ internal fun TimetableScreen(access: NoticeAccess, back: () -> Unit) {
     val state by owner.state.collectAsState()
     LaunchedEffect(owner) { owner.refresh(inspect = true) }
     val type = QuranTheme.typography
-    PageScaffold("Prayer timetable", back) {
+    PageScaffold(PrayerTimetableText.title, back) {
         val model = state ?: return@PageScaffold
         val saved = model.choices
         val day = model.day
         if (day is PrayerWidgetState.Ready) Preview(TimetablePlan(day, saved), owner.drawing, model.panorama)
-        SwitchRow("Show prayer times", saved.enabled, { enabled -> owner.change { it.copy(enabled = enabled) } },
-            description = "Keep today’s timetable in the notification panel without sound or vibration.")
+        SwitchRow(PrayerTimetableText.show, saved.enabled, { enabled -> owner.change { it.copy(enabled = enabled) } },
+            description = PrayerTimetableText.showLine)
         when {
-            day is PrayerWidgetState.Ask -> PrimaryButton("Choose a prayer location", { CallNotifications(context).opensPrayerTimes().send() })
+            day is PrayerWidgetState.Ask -> PrimaryButton(PrayerCountdownText.choosePlace, { CallNotifications(context).opensPrayerTimes().send() })
             day is PrayerWidgetState.Quiet -> QuranText(day.words, type.body)
             model.issue != null -> Setup(model.issue, access, owner)
-            model.dismissed -> PrimaryButton("Show again", { owner.change { it } })
-            model.waiting -> QuranText("The timetable will return when the countdown or Adhan ends.", type.caption)
+            model.dismissed -> PrimaryButton(PrayerTimetableText.showAgain, { owner.change { it } })
+            model.waiting -> QuranText(PrayerTimetableText.returns, type.caption)
         }
         HairlineDivider()
-        QuranText("Design", type.entry)
+        QuranText(PrayerTimetableText.design, type.entry)
         SegmentedTabs(TimetableDesign.entries.map { it.title }, saved.design.ordinal, { index ->
             owner.change { it.copy(design = TimetableDesign.entries[index]) }
         })
-        QuranText("Highlight", type.entry)
+        QuranText(PrayerTimetableText.highlight, type.entry)
         SegmentedTabs(Highlight.entries.map { it.title }, saved.highlight.ordinal, { index ->
             owner.change { it.copy(highlight = Highlight.entries[index]) }
         })
-        QuranText("Visibility", type.entry)
+        QuranText(PrayerTimetableText.visibility, type.entry)
         SegmentedTabs(Visibility.entries.map { it.title }, saved.visibility.ordinal, { index ->
             owner.change { it.copy(visibility = Visibility.entries[index]) }
         })
         val description = when (saved.visibility) {
-            Visibility.Always -> "Keep the timetable alongside the countdown and Adhan controls."
-            Visibility.Alternate -> "Hide the timetable while the countdown or Adhan is showing."
+            Visibility.Always -> PrayerTimetableText.alwaysLine
+            Visibility.Alternate -> PrayerTimetableText.alternateLine
         }
         QuranText(description, type.body, color = QuranTheme.colors.textSecondary)
-        QuranText("Swipe it away to hide it until the next prayer, sunrise or midnight.", type.caption,
+        QuranText(PrayerTimetableText.swipe, type.caption,
             color = QuranTheme.colors.textSecondary)
     }
 }
@@ -92,7 +94,7 @@ private fun Preview(plan: TimetablePlan, drawing: TimetableDrawing, panorama: an
         drawing.draw(plan, expanded, true, width, scale, panorama).asImageBitmap()
     }
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Color(0xff162628))
-        .clickable(role = Role.Button, onClickLabel = if (expanded) "Collapse preview" else "Expand preview") { expanded = !expanded }
+        .clickable(role = Role.Button, onClickLabel = if (expanded) PrayerTimetableText.collapse else PrayerTimetableText.expand) { expanded = !expanded }
         .padding(14.dp), horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.Top) {
         Box(Modifier.size(38.dp).background(Color(0xff0a1315),RoundedCornerShape(15.dp)), contentAlignment = Alignment.Center) {
             Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.size(38.dp))
@@ -108,7 +110,7 @@ private fun Setup(issue: TimetableIssue, access: NoticeAccess, owner: TimetableD
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val channel = issue == TimetableIssue.Channel
-    PrimaryButton(if (channel) "Allow prayer timetable" else "Allow notifications", {
+    PrimaryButton(if (channel) PrayerTimetableText.allow else PrayerCountdownText.allow, {
         if (channel && Build.VERSION.SDK_INT >= 26) {
             context.startActivity(Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
                 .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)

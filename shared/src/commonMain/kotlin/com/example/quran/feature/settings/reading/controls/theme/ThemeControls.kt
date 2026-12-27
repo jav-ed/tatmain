@@ -22,6 +22,7 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.AppTheme
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SettingsReadingText
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.settings.ThemeMode
 import com.example.quran.core.settings.withMode
@@ -36,14 +37,14 @@ import com.example.quran.core.settings.withTheme
 fun ThemeControls(settings: ReadingSettings, onChange: ((ReadingSettings) -> ReadingSettings) -> Unit, alone: Boolean = false) {
     val isDark = QuranTheme.colors.isDark
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-        if (!alone) QuranText("Theme", QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
+        if (!alone) QuranText(SettingsReadingText.theme, QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
         ThemeStage(settings)
         // Switched off, the page stays as it is drawn at this moment.
-        SwitchRow("Change with the phone", settings.followSystem, { on -> onChange { it.withMode(if (on) ThemeMode.Follow else if (isDark) ThemeMode.Dark else ThemeMode.Light) } },
-            description = "Light or dark, as your phone is set")
+        SwitchRow(SettingsReadingText.withPhone, settings.followSystem, { on -> onChange { it.withMode(if (on) ThemeMode.Follow else if (isDark) ThemeMode.Dark else ThemeMode.Light) } },
+            description = SettingsReadingText.withPhoneLine)
         val pick = { theme: AppTheme -> onChange { it.withTheme(theme) } }
-        Papers("Light papers", dark = false, if (settings.followSystem) settings.lightTheme else settings.theme, pick)
-        Papers("Dark papers", dark = true, if (settings.followSystem) settings.darkTheme else settings.theme, pick)
+        Papers(SettingsReadingText.lightPapers, dark = false, if (settings.followSystem) settings.lightTheme else settings.theme, pick)
+        Papers(SettingsReadingText.darkPapers, dark = true, if (settings.followSystem) settings.darkTheme else settings.theme, pick)
     }
 }
 

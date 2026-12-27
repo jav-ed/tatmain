@@ -1,6 +1,8 @@
 package com.example.quran.core.audio.spoken
 
 import com.example.quran.core.download.model.DataProvider
+import com.example.quran.core.language.languageName
+import com.example.quran.core.language.words.PlayerQueueText
 import com.example.quran.core.model.AyahRef
 
 /**
@@ -23,6 +25,9 @@ data class TranslationVoice(
 ) {
     init { require((version != null) == (provider == DataProvider.QuranEnc)) { "$id: a reading of QuranEnc.com names the version of its translation, and only those have one" } }
 
+    /** [language] as the reader calls it. */
+    val languageName: String get() = languageName(language)
+
     /** The name the voice goes by: its reader, or the translation where the reader is not named. */
     val title: String get() = reader ?: translation
 
@@ -30,7 +35,7 @@ data class TranslationVoice(
     fun speaks(code: String): Boolean = translationId.substringBefore('.') == if (code == "fil") "tl" else code
 
     /** The line under [title]: the language, and what the title does not say already. */
-    val detail: String get() = "$ownName · ${if (reader != null) translation else "read for ${provider.displayName}"}"
+    val detail: String get() = "$ownName · ${if (reader != null) translation else PlayerQueueText.readFor(provider.displayName)}"
 }
 
 /** How a reading is cut into files, with the address of a file. */

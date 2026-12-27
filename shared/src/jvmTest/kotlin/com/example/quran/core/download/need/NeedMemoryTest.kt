@@ -14,7 +14,7 @@ import kotlin.test.assertTrue
 
 class NeedMemoryTest {
     private fun pack(id: String) = DownloadPack(
-        id = id, kind = AssetKind.Picture, title = id, detail = "1 photograph", provider = DataProvider.Commons, license = License.Photographs,
+        id = id, kind = AssetKind.Picture, titleWords = { id }, detailWords = { "1 photograph" }, provider = DataProvider.Commons, license = License.Photographs,
         files = listOf(PackFile("https://files.test/$id", "Pictures/$id", "a".repeat(64), 10)),
     )
 

@@ -16,6 +16,8 @@ import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PlayerQueueText
+import com.example.quran.core.language.words.WelcomeText
 
 /** The greeting leads the preferences. The Bismillah comes from the verified import when available. */
 @Composable
@@ -30,11 +32,11 @@ fun WelcomeCard(bismillah: String?, modifier: Modifier = Modifier) {
         ) {
             // The Bismillah is about 245 dp wide at its 34 sp, which the card of a phone of 320 dp (240 dp of room) cannot hold, so it steps down to what fits on its one line; the text is not touched.
             if (bismillah != null) FitText(bismillah, typography.bismillah, Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
-            else QuranText("Bismillah", typography.title, Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+            else QuranText(PlayerQueueText.bismillah, typography.title, Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 // The greeting is the title of the page, so a screen reader can find it as the heading.
-                QuranText("Assalamu alaikum", typography.title, Modifier.semantics { heading() }, textAlign = TextAlign.Center)
-                NoWidowText("May Allah put baraka in your reading.", typography.body, color = colors.textSecondary, textAlign = TextAlign.Center)
+                QuranText(WelcomeText.salam, typography.title, Modifier.semantics { heading() }, textAlign = TextAlign.Center)
+                NoWidowText(WelcomeText.baraka, typography.body, color = colors.textSecondary, textAlign = TextAlign.Center)
             }
         }
     }

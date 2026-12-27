@@ -1,6 +1,12 @@
 package com.example.quran.feature.dua
 
 import com.example.quran.core.dua.Dua
+import com.example.quran.core.language.words.DuasText
+import com.example.quran.core.language.words.PlayerControlsText
+import com.example.quran.core.language.words.PlayerQueueText
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.SavedPassage
 
@@ -9,70 +15,70 @@ import com.example.quran.core.model.SavedPassage
  * see them; [DuaLine] sets them so they break well when they are drawn.
  */
 internal object DuaWords {
-    const val TITLE = "Duas"
-    const val TODAYS = "Today's dua"
-    const val SEARCH_HINT = "Search the names of duas"
-    const val BROWSE = "Browse"
-    const val NOTHING_FOUND = "No dua has that word in its name"
-    const val TRY_FEWER = "Try fewer letters."
-    const val OPEN_IN_READER = "Open in the reader"
-    const val PREVIOUS_DUA = "Previous dua"
-    const val NEXT_DUA = "Next dua"
+    val TITLE: String get() = SharedPagesText.duas
+    val TODAYS: String get() = DuasText.todays
+    val SEARCH_HINT: String get() = DuasText.searchHint
+    val BROWSE: String get() = SharedActionsText.browse
+    val NOTHING_FOUND: String get() = DuasText.nothingFound
+    val TRY_FEWER: String get() = DuasText.tryFewer
+    val OPEN_IN_READER: String get() = SharedActionsText.openInReader
+    val PREVIOUS_DUA: String get() = DuasText.previous
+    val NEXT_DUA: String get() = DuasText.next
 
     /** The small line over the topic's name on the last card of a dua: that card leads back to the topic. */
-    const val BACK_TO = "Back to"
-    const val JUMP_TO_PASSAGE = "Jump to a passage"
-    const val CLOSE_PASSAGES = "Close the list of passages"
+    val BACK_TO: String get() = DuasText.backTo
+    val JUMP_TO_PASSAGE: String get() = DuasText.jumpToPassage
+    val CLOSE_PASSAGES: String get() = DuasText.closePassages
 
     /** The words of the Listen of a passage (and of the whole dua) in its states, and the way to another voice. */
-    const val LISTEN = "Listen"
-    const val LISTEN_TO_DUA = "Listen to the whole dua"
-    const val PAUSE = "Pause"
-    const val GO_ON = "Go on"
-    const val STARTING = "Starting…"
-    const val TRY_AGAIN = "Try again"
-    const val CHOOSE_RECITER = "Choose another reciter"
+    val LISTEN: String get() = SharedActionsText.listen
+    val LISTEN_TO_DUA: String get() = DuasText.listenToAll
+    val PAUSE: String get() = SharedActionsText.pause
+    val GO_ON: String get() = PlayerQueueText.goOn
+    val STARTING: String get() = DuasText.starting
+    val TRY_AGAIN: String get() = SharedActionsText.tryAgain
+    val CHOOSE_RECITER: String get() = PlayerControlsText.otherReciter
 
     /** The button that sends a passage out: the reader's own word for it, because it opens the reader's own sheets. */
-    const val SHARE = "Share"
+    val SHARE: String get() = SharedActionsText.share
 
     /** The heart on the bar of a dua says what a tap will do (as the star of the reader does), and "Your duas" is the section of the first page that holds what was saved. */
-    const val SAVE = "Save this dua"
-    const val UNSAVE = "Remove from your duas"
-    const val YOURS = "Your duas"
-    const val SHOW_FEWER = "Show fewer"
+    val SAVE: String get() = DuasText.saveThis
+    val UNSAVE: String get() = DuasText.removeFromYours
+    val YOURS: String get() = DuasText.yours
+    val SHOW_FEWER: String get() = DuasText.showFewer
 
     /** The way to open the rest of "Your duas" where more than three are saved. */
-    fun showAll(total: Int): String = "Show all $total"
+    fun showAll(total: Int): String = DuasText.showAll(total)
 
     /** What a screen reader says for a button of one passage in a dua of several ("Listen, passage 3"): each of them would otherwise be only "Listen". */
-    fun forPassage(word: String, number: Int): String = "$word, passage $number"
+    fun forPassage(word: String, number: Int): String = DuasText.forPassage(word, number)
 
     /** The ayah that a passage of several ayat is at while it is heard, and where it waits. */
-    fun hearingAyah(ayah: Int): String = "Ayah $ayah"
+    fun hearingAyah(ayah: Int): String = SharedPlacesText.ayah(ayah)
 
-    fun pausedAtAyah(ayah: Int): String = "Paused at ayah $ayah"
+    fun pausedAtAyah(ayah: Int): String = DuasText.pausedAt(ayah)
 
     /** The line on the card of a dua that has no translation to show, when the reader chose to see only the translation: the Arabic stays so the card is not empty. */
-    const val NO_TRANSLATION = "This dua has no translation, so its Arabic is shown."
+    val NO_TRANSLATION: String get() = DuasText.noTranslation
 
     /** The dot between two parts of a line ("Al-Baqara · ayah 5"), and the only place [DuaLine] cuts a line into its parts. */
     const val DOT_BETWEEN = " · "
 
-    fun count(number: Int): String = if (number == 1) "1 dua" else "$number duas"
+    fun count(number: Int): String = DuasText.duas(number)
 
-    private fun passageCount(number: Int): String = if (number == 1) "1 passage" else "$number passages"
+    private fun passageCount(number: Int): String = DuasText.passages(number)
 
-    private fun ayatCount(number: Int): String = if (number == 1) "1 ayah" else "$number ayat"
+    private fun ayatCount(number: Int): String = SharedPlacesText.ayatCount(number)
 
     /** The line under the head of the slide of the home: how many duas there are, and that each one says where it comes from. */
-    fun headLine(total: Int): String = "${count(total)}, each with the places it comes from"
+    fun headLine(total: Int): String = DuasText.headLine(count(total))
 
     /** The line at the foot of the first page: the same, as a sentence. */
-    fun caption(total: Int): String = "${headLine(total)}."
+    fun caption(total: Int): String = DuasText.caption(count(total))
 
     /** What the field on the page of a topic says it searches. */
-    fun searchIn(topic: String): String = "Search in $topic"
+    fun searchIn(topic: String): String = DuasText.searchIn(topic)
 
     /**
      * What a dua is, for the line under its name: its place when it is one passage of the Quran ("Al-Baqara · ayah 201"), how much it holds when it is several ("7 passages · 11 ayat"), and the collection
@@ -100,14 +106,14 @@ internal object DuaWords {
     /** The place of one passage of the Quran: the surah's name and its ayat. */
     fun passagePlace(passage: SavedPassage, metadata: QuranMetadata): String {
         val name = metadata.surah(passage.surah).transliteratedName
-        return if (passage.isSingleAyah) "$name${DOT_BETWEEN}ayah ${passage.first.ayah}" else "$name${DOT_BETWEEN}ayat ${passage.first.ayah} to ${passage.last.ayah}"
+        return if (passage.isSingleAyah) name + DOT_BETWEEN + SharedPlacesText.ayahInSentence(passage.first.ayah) else name + DOT_BETWEEN + SharedPlacesText.ayatInSentence(passage.first.ayah, passage.last.ayah)
     }
 
-    fun times(count: Int): String = if (count == 1) "Say it once" else "Say it $count times"
+    fun times(count: Int): String = if (count == 1) DuasText.sayOnce else DuasText.sayTimes(count)
 
     /** Where a dua stands among the duas of its topic, between the way to the one before and the card of the one after ("2 of 11"). */
-    fun position(number: Int, total: Int): String = "$number of $total"
+    fun position(number: Int, total: Int): String = SharedPlacesText.of(number, total)
 
     /** What a screen reader says for the passage the reader is at in a long dua ("Passage 3 of 15"); the pill draws the number and the total apart. */
-    fun passageOf(number: Int, total: Int): String = "Passage $number of $total"
+    fun passageOf(number: Int, total: Int): String = DuasText.passageOf(number, total)
 }

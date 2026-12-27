@@ -5,6 +5,7 @@ import android.app.NotificationManager
 import android.app.NotificationChannel
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import com.example.quran.core.language.words.PlayerControlsText
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterIsInstance
@@ -88,7 +89,7 @@ class PlaybackService : MediaSessionService() {
                 getString(R.string.player_channel_name), NotificationManager.IMPORTANCE_LOW))
             NotificationCompat.Builder(this, channel).setSmallIcon(R.drawable.ic_notice)
                 .setContentTitle(getString(R.string.player_channel_name))
-                .setContentText("Preparing the recitation…").setOnlyAlertOnce(true)
+                .setContentText(PlayerControlsText.preparing + "…").setOnlyAlertOnce(true)
                 .setContentIntent(session?.sessionActivity).setSilent(true).build()
         }
         startForeground(id, notice)

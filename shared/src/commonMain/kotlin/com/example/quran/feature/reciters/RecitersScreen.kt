@@ -34,6 +34,7 @@ import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.PackState
 import com.example.quran.core.download.need.NeedMemory
 import com.example.quran.core.download.need.ResourceNeed
+import com.example.quran.core.language.words.PlayerRecitersText
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.feature.reciters.faces.FaceRow
 import com.example.quran.feature.reciters.faces.faceColumns
@@ -68,7 +69,7 @@ fun RecitersScreen(
 ) {
     // The large local catalogue joins after startup; an unfinished list does not mean a voice is unavailable.
     if (center?.catalogueReady?.collectAsState()?.value == false) {
-        RecitationsLoadingPage("Reciters", onBack)
+        RecitationsLoadingPage(PlayerRecitersText.title, onBack)
         return
     }
 
@@ -99,17 +100,17 @@ fun RecitersScreen(
     val stays = !isLargeText() && with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } >= STAGE_STAYS_FROM
 
     Box {
-        LazyPageScaffold(title = "Reciters", onBack = onBack, above = { if (stays) stage(Modifier.padding(top = Spacing.l)) }) {
+        LazyPageScaffold(title = PlayerRecitersText.title, onBack = onBack, above = { if (stays) stage(Modifier.padding(top = Spacing.l)) }) {
             if (!stays) item(key = "stage") { stage(Modifier.padding(bottom = Spacing.l)) }
-            item(key = "search") { SearchField(query, { query = it }, "Search ${Reciters.all.size} voices", modifier = Modifier.padding(bottom = Spacing.s)) }
+            item(key = "search") { SearchField(query, { query = it }, PlayerRecitersText.searchVoices(Reciters.all.size), modifier = Modifier.padding(bottom = Spacing.s)) }
             if (query.isBlank()) {
                 ask?.let { photographAskItem(it, onAction = { asking = true }, onNotNow = { onDeclineNeed(it.need, it.missing) }) }
-                if (order.here.isNotEmpty()) faces("On this phone", order.here, columns, chosenId, choose, onOpen)
-                faces(if (order.here.isEmpty()) "All voices" else "More voices", order.others, columns, chosenId, choose, onOpen)
+                if (order.here.isNotEmpty()) faces(PlayerRecitersText.onThisPhone, order.here, columns, chosenId, choose, onOpen)
+                faces(if (order.here.isEmpty()) PlayerRecitersText.allVoices else PlayerRecitersText.moreVoices, order.others, columns, chosenId, choose, onOpen)
             } else {
                 val found = (order.here + order.others).named(query)
                 if (found.isEmpty()) item(key = "no-match") {
-                    QuranText("No voices match this name. Try part of the name or clear the search.", QuranTheme.typography.body, modifier = Modifier.padding(vertical = Spacing.m))
+                    QuranText(PlayerRecitersText.noMatch, QuranTheme.typography.body, modifier = Modifier.padding(vertical = Spacing.m))
                 }
                 faces(null, found, columns, chosenId, choose, onOpen)
             }

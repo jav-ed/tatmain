@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import com.example.quran.core.language.words.DownloadsFontsText
 import com.example.quran.resources.Res
 import com.example.quran.core.fonts.LocalDownloadedFonts
 import com.example.quran.resources.figtree
@@ -16,23 +17,25 @@ import org.jetbrains.compose.resources.Font
  * [System] is the phone's own font. All the others are SIL Open Font License faces kept exactly as published,
  * licenses and the reasons for each: Quran_Resources: Project_Manag/Docs/Internal/Categories/Fonts/latin_Faces.md
  */
-enum class LatinFont(val displayName: String) {
-    System("System font"),
+enum class LatinFont(private val displayNameWords: () -> String) {
+    System({ DownloadsFontsText.systemFont }),
 
     /** A friendly geometric sans, the smallest of the faces. */
-    Figtree("Figtree"),
+    Figtree({ "Figtree" }),
 
     /** A sans made by the Braille Institute so that no two letters can be mistaken for each other. */
-    AtkinsonHyperlegible("Atkinson Hyperlegible"),
+    AtkinsonHyperlegible({ "Atkinson Hyperlegible" }),
 
     /** A serif made for reading on screens. */
-    Newsreader("Newsreader"),
+    Newsreader({ "Newsreader" }),
 
     /** A warm contemporary serif. */
-    Lora("Lora"),
+    Lora({ "Lora" }),
 
     /** A serif made for long reading, the most comfortable for pages of text and the heaviest. */
-    Literata("Literata");
+    Literata({ "Literata" });
+
+    val displayName: String get() = displayNameWords()
 
     /**
      * How much larger than the chosen size a translation is set in this face, so that the same size reads equally big in every face. Matched by
@@ -43,7 +46,7 @@ enum class LatinFont(val displayName: String) {
         get() = if (this == Newsreader) 1.15f else 1f
 
     /** The name in a line of words, where "System font" would be heavy. */
-    val shortName: String get() = if (this == System) "System" else displayName
+    val shortName: String get() = if (this == System) DownloadsFontsText.system else displayName
 
     /**
      * The Latin-script languages (the code before the dot of a translation id) whose letters this face does not all have, so a translation in

@@ -124,13 +124,13 @@ private fun parseAboveHome(text: String): List<Route> {
         // The reciter is by its id, which has a dot but no colon. One that does not exist is an error on purpose.
         return listOf(MainMenu, SettingsPage, RecitersPage, ReciterPage(Reciters.byId(parts[1]).id))
     }
-    if (parts.size == 2 && parts[0] == "downloads" && parts[1] == AssetKind.Recitation.plural.lowercase()) return listOf(MainMenu, SettingsPage, DownloadsPage, RecitersPage)
-    if (parts[0] == "downloads" && parts.getOrNull(1) == AssetKind.SpokenTranslation.plural.lowercase()) {
+    if (parts.size == 2 && parts[0] == "downloads" && parts[1] == AssetKind.Recitation.route) return listOf(MainMenu, SettingsPage, DownloadsPage, RecitersPage)
+    if (parts[0] == "downloads" && parts.getOrNull(1) == AssetKind.SpokenTranslation.route) {
         val languages = listOf(MainMenu, SettingsPage, DownloadsPage, SpokenLanguagesPage)
         return if (parts.size == 2) languages else languages + SpokenVoicePage(TranslationVoices.byId(parts[2]).id)
     }
     if (parts.size == 2 && parts[0] == "downloads") {
-        val kind = requireNotNull(AssetKind.entries.firstOrNull { it.plural.lowercase() == parts[1] }) { "Download kind in start route '$text' is not one of ${AssetKind.entries.map { it.plural.lowercase() }}" }
+        val kind = requireNotNull(AssetKind.entries.firstOrNull { it.route == parts[1] }) { "Download kind in start route '$text' is not one of ${AssetKind.entries.map { it.route }}" }
         return listOf(MainMenu, SettingsPage, DownloadsPage, DownloadKindPage(kind))
     }
     if (parts.size == 2 && parts[0] == "facts") {
@@ -152,3 +152,16 @@ private fun adhanPrayer(name: String): com.example.quran.core.prayer.model.Praye
     require(prayer != null && prayer != com.example.quran.core.prayer.model.Prayer.NONE && prayer != com.example.quran.core.prayer.model.Prayer.SUNRISE) { "adhan:<prayer> takes fajr, dhuhr, asr, maghrib or isha, not '$name'" }
     return prayer
 }
+
+/** How a kind of download is named in a start route. A route is typed by us and is the same in every language, so it is not the word of the page. */
+private val AssetKind.route: String
+    get() = when (this) {
+        AssetKind.Translation -> "translations"
+        AssetKind.Recitation -> "recitations"
+        AssetKind.SpokenTranslation -> "translations read aloud"
+        AssetKind.Font -> "fonts"
+        AssetKind.Adhan -> "adhan voices"
+        AssetKind.Picture -> "photographs"
+        AssetKind.Background -> "backgrounds"
+        AssetKind.QuranText -> "arabic (quran)"
+    }

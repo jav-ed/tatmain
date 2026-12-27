@@ -20,6 +20,7 @@ import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.PackState
 import com.example.quran.core.download.rowWords
+import com.example.quran.core.language.words.LookScenesText
 import com.example.quran.core.scene.ReadyPlaces
 import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.scene.web.RequestBackgrounds
@@ -50,11 +51,7 @@ fun BackgroundOffers(center: DownloadCenter?, ready: ReadyPlaces) {
     if (catalogue != null && missing.any { it.place != null && it.packId !in packs }) {
         val loading by catalogue.loading.collectAsState()
         val problem by catalogue.problem.collectAsState()
-        val words = when {
-            loading -> "Checking backgrounds…"
-            problem != null -> "$problem · Retry"
-            else -> "Loading backgrounds…"
-        }
+        val words = if (loading) LookScenesText.checking else problem?.let(LookScenesText::retryLine) ?: LookScenesText.loadingAll
         QuranText(words, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary,
             modifier = Modifier.clickable(enabled = !loading, role = Role.Button) { catalogue.open(center) }.heightIn(min = Spacing.touchTarget).padding(horizontal = Spacing.l, vertical = Spacing.s))
     }
@@ -76,4 +73,4 @@ private fun Offer(center: DownloadCenter, picture: ScenePicture, pack: DownloadP
     )
 }
 
-private const val BACKGROUNDS_UNAVAILABLE = "The backgrounds come from our server, and this device cannot download them."
+private val BACKGROUNDS_UNAVAILABLE: String get() = LookScenesText.cannotDownload

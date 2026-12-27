@@ -53,7 +53,7 @@ object SurahRecitationPacks {
                 }
                 packs += DownloadPack(
                     id = RecitationPacks.packId(reciter.id, surah.number), kind = AssetKind.Recitation,
-                    title = "${surah.number} · ${surah.transliteratedName}", detail = reciter.name,
+                    titleWords = { "${surah.number} · ${surah.transliteratedName}" }, detailWords = { reciter.name },
                     provider = reciter.source.provider, license = License.MP3Quran, files = files,
                     by = reciter.name, thanked = listOf(reciter.source.provider.displayName, reciter.name),
                 )

@@ -6,5 +6,6 @@
   "comma": "{first}، {second}",
   "expanded": "کھلا",
   "collapsed": "بند",
-  "thousands": ","
+  "thousands": ",",
+  "decimal": "."
 }

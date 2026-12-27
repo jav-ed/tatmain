@@ -6,6 +6,7 @@ import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.License
 import com.example.quran.core.download.model.PackFile
+import com.example.quran.core.language.words.DownloadsReadingText
 import com.example.quran.core.model.QuranMetadata
 
 /**
@@ -31,8 +32,8 @@ object ReadingPacks {
         return DownloadPack(
             id = ID,
             kind = AssetKind.QuranText,
-            title = READING_NAME,
-            detail = "Arabic, and the form the search looks in",
+            titleWords = { READING_NAME },
+            detailWords = { DownloadsReadingText.withSearch },
             provider = DataProvider.Tanzil,
             license = License.TanzilText,
             files = files,

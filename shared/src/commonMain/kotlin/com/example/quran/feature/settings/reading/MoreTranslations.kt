@@ -20,6 +20,7 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SettingsReadingText
 import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.isTransliteration
 import com.example.quran.core.settings.MAX_SHOWN_TRANSLATIONS
@@ -41,14 +42,14 @@ fun MoreTranslations(settings: ReadingSettings, translations: List<TranslationCh
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
         if (shown.size > 1) {
             Column {
-                QuranText("Shown under the Arabic, in this order", typography.caption, color = colors.textSecondary)
+                QuranText(SettingsReadingText.order, typography.caption, color = colors.textSecondary)
                 ReadingOrder(shown, translations, onChange)
             }
         }
         val addable = translations.filter { it.id !in shown && !it.id.isTransliteration() }
         if (shown.size < MAX_SHOWN_TRANSLATIONS && addable.isNotEmpty()) {
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                QuranText("Also show under the Arabic", typography.label, color = colors.ornamentText, modifier = Modifier.semantics { heading() })
+                QuranText(SettingsReadingText.alsoShow, typography.label, color = colors.ornamentText, modifier = Modifier.semantics { heading() })
                 Column {
                     addable.forEachIndexed { index, choice ->
                         if (index > 0) HairlineDivider()
@@ -57,7 +58,7 @@ fun MoreTranslations(settings: ReadingSettings, translations: List<TranslationCh
                 }
             }
         } else if (shown.size >= MAX_SHOWN_TRANSLATIONS) {
-            QuranText("Three translations is the most under the Arabic. Remove one to add another.", typography.caption, color = colors.textSecondary)
+            QuranText(SettingsReadingText.threeAtMost, typography.caption, color = colors.textSecondary)
         }
     }
 }
@@ -66,7 +67,7 @@ fun MoreTranslations(settings: ReadingSettings, translations: List<TranslationCh
 @Composable
 private fun AddRow(label: String, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable(onClickLabel = "Also show under the Arabic", role = Role.Button, onClick = onClick).heightIn(min = Spacing.controlHeight),
+        Modifier.fillMaxWidth().clickable(onClickLabel = SettingsReadingText.alsoShow, role = Role.Button, onClick = onClick).heightIn(min = Spacing.controlHeight),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {

@@ -1,34 +1,42 @@
 package com.example.quran.core.audio
 
 import com.example.quran.core.audio.spoken.Heard
+import com.example.quran.core.language.words.PlayerQueueText
+import com.example.quran.core.language.words.SharedActionsText
 
 /** What happens when the last ayah of the surah that plays has been played (feature A8). */
-enum class AfterSurah(val label: String) {
+enum class AfterSurah(private val labelWords: () -> String) {
     /** The player closes. */
-    Stop("Stop"),
+    Stop({ SharedActionsText.stop }),
 
     /** The next surah starts, in the same voice. After the last surah of the Quran the player closes. */
-    Continue("Go on"),
+    Continue({ PlayerQueueText.goOn }),
 
     /** The same surah starts again from its first ayah. */
-    Repeat("Play again"),
+    Repeat({ PlayerQueueText.again });
+
+    val label: String get() = labelWords()
 }
 
 /** How many times something is played before the next thing (feature A8): an ayah file or timed slice, or a chosen range. */
-enum class RepeatTimes(val times: Int, val label: String) {
-    Once(1, "Once"),
-    Twice(2, "2×"),
-    ThreeTimes(3, "3×"),
-    FiveTimes(5, "5×"),
-    TenTimes(10, "10×"),
+enum class RepeatTimes(val times: Int, private val labelWords: () -> String) {
+    Once(1, { PlayerQueueText.once }),
+    Twice(2, { "2×" }),
+    ThreeTimes(3, { "3×" }),
+    FiveTimes(5, { "5×" }),
+    TenTimes(10, { "10×" });
+
+    val label: String get() = labelWords()
 }
 
 /** How fast the recitation is played (feature A9). The pitch stays the same at every speed. */
-enum class PlaybackSpeed(val factor: Float, val label: String) {
-    Slow(0.75f, "0.75×"),
-    Normal(1f, "Normal"),
-    Brisk(1.25f, "1.25×"),
-    Fast(1.5f, "1.5×"),
+enum class PlaybackSpeed(val factor: Float, private val labelWords: () -> String) {
+    Slow(0.75f, { "0.75×" }),
+    Normal(1f, { PlayerQueueText.normal }),
+    Brisk(1.25f, { "1.25×" }),
+    Fast(1.5f, { "1.5×" });
+
+    val label: String get() = labelWords()
 }
 
 /** How the player behaves beyond what is playing now: the listener's choices, kept in the settings and handed to the [PlaybackController]. */

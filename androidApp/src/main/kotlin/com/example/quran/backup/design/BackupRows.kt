@@ -18,6 +18,7 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons as Icons
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PersonalProtectedText
 import com.example.quran.core.settings.portable.PortableFile
 import java.text.DateFormat
 import java.util.Date
@@ -25,8 +26,8 @@ import java.util.Date
 internal fun stamp(time: Long) = DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(time))
 internal fun clock(time: Long) = DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(time))
 
-internal fun packCount(size: Int) = if (size == 1) "1 pack" else "$size packs"
-internal fun widgetCount(size: Int) = if (size == 1) "1 widget design" else "$size widget designs"
+internal fun packCount(size: Int) = PersonalProtectedText.packs(size)
+internal fun widgetCount(size: Int) = PersonalProtectedText.designs(size)
 
 @Composable
 internal fun Copy(text: String, center: Boolean = false) {
@@ -85,18 +86,18 @@ internal fun Selection(session: BackupSession, file: PortableFile, importing: Bo
         for (group in Group.entries) {
             if (group !in available) continue
             if (group == Group.Places || group == Group.History && Group.Places !in available) {
-                QuranText("Private details", QuranTheme.typography.entry, Modifier.padding(top = 16.dp, bottom = 4.dp))
+                QuranText(PersonalProtectedText.private, QuranTheme.typography.entry, Modifier.padding(top = 16.dp, bottom = 4.dp))
             }
             val chosen = group in session.selected
             val note = when (group) {
-                Group.Items -> "${file.items?.countSaved()} saved · " + if (importing) "Merge newer changes" else "Includes notes and goals"
-                Group.Position -> if (importing && !chosen) session.local?.position?.let { "Keep " + session.label(it) }
-                    ?: "Keep this phone’s position" else session.label(checkNotNull(file.position))
-                Group.Settings -> if (importing && !chosen) "Keep this phone’s choices" else "Reading, appearance, prayer and Adhan"
-                Group.Widgets -> "${file.widgets?.size} to set up on the home screen"
-                Group.Library -> "${packCount(checkNotNull(file.library).size)} · Files downloaded separately"
-                Group.Places -> "Includes locations and adjustments"
-                Group.History -> "Searches and recent reading"
+                Group.Items -> PersonalProtectedText.savedCount(checkNotNull(file.items).countSaved()) + " · " + if (importing) PersonalProtectedText.merge else PersonalProtectedText.withNotes
+                Group.Position -> if (importing && !chosen) session.local?.position?.let { PersonalProtectedText.keepPosition(session.label(it)) }
+                    ?: PersonalProtectedText.keepThisPosition else session.label(checkNotNull(file.position))
+                Group.Settings -> if (importing && !chosen) PersonalProtectedText.keepChoices else PersonalProtectedText.settingsLine
+                Group.Widgets -> PersonalProtectedText.toSetUp(checkNotNull(file.widgets).size)
+                Group.Library -> PersonalProtectedText.separately(packCount(checkNotNull(file.library).size))
+                Group.Places -> PersonalProtectedText.placesLine
+                Group.History -> PersonalProtectedText.historyLine
             }
             HairlineDivider()
             Choice(group.symbol, group.title, note, chosen) {

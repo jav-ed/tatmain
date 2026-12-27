@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.call
 
+import com.example.quran.core.prayer.model.PrayerNames
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
@@ -27,7 +28,6 @@ import com.example.quran.core.time.TimeText
 import com.example.quran.core.time.ZonedClock
 import com.example.quran.core.time.dayAt
 import com.example.quran.core.time.secondOfDayAt
-import com.example.quran.feature.prayer.PrayerNames
 
 internal data class ReminderPreview(
     val minutes: Int,

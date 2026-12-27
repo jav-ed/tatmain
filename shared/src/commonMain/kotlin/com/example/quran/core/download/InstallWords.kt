@@ -9,9 +9,15 @@ import com.example.quran.core.download.model.joinedWithAnd
 import com.example.quran.core.download.model.InstallProgress
 import com.example.quran.core.download.model.PackState
 import com.example.quran.core.download.transfer.DownloadFailure
+import com.example.quran.core.language.words.DownloadsWordsText
+import com.example.quran.core.language.words.ReaderMistakesText
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedCountsText
+import com.example.quran.core.language.words.SharedPlacesText
+import com.example.quran.core.language.words.SharedStatesText
 
 
-const val WIFI_VPN_WORDS = "Wi-Fi-only downloads wait while a VPN is active. Turn Wi-Fi only off in Downloads to use your current connection."
+val WIFI_VPN_WORDS: String get() = DownloadsWordsText.vpn
 
 /*
  * What the install flow and the download lists say, in the natural voice (Project_Manag/Docs/Brand/natural_Voice.md): one reaction per moment,
@@ -29,17 +35,17 @@ fun formatBytes(bytes: Long): String = when {
 
 /** "0.4 of 2.5 MB": both numbers in the unit of the whole, so the unit does not jump while the bytes arrive. */
 fun formatProgress(done: Long, total: Long): String = when {
-    total < MEGA -> "${roundedKilo(done)} of ${formatBytes(total)}"
-    total < GIGA -> "${tenths(done, MEGA)} of ${formatBytes(total)}"
-    else -> "${tenths(done, GIGA)} of ${formatBytes(total)}"
+    total < MEGA -> SharedPlacesText.of(roundedKilo(done), formatBytes(total))
+    total < GIGA -> SharedPlacesText.of(tenths(done, MEGA), formatBytes(total))
+    else -> SharedPlacesText.of(tenths(done, GIGA), formatBytes(total))
 }
 
 private fun roundedKilo(bytes: Long): Long = (bytes + KILO / 2) / KILO
 
-// 1.2 and not 1.23: rounded to one place with integers only, so every platform prints the same.
+// 1.2 and not 1.23: rounded to one place with integers only, so every platform prints the same. The sign between them is the one of the language.
 private fun tenths(bytes: Long, unit: Long): String {
     val rounded = (bytes * 10 + unit / 2) / unit
-    return "${rounded / 10}.${rounded % 10}"
+    return "${rounded / 10}${SharedStatesText.decimal}${rounded % 10}"
 }
 
 private const val KILO = 1_000L
@@ -47,7 +53,7 @@ private const val MEGA = 1_000_000L
 private const val GIGA = 1_000_000_000L
 
 /** The ask before the download: whose work it is and where it comes from. The size stands at the foot of the sheet beside the action, and is said only there (2026-12-11). */
-fun DownloadPack.askWords(): String = "From $namedSources" + (by?.let { ", made by $it" } ?: "") + "." + deliveryNote
+fun DownloadPack.askWords(): String = (by?.let { DownloadsWordsText.fromMadeBy(namedSources, it) } ?: DownloadsWordsText.from(namedSources)) + deliveryNote
 
 /**
  * The ask before the packs the reader picked in a list of one kind: how many and whose work they are (their size stands at the foot of the sheet). The maker of each is named in the row, so the ask names the providers only.
@@ -56,8 +62,8 @@ fun DownloadPack.askWords(): String = "From $namedSources" + (by?.let { ", made 
 fun List<DownloadPack>.askWords(): String {
     val providers = flatMap { listOfNotNull(it.provider, it.alsoFrom) }.distinct()
     val named = providers.map { "${it.displayName} (${it.address})" }.joinedWithAnd()
-    val delivery = if (addresses() == providers.map { it.address }.joinedWithAnd()) "" else " Delivered from ${addresses()}."
-    return "${countWords()} from $named.$delivery"
+    val delivery = if (addresses() == providers.map { it.address }.joinedWithAnd()) "" else " " + DownloadsWordsText.delivered(addresses())
+    return DownloadsWordsText.countFrom(countWords(), named) + delivery
 }
 
 /**
@@ -70,18 +76,15 @@ fun List<DownloadPack>.countWords(): String {
 }
 
 /** "1 photograph", "3 photographs": a count of one kind in the words of the lists. Recitations are counted on the page of their reciter, so there is no word for them here. */
-fun AssetKind.countWords(count: Int): String {
-    val (one, many) = when (this) {
-        AssetKind.Translation -> "translation" to "translations"
-        AssetKind.Font -> "font" to "fonts"
-        AssetKind.Adhan -> "voice" to "voices"
-        AssetKind.Picture -> "photograph" to "photographs"
-        AssetKind.Background -> "background" to "backgrounds"
-        AssetKind.SpokenTranslation -> error("Readings of a translation are picked on the page of their language, not in a list of a kind")
-        AssetKind.Recitation -> error("Recitations are picked on the page of their reciter, not in a list of a kind")
-        AssetKind.QuranText -> "text" to "texts"
-    }
-    return if (count == 1) "1 $one" else "$count $many"
+fun AssetKind.countWords(count: Int): String = when (this) {
+    AssetKind.Translation -> SharedCountsText.translations(count)
+    AssetKind.Font -> SharedCountsText.fonts(count)
+    AssetKind.Adhan -> SharedCountsText.voices(count)
+    AssetKind.Picture -> SharedCountsText.photographs(count)
+    AssetKind.Background -> SharedCountsText.backgrounds(count)
+    AssetKind.SpokenTranslation -> error("Readings of a translation are picked on the page of their language, not in a list of a kind")
+    AssetKind.Recitation -> error("Recitations are picked on the page of their reciter, not in a list of a kind")
+    AssetKind.QuranText -> SharedCountsText.texts(count)
 }
 
 /** Whose work it is and where it comes from, "Tanzil (tanzil.net)": the ask names the provider before anything is taken, not only an address. */
@@ -90,61 +93,61 @@ private val DownloadPack.namedSources: String
 
 /** What the flow says while the pack is on its way. */
 fun InstallProgress.words(pack: DownloadPack): String = when (this) {
-    InstallProgress.Starting -> "Getting ready"
-    is InstallProgress.TryingAgain -> "The server did not answer. ${retry.words}"
-    is InstallProgress.Fetching -> if (pack.kind == AssetKind.Font) "Downloading your font" else "Downloading from ${pack.addresses}"
-    is InstallProgress.Checking -> if (pack.kind == AssetKind.Font) "Preparing your font" else "Checking that every byte is exactly as ${pack.provider.displayName} published it"
+    InstallProgress.Starting -> DownloadsWordsText.gettingReady
+    is InstallProgress.TryingAgain -> DownloadsWordsText.noAnswer(retry.words)
+    is InstallProgress.Fetching -> if (pack.kind == AssetKind.Font) DownloadsWordsText.yourFont else DownloadsWordsText.downloadingFrom(pack.addresses)
+    is InstallProgress.Checking -> if (pack.kind == AssetKind.Font) DownloadsWordsText.preparingFont else DownloadsWordsText.checkingExactly(pack.provider.displayName)
     is InstallProgress.Processing -> words
-    InstallProgress.Placing -> "Putting it in place"
+    InstallProgress.Placing -> DownloadsWordsText.placing
 }
 
 /** The same step in a few words, for the line of a row in a list where the long form does not fit. */
 fun InstallProgress.shortWords(): String = when (this) {
-    InstallProgress.Starting -> "Getting ready"
+    InstallProgress.Starting -> DownloadsWordsText.gettingReady
     is InstallProgress.TryingAgain -> retry.words
-    is InstallProgress.Fetching -> "Downloading · ${formatProgress(done, total)}"
-    is InstallProgress.Checking -> "Checking every byte"
-    is InstallProgress.Processing -> "Making it ready · step $step of $steps"
-    InstallProgress.Placing -> "Putting it in place"
+    is InstallProgress.Fetching -> DownloadsWordsText.downloading(formatProgress(done, total))
+    is InstallProgress.Checking -> DownloadsWordsText.checking
+    is InstallProgress.Processing -> DownloadsWordsText.makingReady(step, steps)
+    InstallProgress.Placing -> DownloadsWordsText.placing
 }
 
 /** The second line under the step: the numbers, when there are any. */
 fun InstallProgress.numbers(): String? = when (this) {
     is InstallProgress.Fetching -> formatProgress(done, total)
-    is InstallProgress.Processing -> "Step $step of $steps"
+    is InstallProgress.Processing -> DownloadsWordsText.step(step, steps)
     else -> null
 }
 
 /** What a finished install says. */
-const val INSTALLED_WORDS = "Alhamdulillah, it is installed."
+val INSTALLED_WORDS: String get() = DownloadsWordsText.installed
 
 /** What a stopped install says, with the kept size when there is one. */
-fun PackState.Paused.words(): String = if (keptBytes > 0) "Paused, ${formatBytes(keptBytes)} kept" else "Waiting to continue"
+fun PackState.Paused.words(): String = if (keptBytes > 0) DownloadsWordsText.pausedKept(formatBytes(keptBytes)) else DownloadsWordsText.waitingToContinue
 
 /**
  * What a failure says. Nothing here cheers: the fact, what is still true, and a du'a for ease by Ar-Rahman where the reader is
  * disappointed. The instruction stays plain and comes last.
  */
 fun DownloadFailure.words(pack: DownloadPack): String = if (pack.kind == AssetKind.Font) fontWords() else when (this) {
-    is DownloadFailure.NoConnection -> "No connection, so nothing was changed. May Ar-Rahman make it easy for you. Try again when you are online."
-    is DownloadFailure.TimedOut -> "${pack.provider.displayName} did not answer in time, so nothing was changed. May Ar-Rahman make it easy for you. Try again in a moment."
+    is DownloadFailure.NoConnection -> DownloadsWordsText.noConnection
+    is DownloadFailure.TimedOut -> DownloadsWordsText.timedOut(pack.provider.displayName)
     is DownloadFailure.ServerSaid ->
-        "${pack.provider.displayName} could not give the file just now (answer $code), so nothing was changed. May Ar-Rahman make it easy for you. Try again later."
-    is DownloadFailure.NoRoom -> "There is not enough room on the phone: ${formatBytes(neededBytes)} are needed. Nothing was started. May Ar-Rahman make it easy for you."
+        DownloadsWordsText.serverSaid(pack.provider.displayName, code)
+    is DownloadFailure.NoRoom -> DownloadsWordsText.noRoom(formatBytes(neededBytes))
     // A text we hold only by its size has no verified copy to differ from: what arrived failed the checks of its own shape. It says "could not be used", never a word about the Quran itself.
     is DownloadFailure.ChangedAtSource -> if (pack.files.any { it.sizeIsHint })
-        "The files from ${pack.provider.displayName} could not be used, so nothing was added and the app is as it was. May Ar-Rahman make it easy for you. Try again later."
-    else "This file did not match the verified copy from ${pack.provider.displayName}, so the app cannot use it. Try again later."
-    is DownloadFailure.Other -> "Something went wrong and nothing was changed. May Ar-Rahman make it easy for you. Try again."
+        DownloadsWordsText.notUsable(pack.provider.displayName)
+    else DownloadsWordsText.notMatching(pack.provider.displayName)
+    is DownloadFailure.Other -> DownloadsWordsText.wentWrong
 }
 
 private fun DownloadFailure.fontWords(): String = when (this) {
-    is DownloadFailure.NoConnection -> "No connection right now. Your font choice is unchanged. Try again when you are online."
-    is DownloadFailure.ServerSaid -> "The font could not be downloaded just now. Your choice is unchanged. Try again in a moment."
-    is DownloadFailure.TimedOut -> "The font could not be downloaded just now. Your choice is unchanged. Try again in a moment."
-    is DownloadFailure.NoRoom -> "There is not enough space for this font. ${formatBytes(neededBytes)} is needed. Free some space, then try again."
-    is DownloadFailure.ChangedAtSource -> "The font download could not be verified. It has not been installed. Please try again."
-    is DownloadFailure.Other -> "The font could not be saved. Your choice is unchanged. Please try again."
+    is DownloadFailure.NoConnection -> DownloadsWordsText.fontNoConnection
+    is DownloadFailure.ServerSaid -> DownloadsWordsText.fontNotNow
+    is DownloadFailure.TimedOut -> DownloadsWordsText.fontNotNow
+    is DownloadFailure.NoRoom -> DownloadsWordsText.fontNoRoom(formatBytes(neededBytes))
+    is DownloadFailure.ChangedAtSource -> DownloadsWordsText.fontUnverified
+    is DownloadFailure.Other -> DownloadsWordsText.fontNotSaved
 }
 
 /**
@@ -153,22 +156,22 @@ private fun DownloadFailure.fontWords(): String = when (this) {
  */
 fun DownloadPack.rowWords(state: PackState, builtIn: Boolean): String = when (state) {
     PackState.NotYet -> listOfNotNull(formatBytes(bytes), by?.takeIf { it != title }, quranEncVersion()).joinToString(" · ")
-    PackState.Waiting -> "Waiting for its turn"
-    PackState.WaitingForWifi -> "Waiting for Wi-Fi"
+    PackState.Waiting -> DownloadsWordsText.waitingTurn
+    PackState.WaitingForWifi -> ReaderMistakesText.waitingWifi
     is PackState.Working -> state.progress.shortWords()
     is PackState.Paused -> state.words()
-    PackState.Ready -> if (builtIn) "Part of the app" else "On this phone · ${formatBytes(bytes)}"
-    is PackState.Failed -> "Did not work, nothing was changed"
+    PackState.Ready -> if (builtIn) DownloadsWordsText.partOfApp else DownloadsWordsText.onPhone(formatBytes(bytes))
+    is PackState.Failed -> DownloadsWordsText.didNotWork
 }
 
 // QuranEnc asks for its name and the version, and they tell a newer copy from an older one of the same work.
-private fun DownloadPack.quranEncVersion(): String? = if (kind == AssetKind.Translation && provider == DataProvider.QuranEnc) "${provider.displayName}, version $version" else null
+private fun DownloadPack.quranEncVersion(): String? = version?.takeIf { kind == AssetKind.Translation && provider == DataProvider.QuranEnc }?.let { DownloadsWordsText.nameVersion(provider.displayName, it) }
 
 /** The one word of the action on the right of a row, or null when a tap on the row is the way on (a pack that is here is looked at, not acted on). */
 fun PackState.actionWord(): String? = when (this) {
-    PackState.NotYet -> "Get"
-    PackState.Waiting, PackState.WaitingForWifi, is PackState.Working -> "Pause"
-    is PackState.Paused -> "Continue"
+    PackState.NotYet -> SharedActionsText.get
+    PackState.Waiting, PackState.WaitingForWifi, is PackState.Working -> SharedActionsText.pause
+    is PackState.Paused -> SharedActionsText.goOn
     PackState.Ready -> null
-    is PackState.Failed -> "Try again"
+    is PackState.Failed -> SharedActionsText.tryAgain
 }

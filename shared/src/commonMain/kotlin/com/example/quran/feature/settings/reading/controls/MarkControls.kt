@@ -11,6 +11,7 @@ import com.example.quran.core.design.typography.NumberDigits
 import com.example.quran.core.design.typography.written
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.components.pickers.TabsSection
+import com.example.quran.core.language.words.SettingsReadingText
 import com.example.quran.core.settings.ReaderMark
 import com.example.quran.core.settings.ReadingSettings
 
@@ -20,16 +21,16 @@ internal fun MarkControls(settings: ReadingSettings, onChange: ((ReadingSettings
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
         // Each mark is its own switch, so any few of them can be on together, and each says in a line what it marks.
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            QuranText("Show between and under the ayat", QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
+            QuranText(SettingsReadingText.betweenAyat, QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
             ReaderMark.entries.forEachIndexed { index, mark ->
                 if (index > 0) HairlineDivider()
                 val shown = mark in settings.marks
                 SwitchRow(mark.displayName, shown, { onChange { it.copy(marks = if (shown) it.marks - mark else it.marks + mark) } }, description = mark.description)
             }
         }
-        TabsSection("Ayah numbers in the Arabic", NumberDigits.entries.map { it.displayName }, NumberDigits.entries.indexOf(settings.digits), onSelect = { index -> onChange { it.copy(digits = NumberDigits.entries[index]) } })
+        TabsSection(SettingsReadingText.ayahNumbers, NumberDigits.entries.map { it.displayName }, NumberDigits.entries.indexOf(settings.digits), onSelect = { index -> onChange { it.copy(digits = NumberDigits.entries[index]) } })
         // The choice shown on a number, so the reader sees what the digits look like in the ayah markers.
-        QuranText("An ayah marker reads ${EXAMPLE_AYAH.written(settings.digits)} for ayah $EXAMPLE_AYAH.", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+        QuranText(SettingsReadingText.marker(EXAMPLE_AYAH.written(settings.digits), EXAMPLE_AYAH), QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
     }
 }
 

@@ -5,6 +5,7 @@ import com.example.quran.core.audio.spoken.SpokenLibrary
 import com.example.quran.core.download.policy.WifiRequired
 import com.example.quran.core.download.transfer.DownloadFailure
 import com.example.quran.core.download.transfer.Retry
+import com.example.quran.core.language.words.PlayerQueueText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -49,18 +50,18 @@ internal class PlaybackPreparation(private val library: AudioLibrary, private va
                 job = null
                 ready()
             } catch (error: WifiRequired) {
-                if (token == generation) finish("Connect to Wi-Fi and tap Play again. ${error.message}", failed)
+                if (token == generation) finish(PlayerQueueText.connectWifi(error.message ?: error.toString()), failed)
             } catch (error: TimeoutCancellationException) {
-                if (token == generation) finish("Preparing the recitation took too long. Tap Play to try again.", failed)
+                if (token == generation) finish(PlayerQueueText.tooLong, failed)
             } catch (error: CancellationException) {
                 throw error
             } catch (error: DownloadFailure) {
                 if (token == generation) finish(when (error) {
-                    is DownloadFailure.NoConnection -> "Connect to the internet, then try again."
-                    is DownloadFailure.ServerSaid -> "The server could not answer right now. Try again in a moment."
-                    is DownloadFailure.TimedOut -> "The recording provider did not answer in time. Try again."
-                    is DownloadFailure.ChangedAtSource -> "The recitation timings could not be verified. Try again."
-                    else -> "Could not prepare the recitation. Try again."
+                    is DownloadFailure.NoConnection -> PlayerQueueText.connect
+                    is DownloadFailure.ServerSaid -> PlayerQueueText.serverSaid
+                    is DownloadFailure.TimedOut -> PlayerQueueText.timedOut
+                    is DownloadFailure.ChangedAtSource -> PlayerQueueText.timesUnverified
+                    else -> PlayerQueueText.notPrepared
                 }, failed)
             }
         }

@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.month
 
+import com.example.quran.core.prayer.model.PrayerNames
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.foundation.layout.Box
@@ -28,7 +29,6 @@ import com.example.quran.core.language.words.PrayerMonthText
 import com.example.quran.core.prayer.schedule.MonthOutlook
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.core.calendar.MonthNames
-import com.example.quran.feature.prayer.PrayerNames
 
 /**
  * The part of the month page that stays where it is while the days scroll: the arrows that move one month with the name of the month between them. A Gregorian month has under its name

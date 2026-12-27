@@ -12,6 +12,8 @@ import com.example.quran.core.download.policy.PolicyFileFetcher
 import com.example.quran.core.download.policy.WifiRequired
 import com.example.quran.core.download.transfer.DownloadFailure
 import com.example.quran.core.download.transfer.FetchRequest
+import com.example.quran.core.language.words.LookScenesText
+import com.example.quran.core.language.words.ReaderMistakesText
 import com.example.quran.core.prayer.adhan.look.AdhanLookStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -70,7 +72,7 @@ class WebBackgrounds internal constructor(
         if (loading.value || checked) return
         val route = checkNotNull(center.policy).state.value
         if (!route.allowsTransfer || route.network == DownloadNetwork.Offline) {
-            problem.value = if (route.network == DownloadNetwork.Offline) "Offline" else "Waiting for Wi-Fi"
+            problem.value = if (route.network == DownloadNetwork.Offline) LookScenesText.offline else ReaderMistakesText.waitingWifi
             return
         }
         loading.value = true
@@ -89,12 +91,12 @@ class WebBackgrounds internal constructor(
                     if (center.packs.any { it.id == first.pack } && center.stateOf(first.pack) == PackState.NotYet) center.get(first.pack)
                 }
             } catch (_: WifiRequired) {
-                problem.value = "Waiting for Wi-Fi"
+                problem.value = ReaderMistakesText.waitingWifi
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (failure: Exception) {
                 println("Cannot load the adhan background catalogue: $failure")
-                problem.value = "Couldn’t load the background list."
+                problem.value = LookScenesText.listFailed
             } finally {
                 loading.value = false
             }
@@ -121,7 +123,7 @@ class WebBackgrounds internal constructor(
 
     internal fun reportUnreadable(pack: DownloadPack, failure: Exception) {
         println("Cannot read verified player background ${pack.id}: $failure")
-        problem.value = "Couldn’t open ${pack.title}. Download it again."
+        problem.value = LookScenesText.notOpened(pack.title)
         checked = false
     }
 

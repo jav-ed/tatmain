@@ -23,10 +23,12 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.DownloadsReadingText
+import com.example.quran.core.language.words.SettingsTextcheckText
 import com.example.quran.core.model.translation.TranslationChoice
 
 // The tick of a file that matches says it in words for a screen reader, as the line "Matches the recorded fingerprint" did before the tick took its place.
-private const val MATCHES = "Matches the recorded fingerprint"
+private val MATCHES: String get() = SettingsTextcheckText.matches
 
 /**
  * Arabic (Quran) first, then the files that came inside the app: the other script, the tables, the translations. A file that differs stands first and apart from the ones that match, so the reader does not have to look for it.
@@ -34,13 +36,13 @@ private const val MATCHES = "Matches the recorded fingerprint"
  */
 @Composable
 internal fun FileResults(checked: TextCheck, translations: List<TranslationChoice>) {
-    PageSection("Arabic (Quran)") { ArabicRow(checked.arabic) }
+    PageSection(DownloadsReadingText.arabicQuran) { ArabicRow(checked.arabic) }
     val (differing, matching) = checked.files.sortedBy { order(it.path) }.partition { !it.matches }
     if (differing.isNotEmpty()) {
-        PageSection("The files that differ") { Rows(differing) { DifferRow(it, labelOf(it.path, translations)) } }
+        PageSection(SettingsTextcheckText.filesDiffer) { Rows(differing) { DifferRow(it, labelOf(it.path, translations)) } }
     }
     if (matching.isNotEmpty()) {
-        PageSection(if (differing.isEmpty()) "Inside the app" else "The files that match") { Rows(matching) { MatchRow(it, labelOf(it.path, translations)) } }
+        PageSection(if (differing.isEmpty()) SettingsTextcheckText.insideApp else SettingsTextcheckText.filesMatch) { Rows(matching) { MatchRow(it, labelOf(it.path, translations)) } }
     }
 }
 
@@ -50,9 +52,9 @@ private fun ArabicRow(arabic: ArabicCheck) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
     val (name, said) = when (arabic) {
-        is ArabicCheck.Whole -> "Downloaded from Tanzil" to "Every surah has its number of ayat, and Tanzil's notice is there."
-        is ArabicCheck.Broken -> "Downloaded from Tanzil" to "It did not pass the check."
-        ArabicCheck.NotOnPhone -> "Not on this phone yet" to "It is checked once it has been downloaded."
+        is ArabicCheck.Whole -> SettingsTextcheckText.fromTanzil to SettingsTextcheckText.wholeShape
+        is ArabicCheck.Broken -> SettingsTextcheckText.fromTanzil to SettingsTextcheckText.notPassed
+        ArabicCheck.NotOnPhone -> SettingsTextcheckText.notYet to SettingsTextcheckText.checkedLater
     }
     Column(Modifier.fillMaxWidth().padding(vertical = Spacing.m).semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
@@ -85,7 +87,7 @@ private fun MatchRow(file: FileCheck, label: String) {
             NameText(label, QuranTheme.typography.body, Modifier.weight(1f))
             LucideIcon(LucideIcons.Check, QuranTheme.colors.accent, Modifier.semantics { contentDescription = MATCHES })
         }
-        Fingerprint(file.actual, caption = "In the app", captionShown = false)
+        Fingerprint(file.actual, caption = SettingsTextcheckText.inApp, captionShown = false)
     }
 }
 
@@ -98,9 +100,9 @@ private fun DifferRow(file: FileCheck, label: String) {
             NameText(label, typography.body.copy(fontWeight = FontWeight.SemiBold), Modifier.weight(1f))
             LucideIcon(LucideIcons.X, colors.text)
         }
-        QuranText("DIFFERS from the recorded fingerprint", typography.label, color = colors.text)
-        Fingerprint(file.actual, caption = "In the app", captionShown = true)
-        Fingerprint(file.recorded, caption = "Recorded", captionShown = true)
+        QuranText(SettingsTextcheckText.differsLoud, typography.label, color = colors.text)
+        Fingerprint(file.actual, caption = SettingsTextcheckText.inApp, captionShown = true)
+        Fingerprint(file.recorded, caption = SettingsTextcheckText.recorded, captionShown = true)
     }
 }
 
@@ -113,11 +115,11 @@ private fun order(path: String): Int = when (path) {
 
 // What a file is, in words. A path that is not known here is shown as it is, never hidden.
 private fun labelOf(path: String, translations: List<TranslationChoice>): String = when {
-    path == "indopak-quranwbw.txt" -> "Arabic text in the Indo-Pak script, with its signs"
-    path == "quran-data.xml" -> "Surah and page tables"
+    path == "indopak-quranwbw.txt" -> SettingsTextcheckText.indoPak
+    path == "quran-data.xml" -> SettingsTextcheckText.tables
     path.startsWith("translations/") -> {
         val id = path.removePrefix("translations/").substringBeforeLast('.')
-        translations.firstOrNull { it.id == id }?.let { "Translation: ${it.label}" } ?: path
+        translations.firstOrNull { it.id == id }?.let { SettingsTextcheckText.translation(it.label) } ?: path
     }
     else -> path
 }

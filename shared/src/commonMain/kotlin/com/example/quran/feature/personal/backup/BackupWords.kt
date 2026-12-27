@@ -1,5 +1,7 @@
 package com.example.quran.feature.personal.backup
 
+import com.example.quran.core.download.model.joinedWithAnd
+import com.example.quran.core.language.words.PersonalBackupText
 import com.example.quran.core.model.EpochDay
 import com.example.quran.core.personal.RestoreResult
 
@@ -9,33 +11,26 @@ import com.example.quran.core.personal.RestoreResult
  */
 fun backupSummary(saved: Int, highlights: Int, notes: Int, collections: Int, hasGoal: Boolean = false, duas: Int = 0): String {
     val parts = listOf(
-        count(saved, "saved place", "saved places"),
-        count(highlights, "highlight", "highlights"),
-        count(notes, "note", "notes"),
-        count(collections, "collection", "collections"),
-        if (hasGoal) "a reading goal" else null,
-        count(duas, "saved dua", "saved duas"),
+        saved.takeIf { it > 0 }?.let(PersonalBackupText::savedPlaces),
+        highlights.takeIf { it > 0 }?.let(PersonalBackupText::highlights),
+        notes.takeIf { it > 0 }?.let(PersonalBackupText::notes),
+        collections.takeIf { it > 0 }?.let(PersonalBackupText::collections),
+        if (hasGoal) PersonalBackupText.aGoal else null,
+        duas.takeIf { it > 0 }?.let(PersonalBackupText::savedDuas),
     ).filterNotNull()
     return when (parts.size) {
-        0 -> "You have nothing to back up yet."
-        1 -> "You have ${parts[0]}."
-        else -> "You have ${parts.dropLast(1).joinToString(", ")} and ${parts.last()}."
+        0 -> PersonalBackupText.nothingYet
+        1 -> PersonalBackupText.youHave(parts[0])
+        else -> PersonalBackupText.youHave(parts.joinedWithAnd())
     }
-}
-
-private fun count(n: Int, one: String, many: String): String? = when (n) {
-    0 -> null
-    1 -> "1 $one"
-    else -> "$n $many"
 }
 
 /** What the restore page says after it was asked to restore. */
 fun restoreMessage(result: RestoreResult): String = when (result) {
     is RestoreResult.Refused -> result.reason
     is RestoreResult.TakenIn -> when (result.changed) {
-        0 -> "Everything in this backup was here already."
-        1 -> "Taken in: 1 change."
-        else -> "Taken in: ${result.changed} changes."
+        0 -> PersonalBackupText.hereAlready
+        else -> PersonalBackupText.takenIn(result.changed)
     }
 }
 
@@ -44,7 +39,7 @@ fun backupFileName(day: Long): String = "quran-app-backup-${EpochDay.iso(day)}.j
 
 /** What the page says after the reader asked to save a file, or null when they cancelled and nothing needs saying. */
 fun saveMessage(result: SaveResult): String? = when (result) {
-    SaveResult.Saved -> "Saved. Keep the file where you keep important things."
+    SaveResult.Saved -> PersonalBackupText.saved
     SaveResult.Cancelled -> null
-    is SaveResult.Failed -> "The file could not be saved: ${result.reason}."
+    is SaveResult.Failed -> PersonalBackupText.notSaved(result.reason)
 }

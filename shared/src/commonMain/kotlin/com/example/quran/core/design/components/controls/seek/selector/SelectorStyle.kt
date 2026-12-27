@@ -1,9 +1,13 @@
 package com.example.quran.core.design.components.controls.seek.selector
 
 import com.example.quran.core.design.components.controls.seek.lens.LENS_GAP
+import com.example.quran.core.language.words.LookStylesText
+import com.example.quran.core.language.words.SettingsChoicesText
 
-enum class SelectorBackground(val title: String) {
-    Glass("Glass"), Olive("Olive"), Mosque("Mosque"), Dunes("Dunes"), Coast("Coast")
+enum class SelectorBackground(private val titleWords: () -> String) {
+    Glass({ LookStylesText.glass }), Olive({ LookStylesText.olive }), Mosque({ LookStylesText.mosque }), Dunes({ LookStylesText.dunes }), Coast({ LookStylesText.coast });
+
+    val title: String get() = titleWords()
 }
 
 /** A preset remembers its own artwork. Changing the picture never changes how the drag works. */
@@ -18,14 +22,17 @@ data class SelectorChoice(
 }
 
 enum class SelectorStyle(
-    val title: String,
+    private val titleWords: () -> String,
     val original: SelectorBackground,
     internal val heightDp: Int,
-    val guidance: String,
+    private val guidanceWords: () -> String,
 ) {
-    Horizon("Horizon", SelectorBackground.Glass, 244, "Slide above the dial to cancel."),
-    Bookmark("Bookmark", SelectorBackground.Olive, 168, "Slide to the ribbon marked × to cancel."),
-    Dusk("Dusk", SelectorBackground.Mosque, 184, "Slide to “Keep” beside your current ayah number to cancel.");
+    Horizon({ SettingsChoicesText.horizon }, SelectorBackground.Glass, 244, { LookStylesText.aboveDial }),
+    Bookmark({ SettingsChoicesText.bookmark }, SelectorBackground.Olive, 168, { LookStylesText.toRibbon }),
+    Dusk({ LookStylesText.dusk }, SelectorBackground.Mosque, 184, { LookStylesText.toKeep });
+
+    val title: String get() = titleWords()
+    val guidance: String get() = guidanceWords()
 
     /** Coordinates in dp from the leading edge and the top of the player. A little slack prevents flicker at the boundary. */
     internal fun cancels(x: Float, y: Float, width: Float, armed: Boolean): Boolean {

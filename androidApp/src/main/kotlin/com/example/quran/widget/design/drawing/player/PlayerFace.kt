@@ -2,6 +2,7 @@ package com.example.quran.widget.design.drawing.player
 
 import android.graphics.Bitmap
 import android.graphics.Paint
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.widget.appearance.Treatment
 import com.example.quran.widget.design.drawing.Page
 import com.example.quran.widget.player.Control
@@ -50,7 +51,7 @@ internal class PlayerFace(private val page: Page, private val card: PlayerCard, 
             if (halo) controls.ring(side+14,middle,side+4)
         }
         if (!halo) controls.ring(x,middle,button+5)
-        val ayah = if (card.following) "Ayah ${card.ref.ayah}" else card.position
+        val ayah = if (card.following) SharedPlacesText.ayah(card.ref.ayah) else card.position
         val status = card.status
         if (showFace && h >= 83f && room < 142f) {
             word(name, start, h*.256f, 22f, room, ink, voice)
@@ -71,7 +72,7 @@ internal class PlayerFace(private val page: Page, private val card: PlayerCard, 
 
     private fun square() = with(page) {
         if (look.treatment == Treatment.Halo) {
-            val position = card.status ?: if (card.following) "Ayah ${card.ref.ayah}" else card.position
+            val position = card.status ?: if (card.following) SharedPlacesText.ayah(card.ref.ayah) else card.position
             val detailed = h >= 163f
             val r = min(w*.169f,h*(if (detailed) .135f else .143f))
             val y = h*(if (detailed) .203f else .226f)
@@ -89,7 +90,7 @@ internal class PlayerFace(private val page: Page, private val card: PlayerCard, 
             val x = w-min(45f,w*.25f)
             val y = min(h*.80f,h-24f)
             val radius = min(24f,h*.121f)
-            word(card.status ?: if (card.following) "Ayah ${card.ref.ayah}" else card.position,
+            word(card.status ?: if (card.following) SharedPlacesText.ayah(card.ref.ayah) else card.position,
                 15f,y,min(17f,h*.105f),x-radius-25,gold)
             controls.ring(x,y,radius+5)
             controls.play(x,y,radius)

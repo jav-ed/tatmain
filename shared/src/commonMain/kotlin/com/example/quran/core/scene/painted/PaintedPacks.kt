@@ -6,6 +6,7 @@ import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.License
 import com.example.quran.core.download.transfer.DownloadFailure
+import com.example.quran.core.language.words.LookScenesText
 import com.example.quran.core.scene.ScenePicture
 
 /** The pack id of a painted landscape; only these packs begin with `landscape:`. */
@@ -25,7 +26,7 @@ private val PACKS: Map<PaintedLandscape, DownloadPack> by lazy {
         val picture = ScenePicture.entries.singleOrNull { it.painted == landscape }
             ?: error("The painted landscape '${landscape.id}' has no picture in ScenePicture; give it one or drop it from Quran_Resources' selection")
         DownloadPack(
-            id = landscape.packId, kind = AssetKind.Background, title = picture.label, detail = "1 painting",
+            id = landscape.packId, kind = AssetKind.Background, titleWords = { picture.label }, detailWords = { LookScenesText.onePainting },
             provider = DataProvider.OurDrawings, license = License.OurDrawings, files = landscape.files, thanked = emptyList(),
             check = ContentCheck { staged -> staged.forEach { webpSize(it.bytes, it.path, landscape.width, landscape.height) } },
         )

@@ -1,7 +1,6 @@
-package com.example.quran.feature.prayer
+package com.example.quran.core.prayer.model
 
 import com.example.quran.core.language.words.PrayerNamesText
-import com.example.quran.core.prayer.model.Prayer
 
 /**
  * The names of the six times as the page shows them: the English name and the Arabic one that goes with it. They are our own labels for times of the day, not Quran text.

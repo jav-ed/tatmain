@@ -2,6 +2,7 @@ package com.example.quran.core.credits
 
 import com.example.quran.core.audio.PictureCredit
 import com.example.quran.core.download.model.thanksWords
+import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.model.translation.TranslationChoice
 import kotlinx.serialization.Serializable
 
@@ -17,7 +18,7 @@ data class CreditProvider(val id: String, val names: List<String>, val islamicIn
  * same page, so a screen reader and a walkthrough can tell the taps apart.
  */
 @Serializable
-data class CreditNotice(val short: String, val long: String? = null, val moreLabel: String = "Read more", val lessLabel: String = "Read less")
+data class CreditNotice(val short: String, val long: String? = null, val moreLabel: String = SharedActionsText.readMore, val lessLabel: String = SharedActionsText.readLess)
 
 @Serializable
 data class CreditEntry(

@@ -19,6 +19,8 @@ import com.example.quran.core.design.components.sheets.SHEET_SIDES
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.feature.player.sheet.face.WHOLE_SURAH
 
 /**
@@ -37,9 +39,9 @@ internal fun PinnedLine(state: PlayerState.Playing, surahName: String, actions: 
         Row(Modifier.fillMaxWidth().padding(start = SHEET_SIDES, end = SHEET_SIDES - Spacing.xs, top = Spacing.xs, bottom = Spacing.xs), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Row(Modifier.weight(1f), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 QuranText(surahName, QuranTheme.typography.entry, Modifier.weight(1f, fill = false))
-                QuranText(if (state.following) "Ayah ${state.ayah.ayah}" else WHOLE_SURAH, QuranTheme.typography.caption, Modifier.padding(bottom = Spacing.xs), color = colors.textSecondary)
+                QuranText(if (state.following) SharedPlacesText.ayah(state.ayah.ayah) else WHOLE_SURAH, QuranTheme.typography.caption, Modifier.padding(bottom = Spacing.xs), color = colors.textSecondary)
             }
-            GlyphButton(if (state.isPlaying) "Pause" else "Play", actions.onToggle, Modifier.size(Spacing.controlHeight)) { PlayPauseIcon(state.isPlaying, colors.text, size = PAUSE_GLYPH) }
+            GlyphButton(if (state.isPlaying) SharedActionsText.pause else SharedActionsText.play, actions.onToggle, Modifier.size(Spacing.controlHeight)) { PlayPauseIcon(state.isPlaying, colors.text, size = PAUSE_GLYPH) }
         }
     }
 }

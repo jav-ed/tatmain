@@ -14,6 +14,7 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SettingsThanksText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.words.BrandName
 
@@ -42,11 +43,11 @@ fun NameMeaning(onOpenAyah: (AyahRef) -> Unit) {
     val colors = QuranTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         NameText(
-            "Tatmain is a word from the Quran, in Ar-Ra'd, ayah 28. It means to find peace and rest. The Arabic above is taken from the text of the app, letter for letter. May Allah put baraka in this app.",
+            SettingsThanksText.name,
             typography.body,
             color = colors.textSecondary,
             noWidow = true,
         )
-        TextButton("Read the ayah", onClick = { onOpenAyah(BrandName.AYAH) }, atStart = true)
+        TextButton(SettingsThanksText.readAyah, onClick = { onOpenAyah(BrandName.AYAH) }, atStart = true)
     }
 }

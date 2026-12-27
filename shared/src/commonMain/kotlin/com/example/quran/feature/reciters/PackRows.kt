@@ -21,6 +21,8 @@ import com.example.quran.core.download.actionWord
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.PackState
+import com.example.quran.core.language.words.PlayerRecitersText
+import com.example.quran.core.language.words.SharedActionsText
 
 /** The surahs (or juzs) of one voice, each with its size or what it is doing. [onOpen] shows the sheet of a pack. */
 internal fun LazyListScope.packRows(center: DownloadCenter, packs: List<DownloadPack>, states: Map<String, PackState>, onOpen: (String) -> Unit) {
@@ -32,7 +34,7 @@ internal fun LazyListScope.packRows(center: DownloadCenter, packs: List<Download
                 line = surahLine(pack, state),
                 mark = state.mark(pack),
                 progress = state.fraction(pack),
-                action = if (state == PackState.NotYet) "Download" else state.actionWord(),
+                action = if (state == PackState.NotYet) SharedActionsText.download else state.actionWord(),
                 actionIcon = LucideIcons.Download.takeIf { state == PackState.NotYet },
                 // Asking is done in the sheet, the rest happens at once.
                 onAction = { when (state) {
@@ -63,7 +65,7 @@ internal fun WholeRow(label: String, line: String, center: DownloadCenter, packs
     Column(Modifier.fillMaxWidth().padding(top = Spacing.xl)) {
         QuranText(label, QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
         PackRow(
-            title = "All ${packs.size} surahs",
+            title = PlayerRecitersText.allSurahs(packs.size),
             line = line,
             mark = when {
                 running -> MarkKind.Busy(fraction)
@@ -73,10 +75,10 @@ internal fun WholeRow(label: String, line: String, center: DownloadCenter, packs
             },
             progress = if (running || stopped) fraction else null,
             action = when {
-                running -> "Pause"
-                stopped -> "Continue"
+                running -> SharedActionsText.pause
+                stopped -> SharedActionsText.goOn
                 allHere -> null
-                else -> "Download all"
+                else -> PlayerRecitersText.downloadAll
             },
             onAction = press,
             onClick = press,

@@ -5,5 +5,17 @@
   "continueOn": "آگے بڑھیں",
   "readingPreferences": "پڑھنے کی ترجیحات",
   "releaseLine": "نیا کیا ہے اور اپنی رائے کیسے بھیجیں۔",
-  "reciter": "قاری"
+  "reciter": "قاری",
+  "homeBackground": "ہوم کا پس منظر",
+  "pictureHere": "{name} آپ کی ہوم پر ہے۔ بدلنے کے لیے کسی اور پر ٹیپ کریں۔",
+  "pictureComing": "{name} ڈاؤن لوڈ ہو رہا ہے ({size})۔ آپ آگے بڑھ سکتے ہیں: یہ خود آپ کی ہوم پر آ جائے گا۔",
+  "pictureWifi": "{name} ({size}) وائی فائی ملنے پر آئے گا۔",
+  "pictureTap": "{name} ابھی ڈاؤن لوڈ نہیں ہوا ({size})۔ حاصل کرنے کے لیے اس پر ٹیپ کریں۔",
+  "pictureNotYet": "{name} ابھی ڈاؤن لوڈ نہیں ہوا۔",
+  "salam": "السلام علیکم",
+  "replayAnimation": "اینیمیشن دوبارہ چلائیں",
+  "resumeAnimation": "اینیمیشن جاری رکھیں",
+  "pauseAnimation": "اینیمیشن روکیں",
+  "reflection": "ہمارا خیال",
+  "replayWelcome": "خوش آمدید دوبارہ چلائیں"
 }

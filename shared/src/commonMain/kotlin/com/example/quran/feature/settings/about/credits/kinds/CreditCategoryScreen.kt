@@ -1,5 +1,7 @@
 package com.example.quran.feature.settings.about.credits.kinds
 
+import com.example.quran.core.language.words.DownloadsPageText
+import com.example.quran.core.language.words.SettingsThanksText
 import com.example.quran.feature.settings.about.credits.people.ReciterCreditRow
 import com.example.quran.feature.settings.about.credits.rememberCreditTree
 import com.example.quran.feature.settings.about.credits.CreditsLoading
@@ -45,7 +47,7 @@ fun CreditCategoryScreen(translations: List<TranslationChoice>, categoryId: Stri
         category.intro?.let { intro ->
             item(key = "intro") { NameText(intro, QuranTheme.typography.body, Modifier.padding(bottom = Spacing.l), color = QuranTheme.colors.textSecondary, noWidow = true) }
         }
-        if (searchable) item(key = "search") { SearchField(query, { query = it }, hint = "Search reciters", modifier = Modifier.padding(bottom = Spacing.s)) }
+        if (searchable) item(key = "search") { SearchField(query, { query = it }, hint = SettingsThanksText.searchReciters, modifier = Modifier.padding(bottom = Spacing.s)) }
         category.parts.forEachIndexed { index, part ->
             when (part) {
                 is CreditPart.Blocks -> blockItems(index, part)
@@ -74,7 +76,7 @@ private fun LazyListScope.blockItems(index: Int, part: CreditPart.Blocks) {
 private fun LazyListScope.reciterItems(index: Int, part: CreditPart.ReciterList, query: String, onReciter: (String) -> Unit) {
     val rows = part.rows.filter { it.matches(query) }
     part.label?.let { label -> item(key = "label:$index") { PageSectionHead(label, Modifier.padding(top = Spacing.xl, bottom = Spacing.s)) } }
-    if (rows.isEmpty()) item(key = "none:$index") { NameText("Nothing fits that.", QuranTheme.typography.body, color = QuranTheme.colors.textSecondary) }
+    if (rows.isEmpty()) item(key = "none:$index") { NameText(DownloadsPageText.nothingFits, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary) }
     items(rows, key = { "reciter:$index:${it.id}" }) { row ->
         Column {
             ReciterCreditRow(row, row.caption(part.shows)) { onReciter(row.id) }

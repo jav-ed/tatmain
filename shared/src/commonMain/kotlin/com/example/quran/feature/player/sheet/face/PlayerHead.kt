@@ -37,16 +37,17 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.scene.window.SceneBand
 import com.example.quran.core.design.scene.window.SceneView
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PlayerControlsText
 import com.example.quran.feature.player.sheet.pages.heard.WHAT_YOU_HEAR
 
 /** What a screen reader says for the way down from the face of the player to the player bar. */
-const val CLOSE_PLAYER = "Close the player"
+val CLOSE_PLAYER: String get() = PlayerControlsText.close
 
 /** What a screen reader says for the door to the full view: one ayah at a time over the whole scene. */
-const val FULL_SCREEN = "Full screen"
+val FULL_SCREEN: String get() = PlayerControlsText.fullScreen
 
 /** What a screen reader says for the reciter's face and name, which open the page of the reciters (one tap from the player; "Options" offers the same row). */
-const val CHANGE_RECITER = "Change the reciter"
+val CHANGE_RECITER: String get() = PlayerControlsText.changeReciter
 
 /**
  * The head of the face of the player: the name of the surah over where the recitation is, the way down in the corner, and under them the face of the reciter beside the name (owner's pick "B tight", 2026-12-11).

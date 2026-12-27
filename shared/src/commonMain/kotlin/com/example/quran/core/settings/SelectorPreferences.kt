@@ -6,7 +6,6 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import com.example.quran.core.design.components.controls.seek.selector.SelectorBackground
 import com.example.quran.core.design.components.controls.seek.selector.SelectorChoice
 import com.example.quran.core.design.components.controls.seek.selector.SelectorStyle
-import com.example.quran.core.language.words.SettingsChoicesText
 
 private val oldSelector = stringPreferencesKey("quick_ayah_selector")
 private val preset = stringPreferencesKey("quick_ayah_preset")
@@ -15,8 +14,8 @@ private val pictures = SelectorStyle.entries.associateWith { stringPreferencesKe
 internal fun Preferences.selectorChoice(): SelectorChoice {
     // The two-style release called the mosque with the ribbon Bookmark. Keep that appearance on upgrade.
     val style = this[preset]?.let(SelectorStyle::valueOf) ?: when (val previous = this[oldSelector]) {
-        null, SettingsChoicesText.horizon -> SelectorStyle.Horizon
-        SettingsChoicesText.bookmark -> SelectorStyle.Dusk
+        null, "Horizon" -> SelectorStyle.Horizon
+        "Bookmark" -> SelectorStyle.Dusk
         else -> error("Unknown saved quick ayah selector '$previous' from the two-style release")
     }
     val backgrounds = buildMap {

@@ -90,8 +90,8 @@ object RecitationPacks {
             DownloadPack(
                 id = packId(reciter.id, surah.number),
                 kind = AssetKind.Recitation,
-                title = surahTitle(surah.number),
-                detail = reciter.name,
+                titleWords = { surahTitle(surah.number) },
+                detailWords = { reciter.name },
                 provider = reciter.source.provider,
                 license = License.Recitation,
                 files = playable,

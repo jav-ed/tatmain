@@ -1,0 +1,8 @@
+{
+  "changing": "Changing icon",
+  "wait": "Please wait",
+  "use": "Use {name}",
+  "title": "App icon",
+  "lead": "Choose how Tatmain looks on your Home screen.",
+  "failed": "Android could not change the app icon. {why}"
+}

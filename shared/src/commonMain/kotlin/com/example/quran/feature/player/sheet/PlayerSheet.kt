@@ -27,6 +27,7 @@ import com.example.quran.core.design.components.sheets.SheetSurface
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.scene.window.SceneView
+import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.feature.player.sheet.face.AyahLens
 import com.example.quran.feature.player.sheet.face.GO_TO
 import com.example.quran.feature.player.sheet.face.OPTIONS
@@ -46,7 +47,7 @@ import com.example.quran.core.contact.report.ReportHeard
 import com.example.quran.core.contact.report.ReportPlace
 
 /** What a screen reader offers for pulling the sheet up: the full reader at the ayah that plays. */
-const val OPEN_IN_READER = "Open in the reader"
+val OPEN_IN_READER: String get() = SharedActionsText.openInReader
 
 /** The pages of the sheet: its face, the two a door of the face opens, the one behind the line under the reciter, and from there every language and the one to tell us what is wrong. */
 internal enum class PlayerPage(val title: String) { Face(""), GoTo(GO_TO), Options(OPTIONS), Heard(WHAT_YOU_HEAR), Languages(LANGUAGE), Report(WHAT_IS_WRONG) }

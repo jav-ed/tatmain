@@ -6,6 +6,7 @@ import com.example.quran.core.audio.PictureCredit
 import com.example.quran.core.credits.sections.QUD_CREDIT_ID
 import com.example.quran.core.credits.sections.isFace
 import com.example.quran.core.download.model.DataProvider
+import com.example.quran.core.language.words.SettingsThanksText
 
 internal val DataProvider.creditId: String get() = "download:$name"
 internal fun PictureCredit.photographerId(): String = "photographer:$author"
@@ -21,8 +22,8 @@ internal fun PictureCredit.creditProviderId(): String = if (fromTwoHolyMosques) 
 /** Download identities/flags come from their existing owner. Other parties answer the same explicit du'a rule here. */
 internal fun creditProviders(pictures: Collection<PictureCredit>): List<CreditProvider> =
     DataProvider.entries.filter { it.creditInApp }.map { CreditProvider(it.creditId, listOf(it.displayName), it.islamicInstitution) } + listOf(
-        plain("amiri", "Khaled Hosny", "the Amiri Project Authors"),
-        plain("noto-nastaliq", "the Noto Project Authors"),
+        plain("amiri", "Khaled Hosny", SettingsThanksText.amiri),
+        plain("noto-nastaliq", SettingsThanksText.noto),
         // An Islamic institution by the owner's table, shared by the Uthmanic and Indo-Pak assets, not a download provider yet.
         // Project_Manag/Docs/Brand/thanks_And_Dua.md owns this classification.
         CreditProvider("king-fahd", listOf("King Fahd Glorious Quran Printing Complex"), islamicInstitution = true),
@@ -32,9 +33,9 @@ internal fun creditProviders(pictures: Collection<PictureCredit>): List<CreditPr
         CreditProvider(QUD_CREDIT_ID, listOf("QUD Technologies"), islamicInstitution = true),
         plain("batoul-apps", "Batoul Apps"),
         plain("geonames", "GeoNames"),
-        plain("software", "JetBrains", "Google", "Paul de Vrieze", "the SQLDelight contributors"),
+        plain("software", "JetBrains", "Google", "Paul de Vrieze", SettingsThanksText.sqldelight),
         plain("compose-unstyled", "Composable Horizons"),
-        plain("lucide", "the Lucide contributors", "Cole Bemis, who made Feather"),
+        plain("lucide", SettingsThanksText.lucide, SettingsThanksText.feather),
     ) + pictures.filterNot { it.fromTwoHolyMosques }.distinctBy { it.author }.map { plain(it.photographerId(), it.author) }
 
 // A person or company gets plain thanks. The helper's name makes that choice explicit instead of giving the flag a default.

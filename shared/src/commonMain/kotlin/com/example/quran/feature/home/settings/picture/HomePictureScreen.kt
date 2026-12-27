@@ -69,7 +69,7 @@ fun HomePictureScreen(control: HomeControl, sky: SkyNow, day: DateLines, prayerL
     val shownSky = remember(sky, tried) { sky.previewAt(tried) }
     // Every way in opens on the backgrounds: the finished looks that Settings opened on are the backgrounds themselves since 2026-12-18.
     var tabName by rememberSaveable { mutableStateOf(PictureTab.Picture.name) }
-    val tab = if (tabName == HomeText.hour) PictureTab.Light else PictureTab.valueOf(tabName)
+    val tab = if (tabName == "Hour") PictureTab.Light else PictureTab.valueOf(tabName)
     check(tab in tabs) { "The sheet is on the tab $tab, but ${settings.picture} with the light ${settings.light} offers only $tabs" }
     // How far the lines of the home stand above the foot: the head of the sheet, once it is measured (until then the height of the head at the normal text size).
     var lift by remember { mutableStateOf(PEEK_BEFORE_MEASURED) }

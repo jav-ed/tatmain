@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.Alignment
 import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.language.words.PlayerControlsText
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.feature.player.sheet.GlyphButton
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -55,8 +57,8 @@ internal fun RecordingControls(state: PlayerState.Playing, actions: TransportAct
     SeekBar(
         value = { position }, min = 0, max = duration,
         onSeek = ::seek,
-        description = "Move through the recording",
-        stateText = { "${timeLabel(it)} of $length" },
+        description = PlayerControlsText.move,
+        stateText = { SharedPlacesText.of(timeLabel(it), length) },
         onDrag = { dragged = it },
         modifier = Modifier.heightIn(min = Spacing.touchTarget),
     )
@@ -65,9 +67,9 @@ internal fun RecordingControls(state: PlayerState.Playing, actions: TransportAct
         QuranText(length, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
     }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-        TimeStep("Back 10 seconds", "−10 s", Modifier.weight(1f)) { step(-STEP) }
+        TimeStep(PlayerControlsText.back10, "−10 s", Modifier.weight(1f)) { step(-STEP) }
         pause()
-        TimeStep("Forward 10 seconds", "+10 s", Modifier.weight(1f)) { step(STEP) }
+        TimeStep(PlayerControlsText.forward10, "+10 s", Modifier.weight(1f)) { step(STEP) }
     }
 }
 

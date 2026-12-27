@@ -9,6 +9,7 @@ import android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED as ENAB
 import android.content.pm.PackageManager.DONT_KILL_APP
 import android.os.Build
 import androidx.annotation.RequiresApi
+import com.example.quran.core.language.words.SettingsIconText
 import com.example.quran.core.settings.AppIcon
 import com.example.quran.core.settings.AppIcons
 import kotlinx.coroutines.Dispatchers
@@ -46,7 +47,7 @@ class AndroidAppIcons(context: Context) : AppIcons {
             try {
                 if (Build.VERSION.SDK_INT >= 33) switchTogether(icon) else switchInOrder(icon)
             } catch (e: SecurityException) {
-                return@synchronized "Android could not change the app icon. ${e.message.orEmpty()}"
+                return@synchronized SettingsIconText.failed(e.message.orEmpty())
             }
             check(current() == icon) { "Android did not apply the requested launcher icon $icon" }
             null

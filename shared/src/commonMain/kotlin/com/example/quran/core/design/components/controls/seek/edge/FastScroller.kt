@@ -37,10 +37,11 @@ import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.language.words.SharedControlsText
 import kotlinx.coroutines.launch
 
 /** The test tag of the strip along the right edge that a finger grabs, see [FastScroller]. */
-const val FAST_SCROLLER_TAG = "Quick scroll"
+val FAST_SCROLLER_TAG: String get() = SharedControlsText.quickScroll
 
 private val StripWidth = 40.dp
 private val ThumbWidth = 6.dp

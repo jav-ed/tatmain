@@ -13,7 +13,7 @@ internal class MistakeRow(val id: String, val name: String, val mistakes: Transl
  */
 internal suspend fun mistakeRows(list: TranslationList, onThisPhone: Set<String>, held: suspend (id: String) -> TranslationMistakes): List<MistakeRow> {
     val packs = list.packs.associateBy { TranslationPacks.translationId(it.id) }
-    fun row(id: String, mistakes: TranslationMistakes, here: Boolean) = packs.getValue(id).let { MistakeRow(id, "${it.detail} · ${it.title}", mistakes, here) }
+    fun row(id: String, mistakes: TranslationMistakes, here: Boolean) = packs.getValue(id).let { MistakeRow(id, "${it.shownDetail} · ${it.title}", mistakes, here) }
     val here = onThisPhone.filter { it in list.idsWithMistakes }.map { row(it, held(it), here = true) }.filter { it.mistakes.all.isNotEmpty() }
     val elsewhere = list.currentMistakes.filterKeys { it.id !in onThisPhone }.map { (edition, mistakes) -> row(edition.id, mistakes, here = false) }
     return (here + elsewhere).sortedBy { it.name }

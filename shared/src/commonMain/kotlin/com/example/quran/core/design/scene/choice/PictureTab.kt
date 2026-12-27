@@ -1,5 +1,7 @@
 package com.example.quran.core.design.scene.choice
 
+import com.example.quran.core.language.words.DownloadsKindsText
+import com.example.quran.core.language.words.LookScenesText
 import com.example.quran.core.scene.SceneLight
 import com.example.quran.core.home.HomeSettings
 
@@ -7,10 +9,12 @@ import com.example.quran.core.home.HomeSettings
  * The parts of choosing the background, one tab each in the sheet of its page. The presets and the scenes were one list twice (owner, 2026-12-18: "basically, it's the same thing. We should just
  * simply call it background"), so a background is chosen with its own movement and the light and the motion change it afterwards.
  */
-internal enum class PictureTab(val label: String) {
-    Picture("Background"),
-    Light("Light"),
-    Movement("Motion");
+internal enum class PictureTab(private val labelWords: () -> String) {
+    Picture({ DownloadsKindsText.background }),
+    Light({ LookScenesText.light }),
+    Movement({ LookScenesText.motion });
+
+    val label: String get() = labelWords()
 
     companion object {
         /**

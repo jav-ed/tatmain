@@ -26,6 +26,9 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PersonalGoalText
+import com.example.quran.core.language.words.SharedPlacesText
+import com.example.quran.core.language.words.SharedStatesText
 import com.example.quran.core.model.AyahNumbering
 import com.example.quran.core.model.QuranMetadata
 
@@ -40,19 +43,20 @@ internal fun GoalProgress(plan: ReadingPlan, numbering: AyahNumbering, metadata:
     val typography = QuranTheme.typography
     val progress = remember(plan.goal, plan.doneAyahs, numbering, metadata) { juzProgressOf(plan, numbering, metadata) }
     val current = progress.current
-    val whole = "${withThousands(plan.doneAyahs)} of ${withThousands(plan.total)} ayat in all · ${plan.percent} percent"
+    val inAll = PersonalGoalText.inAll(withThousands(plan.doneAyahs), withThousands(plan.total))
+    val percent = PersonalGoalText.percent(plan.percent)
     // From large text the words after the juz do not fit its line: they take a line of their own in the normal line height, as the figure of the goal did before.
     val large = isLargeText()
     Column(Modifier.padding(top = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         JuzSegments(progress.fills, Modifier.padding(vertical = Spacing.xs))
         if (current == null) {
-            QuranText("All thirty juz", typography.entry, color = colors.accent)
+            QuranText(PersonalGoalText.allJuz, typography.entry, color = colors.accent)
         } else {
-            val detail = "${current.read} of ${current.size} ayat"
+            val detail = PersonalGoalText.ofAyat(current.read, current.size)
             QuranText(
                 text = buildAnnotatedString {
-                    withStyle(SpanStyle(color = colors.accent)) { append("Juz ${current.juz}") }
-                    if (!large) withStyle(typography.body.toSpanStyle().copy(color = colors.textSecondary)) { append(", $detail") }
+                    withStyle(SpanStyle(color = colors.accent)) { append(SharedPlacesText.juzNumber(current.juz)) }
+                    if (!large) withStyle(typography.body.toSpanStyle().copy(color = colors.textSecondary)) { append(SharedStatesText.comma("", detail)) }
                 },
                 style = typography.entry,
             )
@@ -60,10 +64,10 @@ internal fun GoalProgress(plan: ReadingPlan, numbering: AyahNumbering, metadata:
         }
         // The whole count is two facts: from large text the percent takes a line of its own, so a lone "percent" is never left on the second line.
         if (large) {
-            QuranText("${withThousands(plan.doneAyahs)} of ${withThousands(plan.total)} ayat in all", typography.caption, color = colors.textSecondary)
-            QuranText("${plan.percent} percent", typography.caption, color = colors.textSecondary)
+            QuranText(inAll, typography.caption, color = colors.textSecondary)
+            QuranText(percent, typography.caption, color = colors.textSecondary)
         } else {
-            QuranText(whole, typography.caption, color = colors.textSecondary)
+            QuranText("$inAll · $percent", typography.caption, color = colors.textSecondary)
         }
     }
 }

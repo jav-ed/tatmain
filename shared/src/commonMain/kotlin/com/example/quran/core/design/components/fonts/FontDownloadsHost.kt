@@ -18,6 +18,7 @@ import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.model.PackState
 import com.example.quran.core.fonts.FontCatalog
 import com.example.quran.core.fonts.LocalDownloadedFonts
+import com.example.quran.core.language.words.DownloadsFontsText
 import com.example.quran.core.settings.ReadingSettings
 
 /** True selects the translation face, false the interface, null restores an existing saved choice without changing it. */
@@ -52,7 +53,7 @@ fun FontDownloadsHost(center: DownloadCenter?, onChange: ((ReadingSettings) -> R
                 val font = FontCatalog.fontOf(pack.id)
                 onChange { if (translation == true) it.copy(translationFont = font) else it.copy(interfaceFont = font) }
             }
-            PackSheetLayer(center, openId, onClose = { openId = null }, onUse = use, useWords = if (translation == true) "Use for translations" else "Use for the interface")
+            PackSheetLayer(center, openId, onClose = { openId = null }, onUse = use, useWords = if (translation == true) DownloadsFontsText.useForTranslations else DownloadsFontsText.useForInterface)
         }
     }
 }

@@ -43,6 +43,8 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedControlsText
+import com.example.quran.core.language.words.SharedStatesText
 
 /** The header stays one button. Each control revealed below it keeps its own focus and role. */
 @Composable
@@ -69,12 +71,12 @@ fun ExpandableRow(title: String, summary: String?, icon: ImageVector?, content: 
     Column(Modifier.fillMaxWidth()) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = Spacing.controlHeight)
-                .clickable(role = Role.Button, onClickLabel = if (open) "Collapse" else "Expand") {
+                .clickable(role = Role.Button, onClickLabel = if (open) SharedControlsText.collapse else SharedControlsText.expand) {
                     open = !open
                     requested = open
                     if (!open) size = IntSize.Zero
                 }
-                .semantics { stateDescription = if (open) "Expanded" else "Collapsed" }
+                .semantics { stateDescription = if (open) SharedStatesText.expanded else SharedStatesText.collapsed }
                 .padding(vertical = Spacing.m),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.l),

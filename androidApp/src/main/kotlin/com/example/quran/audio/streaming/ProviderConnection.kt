@@ -3,6 +3,7 @@ package com.example.quran.audio.streaming
 import android.net.Network
 import com.example.quran.core.audio.streaming.StreamSource
 import com.example.quran.core.contact.SupportContact
+import com.example.quran.core.language.words.PlayerQueueText
 import com.example.quran.download.AndroidDownloadNetwork
 import com.example.quran.core.download.policy.DownloadNetwork
 import com.example.quran.core.download.policy.DownloadPolicy
@@ -28,13 +29,13 @@ internal class ProviderConnection(private val network: AndroidDownloadNetwork, p
     fun open(source: StreamSource, position: Long, count: Long): Opened {
         val gate = policy()
         val wifiBound = gate.state.value.wifiOnly
-        val route = if (wifiBound) network.wifiNetwork() ?: throw StreamFailure("Connect to Wi-Fi, then try again.", "Wi-Fi-only playback has no verified physical Wi-Fi route") else null
+        val route = if (wifiBound) network.wifiNetwork() ?: throw StreamFailure(PlayerQueueText.wifiThen, "Wi-Fi-only playback has no verified physical Wi-Fi route") else null
         val checkRoute = {
             val latest = policy()
             if (!latest.allowsTransfer || latest.state.value.wifiOnly && !wifiBound || route != null && network.wifiNetwork() != route) {
-                throw StreamFailure("Connect to Wi-Fi, then try again.", "Wi-Fi-only playback stopped because its permitted connection changed")
+                throw StreamFailure(PlayerQueueText.wifiThen, "Wi-Fi-only playback stopped because its permitted connection changed")
             }
-            if (latest.state.value.network == DownloadNetwork.Offline) throw StreamFailure("Connect to the internet, then try again.", "No validated internet route for provider playback")
+            if (latest.state.value.network == DownloadNetwork.Offline) throw StreamFailure(PlayerQueueText.connect, "No validated internet route for provider playback")
         }
         checkRoute()
         val client = synchronized(this) {
@@ -82,7 +83,7 @@ internal class ProviderConnection(private val network: AndroidDownloadNetwork, p
             if (!pace.applies(url) || response.code != RequestPace.ASKED_TOO_OFTEN) return response
             response.close()
             pace.hold(url)
-            if (tried == RequestPace.TRIES) throw StreamFailure("The server could not answer right now. Try again in a moment.", "Asked too often, also after $tried tries: $url")
+            if (tried == RequestPace.TRIES) throw StreamFailure(PlayerQueueText.serverSaid, "Asked too often, also after $tried tries: $url")
         }
     }
 

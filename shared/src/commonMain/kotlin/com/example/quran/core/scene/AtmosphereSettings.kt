@@ -1,5 +1,7 @@
 package com.example.quran.core.scene
 
+import com.example.quran.core.language.words.LookAtmosphereText
+
 /** Tuning is independent of the switches, including when all effects are off. */
 data class AtmosphereSettings(
     val rain: RainSettings = RainSettings.Steady,
@@ -39,12 +41,16 @@ data class FireflySettings(val amount: Int, val glow: Int, val movement: Int, va
 }
 
 // The single stored switch remains "Leaves" so existing installations keep their choice.
-enum class FallingKind(val label: String) {
-    Leaves("Leaves"), Petals("Petals")
+enum class FallingKind(private val labelWords: () -> String) {
+    Leaves({ LookAtmosphereText.leaves }), Petals({ LookAtmosphereText.petals });
+
+    val label: String get() = labelWords()
 }
 
-enum class LeafPalette(val label: String) {
-    Spring("Spring"), Autumn("Autumn"), Golden("Golden")
+enum class LeafPalette(private val labelWords: () -> String) {
+    Spring({ LookAtmosphereText.spring }), Autumn({ LookAtmosphereText.autumn }), Golden({ LookAtmosphereText.golden });
+
+    val label: String get() = labelWords()
 }
 
 /** A palette changes only the colours, keeping the reader's wind and pace. */
@@ -62,8 +68,10 @@ data class LeafSettings(
     }
 }
 
-enum class PetalPalette(val label: String) {
-    Blush("Blush"), Ivory("Ivory"), Rose("Rose")
+enum class PetalPalette(private val labelWords: () -> String) {
+    Blush({ LookAtmosphereText.blush }), Ivory({ LookAtmosphereText.ivory }), Rose({ LookAtmosphereText.rose });
+
+    val label: String get() = labelWords()
 }
 
 data class PetalSettings(

@@ -2,6 +2,7 @@ package com.example.quran.core.audio
 
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.ImageBitmap
+import com.example.quran.core.language.words.SharedCountsText
 import com.example.quran.resources.Res
 import org.jetbrains.compose.resources.decodeToImageBitmap
 import kotlinx.serialization.Serializable
@@ -62,8 +63,8 @@ class ReciterPictures(
     val packs: List<DownloadPack> = held.mapNotNull { (id, images) ->
         val extra = images.filter { it.optional && it !in faces }
         if (extra.isEmpty()) null else DownloadPack(
-            id = "portraits:$id", kind = AssetKind.Picture, title = Reciters.byId(id).name,
-            detail = if (extra.size == 1) "1 photograph" else "${extra.size} photographs",
+            id = "portraits:$id", kind = AssetKind.Picture, titleWords = { Reciters.byId(id).name },
+            detailWords = { SharedCountsText.photographs(extra.size) },
             provider = DataProvider.Commons, license = License.Photographs,
             files = extra.map { credit ->
                 val host = checkNotNull(origin) { "Optional portrait ${credit.file} needs our configured HTTPS origin" }

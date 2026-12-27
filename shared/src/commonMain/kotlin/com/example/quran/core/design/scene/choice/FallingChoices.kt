@@ -19,6 +19,7 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.LookAtmosphereText
 import com.example.quran.core.scene.AtmosphereSettings
 import com.example.quran.core.scene.FallingKind
 import com.example.quran.core.scene.LeafPalette
@@ -40,10 +41,10 @@ internal fun FallingChoices(tuning: AtmosphereSettings, save: (AtmosphereSetting
                     Swatch(choice.label, colour, palette == choice) { save(tuning.copy(leaves = copy(palette = choice))) }
                 }
             }
-            Adjustment("Amount", amount, save, preview, compact = true) { tuning.copy(leaves = copy(amount = it)) }
-            Adjustment("Leaf size", size, save, preview, compact = true) { tuning.copy(leaves = copy(size = it)) }
-            Adjustment("Wind", wind, save, preview, signed = true, compact = true) { tuning.copy(leaves = copy(wind = it)) }
-            Adjustment("Speed", speed, save, preview, compact = true) { tuning.copy(leaves = copy(speed = it)) }
+            Adjustment(LookAtmosphereText.amount, amount, save, preview, compact = true) { tuning.copy(leaves = copy(amount = it)) }
+            Adjustment(LookAtmosphereText.leafSize, size, save, preview, compact = true) { tuning.copy(leaves = copy(size = it)) }
+            Adjustment(LookAtmosphereText.wind, wind, save, preview, signed = true, compact = true) { tuning.copy(leaves = copy(wind = it)) }
+            Adjustment(LookAtmosphereText.speed, speed, save, preview, compact = true) { tuning.copy(leaves = copy(speed = it)) }
         }
         FallingKind.Petals -> with(tuning.petals) {
             PaletteRow {
@@ -56,10 +57,10 @@ internal fun FallingChoices(tuning: AtmosphereSettings, save: (AtmosphereSetting
                     Swatch(choice.label, colour, palette == choice) { save(tuning.copy(petals = copy(palette = choice))) }
                 }
             }
-            Adjustment("Amount", amount, save, preview, compact = true) { tuning.copy(petals = copy(amount = it)) }
-            Adjustment("Petal size", size, save, preview, compact = true) { tuning.copy(petals = copy(size = it)) }
-            Adjustment("Wind", wind, save, preview, signed = true, compact = true) { tuning.copy(petals = copy(wind = it)) }
-            Adjustment("Speed", speed, save, preview, compact = true) { tuning.copy(petals = copy(speed = it)) }
+            Adjustment(LookAtmosphereText.amount, amount, save, preview, compact = true) { tuning.copy(petals = copy(amount = it)) }
+            Adjustment(LookAtmosphereText.petalSize, size, save, preview, compact = true) { tuning.copy(petals = copy(size = it)) }
+            Adjustment(LookAtmosphereText.wind, wind, save, preview, signed = true, compact = true) { tuning.copy(petals = copy(wind = it)) }
+            Adjustment(LookAtmosphereText.speed, speed, save, preview, compact = true) { tuning.copy(petals = copy(speed = it)) }
         }
     }
 }

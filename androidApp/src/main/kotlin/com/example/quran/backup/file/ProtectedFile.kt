@@ -1,5 +1,6 @@
 package com.example.quran.backup.file
 
+import com.example.quran.core.language.words.PersonalProtectedText
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
 import java.security.SecureRandom
@@ -40,7 +41,7 @@ internal object ProtectedFile {
 
     fun checkHeader(bytes: ByteArray) {
         require(bytes.size in (headerSize + TAG + 1)..(LIMIT + headerSize + TAG) &&
-            bytes.copyOf(format.size).contentEquals(format)) { "Choose a protected Tatmain file. For a JSON file use Older backups." }
+            bytes.copyOf(format.size).contentEquals(format)) { PersonalProtectedText.notProtected }
     }
 
     fun read(source: InputStream): ByteArray = source.use { input ->

@@ -31,6 +31,8 @@ import com.example.quran.core.design.scene.time.DayNow
 import com.example.quran.core.design.scene.time.MINUTES_PER_DAY
 import com.example.quran.core.design.scene.time.SAMPLE_SUNSET
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.LookScenesText
+import com.example.quran.core.language.words.PrayerNamesText
 import com.example.quran.core.time.TimeText
 
 /** Null resets both views to the actual sky, including the painted sunset before a place is chosen. */
@@ -41,24 +43,24 @@ internal class HourTry(val day: DayNow?, val tried: Int?, val use24Hours: Boolea
 internal fun PreviewClock(hour: HourTry) {
     val minute = hour.tried ?: hour.day?.nowMinute ?: SAMPLE_SUNSET
     fun clock(at: Int) = TimeText.clockText(at * SECONDS_PER_MINUTE, hour.use24Hours)
-    val label = if (hour.day == null) "Sample time" else "Preview time"
+    val label = if (hour.day == null) LookScenesText.sampleTime else LookScenesText.previewTime
     val inset = Modifier.fillMaxWidth().padding(horizontal = Spacing.l)
     if (isLargeText()) {
         QuranText(label, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary, modifier = inset)
         FlowRow(inset, horizontalArrangement = Arrangement.SpaceBetween) {
             QuranText(clock(minute), QuranTheme.typography.title)
-            ActionChip(if (hour.day == null) "Reset" else "Now", onClick = { hour.onTry(null) })
+            ActionChip(if (hour.day == null) LookScenesText.reset else LookScenesText.now, onClick = { hour.onTry(null) })
         }
     } else {
         Row(inset, verticalAlignment = Alignment.CenterVertically) {
             QuranText(label, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary, modifier = Modifier.weight(1f))
             QuranText(clock(minute), QuranTheme.typography.title, modifier = Modifier.padding(end = Spacing.m))
-            ActionChip(if (hour.day == null) "Reset" else "Now", onClick = { hour.onTry(null) })
+            ActionChip(if (hour.day == null) LookScenesText.reset else LookScenesText.now, onClick = { hour.onTry(null) })
         }
     }
     // The time ruler measures physical x from the left. Keep thumb, fill and input on the same axis.
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-        SeekBar({ minute }, 0, MINUTES_PER_DAY - 1, onSeek = { hour.onTry(it) }, description = "Preview time",
+        SeekBar({ minute }, 0, MINUTES_PER_DAY - 1, onSeek = { hour.onTry(it) }, description = LookScenesText.previewTime,
             stateText = ::clock, modifier = Modifier.padding(horizontal = Spacing.l).height(Spacing.touchTarget),
             onDrag = { if (it != null) hour.onTry(it) })
     }
@@ -72,7 +74,7 @@ internal fun HourPanel(hour: HourTry) {
     // The six prayers wrap onto a second line where they do not fit: a row that slid sideways would hide the last of them (Isha) beyond the edge, with nothing to say that it goes on.
     PreviewTimes {
         val times = day.times
-        listOf("Fajr" to times.fajr, "Sunrise" to times.sunrise, "Dhuhr" to times.dhuhr, "Asr" to times.asr, "Maghrib" to times.maghrib, "Isha" to times.isha).forEach { (name, instant) ->
+        listOf(PrayerNamesText.fajr to times.fajr, PrayerNamesText.sunrise to times.sunrise, PrayerNamesText.dhuhr to times.dhuhr, PrayerNamesText.asr to times.asr, PrayerNamesText.maghrib to times.maghrib, PrayerNamesText.isha to times.isha).forEach { (name, instant) ->
             val at = day.minuteOf(instant)
             PreviewTime(name, hour.tried == at) { hour.onTry(at) }
         }

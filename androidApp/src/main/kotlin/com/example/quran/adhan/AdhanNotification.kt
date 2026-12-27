@@ -1,5 +1,8 @@
 package com.example.quran.adhan
 
+import com.example.quran.core.language.words.PrayerNoticesText
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.prayer.model.PrayerNames
 import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
@@ -11,7 +14,6 @@ import com.example.quran.R
 import com.example.quran.START_ROUTE_EXTRA
 import com.example.quran.call.CallNotifications
 import com.example.quran.core.prayer.call.CallNotice
-import com.example.quran.feature.prayer.PrayerNames
 
 internal const val ADHAN_NOTICE_ID = 4201
 internal const val ADHAN_ALERT_ID = 4202
@@ -33,7 +35,7 @@ internal fun adhanNotification(
     }
     val player = PendingIntent.getActivity(context, token.toInt(), open, FLAGS)
     val stop = Intent(context, AdhanPlaybackService::class.java).setAction("stop").putExtra("token", token)
-    val title = if (scheduled) "${PrayerNames.title(checkNotNull(prayer))} Adhan" else notice.title
+    val title = if (scheduled) PrayerNoticesText.adhanOf(PrayerNames.title(checkNotNull(prayer))) else notice.title
     return NotificationCompat.Builder(context, CallNotifications.ADHAN_CHANNEL)
         .setSmallIcon(R.drawable.ic_notice).setContentTitle(title).setContentText(detail)
         .setCategory(NotificationCompat.CATEGORY_ALARM).setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -43,10 +45,10 @@ internal fun adhanNotification(
             if (scheduled) {
                 setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
                 setColor(0xFF42BBA7.toInt())
-                addAction(0, "Open player", player)
+                addAction(0, PrayerNoticesText.openPlayer, player)
             }
             if (alert && locked) setFullScreenIntent(player, true)
         }
-        .addAction(0, "Stop", PendingIntent.getService(context, token.toInt(), stop, FLAGS))
+        .addAction(0, SharedActionsText.stop, PendingIntent.getService(context, token.toInt(), stop, FLAGS))
         .build()
 }

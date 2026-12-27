@@ -20,6 +20,9 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.scene.LocalAtmosphereDrag
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.LookAtmosphereText
+import com.example.quran.core.language.words.SettingsReadingText
+import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.scene.Atmosphere
 import com.example.quran.core.scene.AtmosphereSettings
 import com.example.quran.core.scene.FireflySettings
@@ -28,9 +31,9 @@ import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.scene.SnowSettings
 import com.example.quran.core.scene.RainSettings
 
-private val showers = listOf("Drizzle" to RainSettings.Drizzle, "Steady" to RainSettings.Steady, "Heavy" to RainSettings.Downpour)
-private val snowfall = listOf("Gentle" to SnowSettings.Gentle, "Steady" to SnowSettings.Steady, "Blizzard" to SnowSettings.Blizzard)
-private val lights = listOf("Subtle" to FireflySettings.Subtle, "Glowing" to FireflySettings.Glowing, "Enchanted" to FireflySettings.Enchanted)
+private val showers get() = listOf(LookAtmosphereText.drizzle to RainSettings.Drizzle, LookAtmosphereText.steady to RainSettings.Steady, LookAtmosphereText.heavy to RainSettings.Downpour)
+private val snowfall get() = listOf(LookAtmosphereText.gentle to SnowSettings.Gentle, LookAtmosphereText.steady to SnowSettings.Steady, LookAtmosphereText.blizzard to SnowSettings.Blizzard)
+private val lights get() = listOf(LookAtmosphereText.subtle to FireflySettings.Subtle, LookAtmosphereText.glowing to FireflySettings.Glowing, LookAtmosphereText.enchanted to FireflySettings.Enchanted)
 
 @Composable
 internal fun AtmosphereChoices(active: List<Atmosphere>, tuning: AtmosphereSettings, change: Change, close: () -> Unit) {
@@ -45,7 +48,7 @@ internal fun AtmosphereChoices(active: List<Atmosphere>, tuning: AtmosphereSetti
         } else {
             UnderlineTabs(active.map { it.label }, index, { index = it }, Modifier.weight(1f))
         }
-        TextButton("Done", close, Modifier.heightIn(min = Spacing.touchTarget))
+        TextButton(SharedActionsText.done, close, Modifier.heightIn(min = Spacing.touchTarget))
     }
     // A new slider group must not inherit a gesture or thumb position from the previous effect.
     key(effect, tuning.falling) {
@@ -55,25 +58,25 @@ internal fun AtmosphereChoices(active: List<Atmosphere>, tuning: AtmosphereSetti
             when (effect) {
                 Atmosphere.Rain -> with(tuning.rain) {
                     Presets(showers, this) { save(tuning.copy(rain = it)) }
-                    Adjustment("Amount", amount, ::save, ::preview) { tuning.copy(rain = copy(amount = it)) }
-                    Adjustment("Wind", wind, ::save, ::preview, signed = true) { tuning.copy(rain = copy(wind = it)) }
-                    Adjustment("Drop size", size, ::save, ::preview) { tuning.copy(rain = copy(size = it)) }
-                    Adjustment("Speed", speed, ::save, ::preview) { tuning.copy(rain = copy(speed = it)) }
+                    Adjustment(LookAtmosphereText.amount, amount, ::save, ::preview) { tuning.copy(rain = copy(amount = it)) }
+                    Adjustment(LookAtmosphereText.wind, wind, ::save, ::preview, signed = true) { tuning.copy(rain = copy(wind = it)) }
+                    Adjustment(LookAtmosphereText.dropSize, size, ::save, ::preview) { tuning.copy(rain = copy(size = it)) }
+                    Adjustment(LookAtmosphereText.speed, speed, ::save, ::preview) { tuning.copy(rain = copy(speed = it)) }
                 }
                 Atmosphere.Snow -> with(tuning.snow) {
                     Presets(snowfall, this) { save(tuning.copy(snow = it)) }
-                    Adjustment("Amount", amount, ::save, ::preview) { tuning.copy(snow = copy(amount = it)) }
-                    Adjustment("Flake size", size, ::save, ::preview) { tuning.copy(snow = copy(size = it)) }
-                    Adjustment("Wind", wind, ::save, ::preview, signed = true) { tuning.copy(snow = copy(wind = it)) }
-                    Adjustment("Speed", speed, ::save, ::preview) { tuning.copy(snow = copy(speed = it)) }
+                    Adjustment(LookAtmosphereText.amount, amount, ::save, ::preview) { tuning.copy(snow = copy(amount = it)) }
+                    Adjustment(LookAtmosphereText.flakeSize, size, ::save, ::preview) { tuning.copy(snow = copy(size = it)) }
+                    Adjustment(LookAtmosphereText.wind, wind, ::save, ::preview, signed = true) { tuning.copy(snow = copy(wind = it)) }
+                    Adjustment(LookAtmosphereText.speed, speed, ::save, ::preview) { tuning.copy(snow = copy(speed = it)) }
                 }
                 Atmosphere.Leaves -> FallingChoices(tuning, ::save, ::preview)
                 Atmosphere.Fireflies -> with(tuning.fireflies) {
                     Presets(lights, this) { save(tuning.copy(fireflies = it)) }
-                    Adjustment("Amount", amount, ::save, ::preview) { tuning.copy(fireflies = copy(amount = it)) }
-                    Adjustment("Glow", glow, ::save, ::preview) { tuning.copy(fireflies = copy(glow = it)) }
-                    Adjustment("Movement", movement, ::save, ::preview) { tuning.copy(fireflies = copy(movement = it)) }
-                    Adjustment("Pulse", pulse, ::save, ::preview) { tuning.copy(fireflies = copy(pulse = it)) }
+                    Adjustment(LookAtmosphereText.amount, amount, ::save, ::preview) { tuning.copy(fireflies = copy(amount = it)) }
+                    Adjustment(LookAtmosphereText.glow, glow, ::save, ::preview) { tuning.copy(fireflies = copy(glow = it)) }
+                    Adjustment(SettingsReadingText.movement, movement, ::save, ::preview) { tuning.copy(fireflies = copy(movement = it)) }
+                    Adjustment(LookAtmosphereText.pulse, pulse, ::save, ::preview) { tuning.copy(fireflies = copy(pulse = it)) }
                 }
             }
         }
@@ -95,9 +98,9 @@ internal fun Adjustment(
     var dragging by remember { mutableStateOf<Int?>(null) }
     fun text(n: Int) = when {
         !signed -> "$n%"
-        n == 0 -> "Calm"
-        n < 0 -> "Left ${-n}%"
-        else -> "Right $n%"
+        n == 0 -> LookAtmosphereText.calm
+        n < 0 -> LookAtmosphereText.left(-n)
+        else -> LookAtmosphereText.right(n)
     }
     val status = text(dragging ?: value)
     @Composable fun Track(modifier: Modifier) {

@@ -43,6 +43,8 @@ import com.example.quran.core.download.kinds.SpokenPacks
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.PackState
+import com.example.quran.core.language.words.PlayerSpokenText
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.feature.reciters.WholeRow
 import com.example.quran.feature.reciters.WholeSheetLayer
@@ -65,16 +67,16 @@ fun SpokenVoiceScreen(
     var asking by rememberSaveable { mutableStateOf(false) }
     TickWhenAPackArrives(center)
     Box {
-        LazyPageScaffold(title = voice.language, onBack = onBack) {
+        LazyPageScaffold(title = voice.languageName, onBack = onBack) {
             item(key = "stage") { VoiceStage(voice, chosen, onChoose) }
             item(key = "source") { NameText(voice.sourceLine, QuranTheme.typography.caption, Modifier.padding(top = Spacing.l), color = QuranTheme.colors.textSecondary) }
             if (packs.isEmpty()) {
-                item(key = "loading") { LoadingBanner("Getting the list ready") }
+                item(key = "loading") { LoadingBanner(PlayerSpokenText.gettingList) }
             } else {
                 val surahStates = surahs.map { states.getValue(it.id) }
-                item(key = "whole") { WholeRow("The translation", wholeLine(surahStates, surahs, "translation"), center, surahs, surahStates) { asking = true } }
+                item(key = "whole") { WholeRow(PlayerSpokenText.theTranslation, wholeLine(surahStates, surahs, translation = true), center, surahs, surahStates) { asking = true } }
                 if (juzs.isNotEmpty()) item(key = "tabs") {
-                    UnderlineTabs(listOf("Surahs", "Juz"), if (byJuz) 1 else 0, { byJuz = it == 1 }, Modifier.padding(top = Spacing.l))
+                    UnderlineTabs(listOf(SharedPlacesText.surahs, SharedPlacesText.juz), if (byJuz) 1 else 0, { byJuz = it == 1 }, Modifier.padding(top = Spacing.l))
                 }
                 packRows(center, if (byJuz) juzs else surahs, states) { openId = it }
             }
@@ -82,13 +84,13 @@ fun SpokenVoiceScreen(
         PackSheetLayer(center, openId, onClose = { openId = null }, onUse = onUse)
         WholeSheetLayer(
             asking, surahs.filter { states[it.id] != PackState.Ready }, center.isOffline(), onClose = { asking = false },
-            onGet = { asking = false; center.getAll(surahs.map { it.id }) }, title = "The whole translation",
+            onGet = { asking = false; center.getAll(surahs.map { it.id }) }, title = PlayerSpokenText.whole,
         )
     }
 }
 
 /** The source asks to be named with the version of its translation. */
-private val TranslationVoice.sourceLine: String get() = "From ${provider.displayName} (${provider.address})" + version?.let { ", version $it" }.orEmpty()
+private val TranslationVoice.sourceLine: String get() = PlayerSpokenText.from(provider.displayName, provider.address) + version?.let { PlayerSpokenText.version(it) }.orEmpty()
 
 @Composable
 private fun VoiceStage(voice: TranslationVoice, chosen: Boolean, onChoose: () -> Unit) {
@@ -107,8 +109,8 @@ private fun VoiceStage(voice: TranslationVoice, chosen: Boolean, onChoose: () ->
         Row(Modifier.padding(top = Spacing.xl).heightIn(min = Spacing.touchTarget), Arrangement.spacedBy(Spacing.s), Alignment.CenterVertically) {
             if (chosen) {
                 LucideIcon(LucideIcons.Check, colors.heroOrnament, size = IconSize.small)
-                QuranText("You hear this translation", typography.label, color = colors.heroOrnament)
-            } else StagePill(onChoose, filled = true) { QuranText("Hear this translation", typography.label, color = colors.heroDeep) }
+                QuranText(PlayerSpokenText.hearing, typography.label, color = colors.heroOrnament)
+            } else StagePill(onChoose, filled = true) { QuranText(PlayerSpokenText.hearThis, typography.label, color = colors.heroDeep) }
         }
     }
 }

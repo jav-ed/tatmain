@@ -20,6 +20,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.quran.QuranMark
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PlayerControlsText
 import com.example.quran.feature.player.sheet.PlayerActions
 
 /**
@@ -34,15 +35,15 @@ internal fun WholeSurahPage(actions: PlayerActions) {
     // The words are English and read left to right in any layout, as the rows of the sheet do; the heading fills the width like the sentence under it, so both begin at the same edge when the layout is mirrored.
     val ltr = TextDirection.ContentOrLtr
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        QuranText("No ayah is shown for this recording", typography.entry.copy(textDirection = ltr), modifier = Modifier.fillMaxWidth().semantics { heading() })
+        QuranText(PlayerControlsText.noAyahShown, typography.entry.copy(textDirection = ltr), modifier = Modifier.fillMaxWidth().semantics { heading() })
         // The names of the reciter and of the surah are on the sheet above (the face and the title), so the sentence is short: a listener who glances reads the why in two breaths.
-        NoWidowText("The app does not know where each ayah begins in it, and it never guesses.", typography.body.copy(textDirection = ltr), color = QuranTheme.colors.textSecondary)
+        NoWidowText(PlayerControlsText.neverGuesses, typography.body.copy(textDirection = ltr), color = QuranTheme.colors.textSecondary)
         RowGroup(null) {
             // The same name as the card of the page "Go to": one verb for one way, back where it plays (here the first ayah, as nothing says where it is). The mark has the width of the icon of the row below,
             // so the two names start at the same place.
-            row { MenuRow("Show in the reader", "Read the surah while it plays", actions.onShowInReader, mark = { Box(Modifier.width(22.dp), contentAlignment = Alignment.Center) { QuranMark() } }) }
+            row { MenuRow(PlayerControlsText.showInReader, PlayerControlsText.readWhile, actions.onShowInReader, mark = { Box(Modifier.width(22.dp), contentAlignment = Alignment.Center) { QuranMark() } }) }
             // A voice recorded ayah by ayah is "Ayah by ayah" on the page of the reciters, and its ayah is always marked as it is heard.
-            row { MenuRow("Choose another reciter", "Ayah by ayah voices can be followed", actions.onOpenReciters, icon = LucideIcons.MicVocal) }
+            row { MenuRow(PlayerControlsText.otherReciter, PlayerControlsText.canFollow, actions.onOpenReciters, icon = LucideIcons.MicVocal) }
         }
     }
 }

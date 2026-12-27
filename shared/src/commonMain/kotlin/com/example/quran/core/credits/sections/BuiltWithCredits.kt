@@ -4,47 +4,48 @@ import com.example.quran.core.credits.CreditEntry
 import com.example.quran.core.credits.CreditNotice
 import com.example.quran.core.credits.CreditSection
 import com.example.quran.core.design.icons.LucideLicense
+import com.example.quran.core.language.words.SettingsThanksText
 import com.example.quran.core.prayer.AdhanLicense
 
 /** Adhan's MIT notice travels with the code. GeoNames attribution says what we changed, as CC BY requires. */
-internal fun prayerCredits() = CreditSection("prayer", "The prayer times", listOf(
+internal fun prayerCredits() = CreditSection("prayer", SettingsThanksText.thePrayerTimes, listOf(
     CreditEntry(
-        id = "prayer:adhan", name = "Prayer times from Adhan", providerId = "batoul-apps",
-        facts = listOf("The calculation of the prayer times is the Adhan library, taken over into the code of this app and changed in the ways its files say. Its formulas are from Astronomical Algorithms by Jean Meeus."),
-        notice = CreditNotice("License: MIT.", AdhanLicense.MIT, moreLabel = "Read the Adhan license", lessLabel = "Hide the Adhan license"), address = "github.com/batoulapps/adhan-kotlin",
+        id = "prayer:adhan", name = SettingsThanksText.prayerTimesFrom, providerId = "batoul-apps",
+        facts = listOf(SettingsThanksText.prayerTimesHow),
+        notice = CreditNotice(SettingsThanksText.licenceMit, AdhanLicense.MIT, moreLabel = SettingsThanksText.readAdhanLicence, lessLabel = SettingsThanksText.hideAdhanLicence), address = "github.com/batoulapps/adhan-kotlin",
     ),
     CreditEntry(
-        id = "prayer:geonames", name = "The cities of the world", providerId = "geonames",
-        facts = listOf("The cities you can search for are the places of GeoNames with more than 15,000 people and every capital. We kept the name, the country, the point and the time zone of each, and changed some names and countries ourselves."),
-        notice = CreditNotice("License: Creative Commons Attribution 4.0 (creativecommons.org/licenses/by/4.0). The changes are marked."), address = "geonames.org",
+        id = "prayer:geonames", name = SettingsThanksText.cities, providerId = "geonames",
+        facts = listOf(SettingsThanksText.citiesHow),
+        notice = CreditNotice(SettingsThanksText.citiesLicence), address = "geonames.org",
     ),
 ))
 
-internal fun softwareCredits() = CreditSection("software", "The software", listOf(
+internal fun softwareCredits() = CreditSection("software", SettingsThanksText.software, listOf(
     CreditEntry(
-        id = "software:runtime", name = "Software libraries", providerId = "software",
+        id = "software:runtime", name = SettingsThanksText.libraries, providerId = "software",
         facts = listOf(
-            "The app is built with free software.",
-            "Kotlin, kotlinx.coroutines and kotlinx.serialization, and Compose Multiplatform (JetBrains).",
-            "The AndroidX libraries for the settings file, screens that survive a turn of the phone, navigation and the audio player (Google).",
-            "XmlUtil (Paul de Vrieze), which reads the Tanzil translation files.",
-            "SQLDelight and its contributors, which keeps the reader's own data in a database on the phone, and SQLite, which is in the public domain.",
+            SettingsThanksText.freeSoftware,
+            SettingsThanksText.kotlin,
+            SettingsThanksText.androidx,
+            SettingsThanksText.xmlUtil,
+            SettingsThanksText.sqldelightHow,
         ),
-        notice = CreditNotice("License of each one: Apache License 2.0."),
+        notice = CreditNotice(SettingsThanksText.licenceApache),
     ),
     CreditEntry(
         id = "software:compose-unstyled", name = "Compose Unstyled", providerId = "compose-unstyled",
-        facts = listOf("Compose Unstyled helps with text size, settings choices, collection names and confirmation dialogs."),
-        notice = CreditNotice("License: MIT.", COMPOSE_UNSTYLED_LICENSE, moreLabel = "Read the MIT license", lessLabel = "Hide the MIT license"),
+        facts = listOf(SettingsThanksText.composeUnstyled),
+        notice = CreditNotice(SettingsThanksText.licenceMit, COMPOSE_UNSTYLED_LICENSE, moreLabel = SettingsThanksText.readMit, lessLabel = SettingsThanksText.hideMit),
         address = "github.com/composablehorizons/compose-unstyled",
     ),
     CreditEntry(
-        id = "software:lucide", name = "Icons from Lucide", providerId = "lucide",
-        facts = listOf("The icons are from the Lucide project, drawn into the app as they are published."),
+        id = "software:lucide", name = SettingsThanksText.iconsFrom, providerId = "lucide",
+        facts = listOf(SettingsThanksText.iconsHow),
         notice = CreditNotice(
-            "License: ISC, and MIT for the icons that come from Feather.",
-            listOf(LucideLicense.ISC, "These icons come from the Feather project and keep its license: ${LucideLicense.featherIconsUsed.joinToString(", ")}.", LucideLicense.MIT).joinToString("\n\n"),
-            moreLabel = "Read the licenses", lessLabel = "Hide the licenses",
+            SettingsThanksText.iconsLicence,
+            listOf(LucideLicense.ISC, SettingsThanksText.featherIcons(LucideLicense.featherIconsUsed.joinToString(", ")), LucideLicense.MIT).joinToString("\n\n"),
+            moreLabel = SettingsThanksText.readLicences, lessLabel = SettingsThanksText.hideLicences,
         ),
         address = "lucide.dev",
     ),

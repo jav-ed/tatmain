@@ -61,13 +61,14 @@ import com.example.quran.core.design.theme.ClaimFullScreen
 import com.example.quran.core.design.theme.PageColors
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.theme.SystemBarsFor
+import com.example.quran.core.language.words.PlayerControlsText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.feature.player.sheet.TransportActions
 import com.example.quran.feature.player.sheet.face.Transport
 import com.example.quran.feature.player.sheet.face.headline
 
 /** What a screen reader says for the way out of the full view. */
-const val CLOSE_FULL_SCREEN = "Close the full screen"
+val CLOSE_FULL_SCREEN: String get() = PlayerControlsText.closeFull
 
 /**
  * The full view for listening (owner, 2026-12-22): the scene of the Home over the whole window and one ayah at a time on it, with its lit word and its translation. The controls rest after a while and any
@@ -86,7 +87,7 @@ internal fun FullPlayer(state: PlayerState.Playing, surahName: String, actions: 
         val quiet = visibility.quiet
         val shown by animateFloatAsState(if (quiet) 0f else 1f, motionSpec(if (quiet) Motion.TRAVEL_MILLIS else Motion.STANDARD_MILLIS))
         NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = true, onBackCompleted = onClose)
-        Box(Modifier.fillMaxSize().background(colors.background).then(visibility.observe).semantics { paneTitle = "Listening" }) {
+        Box(Modifier.fillMaxSize().background(colors.background).then(visibility.observe).semantics { paneTitle = PlayerControlsText.listening }) {
             if (page != null) SceneBehindPage(page, animate = state.isPlaying && !LocalSystemReducesMotion.current)
             val veil = if (page == null) colors.background.copy(alpha = 0f) else colors.veil
             Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -118,7 +119,7 @@ internal fun FullPlayer(state: PlayerState.Playing, surahName: String, actions: 
 private fun Resting(quiet: Boolean, shown: () -> Float, reveal: () -> Unit, modifier: Modifier, content: @Composable () -> Unit) {
     Box(modifier) {
         Box(Modifier.fillMaxWidth().graphicsLayer { alpha = shown() }.then(if (quiet) Modifier.clearAndSetSemantics { } else Modifier)) { content() }
-        if (quiet) Box(Modifier.matchParentSize().semantics { contentDescription = "Show controls" }.clickable(interactionSource = null, indication = null, role = Role.Button, onClick = reveal))
+        if (quiet) Box(Modifier.matchParentSize().semantics { contentDescription = PlayerControlsText.showControls }.clickable(interactionSource = null, indication = null, role = Role.Button, onClick = reveal))
     }
 }
 

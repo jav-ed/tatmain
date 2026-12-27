@@ -1,0 +1,15 @@
+{
+  "arabicQuran": "Arabic (Quran)",
+  "downloaded": "Downloaded",
+  "downloading": "Downloading {name}",
+  "finalChecks": "Final checks",
+  "checking": "Checking the download",
+  "inclusion": "Inclusion",
+  "adding": "Adding {name} to the app",
+  "openDownloads": "Open Downloads",
+  "ready": "Alhamdulillah, {name} is ready to read.",
+  "notYet": "{name} has not been downloaded yet.",
+  "paused": "The download of {name} is paused.",
+  "waitingWifi": "Waiting for Wi-Fi to download {name}. It begins when you are connected, or turn Wi-Fi only off in Downloads.",
+  "withSearch": "Arabic, and the form the search looks in"
+}

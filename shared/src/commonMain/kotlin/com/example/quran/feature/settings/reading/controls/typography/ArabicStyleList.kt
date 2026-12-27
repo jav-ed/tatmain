@@ -26,6 +26,8 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.typography.ArabicFont
 import com.example.quran.core.design.typography.LocalArabicSamples
 import com.example.quran.core.design.typography.family
+import com.example.quran.core.language.words.SettingsChoicesText
+import com.example.quran.core.language.words.SettingsReadingText
 import com.example.quran.core.model.text.ArabicScript
 
 /**
@@ -37,7 +39,7 @@ import com.example.quran.core.model.text.ArabicScript
 fun ArabicStyleList(selected: ArabicFont, showHeading: Boolean = true, onPick: (ArabicFont) -> Unit) {
     val samples = LocalArabicSamples.current
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        if (showHeading) QuranText("Arabic", QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
+        if (showHeading) QuranText(SettingsChoicesText.arabic, QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
         ChoiceRows(ArabicFont.choices) { font ->
             ArabicStyleRow(font, samples?.getValue(font.script), font == selected) { onPick(font) }
         }
@@ -68,8 +70,8 @@ private fun ArabicStyleRow(font: ArabicFont, sample: String?, selected: Boolean,
 
 // What the script is, in our own words: the Indo-Pak text is spelled its own way, so the reader knows that it is not the Madani text in another look.
 private fun scriptNote(script: ArabicScript): String = when (script) {
-    ArabicScript.Madani -> "Madani script"
-    ArabicScript.IndoPakSigns -> "Indo-Pak script, with the signs of the printed copies"
+    ArabicScript.Madani -> SettingsReadingText.madani
+    ArabicScript.IndoPakSigns -> SettingsReadingText.indoPak
 }
 
 private const val SAMPLE_SIZE = 28

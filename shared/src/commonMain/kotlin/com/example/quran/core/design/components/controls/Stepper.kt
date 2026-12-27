@@ -34,6 +34,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedControlsText
 
 /** Keep pairs of related rows aligned even when only one has a long label or month name. */
 @Composable
@@ -46,8 +47,8 @@ fun StepperRow(
     canDecrease: Boolean,
     canIncrease: Boolean,
     modifier: Modifier = Modifier,
-    decreaseLabel: String = "Smaller",
-    increaseLabel: String = "Larger",
+    decreaseLabel: String = SharedControlsText.smaller,
+    increaseLabel: String = SharedControlsText.larger,
     labelStyle: TextStyle = QuranTheme.typography.body,
     minInlineWidth: Dp = Spacing.narrowScreenBelow - Spacing.pageSide * 2,
 ) {
@@ -90,8 +91,8 @@ fun Stepper(
     canDecrease: Boolean,
     canIncrease: Boolean,
     modifier: Modifier = Modifier,
-    decreaseLabel: String = "Smaller",
-    increaseLabel: String = "Larger",
+    decreaseLabel: String = SharedControlsText.smaller,
+    increaseLabel: String = SharedControlsText.larger,
     valueWidth: Dp? = null,
     atStart: Boolean = false,
     atEnd: Boolean = false,

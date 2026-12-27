@@ -31,7 +31,7 @@ class HeldBySizeTest {
     private val content = ByteArray(4000) { (it % 97).toByte() }
     private val served = mutableMapOf("https://files.test/t.txt" to content)
     private val pack = DownloadPack(
-        id = "test:by-size", kind = AssetKind.Translation, title = "Held by size", detail = "Test", provider = DataProvider.Tanzil,
+        id = "test:by-size", kind = AssetKind.Translation, titleWords = { "Held by size" }, detailWords = { "Test" }, provider = DataProvider.Tanzil,
         license = License.TanzilTranslation,
         files = listOf(PackFile("https://files.test/t.txt", "Downloads/test/t.txt", null, content.size.toLong())),
     )

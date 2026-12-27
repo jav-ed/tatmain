@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import com.example.quran.core.download.formatBytes
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.PackState
+import com.example.quran.core.language.words.DownloadsPageText
 
 /**
  * The Select mode of one list of a kind: whether it is on and which packs are ticked. It is saved with the screen, so a rotation or a kill in the background costs the reader nothing.
@@ -53,4 +54,4 @@ internal fun PickSelection.picked(ofKind: List<DownloadPack>, states: Map<String
     ofKind.filter { it.id in chosen && states.getValue(it.id).canBePicked() }
 
 /** What the bar says about the picked packs in total, "143 KB in total". */
-internal fun List<DownloadPack>.totalWords(): String = "${formatBytes(sumOf { it.bytes })} in total"
+internal fun List<DownloadPack>.totalWords(): String = DownloadsPageText.inTotal(formatBytes(sumOf { it.bytes }))

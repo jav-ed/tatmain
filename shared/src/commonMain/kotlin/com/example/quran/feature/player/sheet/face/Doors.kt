@@ -19,6 +19,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PlayerControlsText
 
 /**
  * The two doors under the controls of the face: "Go to" (the reader at this ayah, the skips, the other surahs) and "Options" (how it plays). Each is a word in the serif on a fine rule with an arrow at its end, the
@@ -51,5 +52,5 @@ private fun Door(label: String, onClick: () -> Unit, modifier: Modifier) {
     }
 }
 
-const val GO_TO = "Go to"
-const val OPTIONS = "Options"
+val GO_TO: String get() = PlayerControlsText.goTo
+val OPTIONS: String get() = PlayerControlsText.options

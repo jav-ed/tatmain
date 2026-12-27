@@ -26,6 +26,7 @@ import com.example.quran.core.design.feedback.rememberTicks
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedActionsText
 
 /**
  * A way to take away something the reader wrote, in two steps so one slip of the thumb does not lose it: the bin button first, then a question
@@ -33,7 +34,7 @@ import com.example.quran.core.design.theme.QuranTheme
  * as the first step instead of the bin (Stop this goal) gives it as [trigger], which calls `ask` when it is tapped.
  */
 @Composable
-fun RemoveWithConfirm(description: String, question: String, onConfirm: () -> Unit, modifier: Modifier = Modifier, action: String = "Delete", trigger: (@Composable (ask: () -> Unit) -> Unit)? = null) {
+fun RemoveWithConfirm(description: String, question: String, onConfirm: () -> Unit, modifier: Modifier = Modifier, action: String = SharedActionsText.delete, trigger: (@Composable (ask: () -> Unit) -> Unit)? = null) {
     var asking by rememberSaveable(description) { mutableStateOf(false) }
     if (!asking) {
         if (trigger == null) IconSymbolButton(LucideIcons.Trash, description, { asking = true }, modifier) else trigger { asking = true }
@@ -71,7 +72,7 @@ fun RemovalQuestion(
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             // The first focusable control in a dialog must be the safe choice.
-            PrimaryButton("Keep", onKeep, icon = LucideIcons.Check)
+            PrimaryButton(SharedActionsText.keep, onKeep, icon = LucideIcons.Check)
             TextButton(action, {
                 ticks.removed()
                 onConfirm()

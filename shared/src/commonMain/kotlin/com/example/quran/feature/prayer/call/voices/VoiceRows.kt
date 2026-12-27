@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.call.voices
 
+import com.example.quran.core.prayer.model.PrayerNames
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import com.example.quran.core.design.layout.Spacing
@@ -27,7 +28,6 @@ import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.adhanClock
 import com.example.quran.core.prayer.adhan.recordingId
 import com.example.quran.core.prayer.model.Prayer
-import com.example.quran.feature.prayer.PrayerNames
 
 /** What one row of a voice shows: its line, and at its end the play ring of a voice that is here or the word of the one thing to do with a voice that is not. */
 internal data class VoiceRowState(val line: String, val ring: PlayRingState?, val word: String?, val progress: Float?)

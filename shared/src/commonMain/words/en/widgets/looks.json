@@ -1,0 +1,21 @@
+{
+  "hijriDate": "Hijri date",
+  "paper": "Paper",
+  "arch": "Arch",
+  "landscape": "Landscape",
+  "followHome": "Follow Home",
+  "halo": "Halo",
+  "folio": "Folio",
+  "bookplate": "Bookplate",
+  "meridian": "Meridian",
+  "auto": "Auto",
+  "rows": "Rows",
+  "list": "List",
+  "nextOnly": "Next only",
+  "getScene": "Download {name} in Settings → Widgets",
+  "cancelLoading": "Cancel loading",
+  "buffering": "Buffering…",
+  "couldNotPlay": "Couldn’t play",
+  "openForDetails": "Open app for details",
+  "inTime": "in {time}"
+}

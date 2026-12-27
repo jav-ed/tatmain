@@ -24,6 +24,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import com.example.quran.core.design.components.controls.HAIRLINE
+import com.example.quran.core.language.words.PlayerControlsText
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.feature.player.readerPlace
 import androidx.compose.ui.text.font.FontWeight
@@ -105,7 +108,7 @@ fun PlayerBar(
                     else -> null
                 }
                 val open = if (place != null) {
-                    val label = if (onOpenReader == null) OPEN_MENU else "Open in the reader"
+                    val label = if (onOpenReader == null) OPEN_MENU else SharedActionsText.openInReader
                     Modifier.clickable(role = Role.Button, onClickLabel = label) {
                         if (onOpenReader != null) onOpenReader(place) else onOpen()
                     }.semantics {
@@ -123,20 +126,20 @@ fun PlayerBar(
                             is PlayerState.Playing -> {
                                 // A recitation that cannot say which ayah it is at plays the whole surah.
                                 QuranText(surahName, typography.compactEntry.copy(textDirection = TextDirection.ContentOrLtr), color = palette.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                                val place = if (state.following) "Ayah ${state.ayah.ayah} of ${state.ayahCount}" else "Whole surah"
-                                val parts = listOfNotNull(place, "Loading audio".takeIf { state.isBuffering && state.isPlaying }, state.span?.span?.title, state.voiceName)
+                                val place = if (state.following) SharedPagesText.ayahOf(state.ayah.ayah, state.ayahCount) else PlayerControlsText.wholeSurah
+                                val parts = listOfNotNull(place, PlayerControlsText.loading.takeIf { state.isBuffering && state.isPlaying }, state.span?.span?.title, state.voiceName)
                                 BarParts(parts, palette)
                             }
                             // It looks like the same recitation paused, because that is what it is to the listener.
                             is PlayerState.Resting -> {
                                 QuranText(surahName, typography.compactEntry.copy(textDirection = TextDirection.ContentOrLtr), color = palette.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                                BarParts(listOfNotNull("Ayah ${state.ayah.ayah} of ${state.ayahCount}", state.span?.title, state.voiceName), palette)
+                                BarParts(listOfNotNull(SharedPagesText.ayahOf(state.ayah.ayah, state.ayahCount), state.span?.title, state.voiceName), palette)
                             }
                             is PlayerState.Preparing -> {
                                 // The light of the app's waiting crosses the words while nothing can be heard yet, and a try that is repeated says so: a wait is never unexplained.
                                 Column(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
-                                    QuranText(state.retry?.words ?: "Preparing the recitation", typography.body.copy(fontWeight = FontWeight.SemiBold), Modifier.loadingLight(), color = palette.text)
-                                    QuranText(if (state.retry == null) state.reciter.name else "The server did not answer", typography.caption, color = palette.quiet, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    QuranText(state.retry?.words ?: PlayerControlsText.preparing, typography.body.copy(fontWeight = FontWeight.SemiBold), Modifier.loadingLight(), color = palette.text)
+                                    QuranText(if (state.retry == null) state.reciter.name else PlayerControlsText.noAnswer, typography.caption, color = palette.quiet, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
                             }
                             is PlayerState.Problem -> {
@@ -144,7 +147,7 @@ fun PlayerBar(
                                 QuranText(state.message, typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = palette.quiet)
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
                                     if (state.retryable) TextButton("Try again", checkNotNull(onRetry) { "A retryable playback problem needs its retry action" })
-                                    IconSymbolButton(LucideIcons.X, "Close the player", onClose, tint = palette.quiet)
+                                    IconSymbolButton(LucideIcons.X, PlayerControlsText.close, onClose, tint = palette.quiet)
                                 }
                             }
                             PlayerState.Idle -> Unit
@@ -152,13 +155,13 @@ fun PlayerBar(
                     }
                 }
                 when (state) {
-                    is PlayerState.Playing -> SymbolButton(if (state.isPlaying) "Pause" else "Play", onToggle) {
+                    is PlayerState.Playing -> SymbolButton(if (state.isPlaying) SharedActionsText.pause else SharedActionsText.play, onToggle) {
                         RingPlayButton(state.isPlaying, { seek?.fraction() ?: state.progress }, palette)
                     }
-                    is PlayerState.Resting -> SymbolButton("Play", onToggle) { RingPlayButton(false, { state.progress }, palette) }
+                    is PlayerState.Resting -> SymbolButton(SharedActionsText.play, onToggle) { RingPlayButton(false, { state.progress }, palette) }
                     // Only a problem needs the way out here: a playing recitation is stopped from the full player.
                     is PlayerState.Problem -> Unit
-                    is PlayerState.Preparing -> IconSymbolButton(LucideIcons.X, "Cancel the recitation", onClose, tint = palette.quiet)
+                    is PlayerState.Preparing -> IconSymbolButton(LucideIcons.X, PlayerControlsText.cancel, onClose, tint = palette.quiet)
                     PlayerState.Idle -> Unit
                 }
             }
@@ -185,7 +188,7 @@ private fun PlayerState.Playing.slidable(): Boolean = following && !isRange && s
 // Half the bar's height at the normal text size, so it is a capsule; a bar that large text has made tall keeps this corner and stays calm.
 private val CORNER = 29.dp
 
-private const val OPEN_MENU = "Open player controls"
+private val OPEN_MENU: String get() = PlayerControlsText.openControls
 
 // As wide as the face of a reciter in the bar (App.kt).
 private val READER_MARK = 40.dp

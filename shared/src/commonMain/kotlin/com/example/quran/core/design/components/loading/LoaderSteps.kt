@@ -35,6 +35,8 @@ import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.LoaderStep
+import com.example.quran.core.language.words.DownloadsSheetText
+import com.example.quran.core.language.words.SharedActionsText
 
 /**
  * The three steps of the first install as three short lines that fill in one after the other, and under each its name: a step that is finished carries a tick, the one that runs stands in the
@@ -72,7 +74,11 @@ internal fun LoaderSteps(running: LoaderStep?, fraction: Float?, stacked: Boolea
  */
 internal fun stepsFitInARow(width: Dp, fontScale: Float): Boolean = (width - Spacing.xs * 2) / 3 >= STEP_SLOT * fontScale
 
-private enum class Standing(val spoken: String) { Finished("Done"), Running("In progress"), Coming("Waiting") }
+private enum class Standing(private val words: () -> String) {
+    Finished({ SharedActionsText.done }), Running({ DownloadsSheetText.inProgress }), Coming({ DownloadsSheetText.waiting });
+
+    val spoken: String get() = words()
+}
 
 private fun LoaderStep.standing(running: LoaderStep?): Standing = when {
     running == null || ordinal < running.ordinal -> Standing.Finished

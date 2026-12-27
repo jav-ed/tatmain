@@ -12,6 +12,7 @@ import androidx.media3.datasource.cache.CacheDataSource
 import androidx.media3.datasource.cache.LeastRecentlyUsedCacheEvictor
 import androidx.media3.datasource.cache.SimpleCache
 import com.example.quran.core.audio.streaming.StreamSource
+import com.example.quran.core.language.words.PlayerQueueText
 import java.io.IOException
 import java.security.MessageDigest
 
@@ -52,7 +53,7 @@ internal class RecitationCache(context: Context, private val upstream: DataSourc
             }
             val hash = digest?.digest()?.joinToString("") { "%02x".format(it) }
             if (received != source.bytes || hash != source.sha256) {
-                throw StreamFailure("Temporary audio could not be verified. Try again.", "Cached recording integrity failed: ${source.url}, expected=${source.bytes}/${source.sha256}, received=$received/$hash")
+                throw StreamFailure(PlayerQueueText.temporaryUnverified, "Cached recording integrity failed: ${source.url}, expected=${source.bytes}/${source.sha256}, received=$received/$hash")
             }
             if (Log.isLoggable("TatmainStream", Log.DEBUG)) Log.d("TatmainStream", "cache_verified bytes=$received")
         } catch (error: Exception) {

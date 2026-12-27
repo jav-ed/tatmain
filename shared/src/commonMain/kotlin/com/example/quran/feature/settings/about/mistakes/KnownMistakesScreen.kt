@@ -1,5 +1,7 @@
 package com.example.quran.feature.settings.about.mistakes
 
+import com.example.quran.core.language.words.SettingsContactText
+import com.example.quran.core.language.words.SettingsMistakesText
 import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -23,6 +25,7 @@ import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.translation.Translation
 import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.translations.list.TranslationList
@@ -41,13 +44,13 @@ fun KnownMistakesScreen(onThisPhone: List<TranslationChoice>, surahName: (Int) -
         item(key = "why") { WhyStillHere() }
         rows?.let { all ->
             val (here, elsewhere) = all.partition { it.onThisPhone }
-            section("In your translations", here) { row ->
+            section(SettingsMistakesText.inYours, here) { row ->
                 if (row.mistakes.all.size > IN_SIGHT) PlacesRow(row, surahName) else Column(Modifier.padding(vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     QuranText(row.name, QuranTheme.typography.body)
                     Places(row.mistakes, surahName)
                 }
             }
-            section(if (here.isEmpty()) "By translation" else "In the other translations", elsewhere) { row -> PlacesRow(row, surahName) }
+            section(if (here.isEmpty()) SettingsMistakesText.byTranslation else SettingsMistakesText.inOthers, elsewhere) { row -> PlacesRow(row, surahName) }
             item(key = "contact") { TellUs(onContact) }
         }
     }
@@ -58,9 +61,9 @@ private const val IN_SIGHT = 12
 
 @Composable
 private fun PlacesRow(row: MistakeRow, surahName: (Int) -> String) {
-    val ayat = if (row.mistakes.ayahCount == 1) "1 ayah" else "${row.mistakes.ayahCount} ayat"
+    val ayat = if (row.mistakes.ayahCount == 1) SharedPlacesText.ayatCount(1) else SharedPlacesText.ayatCount(row.mistakes.ayahCount)
     val surahs = row.mistakes.all.distinctBy { it.first.surah }.size
-    ExpandableRow(row.name, if (surahs == 1) ayat else "$ayat in $surahs surahs", icon = null) { Places(row.mistakes, surahName) }
+    ExpandableRow(row.name, if (surahs == 1) ayat else SettingsMistakesText.inSurahs(ayat, surahs), icon = null) { Places(row.mistakes, surahName) }
 }
 
 private fun LazyListScope.section(title: String, rows: List<MistakeRow>, row: @Composable (MistakeRow) -> Unit) {
@@ -86,7 +89,7 @@ private fun Places(mistakes: TranslationMistakes, surahName: (Int) -> String) {
                 places.groupBy { it.first.surah }.forEach { (surah, here) ->
                     val line = buildAnnotatedString {
                         withStyle(SpanStyle(color = colors.text)) { append(surahName(surah)) }
-                        append(here.joinToString(", ", prefix = "  ") { if (it.first == it.last) "${it.first.ayah}" else "${it.first.ayah} to ${it.last.ayah}" })
+                        append(here.joinToString(", ", prefix = "  ") { if (it.first == it.last) "${it.first.ayah}" else SharedPlacesText.range(it.first.ayah, it.last.ayah) })
                     }
                     QuranText(line, typography.caption, color = colors.textSecondary)
                 }
@@ -101,15 +104,15 @@ private fun WhyStillHere() {
     val typography = QuranTheme.typography
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         NoWidowText(
-            "A wrong translation of the words of Ar-Rahman is a serious matter, and we do not take it lightly. In some translations we know of ayat where the wrong words stand, or where a part is missing.",
+            SettingsMistakesText.serious,
             typography.entry,
         )
         Column {
             HairlineDivider()
-            ExpandableRow("Why a translation with a mistake is still here", summary = null, icon = null) { REASONS.forEach { NoWidowText(it, typography.body, Modifier.padding(bottom = Spacing.s)) } }
+            ExpandableRow(SettingsMistakesText.whyHere, summary = null, icon = null) { REASONS.forEach { NoWidowText(it, typography.body, Modifier.padding(bottom = Spacing.s)) } }
             HairlineDivider()
         }
-        NoWidowText("The Arabic (Quran) is not affected by any of this.", typography.body)
+        NoWidowText(SettingsMistakesText.arabicNotAffected, typography.body)
     }
 }
 
@@ -118,15 +121,14 @@ private fun TellUs(onContact: () -> Unit) {
     val typography = QuranTheme.typography
     Column(Modifier.padding(top = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         Column {
-            NoWidowText("If you find a mistake we do not know of, please tell us. JazakAllahu khairan.", typography.body)
-            TextButton("Contact us", onContact, atStart = true)
+            NoWidowText(SettingsMistakesText.tellUs, typography.body)
+            TextButton(SettingsContactText.title, onContact, atStart = true)
         }
-        NoWidowText("Ar-Rahman is the Most Merciful. We hope that He accepts this from us, and we ask Him to forgive us where we fall short.", typography.body)
+        NoWidowText(SettingsMistakesText.mostMerciful, typography.body)
     }
 }
 
-private val REASONS = listOf(
-    "We still offer them, because far more in them is sound and beneficial, and they help people understand the Quran in their own language.",
-    "We do not correct the words ourselves. They belong to those who translated them, and we could make new mistakes. Instead, we show a notice at every ayah where we know of a mistake, and list them all here. " +
-        "Mistakes we find are inshallah reported to the publishers, so that a corrected text can come into the app.",
+private val REASONS get() = listOf(
+    SettingsMistakesText.stillOffer,
+    SettingsMistakesText.notCorrected,
 )

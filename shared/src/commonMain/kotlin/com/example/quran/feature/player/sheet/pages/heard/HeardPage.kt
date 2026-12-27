@@ -14,6 +14,8 @@ import com.example.quran.core.design.marks.LanguageMark
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.contact.report.SOMETHING_WRONG
 import com.example.quran.core.design.components.controls.buttons.TextButton
+import com.example.quran.core.language.words.PlayerHeardText
+import com.example.quran.core.language.words.SettingsChoicesText
 
 /** What the listener chose to hear (feature A14) and how it is changed. The player is given none where the platform cannot play a translation. */
 class HeardChoice(
@@ -31,16 +33,16 @@ class HeardChoice(
 }
 
 /** The name of the page where it is chosen, and of the row that opens it. */
-const val WHAT_YOU_HEAR = "What you hear"
+val WHAT_YOU_HEAR: String get() = PlayerHeardText.title
 
 /** What a listener who hears only the recitation is invited to, on the face of the player and on the page. */
-private const val INVITATION = "Hear a translation"
+private val INVITATION: String get() = PlayerHeardText.hearTranslation
 
 /** The choice in a few words, for the line under the reciter and the row in Options. [ListenTo.Arabic] names what can be had, so the way to another language is found. */
 internal fun HeardChoice.inWords(): String = when (listenTo) {
     ListenTo.Arabic -> INVITATION
-    ListenTo.Both -> "Arabic, then ${voice.language}"
-    ListenTo.Translation -> "Only ${voice.language}"
+    ListenTo.Both -> PlayerHeardText.both(voice.languageName)
+    ListenTo.Translation -> PlayerHeardText.only(voice.languageName)
 }
 
 /**
@@ -54,7 +56,7 @@ internal fun HeardPage(state: PlayerState.Playing, choice: HeardChoice, reciterM
     val translated = choice.translated
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         Column {
-            VoiceRow(state.reciter.name, "Arabic", recited, speaks = recited && !state.translating, quiet = !recited, { choice.onChange(if (recited) ListenTo.Translation else ListenTo.Both, voice) }) { side ->
+            VoiceRow(state.reciter.name, SettingsChoicesText.arabic, recited, speaks = recited && !state.translating, quiet = !recited, { choice.onChange(if (recited) ListenTo.Translation else ListenTo.Both, voice) }) { side ->
                 reciterMark(state.reciter, side)
             }
             ThenArrow(shown = recited && translated)
@@ -67,7 +69,7 @@ internal fun HeardPage(state: PlayerState.Playing, choice: HeardChoice, reciterM
         state.said?.let { QuranText(it, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary) }
         LanguagesAtHand(choice, onLanguages)
         val keep = choice.onKeep
-        if (translated && keep != null) TextButton(if (choice.streams) "Download ${voice.language} to hear it offline" else "Download ${voice.language} to hear it", { keep(voice) }, atStart = true)
+        if (translated && keep != null) TextButton(if (choice.streams) PlayerHeardText.downloadOffline(voice.languageName) else PlayerHeardText.download(voice.languageName), { keep(voice) }, atStart = true)
         TextButton(SOMETHING_WRONG, onReport, atStart = true)
     }
 }

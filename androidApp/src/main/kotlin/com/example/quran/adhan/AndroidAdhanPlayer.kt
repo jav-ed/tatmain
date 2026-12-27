@@ -1,5 +1,6 @@
 package com.example.quran.adhan
 
+import com.example.quran.core.language.words.PrayerNoticesText
 import com.example.quran.core.prayer.adhan.PreviewOptions
 import android.content.Context
 import android.content.Intent
@@ -41,7 +42,7 @@ class AndroidAdhanPlayer(context: Context) : AdhanPlayer {
     }
 
     override fun preview(voiceId: String) {
-        val notice = CallNotice("preview", System.currentTimeMillis() / 1000, "Adhan preview", "Tap Stop to end the preview", false, voiceId, AdhanVolume.Media)
+        val notice = CallNotice("preview", System.currentTimeMillis() / 1000, PrayerNoticesText.preview, PrayerNoticesText.previewLine, false, voiceId, AdhanVolume.Media)
         AdhanPlaybackService.begin(context, notice, preview = true)
     }
 

@@ -90,7 +90,7 @@ class StreamedStartTest {
         override suspend fun fetch(request: FetchRequest): FetchResult = error("This test must not fetch: ${request.url}")
     }
 
-    private fun pack(vararg surahs: Int) = DownloadPack("recitation:example:1", AssetKind.Recitation, "Example", "Example", raad.source.provider, License.MP3Quran,
+    private fun pack(vararg surahs: Int) = DownloadPack("recitation:example:1", AssetKind.Recitation, { "Example" }, { "Example" }, raad.source.provider, License.MP3Quran,
         surahs.map { PackFile("https://cdn.mp3quran.net/audio/raad-kurdi-r1/${name(it)}", "Audio/raad-kurdi-r1/${name(it)}", "a".repeat(64), 1_000_000) })
 
     private fun name(surah: Int) = "${surah.toString().padStart(3, '0')}.mp3"

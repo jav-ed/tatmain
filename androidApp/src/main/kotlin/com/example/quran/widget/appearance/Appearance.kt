@@ -1,19 +1,29 @@
 package com.example.quran.widget.appearance
 
+import com.example.quran.core.language.words.LookScenesText
+import com.example.quran.core.language.words.LookStylesText
+import com.example.quran.core.language.words.SharedPlacesText
+import com.example.quran.core.language.words.WidgetsLooksText
 import com.example.quran.core.scene.ScenePicture
 import com.example.quran.widget.WidgetKind
 
-internal enum class Treatment(val title: String) {
-    Paper("Paper"), Arch("Arch"), Picture("Landscape"), Home("Follow Home"),
-    Halo("Halo"), Madinah("Madinah"), Folio("Folio")
+internal enum class Treatment(private val titleWords: () -> String) {
+    Paper({ WidgetsLooksText.paper }), Arch({ WidgetsLooksText.arch }), Picture({ WidgetsLooksText.landscape }), Home({ WidgetsLooksText.followHome }),
+    Halo({ WidgetsLooksText.halo }), Madinah({ SharedPlacesText.madinah }), Folio({ WidgetsLooksText.folio });
+
+    val title: String get() = titleWords()
 }
 
-internal enum class PaperStyle(val title: String) {
-    Olive("Olive"), Bookplate("Bookplate"), Meridian("Meridian"), Plain("Plain")
+internal enum class PaperStyle(private val titleWords: () -> String) {
+    Olive({ LookStylesText.olive }), Bookplate({ WidgetsLooksText.bookplate }), Meridian({ WidgetsLooksText.meridian }), Plain({ LookScenesText.plain });
+
+    val title: String get() = titleWords()
 }
 
-internal enum class TimetableLayout(val title: String) {
-    Adaptive("Auto"), Grid("Rows"), List("List"), Focus("Next only")
+internal enum class TimetableLayout(private val titleWords: () -> String) {
+    Adaptive({ WidgetsLooksText.auto }), Grid({ WidgetsLooksText.rows }), List({ WidgetsLooksText.list }), Focus({ WidgetsLooksText.nextOnly });
+
+    val title: String get() = titleWords()
 }
 
 /** A launcher owns the size. It is intentionally absent from a saved design. */

@@ -25,16 +25,18 @@ import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.kinds.SpokenPacks
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.model.DownloadPack
-import com.example.quran.core.model.words.plural
+import com.example.quran.core.language.words.PlayerSpokenText
+import com.example.quran.core.language.words.SharedCountsText
+import com.example.quran.core.language.words.SharedStatesText
 
 /** Every language a translation is read aloud in, with its size or what of it is on the phone. A language opens the page where it is kept by surah or by juz. */
 @Composable
 fun SpokenLanguagesScreen(center: DownloadCenter, downloads: SpokenDownloads, streams: Boolean, onOpen: (TranslationVoice) -> Unit, onBack: () -> Unit) {
     val installed by center.installed.collectAsState()
     val sizes by produceState(emptyMap<String, Long>()) { value = downloads.sizes() }
-    LazyPageScaffold(title = "Translations read aloud", onBack = onBack) {
+    LazyPageScaffold(title = PlayerSpokenText.title, onBack = onBack) {
         item(key = "about") {
-            QuranText(if (streams) "Heard over the internet, or kept on this phone." else "Download what you want to hear, by surah, by juz or whole.", QuranTheme.typography.body, Modifier.padding(bottom = Spacing.s), color = QuranTheme.colors.textSecondary)
+            QuranText(if (streams) PlayerSpokenText.streams else PlayerSpokenText.downloads, QuranTheme.typography.body, Modifier.padding(bottom = Spacing.s), color = QuranTheme.colors.textSecondary)
         }
         languageRows(installed.orEmpty(), sizes, onOpen)
     }
@@ -43,11 +45,11 @@ fun SpokenLanguagesScreen(center: DownloadCenter, downloads: SpokenDownloads, st
 private fun LazyListScope.languageRows(installed: List<DownloadPack>, sizes: Map<String, Long>, onOpen: (TranslationVoice) -> Unit) {
     // What the reader got, as the row of the hub counts it: a juz also completes surahs, which nobody asked for by themselves.
     val here = installed.filter { it.kind == AssetKind.SpokenTranslation }.groupBy { SpokenPacks.voiceOf(it.id).id }
-    items(TranslationVoices.all.sortedBy { it.language }, key = { it.id }) { voice ->
+    items(TranslationVoices.all.sortedBy { it.languageName }, key = { it.id }) { voice ->
         Column {
             MenuRow(
-                title = voice.language,
-                subtitle = here[voice.id]?.let(::keptLine) ?: listOfNotNull(sizes[voice.id]?.let(::formatBytes), voice.ownName.takeIf { it != voice.language }).joinToString(" · "),
+                title = voice.languageName,
+                subtitle = here[voice.id]?.let(::keptLine) ?: listOfNotNull(sizes[voice.id]?.let(::formatBytes), voice.ownName.takeIf { it != voice.languageName }).joinToString(" · "),
                 onClick = { onOpen(voice) },
                 subtitleColor = if (voice.id in here) QuranTheme.colors.ornamentText else QuranTheme.colors.textSecondary,
                 mark = { LanguageMark(voice.sign, MARK) },
@@ -61,7 +63,7 @@ private fun LazyListScope.languageRows(installed: List<DownloadPack>, sizes: Map
 internal fun keptLine(own: List<DownloadPack>): String {
     val juz = own.count { SpokenPacks.isJuz(it.id) }
     val surahs = own.size - juz
-    return listOfNotNull(surahs.takeIf { it > 0 }?.let { plural(it, "surah", "surahs") }, juz.takeIf { it > 0 }?.let { "$it juz" }).joinToString(" and ") + " on this phone"
+    return PlayerSpokenText.keptHere(listOfNotNull(surahs.takeIf { it > 0 }?.let(SharedCountsText::surahs), juz.takeIf { it > 0 }?.let { SharedCountsText.juz(it) }).reduce(SharedStatesText::and))
 }
 
 private val MARK = 44.dp

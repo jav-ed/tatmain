@@ -31,6 +31,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedPlacesText
 
 /**
  * One place in a list, set like a line of a table of contents (2026-12-11): a number in a gold ring, the name in the voice face with the Arabic name of its surah on the same line, and under them one line or
@@ -63,8 +64,8 @@ fun PlaceRow(
     val large = isLargeText()
     val state = when (audio) {
         RowAudio.None -> null
-        RowAudio.Playing -> "Playing"
-        RowAudio.Paused -> "Paused"
+        RowAudio.Playing -> SharedPlacesText.playing
+        RowAudio.Paused -> SharedPlacesText.paused
     }
     Row(
         modifier = modifier
@@ -96,9 +97,9 @@ fun PlaceRow(
         }
         if (onListen != null) {
             val label = when (audio) {
-                RowAudio.None -> "Listen to $title"
-                RowAudio.Playing -> "Pause $title"
-                RowAudio.Paused -> "Resume $title"
+                RowAudio.None -> SharedPlacesText.listenTo(title)
+                RowAudio.Playing -> SharedPlacesText.pauseThis(title)
+                RowAudio.Paused -> SharedPlacesText.resumeThis(title)
             }
             // Bare and quiet: a hundred and fourteen of them must not shout. The row itself still opens the reader.
             SymbolButton(label, onListen) { PlayPauseIcon(audio == RowAudio.Playing, colors.text, size = LISTEN_ICON) }

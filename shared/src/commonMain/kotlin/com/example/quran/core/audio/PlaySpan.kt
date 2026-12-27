@@ -1,5 +1,7 @@
 package com.example.quran.core.audio
 
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
 
@@ -26,13 +28,13 @@ data class PlaySpan(val title: String, val parts: List<SpanPart>) {
 fun QuranMetadata.pageSpanOf(ref: AyahRef): PlaySpan = pageSpan(pageOf(ref))
 
 /** The span of page [page] (1..604). */
-fun QuranMetadata.pageSpan(page: Int): PlaySpan = spanBetween("Page $page", pageStarts, page)
+fun QuranMetadata.pageSpan(page: Int): PlaySpan = spanBetween(SharedPagesText.page(page), pageStarts, page)
 
 /** The span of the juz that holds [ref]. */
 fun QuranMetadata.juzSpanOf(ref: AyahRef): PlaySpan = juzSpan(juzOf(ref))
 
 /** The span of juz [juz] (1..30). */
-fun QuranMetadata.juzSpan(juz: Int): PlaySpan = spanBetween("Juz $juz", juzStarts, juz)
+fun QuranMetadata.juzSpan(juz: Int): PlaySpan = spanBetween(SharedPlacesText.juzNumber(juz), juzStarts, juz)
 
 // The place numbered [number] begins at starts[number - 1] and goes on to the ayah before the next place begins, or to the end of the Quran for the last one.
 private fun QuranMetadata.spanBetween(title: String, starts: List<AyahRef>, number: Int): PlaySpan {

@@ -25,6 +25,8 @@ import com.example.quran.core.design.layout.sidewaysScrollFade
 import com.example.quran.core.design.scene.SkyNow
 import com.example.quran.core.design.scene.web.Dusk
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.DownloadsKindsText
+import com.example.quran.core.language.words.LookScenesText
 import com.example.quran.core.scene.BackgroundGroup
 import com.example.quran.core.scene.ScenePicture
 
@@ -33,7 +35,7 @@ fun BackgroundStrip(picture: ScenePicture, selection: BackgroundSelection, sky: 
     val group = BackgroundGroup.of(picture)
     Row(Modifier.fillMaxWidth().padding(start = Spacing.l, end = Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
         QuranText(group.title, QuranTheme.typography.entry, modifier = Modifier.weight(1f).semantics { heading() })
-        TextButton("View all", { selection.expanded.value = true }, Modifier.heightIn(min = Spacing.touchTarget))
+        TextButton(LookScenesText.viewAll, { selection.expanded.value = true }, Modifier.heightIn(min = Spacing.touchTarget))
     }
     // Fit a whole group where possible. At larger type sizes start with the choice in view.
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = Spacing.l)) {
@@ -65,10 +67,10 @@ fun BackgroundStrip(picture: ScenePicture, selection: BackgroundSelection, sky: 
 fun BoxScope.BackgroundGallery(selection: BackgroundSelection, sky: SkyNow, height: Dp, first: @Composable () -> Unit = {}) {
     val open = selection.expanded.value
     SheetHost(open, selection::dismiss) {
-        SheetSurface(modifier = Modifier.semantics { paneTitle = "All backgrounds" }, maxHeight = height * .88f, scrolls = false) {
+        SheetSurface(modifier = Modifier.semantics { paneTitle = LookScenesText.allBackgrounds }, maxHeight = height * .88f, scrolls = false) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                QuranText("Backgrounds", QuranTheme.typography.title, modifier = Modifier.weight(1f).semantics { heading() })
-                IconSymbolButton(LucideIcons.X, "Close backgrounds", selection::dismiss, Modifier.size(Spacing.touchTarget))
+                QuranText(DownloadsKindsText.backgrounds, QuranTheme.typography.title, modifier = Modifier.weight(1f).semantics { heading() })
+                IconSymbolButton(LucideIcons.X, LookScenesText.close, selection::dismiss, Modifier.size(Spacing.touchTarget))
             }
             BackgroundGrid(selection, sky, first = first)
         }

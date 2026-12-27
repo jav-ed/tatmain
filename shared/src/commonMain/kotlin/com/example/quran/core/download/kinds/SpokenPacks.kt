@@ -12,6 +12,7 @@ import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.License
 import com.example.quran.core.download.model.PackFile
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.QuranMetadata
 
 /**
@@ -44,19 +45,19 @@ object SpokenPacks {
     }
 
     fun packsOf(voice: TranslationVoice, list: SpokenList, metadata: QuranMetadata, surahTitle: (Int) -> String): List<DownloadPack> {
-        val surahs = metadata.surahs.map { surah -> pack(voice, packId(voice.id, surah.number), surahTitle(surah.number), voice.language, list.placesOf(surah.number, 1..surah.ayahCount)) }
+        val surahs = metadata.surahs.map { surah -> pack(voice, packId(voice.id, surah.number), { surahTitle(surah.number) }, { voice.languageName }, list.placesOf(surah.number, 1..surah.ayahCount)) }
         // A file per surah cannot be cut at a juz.
         if (voice.shape is SpokenShape.PerSurah) return surahs
         return surahs + metadata.juzStarts.indices.map { index ->
             val span: PlaySpan = metadata.juzSpan(index + 1)
-            pack(voice, juzPackId(voice.id, index + 1), span.title, "${voice.language} · ${span.ayahCount} ayat", span.parts.flatMap { list.placesOf(it.surah, it.ayahs) })
+            pack(voice, juzPackId(voice.id, index + 1), { span.title }, { voice.languageName + " · " + SharedPlacesText.ayatCount(span.ayahCount) }, span.parts.flatMap { list.placesOf(it.surah, it.ayahs) })
         }
     }
 
-    private fun pack(voice: TranslationVoice, id: String, title: String, detail: String, places: List<SpokenPlace>): DownloadPack {
+    private fun pack(voice: TranslationVoice, id: String, title: () -> String, detail: () -> String, places: List<SpokenPlace>): DownloadPack {
         require(places.isNotEmpty()) { "The reading ${voice.id} has no ayah for $id" }
         return DownloadPack(
-            id = id, kind = AssetKind.SpokenTranslation, title = title, detail = detail, provider = voice.provider, license = voice.provider.licenseOfReadings(),
+            id = id, kind = AssetKind.SpokenTranslation, titleWords = title, detailWords = detail, provider = voice.provider, license = voice.provider.licenseOfReadings(),
             // The ayat of a surah in one file name it once.
             files = places.distinctBy { it.path }.map { PackFile(url = it.source.url, path = it.path, sha256 = it.source.sha256, bytes = it.source.bytes) },
             by = voice.title, thanked = listOfNotNull(voice.provider.displayName, voice.reader),

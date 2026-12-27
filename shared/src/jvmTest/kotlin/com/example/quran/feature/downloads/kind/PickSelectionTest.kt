@@ -14,7 +14,7 @@ import kotlin.test.assertFalse
 
 class PickSelectionTest {
     private fun pack(id: String, bytes: Long, provider: DataProvider = DataProvider.Tanzil) = DownloadPack(
-        id = id, kind = AssetKind.Translation, title = id, detail = "Test", provider = provider, license = License.TanzilTranslation,
+        id = id, kind = AssetKind.Translation, titleWords = { id }, detailWords = { "Test" }, provider = provider, license = License.TanzilTranslation,
         files = listOf(PackFile("https://files.test/$id", "Downloads/$id", "a".repeat(64), bytes)),
     )
 

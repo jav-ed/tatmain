@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.call.voices
 
+import com.example.quran.core.prayer.model.PrayerNames
 import com.example.quran.core.language.words.PrayerCallText
 import com.example.quran.feature.prayer.call.CallPageWords
 import androidx.compose.foundation.layout.Column
@@ -29,7 +30,6 @@ import com.example.quran.core.download.model.joinedWithAnd
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.call.CallSettings
 import com.example.quran.core.prayer.model.Prayer
-import com.example.quran.feature.prayer.PrayerNames
 
 /** Show each current choice before replacing it. The group shortcut never ticks or clears an optional Fajr. */
 @Composable

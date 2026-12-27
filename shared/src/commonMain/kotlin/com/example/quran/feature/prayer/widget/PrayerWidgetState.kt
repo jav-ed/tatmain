@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.widget
 
+import com.example.quran.core.prayer.model.PrayerNames
 import com.example.quran.core.calendar.CalendarSettings
 import com.example.quran.core.calendar.DateLines
 import com.example.quran.core.calendar.dateLines
@@ -16,7 +17,6 @@ import com.example.quran.core.prayer.schedule.prayerOutlook
 import com.example.quran.core.time.TimeText
 import com.example.quran.core.time.ZonedClock
 import com.example.quran.core.time.midnightAfter
-import com.example.quran.feature.prayer.PrayerNames
 import com.example.quran.feature.prayer.PrayerWords
 
 /**

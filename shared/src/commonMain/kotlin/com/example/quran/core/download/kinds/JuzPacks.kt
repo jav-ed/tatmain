@@ -5,6 +5,7 @@ import com.example.quran.core.audio.Reciter
 import com.example.quran.core.audio.juzSpan
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.model.DownloadPack
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
 
@@ -55,8 +56,8 @@ object JuzPacks {
             require(otherProviders.size <= 1) { "Juz $juz of ${reciter.id} needs more secondary providers than the pack model supports: $otherProviders" }
             val first = surahs.first()
             DownloadPack(
-                id = packId(reciter.id, juz), kind = AssetKind.Recitation, title = span.title,
-                detail = "${reciter.name} · ${span.ayahCount} ayat", provider = first.provider, license = first.license,
+                id = packId(reciter.id, juz), kind = AssetKind.Recitation, titleWords = { span.title },
+                detailWords = { reciter.name + " · " + SharedPlacesText.ayatCount(span.ayahCount) }, provider = first.provider, license = first.license,
                 files = files, by = reciter.name, thanked = first.thanked, alsoFrom = otherProviders.singleOrNull(),
             )
         }

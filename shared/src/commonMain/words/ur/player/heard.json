@@ -1,0 +1,11 @@
+{
+  "title": "آپ کیا سنتے ہیں",
+  "hearTranslation": "ترجمہ سنیں",
+  "both": "عربی، پھر {language}",
+  "only": "صرف {language}",
+  "downloadOffline": "انٹرنیٹ کے بغیر سننے کے لیے {language} ڈاؤن لوڈ کریں",
+  "download": "سننے کے لیے {language} ڈاؤن لوڈ کریں",
+  "allLanguages": "تمام {count} زبانیں",
+  "languageOrReader": "زبان یا پڑھنے والا",
+  "onNow": "آن، ابھی سنائی دے رہا ہے"
+}

@@ -17,6 +17,8 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.signature.WelcomeScene
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.WelcomeText
 import com.example.quran.core.model.Quran
 
 /** Selecting a scene saves it. Replaying only restarts its clock. */
@@ -35,9 +37,9 @@ internal fun SignatureScreen(
     Column(Modifier.fillMaxSize().background(colors.background).safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.widthIn(max = Spacing.readingColumn).fillMaxWidth().padding(Spacing.xs),
             verticalAlignment = Alignment.CenterVertically) {
-            IconSymbolButton(LucideIcons.ArrowLeft, "Back", onBack, Modifier.size(Spacing.touchTarget))
-            QuranText("The name Tatmain", QuranTheme.typography.barTitle, Modifier.weight(1f).semantics { heading() })
-            if (!reduced) IconSymbolButton(LucideIcons.RefreshCw, "Replay welcome", { replay++ }, Modifier.size(Spacing.touchTarget))
+            IconSymbolButton(LucideIcons.ArrowLeft, SharedPagesText.back, onBack, Modifier.size(Spacing.touchTarget))
+            QuranText(SharedPagesText.theName, QuranTheme.typography.barTitle, Modifier.weight(1f).semantics { heading() })
+            if (!reduced) IconSymbolButton(LucideIcons.RefreshCw, WelcomeText.replayWelcome, { replay++ }, Modifier.size(Spacing.touchTarget))
         }
         Box(Modifier.fillMaxWidth().weight(1f).background(scene.base).verticalScroll(scroll), contentAlignment = Alignment.TopCenter) {
             SignaturePanel(scene, quran, Modifier.widthIn(max = Spacing.readingColumn).fillMaxWidth(), replay = replay)

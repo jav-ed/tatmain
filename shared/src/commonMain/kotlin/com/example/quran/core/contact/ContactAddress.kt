@@ -24,6 +24,8 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SettingsContactText
+import com.example.quran.core.language.words.SharedActionsText
 
 /**
  * The address as text with the button that copies it: the way to write when no email app opens, and the plain way for anyone who prefers to write from somewhere else. Nothing is copied
@@ -43,17 +45,17 @@ internal fun AddressCopy(modifier: Modifier = Modifier, inline: Boolean = false)
     val address = SupportContact.EMAIL.replace("@", "@\u200B")
     val spoken = Modifier.semantics { contentDescription = SupportContact.EMAIL }
     if (inline) {
-        Row(modifier.clickable(role = Role.Button, onClickLabel = "Copy the address", onClick = copy)
+        Row(modifier.clickable(role = Role.Button, onClickLabel = SettingsContactText.copyAddress, onClick = copy)
             .heightIn(min = Spacing.touchTarget), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             QuranText(address, QuranTheme.typography.body, spoken.weight(1f), color = QuranTheme.colors.ornamentText)
             LucideIcon(if (copied) LucideIcons.Check else LucideIcons.Copy, QuranTheme.colors.accent, size = IconSize.small)
-            QuranText(if (copied) "Copied" else "Copy", QuranTheme.typography.label)
+            QuranText(if (copied) SharedActionsText.copied else SharedActionsText.copy, QuranTheme.typography.label)
         }
     } else {
         Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             QuranText(address, QuranTheme.typography.entry, spoken)
-            TextButton(if (copied) "Copied" else "Copy the address", copy, atStart = true)
+            TextButton(if (copied) SharedActionsText.copied else SettingsContactText.copyAddress, copy, atStart = true)
         }
     }
 }
@@ -65,8 +67,8 @@ internal fun AddressCopy(modifier: Modifier = Modifier, inline: Boolean = false)
 internal fun NoMailNotice(modifier: Modifier = Modifier) {
     NoticeCard(
         LucideIcons.Mail,
-        "No email app opened",
-        "Copy the address below and write from the app you use for email.",
+        SettingsContactText.noMail,
+        SettingsContactText.noMailLine,
         modifier,
     )
 }

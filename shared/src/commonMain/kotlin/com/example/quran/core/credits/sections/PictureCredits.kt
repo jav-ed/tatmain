@@ -6,18 +6,20 @@ import com.example.quran.core.credits.CreditEntry
 import com.example.quran.core.credits.CreditSection
 import com.example.quran.core.credits.creditProviderId
 import com.example.quran.core.credits.photographerId
+import com.example.quran.core.language.words.PlayerRecitersText
+import com.example.quran.core.language.words.SettingsThanksText
 
 /** Attribution comes from the imported manifest, never a second manually maintained photographer/licence list. */
 internal fun pictureCredits(all: Collection<PictureCredit>): CreditSection? {
     val pictures = all.filterNot { it.isFace }
     if (pictures.isEmpty()) return null
     return CreditSection(
-        "reciter-pictures", "The pictures of the reciters",
+        "reciter-pictures", SettingsThanksText.pictures,
         pictures.map { picture -> CreditEntry(
             id = "picture:${picture.reciterId}:${picture.file}", name = Reciters.byId(picture.reciterId).name, providerId = picture.photographerId(),
-            facts = listOf("Photograph by ${picture.author}"), picture = picture,
+            facts = listOf(PlayerRecitersText.photographer(picture.author)), picture = picture,
         ) },
-        intro = "The photographs are from Wikimedia Commons. Each one keeps its own photographer, source, licence and change notice. A reciter who does not want his picture here gets it taken out.",
+        intro = SettingsThanksText.picturesHow,
         address = "commons.wikimedia.org",
     )
 }
@@ -30,12 +32,12 @@ internal fun faceCredits(all: Collection<PictureCredit>): CreditSection? {
     val faces = all.filter { it.isFace }
     if (faces.isEmpty()) return null
     return CreditSection(
-        "reciter-faces", "The faces of the reciters",
+        "reciter-faces", SettingsThanksText.faces,
         faces.sortedBy { Reciters.byId(it.reciterId).name }.map { face -> CreditEntry(
             id = "face:${face.reciterId}", name = Reciters.byId(face.reciterId).name, providerId = face.creditProviderId(),
-            facts = listOf("From ${face.author}", face.changes), picture = face,
+            facts = listOf(SettingsThanksText.fromAuthor(face.author), face.changes), picture = face,
         ) },
-        intro = "Each face is taken from the page named beside it: the reciter's own account, his mosque's page or the Bayaan app. None of them carries a licence. A reciter, his family or the owner of a picture who asks gets it taken out.",
+        intro = SettingsThanksText.facesHow,
         address = "assets.tatmain.javedab.com",
     )
 }

@@ -22,6 +22,8 @@ import com.example.quran.core.calendar.WeekStart
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PersonalGoalText
+import com.example.quran.core.language.words.SharedStatesText
 import com.example.quran.core.time.CalendarDay
 import com.example.quran.core.time.TimeText
 
@@ -68,18 +70,12 @@ internal fun WeekMarks(week: List<WeekDay>, modifier: Modifier = Modifier) {
 private fun DayMarkView(day: WeekDay) {
     val colors = QuranTheme.colors
     val words = TimeText.weekdayName(day.isoDay)
-    val spoken = buildString {
-        append(words)
-        if (day.isToday) append(", today")
-        append(", ")
-        append(
-            when (day.mark) {
-                DayMark.Read -> "portion read"
-                DayMark.Part -> "part of the portion read"
-                DayMark.Open -> if (day.isFuture) "still to come" else "nothing marked"
-            },
-        )
+    val marked = when (day.mark) {
+        DayMark.Read -> PersonalGoalText.markRead
+        DayMark.Part -> PersonalGoalText.markPart
+        DayMark.Open -> if (day.isFuture) PersonalGoalText.markToCome else PersonalGoalText.markNothing
     }
+    val spoken = listOfNotNull(words, PersonalGoalText.todaySpoken.takeIf { day.isToday }, marked).reduce(SharedStatesText::comma)
     Column(
         // A least height: the letter under the disc grows with the text size, and a fixed height cut its lower half at twice the size.
         Modifier.width(DAY_WIDTH).heightIn(min = DAY_HEIGHT).semantics(mergeDescendants = true) { contentDescription = spoken },

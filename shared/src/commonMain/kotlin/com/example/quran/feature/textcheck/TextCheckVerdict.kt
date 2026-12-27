@@ -31,6 +31,8 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SettingsContactText
+import com.example.quran.core.language.words.SettingsTextcheckText
 
 private val RING_SIZE = 44.dp
 private val RING_LINE = 1.5.dp
@@ -55,11 +57,11 @@ private fun MatchCard(checked: TextCheck) {
         Column(Modifier.fillMaxWidth().padding(vertical = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 SealRing(LucideIcons.Check, color = colors.ornament, filled = false)
-                QuranText(if (checked.arabic is ArabicCheck.Whole) "All checks passed." else "All ${checked.files.size} files match.", typography.entry, Modifier.weight(1f).semantics { heading() })
+                QuranText(if (checked.arabic is ArabicCheck.Whole) SettingsTextcheckText.allPassed else SettingsTextcheckText.allMatch(checked.files.size), typography.entry, Modifier.weight(1f).semantics { heading() })
             }
-            val arabic = if (checked.arabic is ArabicCheck.Whole) "Arabic (Quran) is whole in its shape; its letters are not compared." else "Arabic (Quran) is not on this phone yet, so it was not checked."
-            NoWidowText("$arabic The files that came inside the app are exactly as they were when it was built.", typography.body, color = quiet)
-            (checked.arabic as? ArabicCheck.Whole)?.version?.let { QuranText("Arabic (Quran): $it", typography.caption, color = quiet) }
+            val arabic = if (checked.arabic is ArabicCheck.Whole) SettingsTextcheckText.wholeInShape else SettingsTextcheckText.notHere
+            NoWidowText(SettingsTextcheckText.insideExact(arabic), typography.body, color = quiet)
+            (checked.arabic as? ArabicCheck.Whole)?.version?.let { QuranText(SettingsTextcheckText.arabicProblem(it), typography.caption, color = quiet) }
         }
     }
 }
@@ -72,14 +74,14 @@ private fun DifferCard(checked: TextCheck, onContact: (found: String) -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
             SealRing(LucideIcons.X, color = colors.text, filled = true, markColor = colors.background)
             Column(Modifier.weight(1f).semantics(mergeDescendants = true) { heading() }, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                if (checked.arabic is ArabicCheck.Broken) QuranText("Arabic (Quran) did not pass the check.", typography.entry)
-                if (!checked.allMatch) QuranText("${checked.files.count { !it.matches }} of ${checked.files.size} files differ from what the build recorded.", typography.entry)
+                if (checked.arabic is ArabicCheck.Broken) QuranText(SettingsTextcheckText.arabicNotPassed, typography.entry)
+                if (!checked.allMatch) QuranText(SettingsTextcheckText.someDiffer(checked.files.count { !it.matches }, checked.files.size), typography.entry)
             }
         }
         // A fault is never only "something is wrong": what was found is said in plain words, and the exact place goes with the letter.
         (checked.arabic as? ArabicCheck.Broken)?.let { NoWidowText(faultSentence(it.found.fault), typography.body) }
-        NoWidowText("Do not rely on this text. Please tell us on the Contact us page.", typography.body.copy(fontWeight = FontWeight.SemiBold))
-        TextButton("Contact us", { onContact(faultReport(checked)) }, atStart = true)
+        NoWidowText(SettingsTextcheckText.doNotRely, typography.body.copy(fontWeight = FontWeight.SemiBold))
+        TextButton(SettingsContactText.title, { onContact(faultReport(checked)) }, atStart = true)
     }
 }
 

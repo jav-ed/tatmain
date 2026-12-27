@@ -1,0 +1,23 @@
+{
+  "wordsMissing": "Words are missing",
+  "otherWords": "It says something else than the text",
+  "sound": "The sound is not good",
+  "written": "A mistake in the written text",
+  "other": "Something else",
+  "surah": "Surah {number}",
+  "readBy": "{language}, {reader} reads {translation}, from {provider}",
+  "readUnnamed": "{language}, {translation}, from {provider}",
+  "foundWrong": "I found something wrong: {what}.",
+  "reciter": "Reciter: {name}",
+  "readAloud": "Translation, read aloud: {what}",
+  "translation": "Translation, written: {what}",
+  "app": "App: {version}",
+  "noticed": "What I noticed (you can leave this empty):",
+  "door": "Something wrong here?",
+  "title": "What is wrong?",
+  "ayahBefore": "The ayah before",
+  "ayahAfter": "The next ayah",
+  "knownLacking": "We know that this reading does not have this ayah.",
+  "letterReady": "Your email app opens with the letter already written. It is sent only when you press send.",
+  "copyLetter": "Copy the letter"
+}

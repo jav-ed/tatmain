@@ -9,6 +9,9 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.language.words.PlayerControlsText
+import com.example.quran.core.language.words.PlayerRecitersText
+import com.example.quran.core.language.words.SharedPlacesText
 
 /**
  * The reciter in use, with what is known about the chosen recording under it (feature A13): the recitation and style as the source names
@@ -19,12 +22,12 @@ import com.example.quran.core.design.components.text.QuranText
 @Composable
 fun ReciterPicker(selectedId: String, onOpenReciters: () -> Unit) {
     val selected = Reciters.byId(selectedId)
-    MenuRow("Reciter", selected.name, onOpenReciters, icon = LucideIcons.MicVocal)
+    MenuRow(PlayerControlsText.reciter, selected.name, onOpenReciters, icon = LucideIcons.MicVocal)
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-        QuranText("Recitation and style: ${selected.details.recitation ?: "its source does not say"}", typography.caption, color = colors.textSecondary)
-        QuranText("Audio: ${selected.details.bitrate}", typography.caption, color = colors.textSecondary)
-        QuranText("From: ${selected.source.displayName}", typography.caption, color = colors.textSecondary)
+        QuranText(PlayerRecitersText.style(selected.details.recitation ?: PlayerRecitersText.styleUnknown), typography.caption, color = colors.textSecondary)
+        QuranText(PlayerRecitersText.audio(selected.details.bitrate), typography.caption, color = colors.textSecondary)
+        QuranText(SharedPlacesText.from(selected.source.displayName), typography.caption, color = colors.textSecondary)
     }
 }

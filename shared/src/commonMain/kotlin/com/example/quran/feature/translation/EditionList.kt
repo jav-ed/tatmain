@@ -44,8 +44,8 @@ internal fun EditionList(
             val choice = edition.choice
             val id = choice.id
             if (aids) {
-                if (full && id !in shown) QuranText(choice.language, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
-                else SwitchRow(choice.language, id in shown, { onToggle(id) })
+                if (full && id !in shown) QuranText(choice.languageName, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
+                else SwitchRow(choice.languageName, id in shown, { onToggle(id) })
             } else {
                 ChoiceRow(choice.name, id == settings.primaryTranslation, { onPick(id) }) {
                     choice.version?.let { QuranText(choice.explained() + TranslationsChooseText.version(it), QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary) }
@@ -58,7 +58,7 @@ internal fun EditionList(
             val pack = checkNotNull(edition.pack) { "Missing download for ${edition.choice.id}" }
             val state = checkNotNull(states).getValue(pack.id)
             PackRow(
-                title = if (aids) edition.choice.language else pack.title,
+                title = if (aids) edition.choice.languageName else pack.title,
                 line = pack.rowWords(state, builtIn = false),
                 mark = state.mark(pack),
                 progress = state.fraction(pack),

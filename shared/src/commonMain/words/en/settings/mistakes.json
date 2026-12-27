@@ -1,0 +1,13 @@
+{
+  "inYours": "In your translations",
+  "byTranslation": "By translation",
+  "inOthers": "In the other translations",
+  "inSurahs": "{ayat} in {surahs} surahs",
+  "serious": "A wrong translation of the words of Ar-Rahman is a serious matter, and we do not take it lightly. In some translations we know of ayat where the wrong words stand, or where a part is missing.",
+  "whyHere": "Why a translation with a mistake is still here",
+  "arabicNotAffected": "The Arabic (Quran) is not affected by any of this.",
+  "tellUs": "If you find a mistake we do not know of, please tell us. JazakAllahu khairan.",
+  "mostMerciful": "Ar-Rahman is the Most Merciful. We hope that He accepts this from us, and we ask Him to forgive us where we fall short.",
+  "stillOffer": "We still offer them, because far more in them is sound and beneficial, and they help people understand the Quran in their own language.",
+  "notCorrected": "We do not correct the words ourselves. They belong to those who translated them, and we could make new mistakes. Instead, we show a notice at every ayah where we know of a mistake, and list them all here. Mistakes we find are inshallah reported to the publishers, so that a corrected text can come into the app."
+}

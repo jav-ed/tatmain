@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.adhan
 
+import com.example.quran.core.prayer.model.PrayerNames
 import com.example.quran.core.language.words.PrayerPlayerText
 import com.example.quran.feature.prayer.adhan.player.controls.CallControls
 import androidx.compose.foundation.clickable
@@ -28,7 +29,6 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.look.AdhanEffect
 import com.example.quran.core.prayer.model.Prayer
-import com.example.quran.feature.prayer.PrayerNames
 import com.example.quran.core.design.scene.web.Dusk
 import com.example.quran.core.design.scene.web.flag.FlagLayout
 import com.example.quran.feature.prayer.adhan.player.ListeningTitle

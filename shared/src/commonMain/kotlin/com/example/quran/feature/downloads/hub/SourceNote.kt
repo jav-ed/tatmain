@@ -12,11 +12,12 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.DownloadsPageText
 
 @Composable
 internal fun DownloadSourceNote() {
     Row(modifier = Modifier.padding(top = Spacing.s), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
         LucideIcon(LucideIcons.Check, QuranTheme.colors.textSecondary, size = IconSize.small)
-        QuranText("Original files, with their sources and licences.\nEvery file checked before use.", QuranTheme.typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = QuranTheme.colors.textSecondary)
+        QuranText(DownloadsPageText.originals, QuranTheme.typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = QuranTheme.colors.textSecondary)
     }
 }

@@ -18,6 +18,7 @@ import com.example.quran.core.design.feedback.rememberTicks
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedPagesText
 
 /**
  * The action on a held row. A question calls for a dialog before the reader loses something they wrote.
@@ -48,7 +49,7 @@ fun BoxScope.RemoveSheet(asked: RemoveAsk?, onClose: () -> Unit) {
                 }
             }, full, icon = LucideIcons.Trash, quiet = true)
             HairlineDivider()
-            TextButton("Close", onClose, Modifier.padding(top = Spacing.s))
+            TextButton(SharedPagesText.close, onClose, Modifier.padding(top = Spacing.s))
         }
     }
 }

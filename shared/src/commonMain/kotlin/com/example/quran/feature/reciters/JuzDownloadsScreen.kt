@@ -26,6 +26,7 @@ import com.example.quran.core.download.actionWord
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.kinds.JuzPacks
 import com.example.quran.core.download.model.PackState
+import com.example.quran.core.language.words.PlayerRecitersText
 
 /** Reuses the reciter's list and shared consent/progress/removal sheets; only the grouping changes. */
 @Composable
@@ -35,12 +36,12 @@ fun JuzDownloadsScreen(reciter: Reciter, center: DownloadCenter, onListen: (Int)
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     TickWhenAPackArrives(center)
     Box {
-        LazyPageScaffold(title = "Juz downloads", onBack = onBack) {
+        LazyPageScaffold(title = PlayerRecitersText.juzDownloads, onBack = onBack) {
             item(key = "voice") { NameText(reciter.name, QuranTheme.typography.title) }
             item(key = "explanation") {
-                QuranText("Choose a juz to keep offline. Recordings already on this phone are reused.", QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
+                QuranText(PlayerRecitersText.juzChoose, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
             }
-            if (packs.isEmpty()) item(key = "loading") { LoadingBanner(message = "Loading the recordings…", detail = "", progress = null) }
+            if (packs.isEmpty()) item(key = "loading") { LoadingBanner(message = PlayerRecitersText.loadingRecordings, detail = "", progress = null) }
             items(packs, key = { it.id }) { pack ->
                 val state = states.getValue(pack.id)
                 Column(rowMotion()) {

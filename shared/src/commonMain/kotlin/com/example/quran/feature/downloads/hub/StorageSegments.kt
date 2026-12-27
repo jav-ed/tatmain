@@ -1,6 +1,7 @@
 package com.example.quran.feature.downloads.hub
 
 import com.example.quran.core.download.model.AssetKind
+import com.example.quran.core.language.words.DownloadsPageText
 
 /** How a part of the storage bar is colored: the two largest kinds get their own color, whatever is left shares the quiet one. */
 internal enum class SegmentTone { Main, Second, Rest }
@@ -20,7 +21,7 @@ internal fun storageSegments(byKind: Map<AssetKind, Long>): List<StorageSegment>
     return when (rest.size) {
         0 -> parts
         1 -> parts + StorageSegment(rest.single().key.plural, rest.single().value, SegmentTone.Rest)
-        else -> parts + StorageSegment("Everything else", rest.sumOf { it.value }, SegmentTone.Rest)
+        else -> parts + StorageSegment(DownloadsPageText.everythingElse, rest.sumOf { it.value }, SegmentTone.Rest)
     }
 }
 

@@ -18,6 +18,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.audio.PlayerState
 import com.example.quran.core.design.components.PlayPauseIcon
+import com.example.quran.core.language.words.PlayerControlsText
+import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.feature.player.sheet.GlyphButton
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon
@@ -35,7 +37,7 @@ import com.example.quran.feature.player.sheet.TransportActions
 @Composable
 internal fun Transport(state: PlayerState.Playing, onScrub: (Int?) -> Unit, actions: TransportActions, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-        if (state.isBuffering && state.isPlaying) QuranText("Loading audio", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+        if (state.isBuffering && state.isPlaying) QuranText(PlayerControlsText.loading, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
 
         // A seek bar over the ayat of the surah. A recitation played whole, without marks, has no ayat to go to. A range has its own few ayat to move between, with the step buttons, and the bar would
         // span the whole surah. A page or a juz is moved through with the step buttons too.
@@ -49,9 +51,9 @@ internal fun Transport(state: PlayerState.Playing, onScrub: (Int?) -> Unit, acti
             return@Column
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.Center) {
-            StepButton("Previous ayah", LucideIcons.SkipBackFilled, state.hasPrevious, Modifier.weight(1f)) { actions.onSkipBy(-1) }
+            StepButton(PlayerControlsText.previousAyah, LucideIcons.SkipBackFilled, state.hasPrevious, Modifier.weight(1f)) { actions.onSkipBy(-1) }
             PauseButton(state.isPlaying, actions.onToggle)
-            StepButton("Next ayah", LucideIcons.SkipForwardFilled, state.hasNext, Modifier.weight(1f)) { actions.onSkipBy(1) }
+            StepButton(PlayerControlsText.nextAyah, LucideIcons.SkipForwardFilled, state.hasNext, Modifier.weight(1f)) { actions.onSkipBy(1) }
         }
     }
 }
@@ -59,7 +61,7 @@ internal fun Transport(state: PlayerState.Playing, onScrub: (Int?) -> Unit, acti
 // Pause while it plays and play while it waits: the heaviest glyph of the face, in a target of 64 dp.
 @Composable
 private fun PauseButton(isPlaying: Boolean, onToggle: () -> Unit) {
-    GlyphButton(if (isPlaying) "Pause" else "Play", onToggle, Modifier.size(PLAY_TARGET)) { PlayPauseIcon(isPlaying, QuranTheme.colors.text, size = PLAY_GLYPH) }
+    GlyphButton(if (isPlaying) SharedActionsText.pause else SharedActionsText.play, onToggle, Modifier.size(PLAY_TARGET)) { PlayPauseIcon(isPlaying, QuranTheme.colors.text, size = PLAY_GLYPH) }
 }
 
 // One step of the face: the skip glyph with its words under it, because a glyph alone does not say whether it steps an ayah or a surah. It stays in place but dimmed where there is no ayah to go to. The glyph

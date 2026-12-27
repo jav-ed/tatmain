@@ -39,6 +39,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedControlsText
 
 /**
  * The caller owns the query so a recent search can replace it without a second copy in the field.
@@ -89,7 +90,7 @@ fun SearchField(
                 if (value.isNotEmpty()) {
                     Box(
                         Modifier.size(Spacing.touchTarget).clip(CircleShape)
-                            .semantics { contentDescription = "Clear what you typed" }
+                            .semantics { contentDescription = SharedControlsText.clearTyped }
                             .clickable(role = Role.Button) { onValueChange("") },
                         contentAlignment = Alignment.Center,
                     ) {

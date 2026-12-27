@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer
 
+import com.example.quran.core.prayer.model.PrayerNames
 import com.example.quran.core.calendar.CalendarNames
 import com.example.quran.core.calendar.CalendarSettings
 import com.example.quran.core.calendar.count.HijriDay

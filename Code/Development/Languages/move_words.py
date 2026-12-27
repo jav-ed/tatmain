@@ -125,9 +125,13 @@ def literals(nodes: list):
                 if not isinstance(part, str): yield from literals(part)
 
 
+# "Horizon" -> …, == "Rainfall": a name the code compares with is saved on the phone or stands in a file. In another language it would not be found.
+COMPARED = re.compile(r'^\s*(?:null, *)?(?:"[^"]*"(?:, *)?)+ *->|[=!]= *"')
+
+
 def hidden(line: str) -> bool:
     """A line whose words no reader sees. A `checkNotNull(…)` inside a shown sentence does not make the sentence a message to us."""
-    return bool(MOVES.search(line) or NOT_SHOWN.search(re.sub(r"\$\{checkNotNull\([^)]*\)+\}", "", line)))
+    return bool(MOVES.search(line) or COMPARED.search(line) or NOT_SHOWN.search(re.sub(r"\$\{checkNotNull\([^)]*\)+\}", "", line)))
 
 
 def is_text(sentence: str, line: str) -> bool:
@@ -300,7 +304,9 @@ def settle(text: str, file: Path, look: list[str]) -> str:
         indent = len(line) - len(line.lstrip())
         level = indent == 0 or indent == 4 and re.search(r"\b(object|class|interface)\b", owner)
         if m := re.match(r"(\s*)((?:private |internal |override )*)(const )?val (\w+)(: [^=()]+?)? = (?!remember|by )", line):
-            if level: line = f"{m[1]}{m[2]}val {m[4]}{m[5] or (': String' if m[3] else '')} get() = {line[m.end():]}"
+            # A session or a state made with a word in it must be made once: as a getter it would be a new one at every read.
+            if level and re.match(r"(?!\w+Text\b)(mutable\w+|remember\w*|[A-Z]\w*)\(", line[m.end():]): look.append(f"{file}:{i + 1}: made once, so it keeps the language of that moment: {line.strip()[:110].replace(OPEN, '').replace(CLOSE, '')}")
+            elif level: line = f"{m[1]}{m[2]}val {m[4]}{m[5] or (': String' if m[3] else '')} get() = {line[m.end():]}"
         elif enum and re.search(rf"(^\s*|[{{,] ?)[A-Z]\w*\([^()]*{OPEN}", line) and "->" not in line:
             for entry in re.finditer(rf"[A-Z]\w*\(((?:[^{OPEN}()]|\([^()]*\)|{OPEN}[^{CLOSE}]*{CLOSE})*)\)", line):
                 cells = re.split(r", ", entry[1])

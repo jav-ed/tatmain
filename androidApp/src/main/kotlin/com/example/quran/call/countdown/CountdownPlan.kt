@@ -1,5 +1,7 @@
 package com.example.quran.call.countdown
 
+import com.example.quran.core.language.words.PrayerCountdownText
+import com.example.quran.core.prayer.model.PrayerNames
 import com.example.quran.core.prayer.ClockStyle
 import com.example.quran.core.prayer.PrayerSettings
 import com.example.quran.core.prayer.call.CallKind
@@ -12,12 +14,13 @@ import com.example.quran.core.time.TimeText
 import com.example.quran.core.time.ZonedClock
 import com.example.quran.core.time.dayAt
 import com.example.quran.core.time.secondOfDayAt
-import com.example.quran.feature.prayer.PrayerNames
 
-internal enum class CountdownStyle(val title: String, val tint: Int) {
-    Progress("Progress", 0xff95bff5.toInt()),
-    Timer("Timer", 0xff78d8ba.toInt()),
-    PrayerTime("Prayer time", 0xfff1c47c.toInt()),
+internal enum class CountdownStyle(private val titleWords: () -> String, val tint: Int) {
+    Progress({ PrayerCountdownText.progress }, 0xff95bff5.toInt()),
+    Timer({ PrayerCountdownText.timer }, 0xff78d8ba.toInt()),
+    PrayerTime({ PrayerCountdownText.prayerTime }, 0xfff1c47c.toInt());
+
+    val title: String get() = titleWords()
 }
 
 internal data class CountdownChoices(
@@ -61,17 +64,17 @@ internal fun nextWindow(settings: PrayerSettings, clock: ZonedClock, now: Long, 
     fun PlannedCall.name() = PrayerNames.title(prayer, friday)
     fun PlannedCall.time() = TimeText.clockText(secondOfDay, settings.clock == ClockStyle.Hours24)
     val next = plan.calls[index]
-    val following = plan.calls.getOrNull(index + 1)?.let { "${it.name()} at ${it.time()}" }
+    val following = plan.calls.getOrNull(index + 1)?.let { PrayerCountdownText.nameAt(it.name(), it.time()) }
     val duration = choices.minutes * 60
     val start = next.utcSeconds - duration
     val zone = checkNotNull(settings.place).zoneId
     val day = clock.dayAt(zone, start)
     val today = clock.dayAt(zone, now)
-    val prefix = when (day) {
-        today -> ""
-        today.plusDays(1) -> "tomorrow "
-        else -> TimeText.shortDate(day) + " "
-    }
     val startTime = TimeText.clockText(clock.secondOfDayAt(zone, start), settings.clock == ClockStyle.Hours24)
-    return PrayerWindow(next.id, next.name(), next.time(), following, next.utcSeconds, duration, "${prefix}at $startTime")
+    val startLabel = when (day) {
+        today -> PrayerCountdownText.startsAt(startTime)
+        today.plusDays(1) -> PrayerCountdownText.startsTomorrow(startTime)
+        else -> PrayerCountdownText.startsOn(TimeText.shortDate(day), startTime)
+    }
+    return PrayerWindow(next.id, next.name(), next.time(), following, next.utcSeconds, duration, startLabel)
 }

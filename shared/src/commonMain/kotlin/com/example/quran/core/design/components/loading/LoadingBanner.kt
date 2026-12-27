@@ -30,6 +30,7 @@ import com.example.quran.core.design.marks.quran.ReadingNameText
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PlayerQueueText
 
 /**
  * Use ayah 1:1 exactly as imported from Tanzil. Until it has been verified, the banner uses a Latin label.
@@ -58,9 +59,9 @@ fun LoadingBanner(message: String, modifier: Modifier = Modifier, detail: String
         // The Arabic of the Quran as imported where the app has it, our own letters where it has not yet.
         if (bismillah != null) {
             QuranText(bismillah, typography.bismillah, Modifier.loadingLight(), color = colors.ornament, textAlign = TextAlign.Center)
-            QuranText("Bismillah", typography.caption, color = colors.textSecondary)
+            QuranText(PlayerQueueText.bismillah, typography.caption, color = colors.textSecondary)
         } else {
-            QuranText("Bismillah", typography.title, Modifier.loadingLight(), color = colors.ornament)
+            QuranText(PlayerQueueText.bismillah, typography.title, Modifier.loadingLight(), color = colors.ornament)
         }
         ReadingNameText(message, typography.body.copy(textDirection = TextDirection.ContentOrLtr), Modifier.padding(top = Spacing.xs), textAlign = TextAlign.Center)
         detail?.let { QuranText(it, typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = colors.textSecondary, textAlign = TextAlign.Center) }
@@ -83,7 +84,7 @@ fun LoadingLine(message: String, modifier: Modifier = Modifier) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
     FlowRow(modifier.fillMaxWidth().semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        QuranText("Bismillah", typography.caption.copy(fontWeight = FontWeight.SemiBold), Modifier.loadingLight(), color = colors.ornamentText)
+        QuranText(PlayerQueueText.bismillah, typography.caption.copy(fontWeight = FontWeight.SemiBold), Modifier.loadingLight(), color = colors.ornamentText)
         QuranText(message, typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = colors.textSecondary)
     }
 }

@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.quran.QuranApplication
 import com.example.quran.backup.file.ProtectedFile
 import com.example.quran.core.download.install.DownloadCenter
+import com.example.quran.core.language.words.PersonalProtectedText
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.settings.parsePlace
 import com.example.quran.core.settings.portable.PortableFile
@@ -14,15 +15,19 @@ import kotlinx.coroutines.*
 import java.io.IOException
 import javax.crypto.BadPaddingException
 
-internal enum class Stage(val title: String) {
-    Home("Back up & restore"), Contents("Backup contents"), Protect("Protect your file"),
-    Saved("Backup saved"), Open("Open a backup"), Unlock("Unlock backup"),
-    Position("Reading position"), Review("Review changes"), Finish("Finish setup"), Older("Older backups"),
+internal enum class Stage(private val titleWords: () -> String) {
+    Home({ PersonalProtectedText.title }), Contents({ PersonalProtectedText.contents }), Protect({ PersonalProtectedText.protect }),
+    Saved({ PersonalProtectedText.savedTitle }), Open({ PersonalProtectedText.openTitle }), Unlock({ PersonalProtectedText.unlock }),
+    Position({ PersonalProtectedText.position }), Review({ PersonalProtectedText.review }), Finish({ PersonalProtectedText.finish }), Older({ PersonalProtectedText.older });
+
+    val title: String get() = titleWords()
 }
 
-internal enum class Group(val title: String) {
-    Items("Saved items"), Position("Reading position"), Settings("Your settings"),
-    Widgets("Widget designs"), Library("Download list"), Places("Prayer places"), History("Recent activity"),
+internal enum class Group(private val titleWords: () -> String) {
+    Items({ PersonalProtectedText.items }), Position({ PersonalProtectedText.position }), Settings({ PersonalProtectedText.settings }),
+    Widgets({ PersonalProtectedText.widgets }), Library({ PersonalProtectedText.downloadList }), Places({ PersonalProtectedText.places }), History({ PersonalProtectedText.history });
+
+    val title: String get() = titleWords()
 }
 
 internal fun PortableFile.groups(): Set<Group> = buildSet {
@@ -68,7 +73,7 @@ internal class BackupSession(
 
     fun label(position: String): String {
         val place = parsePlace(position)
-        return "${metadata.surah(place.surah).transliteratedName} · Ayah ${place.ayah}"
+        return PersonalProtectedText.placeAt(metadata.surah(place.surah).transliteratedName, place.ayah)
     }
 
     private var inventory: Job? = null
@@ -80,7 +85,7 @@ internal class BackupSession(
     }
 
 
-    fun load(showSetup: Boolean = false) = work("Checking saved items") {
+    fun load(showSetup: Boolean = false) = work(PersonalProtectedText.checkingItems) {
         setup = withContext(Dispatchers.IO) { store.setup() }
         inventory?.cancel()
         local = store.export()
@@ -91,7 +96,7 @@ internal class BackupSession(
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (failure: Exception) {
-                error = "Couldn’t check your download list (${failure.javaClass.simpleName}). Reopen Back up & restore to retry."
+                error = PersonalProtectedText.listFailed(failure.javaClass.simpleName)
                 return@launch
             }
             local = checkNotNull(local).copy(library = ids)
@@ -128,18 +133,18 @@ internal class BackupSession(
                 throw cancelled
             } catch (failure: Exception) {
                 error = when {
-                    store.pendingRestore() -> "Restore was interrupted. Free some space if needed, then resume the restore."
-                    failure is BadPaddingException -> "The password is incorrect or the file is damaged. Nothing was changed."
-                    failure is IOException || failure is SecurityException -> "Couldn’t read or verify the file. Check storage access and available space."
-                    stage == Stage.Unlock -> "This backup is damaged or unsupported. Nothing was changed."
-                    failure is IllegalArgumentException -> failure.message ?: "Check the selected backup and try again."
-                    else -> "Couldn’t finish this step (${failure.javaClass.simpleName}). Please try again."
+                    store.pendingRestore() -> PersonalProtectedText.interrupted
+                    failure is BadPaddingException -> PersonalProtectedText.wrongPassword
+                    failure is IOException || failure is SecurityException -> PersonalProtectedText.notRead
+                    stage == Stage.Unlock -> PersonalProtectedText.damaged
+                    failure is IllegalArgumentException -> failure.message ?: PersonalProtectedText.checkSelected
+                    else -> PersonalProtectedText.stepFailed(failure.javaClass.simpleName)
                 }
             } finally { busy = null }
         }
     }
 
-    fun create(password: String, launch: (String) -> Unit) = work("Protecting your file") {
+    fun create(password: String, launch: (String) -> Unit) = work(PersonalProtectedText.protecting) {
         val file = store.export(local?.library).choose(selected)
         require(file.groups().containsAll(selected)) { "Your selections changed. Review the backup contents again." }
         store.validate(file, metadata)
@@ -149,7 +154,7 @@ internal class BackupSession(
         launch("Tatmain-${date.format(java.util.Date(created))}.tatmain")
     }
 
-    fun save(uri: Uri?) = work("Saving and checking your file") {
+    fun save(uri: Uri?) = work(PersonalProtectedText.saving) {
         try {
             if (uri == null) return@work
             val data = checkNotNull(encrypted) { "Start the backup again" }
@@ -168,14 +173,14 @@ internal class BackupSession(
     private fun read(uri: Uri): ByteArray =
         ProtectedFile.read(app.contentResolver.openInputStream(uri) ?: throw IOException("No input stream"))
 
-    fun open(uri: Uri?) = work("Opening your file") {
+    fun open(uri: Uri?) = work(PersonalProtectedText.opening) {
         if (uri != null) {
             encrypted = withContext(Dispatchers.IO) { read(uri) }
             stage = Stage.Unlock
         }
     }
 
-    fun unlock(password: String) = work("Checking your backup") {
+    fun unlock(password: String) = work(PersonalProtectedText.checking) {
         val file = withContext(Dispatchers.Default) {
             PortableFile.decode(ProtectedFile.open(checkNotNull(encrypted), password))
         }
@@ -190,7 +195,7 @@ internal class BackupSession(
         stage = if (current != null && file.position != null && current != file.position) Stage.Position else Stage.Review
     }
 
-    fun confirm() = work("Restoring your choices") {
+    fun confirm() = work(PersonalProtectedText.restoring) {
         val plan = checkNotNull(incoming).choose(selected)
         require(plan.groups().isNotEmpty()) { "Choose something to restore first." }
         store.restore(plan, metadata)

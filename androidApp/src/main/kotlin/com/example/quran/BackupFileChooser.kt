@@ -3,6 +3,7 @@ package com.example.quran
 import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
+import com.example.quran.core.language.words.PersonalBackupText
 import com.example.quran.feature.personal.backup.BackupFiles
 import com.example.quran.feature.personal.backup.OpenResult
 import com.example.quran.feature.personal.backup.SaveResult
@@ -33,12 +34,12 @@ class BackupFileChooser(private val activity: ComponentActivity) {
         return try {
             withContext(Dispatchers.IO) {
                 // "wt" empties the file first, so a file that was there before does not keep a tail of its old content.
-                val output = activity.contentResolver.openOutputStream(uri, "wt") ?: return@withContext SaveResult.Failed("the place you chose cannot be written to")
+                val output = activity.contentResolver.openOutputStream(uri, "wt") ?: return@withContext SaveResult.Failed(PersonalBackupText.placeNotWritable)
                 output.use { it.write(text.encodeToByteArray()) }
                 SaveResult.Saved
             }
         } catch (failed: IOException) {
-            SaveResult.Failed(failed.message ?: "the phone refused it")
+            SaveResult.Failed(failed.message ?: PersonalBackupText.phoneRefused)
         }
     }
 
@@ -48,13 +49,13 @@ class BackupFileChooser(private val activity: ComponentActivity) {
         return try {
             withContext(Dispatchers.IO) { read(uri) }
         } catch (failed: IOException) {
-            OpenResult.Failed("This file could not be read: ${failed.message ?: "the phone refused it"}.")
+            OpenResult.Failed(PersonalBackupText.notRead(failed.message ?: PersonalBackupText.phoneRefused))
         }
     }
 
     // A backup is a few hundred kilobytes at most, so a file past this size is something else, and reading it all could fill the memory.
     private fun read(uri: Uri): OpenResult {
-        val input = activity.contentResolver.openInputStream(uri) ?: return OpenResult.Failed("This file could not be opened.")
+        val input = activity.contentResolver.openInputStream(uri) ?: return OpenResult.Failed(PersonalBackupText.notOpened)
         val bytes = ByteArrayOutputStream()
         input.use {
             val chunk = ByteArray(CHUNK_BYTES)
@@ -62,7 +63,7 @@ class BackupFileChooser(private val activity: ComponentActivity) {
                 val read = it.read(chunk)
                 if (read < 0) break
                 bytes.write(chunk, 0, read)
-                if (bytes.size() > MAX_FILE_BYTES) return OpenResult.Failed("This file is too big to be a backup.")
+                if (bytes.size() > MAX_FILE_BYTES) return OpenResult.Failed(PersonalBackupText.tooBig)
             }
         }
         // Bytes that are not text turn into replacement marks, and the restore then refuses the text as no backup. A real backup is exact UTF-8.

@@ -24,6 +24,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.DownloadsKindsText
 
 @Composable
 internal fun SelectorBackgroundPicker(choice: SelectorChoice, select: (SelectorBackground) -> Unit) {
@@ -31,7 +32,7 @@ internal fun SelectorBackgroundPicker(choice: SelectorChoice, select: (SelectorB
     val colors = QuranTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            QuranText("Background", type.compactEntry, Modifier.weight(1f))
+            QuranText(DownloadsKindsText.background, type.compactEntry, Modifier.weight(1f))
             QuranText(choice.background.title, type.body, color = colors.ornamentText)
         }
         Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {

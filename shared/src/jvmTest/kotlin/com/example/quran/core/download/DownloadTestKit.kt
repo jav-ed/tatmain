@@ -24,8 +24,8 @@ fun sha256(bytes: ByteArray): String = bytes.toByteString().sha256().hex()
 fun testPack(vararg named: Pair<String, ByteArray>, id: String = "test:pack"): DownloadPack = DownloadPack(
     id = id,
     kind = AssetKind.Translation,
-    title = "A test pack",
-    detail = "Test",
+    titleWords = { "A test pack" },
+    detailWords = { "Test" },
     provider = DataProvider.Tanzil,
     license = License.TanzilTranslation,
     files = named.map { (name, bytes) -> PackFile("https://files.test/$name", "Downloads/test/$name", sha256(bytes), bytes.size.toLong()) },

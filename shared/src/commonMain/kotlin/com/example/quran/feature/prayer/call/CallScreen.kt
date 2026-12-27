@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.call
 
+import com.example.quran.core.prayer.model.PrayerNames
 import com.example.quran.core.language.words.PrayerCallText
 import com.example.quran.feature.prayer.call.voices.DefaultVoiceRow
 import com.example.quran.core.prayer.adhan.AdhanVoices
@@ -40,7 +41,6 @@ import com.example.quran.core.prayer.schedule.prayerOutlook
 import com.example.quran.core.time.TimeText
 import com.example.quran.core.time.rememberNowSeconds
 import com.example.quran.feature.prayer.PrayerControl
-import com.example.quran.feature.prayer.PrayerNames
 import com.example.quran.feature.prayer.call.setup.CallSetupCard
 import com.example.quran.feature.prayer.call.setup.SetupAction
 import com.example.quran.feature.prayer.call.setup.nextSetup

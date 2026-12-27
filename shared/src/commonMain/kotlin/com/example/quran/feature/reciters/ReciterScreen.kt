@@ -34,6 +34,8 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.model.PackState
 import com.example.quran.core.download.model.source
+import com.example.quran.core.language.words.PlayerControlsText
+import com.example.quran.core.language.words.PlayerRecitersText
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.feature.reciters.sample.rememberReciterSamples
 import com.example.quran.feature.reciters.stage.PageStage
@@ -57,7 +59,7 @@ fun ReciterScreen(
 ) {
     // A direct route can open before the local catalogue finishes; retain Back while its choices are prepared.
     if (center?.catalogueReady?.collectAsState()?.value == false) {
-        RecitationsLoadingPage("Reciter", onBack)
+        RecitationsLoadingPage(PlayerControlsText.reciter, onBack)
         return
     }
 
@@ -69,20 +71,20 @@ fun ReciterScreen(
     if (center != null) TickWhenAPackArrives(center)
 
     Box {
-        LazyPageScaffold(title = "Reciter", onBack = onBack) {
+        LazyPageScaffold(title = PlayerControlsText.reciter, onBack = onBack) {
             item(key = "hero") { PageStage(reciter, chosen, samples.stateOf(reciter, playerState, states), { samples.press(reciter, playerState) }, onChoose) }
             item(key = "facts") { Facts(reciter, sourceLine = packs.firstOrNull { it.alsoFrom != null }?.source() ?: reciter.source.provider.source(reciter.name)) }
             item(key = "photographs") {
                 val images = LocalReciterPictures.current.galleries[reciter.id]
-                if (!images.isNullOrEmpty()) MenuRow("Photographs", if (images.size == 1) "View the photograph and its credit" else "View ${images.size} photographs and their credits", onOpenPictures, icon = LucideIcons.Image)
+                if (!images.isNullOrEmpty()) MenuRow(PlayerRecitersText.photographs, if (images.size == 1) PlayerRecitersText.viewPhotograph else PlayerRecitersText.viewPhotographs(images.size), onOpenPictures, icon = LucideIcons.Image)
             }
             if (center != null && packs.isNotEmpty()) {
                 val packStates = packs.map { states.getValue(it.id) }
                 item(key = "whole") {
-                    WholeRow("The recitation", wholeLine(packStates, packs), center, packs, packStates) { asking = true }
+                    WholeRow(PlayerRecitersText.theRecitation, wholeLine(packStates, packs), center, packs, packStates) { asking = true }
                 }
                 if (reciter.shape == com.example.quran.core.audio.AudioShape.PerAyah) item(key = "juz") {
-                    MenuRow(title = "Juz downloads", subtitle = "Keep a juz for offline listening", icon = LucideIcons.Download, onClick = onOpenJuz)
+                    MenuRow(title = PlayerRecitersText.juzDownloads, subtitle = PlayerRecitersText.keepJuz, icon = LucideIcons.Download, onClick = onOpenJuz)
                     HairlineDivider()
                 }
                 packRows(center, packs, states) { openId = it }
@@ -103,13 +105,13 @@ private fun Facts(reciter: Reciter, sourceLine: String) {
     Column(Modifier.fillMaxWidth().padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         // Whose voice it is comes first, where the reader looks, not after the 114 surahs (Project_Manag/Docs/Thanks/target_Spec.md). A photograph is credited next to the face it shows.
         NameText(sourceLine, typography.caption, color = colors.textSecondary)
-        if (picture != null) QuranText("Photograph by ${picture.author}, ${picture.licence}.", typography.caption, color = colors.textSecondary)
+        if (picture != null) QuranText(PlayerRecitersText.photographBy(picture.author, picture.licence), typography.caption, color = colors.textSecondary)
         Spacer(Modifier.height(Spacing.s))
         // What the recording is stands one tap away: four lines of small print pushed the surahs down, and most readers never ask for them.
-        ExpandableRow("About this recording", "Style, audio quality and following along", LucideIcons.AudioLines) {
+        ExpandableRow(PlayerRecitersText.aboutRecording, PlayerRecitersText.aboutRecordingLine, LucideIcons.AudioLines) {
             Column(Modifier.fillMaxWidth().padding(bottom = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                ReciterLine("Recitation and style: ${reciter.details.recitation ?: "its source does not say"}", colors.textSecondary)
-                QuranText("Audio: ${reciter.details.bitrate}", typography.caption, color = colors.textSecondary)
+                ReciterLine(PlayerRecitersText.style(reciter.details.recitation ?: PlayerRecitersText.styleUnknown), colors.textSecondary)
+                QuranText(PlayerRecitersText.audio(reciter.details.bitrate), typography.caption, color = colors.textSecondary)
                 QuranText(reciter.followsAlongLine(), typography.caption, color = colors.textSecondary)
                 reciter.timesLine()?.let { QuranText(it, typography.caption, color = colors.textSecondary) }
             }

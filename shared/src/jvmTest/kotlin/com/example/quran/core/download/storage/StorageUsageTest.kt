@@ -12,7 +12,7 @@ class StorageUsageTest {
     private val hash = "a".repeat(64)
 
     private fun pack(id: String, kind: AssetKind, vararg files: Pair<String, Long>) = DownloadPack(
-        id = id, kind = kind, title = id, detail = "Test", provider = DataProvider.Tanzil, license = License.TanzilTranslation,
+        id = id, kind = kind, titleWords = { id }, detailWords = { "Test" }, provider = DataProvider.Tanzil, license = License.TanzilTranslation,
         files = files.map { (path, bytes) -> PackFile("https://files.test/$path", path, hash, bytes) },
     )
 

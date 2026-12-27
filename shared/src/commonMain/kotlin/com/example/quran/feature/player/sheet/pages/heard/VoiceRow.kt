@@ -37,6 +37,7 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.PICTURE_CORNER_OF_SIDE
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PlayerHeardText
 
 /**
  * One voice that is heard or not: its picture, its [name] with what it reads ([reads]), and the switch. The whole row is the target. The one that [speaks] now has the ring; a [quiet] one stands back, because it
@@ -50,7 +51,7 @@ internal fun VoiceRow(name: String, reads: String, on: Boolean, speaks: Boolean,
     val ringColor = colors.accent
     Row(
         Modifier.fillMaxWidth().toggleable(on, role = Role.Switch, onValueChange = { onChange() })
-            .then(if (speaks) Modifier.semantics { stateDescription = "On, heard now" } else Modifier).heightIn(min = ROW),
+            .then(if (speaks) Modifier.semantics { stateDescription = PlayerHeardText.onNow } else Modifier).heightIn(min = ROW),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         Box(Modifier.drawBehind { ring(ringColor.copy(alpha = ringColor.alpha * ring), RING, RING_AIR) }.alpha(if (quiet) QUIET else 1f)) { picture(PICTURE) }

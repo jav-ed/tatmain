@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.call.voices
 
+import com.example.quran.core.prayer.model.PrayerNames
 import com.example.quran.core.language.words.PrayerCallText
 import com.example.quran.core.language.words.SharedStatesText
 import com.example.quran.feature.prayer.call.CallPageWords
@@ -8,7 +9,6 @@ import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.call.CallKind
 import com.example.quran.core.prayer.call.CallSettings
 import com.example.quran.core.prayer.model.Prayer
-import com.example.quran.feature.prayer.PrayerNames
 
 // Bulk actions use only the reviewed prayers. The separate Fajr option always requires an explicit choice.
 internal fun AdhanVoice.reviewedPrayers(): List<Prayer> = CallSettings.CALLED.filter { supports(it) }

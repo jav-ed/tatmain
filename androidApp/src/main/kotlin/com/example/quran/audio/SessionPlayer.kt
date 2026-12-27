@@ -10,6 +10,7 @@ import androidx.media3.common.util.UnstableApi
 import com.example.quran.audio.panel.PanelPicture
 import com.example.quran.core.audio.PlaybackController
 import com.example.quran.core.audio.PlayerState
+import com.example.quran.core.language.words.SharedPlacesText
 import java.util.concurrent.CopyOnWriteArraySet
 
 /**
@@ -117,7 +118,7 @@ class SessionPlayer(player: Player, private val controller: PlaybackController) 
         val state = playing() ?: return null
         if (state.queuedPerAyah || state.times == null || state.sample || !state.following) return null
         check(state.surahName.isNotBlank()) { "A followed recording of ${state.reciter.id} has no surah name for the media panel: ${state.ayah}" }
-        return "${state.surahName} · ayah ${state.ayah.ayah}"
+        return SharedPlacesText.surahAyah(state.surahName, state.ayah.ayah)
     }
 
     override fun addListener(listener: Player.Listener) {

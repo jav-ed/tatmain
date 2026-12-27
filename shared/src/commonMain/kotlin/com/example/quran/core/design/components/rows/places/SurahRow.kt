@@ -2,6 +2,7 @@ package com.example.quran.core.design.components.rows.places
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.SurahInfo
 
 /**
@@ -14,7 +15,7 @@ fun SurahRow(
     surah: SurahInfo,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    detail: String = "${surah.englishName} · ${surah.ayahCount} ayat · ${surah.revelationPlace.placeName}",
+    detail: String = surah.englishName + " · " + SharedPlacesText.ayatCount(surah.ayahCount) + " · " + surah.revelationPlace.placeName,
     onLongClick: (() -> Unit)? = null,
     longClickLabel: String? = null,
     /** False where the end of the row is taken by something else (the star of a saved place). */

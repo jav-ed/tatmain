@@ -11,6 +11,7 @@ import com.example.quran.R
 import com.example.quran.START_ROUTE_EXTRA
 import com.example.quran.OPEN_NOTICE_ACTION
 import com.example.quran.core.calendar.notices.CalendarNotice
+import com.example.quran.core.language.words.CalendarNoticesText
 
 internal class CalendarNoticeNotifications(context: Context) {
     private val context = context.applicationContext
@@ -18,7 +19,7 @@ internal class CalendarNoticeNotifications(context: Context) {
 
     init {
         manager.createNotificationChannel(NotificationChannelCompat.Builder(CHANNEL, NotificationManagerCompat.IMPORTANCE_LOW)
-            .setName("Calendar notices").setDescription("Quiet reminders before calendar dates you choose.")
+            .setName(CalendarNoticesText.channel).setDescription(CalendarNoticesText.channelLine)
             .setSound(null, null).setVibrationEnabled(false).build())
     }
 
@@ -32,7 +33,7 @@ internal class CalendarNoticeNotifications(context: Context) {
         val open = PendingIntent.getActivity(context, OPEN_CALENDAR_REQUEST, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val built = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notice)
-            .setContentTitle(if (sample) "Calendar notice preview" else notice.title)
+            .setContentTitle(if (sample) CalendarNoticesText.preview else notice.title)
             .setContentText(notice.text).setStyle(NotificationCompat.BigTextStyle().bigText(notice.text))
             .setCategory(NotificationCompat.CATEGORY_REMINDER).setPriority(NotificationCompat.PRIORITY_LOW)
             .setTimeoutAfter(if (sample) 60_000 else (notice.expiresUtcSeconds * 1000 - System.currentTimeMillis()).coerceAtLeast(1))

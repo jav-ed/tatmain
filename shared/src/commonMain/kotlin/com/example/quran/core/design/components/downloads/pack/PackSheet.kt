@@ -130,7 +130,7 @@ private fun PackSheet(pack: DownloadPack, state: PackState, builtIn: Boolean, ac
     val sceneSize by animateDpAsState(if (phase == SheetPhase.Done) DONE_SCENE_SIZE else SCENE_SIZE, motionSpec(Motion.SLOW_MILLIS))
     // What stands in the sheet is centred, as the scene of a download is.
     SheetSurface(verticalArrangement = Arrangement.spacedBy(Spacing.m), horizontalAlignment = Alignment.CenterHorizontally, foot = packFoot(pack, state, actions)) {
-        DownloadSheetHeader(pack.title, pack.kind.label + " · " + pack.detail, onClose)
+        DownloadSheetHeader(pack.title, pack.kind.label + " · " + pack.shownDetail, onClose)
         // The question has no scene: the rosette opens when the work begins and stays for what follows.
         AnimatedVisibility(phase != SheetPhase.Ask, enter = expandVertically(motionSpec()) + fadeIn(fade), exit = shrinkVertically(motionSpec()) + fadeOut(fade)) {
             ProgressRosette(state.rosetteMood(), state.fraction(pack) ?: 0f, size = sceneSize)

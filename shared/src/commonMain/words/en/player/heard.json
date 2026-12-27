@@ -1,0 +1,11 @@
+{
+  "title": "What you hear",
+  "hearTranslation": "Hear a translation",
+  "both": "Arabic, then {language}",
+  "only": "Only {language}",
+  "downloadOffline": "Download {language} to hear it offline",
+  "download": "Download {language} to hear it",
+  "allLanguages": "All {count} languages",
+  "languageOrReader": "Language or reader",
+  "onNow": "On, heard now"
+}

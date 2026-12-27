@@ -17,6 +17,7 @@ import com.example.quran.core.design.marks.quran.book.QURAN_BOOK_WIDTH
 import com.example.quran.core.design.marks.quran.book.QuranBook
 import com.example.quran.core.download.READING_NAME
 import com.example.quran.core.download.ReadingLoad
+import com.example.quran.core.language.words.DownloadsSheetText
 import com.example.quran.core.model.Quran
 import com.example.quran.core.model.text.QuranTextState
 
@@ -51,7 +52,7 @@ fun QuranTextPart(text: QuranTextState, modifier: Modifier = Modifier, content: 
 @Composable
 fun QuranTextComing(modifier: Modifier = Modifier, withBook: Boolean = false) {
     val load by LocalReadingLoader.current.load.collectAsState()
-    val message = if (load is ReadingLoad.Stopped) "$READING_NAME is not ready yet" else "Preparing $READING_NAME"
+    val message = if (load is ReadingLoad.Stopped) DownloadsSheetText.notReady(READING_NAME) else DownloadsSheetText.preparing(READING_NAME)
     if (!withBook) {
         LoadingBanner(message, modifier.padding(vertical = Spacing.xl))
         return

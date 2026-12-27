@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.settings
 
+import com.example.quran.core.prayer.model.PrayerNames
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
@@ -33,7 +34,6 @@ import com.example.quran.core.prayer.model.Madhab
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.core.prayer.model.PrayerAdjustments
 import com.example.quran.feature.prayer.PrayerControl
-import com.example.quran.feature.prayer.PrayerNames
 import com.example.quran.feature.prayer.PrayerWords
 
 /**

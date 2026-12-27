@@ -33,6 +33,8 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedControlsText
 
 /**
  * A short text with a longer one hidden behind it until the reader asks (owner, 2026-10-10: the short one first, the long one hidden by default). It
@@ -44,8 +46,8 @@ fun ExplainedText(
     short: String,
     long: String,
     modifier: Modifier = Modifier,
-    moreLabel: String = "Read more",
-    lessLabel: String = "Read less",
+    moreLabel: String = SharedActionsText.readMore,
+    lessLabel: String = SharedActionsText.readLess,
     /** The size of both texts: the body of a sheet by default, the caption where the text is a detail of a page (the credits). */
     textStyle: TextStyle = QuranTheme.typography.body,
     shortColor: Color = QuranTheme.colors.text,
@@ -68,7 +70,7 @@ fun ExplainedText(
             modifier = Modifier
                 .heightIn(min = Spacing.compactTarget)
                 .clickable(role = Role.Button) { open = !open }
-                .semantics { stateDescription = if (open) "Shown" else "Hidden" }
+                .semantics { stateDescription = if (open) SharedControlsText.shown else SharedControlsText.hidden }
                 .padding(vertical = Spacing.xs),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.xs),

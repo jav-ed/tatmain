@@ -35,7 +35,7 @@ class UnknownSizeTest {
     private val seen = mutableListOf<List<Pair<String, Int>>>()
 
     private fun pack(check: ContentCheck = ContentCheck { seen += it.map { file -> file.path to file.bytes.size } }) = DownloadPack(
-        id = "test:unknown", kind = AssetKind.Translation, title = "Unknown size", detail = "Test", provider = DataProvider.Tanzil,
+        id = "test:unknown", kind = AssetKind.Translation, titleWords = { "Unknown size" }, detailWords = { "Test" }, provider = DataProvider.Tanzil,
         license = License.TanzilTranslation,
         files = listOf(PackFile("https://files.test/u.txt", "Downloads/test/u.txt", null, guess, sizeIsHint = true)),
         check = check,
@@ -60,7 +60,7 @@ class UnknownSizeTest {
         // A new start reads the receipt from the disk, and a catalog that guesses another size is still the same pack.
         assertTrue(DownloadStore(root).isReady(pack))
         val guessedAgain = DownloadPack(
-            pack.id, pack.kind, pack.title, pack.detail, pack.provider, pack.license,
+            pack.id, pack.kind, { pack.title }, { pack.detail }, pack.provider, pack.license,
             listOf(PackFile("https://files.test/u.txt", "Downloads/test/u.txt", null, guess * 2, sizeIsHint = true)), check = pack.check,
         )
         assertTrue(DownloadStore(root).isReady(guessedAgain))
@@ -111,7 +111,7 @@ class UnknownSizeTest {
     fun aPackWithAFileOfUnknownSizeMustCarryACheckAndNoHash() {
         val file = PackFile("https://files.test/u.txt", "Downloads/test/u.txt", null, guess, sizeIsHint = true)
         assertFailsWith<IllegalArgumentException> {
-            DownloadPack("test:no-check", AssetKind.Translation, "x", "x", DataProvider.Tanzil, License.TanzilTranslation, listOf(file))
+            DownloadPack("test:no-check", AssetKind.Translation, { "x" }, { "x" }, DataProvider.Tanzil, License.TanzilTranslation, listOf(file))
         }
         assertFailsWith<IllegalArgumentException> { PackFile("https://files.test/u.txt", "Downloads/test/u.txt", "a".repeat(64), guess, sizeIsHint = true) }
     }

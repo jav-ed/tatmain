@@ -1,5 +1,7 @@
 package com.example.quran.feature.settings.about.credits
 
+import com.example.quran.core.language.words.SettingsThanksText
+import com.example.quran.core.language.words.SharedCountsText
 import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -37,7 +39,6 @@ import com.example.quran.core.download.model.THANKS_LARGE
 import com.example.quran.core.download.model.THANKS_TO_ALL_GIVERS
 import com.example.quran.core.download.model.TO_ALL_GIVERS
 import com.example.quran.core.model.translation.TranslationChoice
-import com.example.quran.core.model.words.plural
 import com.example.quran.core.settings.DEFAULT_RECITER_ID
 import com.example.quran.feature.settings.about.credits.olive.OlivePage
 import com.example.quran.feature.settings.about.credits.olive.OliveTree
@@ -52,7 +53,7 @@ import com.example.quran.feature.settings.about.credits.olive.treeRoom
 fun ThanksScreen(translations: List<TranslationChoice>, onGiver: (String) -> Unit, onReciters: () -> Unit, onSources: () -> Unit, onBack: () -> Unit) {
     val tree = rememberCreditTree(translations)
     // The waiting page is a call of its own: with one page for both, its few lines would be too short for the place the reader comes back to, and the page would start at the top again.
-    if (tree == null) { UnderTheTree(onBack) { LoadingBanner("Gathering the sources") }; return }
+    if (tree == null) { UnderTheTree(onBack) { LoadingBanner(SettingsThanksText.gathering) }; return }
     val typography = QuranTheme.typography
     // "QuranWBW.com" at the largest text has to stand on one line of a phone of 320 dp, or it breaks in the middle of the word.
     val nameStyle = if (isNarrowScreen()) typography.entry.copy(fontSize = 24.sp, lineHeight = 28.sp) else typography.entry.copy(fontSize = 28.sp, lineHeight = 32.sp)
@@ -66,9 +67,9 @@ fun ThanksScreen(translations: List<TranslationChoice>, onGiver: (String) -> Uni
         // Room and two lines set these apart from the givers: they are ways on, not names.
         Column(Modifier.fillMaxWidth().padding(top = Spacing.xl)) {
             HairlineDivider()
-            MenuRow("The reciters", plural(tree.reciters.size, "voice", "voices"), onReciters, preview = faces)
+            MenuRow(SettingsThanksText.theReciters, SharedCountsText.voices(tree.reciters.size), onReciters, preview = faces)
             HairlineDivider()
-            MenuRow(SOURCES_TITLE, "Fonts, software, photographs and everyone else", onSources)
+            MenuRow(SOURCES_TITLE, SettingsThanksText.everyoneElse, onSources)
         }
     }
 }

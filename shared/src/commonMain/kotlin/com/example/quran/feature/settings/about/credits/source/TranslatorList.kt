@@ -21,7 +21,7 @@ internal fun TranslatorList(translations: List<TranslationChoice>) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         translations.forEach { choice ->
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                QuranText(choice.language, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary, modifier = Modifier.width(LANGUAGE_COLUMN).alignByBaseline())
+                QuranText(choice.languageName, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary, modifier = Modifier.width(LANGUAGE_COLUMN).alignByBaseline())
                 QuranText(choice.name, translationStyle(translationFace(choice.id), TRANSLATOR_SIZE), modifier = Modifier.weight(1f).alignByBaseline())
             }
         }

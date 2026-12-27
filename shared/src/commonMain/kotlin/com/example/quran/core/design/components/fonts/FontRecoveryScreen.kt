@@ -22,6 +22,9 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.typography.LatinFont
 import com.example.quran.core.fonts.FontSnapshot
+import com.example.quran.core.language.words.DownloadsFontsText
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedStatesText
 import com.example.quran.core.settings.ReadingSettings
 
 /** A declared bundled face is used only by this recovery page; the missing reading choice is never substituted or saved silently. */
@@ -34,20 +37,20 @@ fun FontRecoveryScreen(settings: ReadingSettings, fonts: FontSnapshot, onChange:
     Box(Modifier.fillMaxSize().background(colors.background).safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = Spacing.readingColumn).fillMaxSize().verticalScroll(rememberScrollState()).padding(Spacing.pageSide),
             verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-            QuranText("A chosen font is missing", typography.title)
-            QuranText("This page uses Figtree. Your saved font choices are kept.", typography.caption, color = colors.textSecondary)
+            QuranText(DownloadsFontsText.missing, typography.title)
+            QuranText(DownloadsFontsText.usesFigtree, typography.caption, color = colors.textSecondary)
             fonts.missing(settings).forEach { font ->
                 HairlineDivider()
                 QuranText(font.displayName, typography.entry)
                 QuranText(fonts.problems.getValue(font), typography.body)
-                val purposes = listOfNotNull("the interface".takeIf { settings.interfaceFont == font }, "translations".takeIf { settings.translationFont == font }).joinToString(" and ")
-                QuranText("Chosen for $purposes.", typography.caption, color = colors.textSecondary)
+                val purposes = listOfNotNull(DownloadsFontsText.theInterface.takeIf { settings.interfaceFont == font }, DownloadsFontsText.theTranslations.takeIf { settings.translationFont == font }).reduce(SharedStatesText::and)
+                QuranText(DownloadsFontsText.chosenFor(purposes), typography.caption, color = colors.textSecondary)
                 if (onChange != null) {
-                    if (downloads != null) PrimaryButton("Get ${font.displayName}", { downloads.open(font, null) }, Modifier.fillMaxWidth())
-                    else QuranText("Downloads are unavailable on this device.", typography.caption, color = colors.textSecondary)
-                    TextButton("Use Figtree instead", { onChange { it.replaceFont(font, LatinFont.Figtree) } })
-                    TextButton("Use the system font instead", { onChange { it.replaceFont(font, LatinFont.System) } })
-                } else QuranText(if (opening) "The app is still opening. Your font choices are available here when it is ready." else "Open the app to restore the download or choose a bundled face.", typography.caption, color = colors.textSecondary)
+                    if (downloads != null) PrimaryButton(SharedActionsText.getThese(font.displayName), { downloads.open(font, null) }, Modifier.fillMaxWidth())
+                    else QuranText(DownloadsFontsText.unavailable, typography.caption, color = colors.textSecondary)
+                    TextButton(DownloadsFontsText.useFigtree, { onChange { it.replaceFont(font, LatinFont.Figtree) } })
+                    TextButton(DownloadsFontsText.useSystem, { onChange { it.replaceFont(font, LatinFont.System) } })
+                } else QuranText(if (opening) DownloadsFontsText.stillOpening else DownloadsFontsText.openApp, typography.caption, color = colors.textSecondary)
             }
         }
     }

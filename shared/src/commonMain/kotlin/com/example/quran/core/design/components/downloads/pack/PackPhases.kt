@@ -32,6 +32,11 @@ import com.example.quran.core.download.model.source
 import com.example.quran.core.download.model.thanks
 import com.example.quran.core.download.numbers
 import com.example.quran.core.download.words
+import com.example.quran.core.language.words.DownloadsSheetText
+import com.example.quran.core.language.words.DownloadsWordsText
+import com.example.quran.core.language.words.PlayerRecitersText
+import com.example.quran.core.language.words.ReaderMistakesText
+import com.example.quran.core.language.words.SharedActionsText
 
 /*
  * What the sheet of a pack says in each of its phases, in the order a download goes through them. The one action of a phase is the foot of the sheet ([packFoot]); what stands in the body are the
@@ -42,17 +47,17 @@ import com.example.quran.core.download.words
 internal fun packFoot(pack: DownloadPack, state: PackState, actions: PackActions): FootAction? {
     fun transfer(label: String, detail: String?) = if (actions.offline) FootAction.Blocked(label, NO_NETWORK) else FootAction.Ready(label, actions.get, detail)
     return when (state) {
-        PackState.NotYet -> transfer(if (pack.kind == AssetKind.Font) "Get font" else "Get it", formatBytes(pack.bytes))
-        PackState.Waiting, PackState.WaitingForWifi -> FootAction.Working("Waiting", 0f)
+        PackState.NotYet -> transfer(if (pack.kind == AssetKind.Font) DownloadsSheetText.getFont else SharedActionsText.getIt, formatBytes(pack.bytes))
+        PackState.Waiting, PackState.WaitingForWifi -> FootAction.Working(DownloadsSheetText.waiting, 0f)
         // Once the bytes have arrived the foot stays full while they are checked and put in place.
         is PackState.Working -> FootAction.Working(
-            "Getting it",
+            PlayerRecitersText.gettingIt,
             state.fraction(pack) ?: if (state.progress is InstallProgress.Starting || state.progress is InstallProgress.TryingAgain) 0f else 1f,
             state.progress.numbers(),
         )
-        is PackState.Paused -> transfer("Continue", null)
+        is PackState.Paused -> transfer(SharedActionsText.goOn, null)
         PackState.Ready -> actions.use?.let { use -> (actions.useWords ?: pack.kind.useWords)?.let { FootAction.Ready(it, use) } }
-        is PackState.Failed -> transfer("Try again", null)
+        is PackState.Failed -> transfer(SharedActionsText.tryAgain, null)
     }
 }
 
@@ -61,7 +66,7 @@ internal fun packFoot(pack: DownloadPack, state: PackState, actions: PackActions
 internal fun PackAsk(pack: DownloadPack) {
     // Owner, 2026-10-25: font rights/notices are handled internally; font acquisition is an ordinary size-and-Get choice.
     if (pack.kind == AssetKind.Font) {
-        QuranText("Available offline after download", QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr), Modifier.fillMaxWidth())
+        QuranText(DownloadsSheetText.offlineAfter, QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr), Modifier.fillMaxWidth())
         return
     }
     AskBody(pack.askWords(), listOf(pack.license), downloadNote(listOf(pack.provider)))
@@ -71,19 +76,19 @@ internal fun PackAsk(pack: DownloadPack) {
 @Composable
 internal fun PackRunning(pack: DownloadPack, state: PackState, actions: PackActions) {
     when (state) {
-        PackState.Waiting -> LoadingBanner(message = "Waiting for its turn", detail = "", progress = null)
-        PackState.WaitingForWifi -> LoadingBanner(message = "Waiting for Wi-Fi", detail = actions.waitingReason ?: "Your download continues when Wi-Fi is available.", progress = null)
+        PackState.Waiting -> LoadingBanner(message = DownloadsWordsText.waitingTurn, detail = "", progress = null)
+        PackState.WaitingForWifi -> LoadingBanner(message = ReaderMistakesText.waitingWifi, detail = actions.waitingReason ?: DownloadsSheetText.continuesOnWifi, progress = null)
         is PackState.Working -> LoadingBanner(message = state.progress.words(pack))
         else -> error("A running download phase requires Waiting or Working, got $state for ${pack.id}")
     }
-    QuranText("Keep the app open until it is done. If it stops, it continues from where it was.", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary, textAlign = TextAlign.Center)
-    TextButton("Pause", actions.pause)
+    QuranText(DownloadsSheetText.keepOpen, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary, textAlign = TextAlign.Center)
+    TextButton(SharedActionsText.pause, actions.pause)
 }
 
 @Composable
 internal fun PackPaused(state: PackState.Paused, actions: PackActions) {
     QuranText(state.words(), QuranTheme.typography.body, textAlign = TextAlign.Center)
-    TextButton(if (state.keptBytes > 0) "Throw away what was kept" else "Cancel this download", actions.discard)
+    TextButton(if (state.keptBytes > 0) DownloadsSheetText.throwAway else DownloadsSheetText.cancel, actions.discard)
 }
 
 // The finished install: the alhamdulillah, the thanks and the du'a, where the data comes from, and the one thing to do with it.
@@ -96,7 +101,7 @@ internal fun PackJustInstalled(pack: DownloadPack, actions: PackActions, onClose
     // The thanks follows the alhamdulillah at once and the facts come after it (Project_Manag/Docs/Thanks/target_Spec.md). The words are set so the du'a never ends with a word alone (NoWidowText).
     if (pack.provider.creditInApp) NoWidowText(pack.thanks(), typography.body, textAlign = TextAlign.Center)
     if (pack.kind != AssetKind.Font) QuranText(pack.source(), typography.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
-    TextButton("Done", onClose)
+    TextButton(SharedActionsText.done, onClose)
 }
 
 // A pack that was here before: where it came from, the thanks, and a way to take it off the phone, in two steps.
@@ -105,23 +110,23 @@ internal fun PackInstalled(pack: DownloadPack, builtIn: Boolean, actions: PackAc
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
     var asking by remember(pack.id) { mutableStateOf(false) }
-    QuranText(if (builtIn) "Part of the app itself." else if (pack.kind == AssetKind.Font) "Available offline · ${formatBytes(pack.bytes)}" else "On this phone, ${formatBytes(pack.bytes)}, checked.", typography.body, textAlign = TextAlign.Center)
-    if (!builtIn && actions.remove == null) QuranText("Kept by your other downloads. Keep this one too if you want it to stay when they are removed.", typography.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
+    QuranText(if (builtIn) DownloadsSheetText.partOfApp else if (pack.kind == AssetKind.Font) DownloadsSheetText.offline(formatBytes(pack.bytes)) else DownloadsSheetText.checkedHere(formatBytes(pack.bytes)), typography.body, textAlign = TextAlign.Center)
+    if (!builtIn && actions.remove == null) QuranText(DownloadsSheetText.keptByOthers, typography.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
     if (pack.provider.creditInApp) NoWidowText(pack.thanks(), typography.body, textAlign = TextAlign.Center)
     if (pack.kind != AssetKind.Font) QuranText(pack.source(), typography.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
     val removal = actions.remove
-    if (!builtIn && removal == null) TextButton("Keep this download", actions.get)
+    if (!builtIn && removal == null) TextButton(DownloadsSheetText.keepThis, actions.get)
     if (!builtIn && removal != null) {
         if (removal.blocked != null) {
             QuranText(removal.blocked, typography.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
         } else if (asking) {
-            QuranText(if (removal.shared) "Remove this download? Other downloads keep the files they need." else "Remove it from this phone? You can get it again whenever you like.", typography.body, textAlign = TextAlign.Center)
+            QuranText(if (removal.shared) DownloadsSheetText.removeShared else DownloadsSheetText.removeAsk, typography.body, textAlign = TextAlign.Center)
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                TextButton("Remove", { removal.perform(); onClose() })
-                TextButton("Keep", { asking = false })
+                TextButton(SharedActionsText.remove, { removal.perform(); onClose() })
+                TextButton(SharedActionsText.keep, { asking = false })
             }
         } else {
-            TextButton(if (removal.shared) "Remove this download" else "Remove from this phone", { asking = true })
+            TextButton(if (removal.shared) DownloadsSheetText.removeThis else DownloadsSheetText.removeFromPhone, { asking = true })
         }
     }
 }
@@ -129,6 +134,6 @@ internal fun PackInstalled(pack: DownloadPack, builtIn: Boolean, actions: PackAc
 @Composable
 internal fun PackFailed(pack: DownloadPack, state: PackState.Failed, actions: PackActions) {
     QuranText(state.failure.words(pack), QuranTheme.typography.body, textAlign = TextAlign.Center)
-    if (state.keptBytes > 0) TextButton("Throw away what was kept", actions.discard)
-    else if (state.hasRequest) TextButton("Cancel this download", actions.discard)
+    if (state.keptBytes > 0) TextButton(DownloadsSheetText.throwAway, actions.discard)
+    else if (state.hasRequest) TextButton(DownloadsSheetText.cancel, actions.discard)
 }

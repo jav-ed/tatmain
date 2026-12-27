@@ -6,6 +6,7 @@ import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.License
 import com.example.quran.core.download.model.PackFile
+import com.example.quran.core.language.words.DownloadsFontsText
 import com.example.quran.resources.Res
 
 /** A family includes its original licence; neither one is available independently of the other. */
@@ -39,8 +40,7 @@ object FontCatalog {
                 FontFace(file, variable, weights)
             }
             require(faces.isNotEmpty()) { "${font.displayName} has no upright font file" }
-            val detail = if (font == LatinFont.AtkinsonHyperlegible) "Legible sans" else "Reading serif"
-            FontPack(font, DownloadPack(ID_PREFIX + font.name, AssetKind.Font, font.displayName, detail,
+            FontPack(font, DownloadPack(ID_PREFIX + font.name, AssetKind.Font, { font.displayName }, { if (font == LatinFont.AtkinsonHyperlegible) DownloadsFontsText.legible else DownloadsFontsText.serif },
                 DataProvider.GoogleFonts, License.OpenFont, identities), faces)
         }
     }

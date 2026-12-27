@@ -1,12 +1,12 @@
 package com.example.quran.feature.prayer.call
 
+import com.example.quran.core.prayer.model.PrayerNames
 import com.example.quran.core.language.words.PrayerCallText
 import com.example.quran.core.prayer.ClockStyle
 import com.example.quran.core.prayer.call.CallMoment
 import com.example.quran.core.prayer.call.CallNotice
 import com.example.quran.core.prayer.call.PlannedCall
 import com.example.quran.core.time.TimeText
-import com.example.quran.feature.prayer.PrayerNames
 
 /**
  * What the notices of the call to prayer say. Short and plain, because a notice is read at a glance: the prayer by its name (Jumu'ah on a Friday for Dhuhr), the time on the

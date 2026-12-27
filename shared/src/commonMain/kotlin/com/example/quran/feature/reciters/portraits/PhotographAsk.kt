@@ -31,7 +31,9 @@ import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.need.NeedMemory
 import com.example.quran.core.download.need.ResourceNeed
 import com.example.quran.core.download.policy.DownloadNetwork
-import com.example.quran.core.model.words.plural
+import com.example.quran.core.language.words.PlayerRecitersText
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedCountsText
 
 /**
  * What the reciters page notices about its faces: the photographs of reciters that are not on this phone yet and were not declined. The page asks once, in a line above the faces, and the ask that
@@ -40,8 +42,8 @@ import com.example.quran.core.model.words.plural
 internal class PhotographAsk(val need: ResourceNeed, val missing: List<DownloadPack>) {
     val photographs: Int get() = missing.sumOf { it.files.size }
     val detail: String
-        get() = "${plural(missing.size, "reciter", "reciters")} ·\u00A0${formatBytes(missing.sumOf { it.bytes })}"
-    val actionWords: String get() = "Get them"
+        get() = "${SharedCountsText.reciters(missing.size)} ·\u00A0${formatBytes(missing.sumOf { it.bytes })}"
+    val actionWords: String get() = PlayerRecitersText.getThem
 }
 
 internal const val PHOTOGRAPHS_NEED = "reciters-photographs"
@@ -68,7 +70,7 @@ internal fun LazyListScope.photographAskItem(ask: PhotographAsk, onAction: () ->
         val colors = QuranTheme.colors
         val words: @Composable (Modifier) -> Unit = { modifier ->
             Column(modifier) {
-                QuranText("Missing photographs", QuranTheme.typography.label)
+                QuranText(PlayerRecitersText.missingPhotographs, QuranTheme.typography.label)
                 QuranText(ask.detail, QuranTheme.typography.caption, color = colors.textSecondary)
             }
         }
@@ -76,13 +78,13 @@ internal fun LazyListScope.photographAskItem(ask: PhotographAsk, onAction: () ->
             words(Modifier)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TextButton(ask.actionWords, onAction, atStart = true)
-                TextButton("Not now", onNotNow)
+                TextButton(SharedActionsText.notNow, onNotNow)
             }
         } else Row(Modifier.fillMaxWidth().padding(top = Spacing.s), verticalAlignment = Alignment.CenterVertically) {
             words(Modifier.weight(1f))
             TextButton(ask.actionWords, onAction)
             // The room around the cross goes into the margin, so the cross itself stands on it.
-            IconSymbolButton(LucideIcons.X, "Not now", onNotNow, Modifier.offset(x = Spacing.m), tint = colors.textSecondary)
+            IconSymbolButton(LucideIcons.X, SharedActionsText.notNow, onNotNow, Modifier.offset(x = Spacing.m), tint = colors.textSecondary)
         }
     }
 }
@@ -94,6 +96,6 @@ internal fun BoxScope.PhotographAskSheet(ask: PhotographAsk?, visible: Boolean, 
         visible = visible && ask != null, picked = ask?.missing.orEmpty(), offline = center?.isOffline() == true, onClose = onClose,
         onGet = { ask?.let { center?.getAll(it.missing.map { pack -> pack.id }) }; onClose() },
         heading = { "${it.size} ${if (it.size == 1) "reciter" else "reciters"}" },
-        getWords = { "Get ${it.countWords()}" },
+        getWords = { SharedActionsText.getThese(it.countWords()) },
     )
 }

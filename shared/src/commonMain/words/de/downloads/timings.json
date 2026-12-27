@@ -1,0 +1,19 @@
+{
+  "title": "Wortzeiten des Gebetsrufs",
+  "about": "Die Zeiten der Wörter kommen mit den Stimmen, die du lädst. Du kannst sie auch ohne die Aufnahme holen.",
+  "pending": "Aktualisierung steht aus",
+  "noneHere": "Keine Zeiten auf diesem Telefon",
+  "only": "Nur die Zeiten",
+  "withVoice": "Kommt mit der Stimme",
+  "forVoice": "{action}: Zeiten für {name}",
+  "checking": "Wird geprüft…",
+  "notChecked": "Noch nicht geprüft",
+  "upToDate": "Auf dem neuesten Stand",
+  "justNow": "gerade eben",
+  "minutesAgo": "vor {count} Min.",
+  "hoursAgo": "vor {count} Std.",
+  "daysAgo": "vor {count} T.",
+  "summary": "{count} · {lead}\nGeprüft {age} · Ausgabe {release}",
+  "check": "Nach Aktualisierungen suchen",
+  "getAll": "Alle Zeiten holen"
+}

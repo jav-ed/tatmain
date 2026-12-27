@@ -22,5 +22,8 @@
   "showNow": "Jetzt einen Hinweis zeigen",
   "stay": "Deine gewählten Tage bleiben gemerkt, solange Hinweise gesperrt sind.",
   "allOff": "Alle Kalenderhinweise ausschalten",
-  "chooseDays": "Tage wählen"
+  "chooseDays": "Tage wählen",
+  "channel": "Kalenderhinweise",
+  "channelLine": "Leise Erinnerungen vor Tagen im Kalender, die du wählst.",
+  "preview": "Vorschau eines Kalenderhinweises"
 }

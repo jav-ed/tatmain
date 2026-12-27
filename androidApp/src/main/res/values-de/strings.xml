@@ -1,0 +1,13 @@
+<resources>
+    <!-- What Android itself shows of us, in the language of the phone. The sentences of the app are in shared/src/commonMain/words. -->
+    <string name="player_channel_name">Rezitation</string>
+    <string name="prayer_widget_label">Gebetszeiten</string>
+    <string name="prayer_widget_description">Das nächste Gebet mit der Zeit bis dahin, und die Zeiten des Tages</string>
+    <string name="reading_widget_label">Weiterlesen</string>
+    <string name="reading_widget_description">Die Sure, Ayah und Seite, bei der du aufgehört hast</string>
+    <string name="date_widget_label">Datum nach der Hijra</string>
+    <string name="date_widget_description">Heute in beiden Kalendern, und der nächste besondere Tag</string>
+    <string name="next_prayer_label">Nächstes Gebet</string>
+    <string name="next_prayer_description">Das nächste Gebet und die Zeit bis dahin</string>
+    <string name="player_widget_description">Eine Rezitation hören, anhalten oder zwischen den Ayat wechseln</string>
+</resources>

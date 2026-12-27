@@ -16,6 +16,7 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.typography.translationFace
 import com.example.quran.core.design.typography.translationStyle
+import com.example.quran.core.language.words.SettingsReadingText
 import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.MAX_TRANSLATION_SIZE
 import com.example.quran.core.settings.MIN_TRANSLATION_SIZE
@@ -31,7 +32,7 @@ internal fun AdditionalSizeControls(settings: ReadingSettings, translations: Lis
     val type = QuranTheme.typography
     val colors = QuranTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-        QuranText("Additional translations", type.label, color = colors.ornamentText, modifier = Modifier.semantics { heading() })
+        QuranText(SettingsReadingText.moreTranslations, type.label, color = colors.ornamentText, modifier = Modifier.semantics { heading() })
         settings.extraTranslationIds.forEachIndexed { index, id ->
             val translation = translations.singleOrNull { it.id == id }
                 ?: error("Additional translation size control needs exactly one catalogue entry for $id")
@@ -47,11 +48,11 @@ internal fun AdditionalSizeControls(settings: ReadingSettings, translations: Lis
                         choices.adjust(id, settings.translationSize, size - current)
                     },
                     labelStyle = nameStyle.copy(textDirection = TextDirection.ContentOrLtr),
-                    decreaseLabel = "Make ${translation.label} smaller",
-                    increaseLabel = "Make ${translation.label} larger",
+                    decreaseLabel = SettingsReadingText.smaller(translation.label),
+                    increaseLabel = SettingsReadingText.larger(translation.label),
                 )
-                QuranText(if (id in sizes.overrides) "Custom size" else "Same as translation size", type.caption.copy(textDirection = TextDirection.ContentOrLtr), color = colors.textSecondary)
-                if (id in sizes.overrides) TextButton("Use translation size", { choices.followSharedSize(id) })
+                QuranText(if (id in sizes.overrides) SettingsReadingText.customSize else SettingsReadingText.sameSize, type.caption.copy(textDirection = TextDirection.ContentOrLtr), color = colors.textSecondary)
+                if (id in sizes.overrides) TextButton(SettingsReadingText.useSameSize, { choices.followSharedSize(id) })
             }
         }
     }

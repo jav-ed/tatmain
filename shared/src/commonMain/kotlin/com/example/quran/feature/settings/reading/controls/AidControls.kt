@@ -9,6 +9,7 @@ import com.example.quran.core.design.components.pickers.TabsSection
 import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SettingsReadingText
 import com.example.quran.core.settings.AutoScrollSpeed
 import com.example.quran.core.settings.ReadingSettings
 
@@ -18,19 +19,19 @@ internal fun AidControls(settings: ReadingSettings, onChange: ((ReadingSettings)
     val speeds = AutoScrollSpeed.entries
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         Column {
-            SwitchRow("Keep the screen on while reading", settings.keepScreenOn, { on -> onChange { it.copy(keepScreenOn = on) } })
+            SwitchRow(SettingsReadingText.keepScreenOn, settings.keepScreenOn, { on -> onChange { it.copy(keepScreenOn = on) } })
             HairlineDivider()
             SwitchRow(
-                "Focus mode",
+                SettingsReadingText.focusMode,
                 settings.focusMode,
                 { on -> onChange { it.copy(focusMode = on) } },
-                description = "Focus mode sends the buttons at the top away while you read forward. They come back when you scroll back, or tap the text.",
+                description = SettingsReadingText.focusModeLine,
             )
         }
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            TabsSection("Auto-scroll speed", speeds.map { it.displayName }, speeds.indexOf(settings.autoScroll), onSelect = { index -> onChange { it.copy(autoScroll = speeds[index]) } })
+            TabsSection(SettingsReadingText.autoScroll, speeds.map { it.displayName }, speeds.indexOf(settings.autoScroll), onSelect = { index -> onChange { it.copy(autoScroll = speeds[index]) } })
             NoWidowText(
-                "With a speed chosen, the reader shows a play button. It scrolls on its own until you touch the text or press the button again.",
+                SettingsReadingText.autoScrollLine,
                 QuranTheme.typography.caption,
                 color = QuranTheme.colors.textSecondary,
             )

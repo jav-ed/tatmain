@@ -55,6 +55,7 @@ import com.example.quran.core.design.layout.statusBarInsets
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.theme.SystemBarsFor
+import com.example.quran.core.language.words.SharedPagesText
 
 /**
  * A page that opens under the olive tree: [paint] draws the crown behind [head], which may hold words on the sky, and [content] follows on the paper, its first line reaching a little
@@ -127,7 +128,7 @@ private fun OliveBar(title: String, onBack: () -> Unit, scroll: ScrollState, hea
         Box(Modifier.matchParentSize().graphicsLayer { alpha = shown() }.background(colors.background).then(holds))
         Column(Modifier.widthIn(max = Spacing.readingColumn).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).windowInsetsPadding(statusBarInsets())) {
             Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.s, vertical = Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
-                IconSymbolButton(LucideIcons.ChevronLeft, "Back", onBack, tint = if (onPaper) colors.text else OliveTree.INK)
+                IconSymbolButton(LucideIcons.ChevronLeft, SharedPagesText.back, onBack, tint = if (onPaper) colors.text else OliveTree.INK)
                 QuranText(title, QuranTheme.typography.title, Modifier.weight(1f).padding(horizontal = Spacing.s).graphicsLayer { alpha = shown() })
             }
             HairlineDivider(Modifier.graphicsLayer { alpha = shown() })

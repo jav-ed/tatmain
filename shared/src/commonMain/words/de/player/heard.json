@@ -1,0 +1,11 @@
+{
+  "title": "Was du hörst",
+  "hearTranslation": "Eine Übersetzung hören",
+  "both": "Arabisch, dann {language}",
+  "only": "Nur {language}",
+  "downloadOffline": "{language} herunterladen, um es offline zu hören",
+  "download": "{language} herunterladen, um es zu hören",
+  "allLanguages": "Alle {count} Sprachen",
+  "languageOrReader": "Sprache oder Vorleser",
+  "onNow": "An, gerade zu hören"
+}

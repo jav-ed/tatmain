@@ -17,6 +17,8 @@ import androidx.core.app.NotificationCompat
 import com.example.quran.R
 import com.example.quran.call.CallNotifications
 import com.example.quran.call.countdown.CountdownNotification
+import com.example.quran.core.language.words.PrayerTimetableText
+import com.example.quran.core.language.words.SharedPagesText
 
 internal enum class TimetableIssue { Notifications, Channel }
 
@@ -30,8 +32,8 @@ internal class TimetableNotification(private val context: Context) {
         if (Build.VERSION.SDK_INT >= 26) {
             val channel = manager.getNotificationChannel(CHANNEL)
             if (channel == null) {
-                manager.createNotificationChannel(NotificationChannel(CHANNEL, "Prayer timetable", NotificationManager.IMPORTANCE_LOW).apply {
-                    description = "Today’s times in one quiet notification"
+                manager.createNotificationChannel(NotificationChannel(CHANNEL, PrayerTimetableText.title, NotificationManager.IMPORTANCE_LOW).apply {
+                    description = PrayerTimetableText.channelLine
                     setSound(null, null)
                     enableVibration(false)
                     setShowBadge(false)
@@ -78,7 +80,7 @@ internal class TimetableNotification(private val context: Context) {
             .setData(Uri.fromParts(CHANNEL, plan.redrawAtUtcSeconds.toString(), null))
         return NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notice)
-            .setContentTitle("Prayer times").setContentText(plan.summary)
+            .setContentTitle(SharedPagesText.prayerTimes).setContentText(plan.summary)
             .setSubText(plan.date)
             .setContentIntent(open)
             .setDeleteIntent(PendingIntent.getBroadcast(context, ID, hide, PendingIntent.FLAG_IMMUTABLE))

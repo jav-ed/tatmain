@@ -21,6 +21,8 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.formatBytes
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.model.PackState
+import com.example.quran.core.language.words.LookScenesText
+import com.example.quran.core.language.words.WelcomeText
 import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.scene.WELCOME_PICTURES
 
@@ -39,8 +41,8 @@ fun WelcomeBackground(
     val selection = rememberBackgroundSelection(downloads, chosen, chooseAtOnce = true, onChoose)
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            QuranText("Home background", QuranTheme.typography.entry, Modifier.weight(1f).semantics { heading() })
-            TextButton("View all", onOpenAll, Modifier.heightIn(min = Spacing.touchTarget))
+            QuranText(WelcomeText.homeBackground, QuranTheme.typography.entry, Modifier.weight(1f).semantics { heading() })
+            TextButton(LookScenesText.viewAll, onOpenAll, Modifier.heightIn(min = Spacing.touchTarget))
         }
         val state = chosen.packId?.let(selection.states::get)
         val size = chosen.packId?.takeIf { state != null }?.let { formatBytes(downloads.pack(it).bytes) }
@@ -56,11 +58,13 @@ fun WelcomeBackground(
 
 /** What the page says about the chosen background. [state] is null for a website background whose list is not here yet, [size] the size of its download. */
 internal fun backgroundWords(picture: ScenePicture, state: PackState?, size: String?): String = when (state) {
-    PackState.Ready -> "${picture.label} is on your home. Tap another one to change it."
-    PackState.Waiting, is PackState.Working -> "${picture.label} is downloading ($size). You can go on: it opens on your home by itself."
-    PackState.WaitingForWifi -> "${picture.label} ($size) comes when you are on Wi-Fi."
-    PackState.NotYet, is PackState.Paused, is PackState.Failed -> "${picture.label} is not downloaded yet ($size). Tap it to get it."
-    null -> "${picture.label} is not downloaded yet."
+    PackState.Ready -> WelcomeText.pictureHere(picture.label)
+    PackState.Waiting, is PackState.Working -> WelcomeText.pictureComing(picture.label, known(size, picture))
+    PackState.WaitingForWifi -> WelcomeText.pictureWifi(picture.label, known(size, picture))
+    PackState.NotYet, is PackState.Paused, is PackState.Failed -> WelcomeText.pictureTap(picture.label, known(size, picture))
+    null -> WelcomeText.pictureNotYet(picture.label)
 }
+
+private fun known(size: String?, picture: ScenePicture): String = checkNotNull(size) { "The background $picture has a download but no size was given for it" }
 
 private const val TILE_RATIO = .68f

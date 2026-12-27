@@ -1,5 +1,7 @@
 package com.example.quran.feature.settings.about.news
 
+import com.example.quran.core.language.words.SettingsContactText
+import com.example.quran.core.language.words.SettingsNewsText
 import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -31,8 +33,8 @@ import com.example.quran.core.contact.rememberMailOpener
 import com.example.quran.feature.settings.about.credits.source.LinkText
 import kotlinx.coroutines.launch
 
-internal const val BUG_LABEL = "Report a bug on GitHub"
-internal const val PUBLIC_REPORTS = "GitHub posts are public. Please leave out personal details."
+internal val BUG_LABEL: String get() = SettingsNewsText.reportBugGitHub
+internal val PUBLIC_REPORTS: String get() = SettingsNewsText.gitHubPublic
 
 @Composable
 fun AppNewsScreen(version: String?, onBack: () -> Unit) {
@@ -44,13 +46,13 @@ fun AppNewsScreen(version: String?, onBack: () -> Unit) {
     PageScaffold(title = SharedPagesText.feedback, onBack = onBack, panelScroll = scroll) {
         Column {
             FeedbackLetter()
-            QuranText("Write to us", type.title, Modifier.padding(vertical = Spacing.xs).semantics { heading() })
-            NoWidowText("Choose a topic to start a private email.", type.body, color = colors.textSecondary)
+            QuranText(SettingsContactText.writeToUs, type.title, Modifier.padding(vertical = Spacing.xs).semantics { heading() })
+            NoWidowText(SettingsNewsText.chooseTopic, type.body, color = colors.textSecondary)
             if (mail.failed) NoMailNotice()
             AddressCopy(Modifier.fillMaxWidth(), inline = true)
         }
         Column {
-            SectionRule("Email the team")
+            SectionRule(SettingsNewsText.emailTeam)
             FeedbackTopic.entries.forEachIndexed { index, topic ->
                 if (index > 0) HairlineDivider(Modifier.padding(start = Spacing.xxl))
                 Row(
@@ -69,15 +71,15 @@ fun AppNewsScreen(version: String?, onBack: () -> Unit) {
                 }
             }
             if (version != null) {
-                NoWidowText("Your draft includes $version. You can edit it before sending.", type.caption, color = colors.textSecondary)
+                NoWidowText(SettingsNewsText.draftIncludes(version), type.caption, color = colors.textSecondary)
             }
         }
         Column {
-            SectionRule("On GitHub")
+            SectionRule(SettingsNewsText.onGitHub)
             NoWidowText(PUBLIC_REPORTS, type.caption, Modifier.padding(top = Spacing.s), color = colors.textSecondary)
-            PublicLinks(REPORT_BUG, "Report a bug", SUGGEST_CHANGE, "Suggest an idea")
+            PublicLinks(REPORT_BUG, SettingsNewsText.reportBug, SUGGEST_CHANGE, SettingsNewsText.suggestIdea)
             HairlineDivider()
-            PublicLinks(ISSUES_PAGE, "Known issues", RELEASE_PAGE, "Releases")
+            PublicLinks(ISSUES_PAGE, SettingsNewsText.knownIssues, RELEASE_PAGE, SettingsNewsText.releases)
         }
     }
 }

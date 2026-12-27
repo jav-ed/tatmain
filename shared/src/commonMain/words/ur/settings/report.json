@@ -1,0 +1,23 @@
+{
+  "wordsMissing": "الفاظ غائب ہیں",
+  "otherWords": "یہ متن سے کچھ مختلف کہتا ہے",
+  "sound": "آواز اچھی نہیں ہے",
+  "written": "لکھے ہوئے متن میں غلطی",
+  "other": "کچھ اور",
+  "surah": "سورت {number}",
+  "readBy": "{language}، {reader} کی آواز میں {translation}، {provider} سے",
+  "readUnnamed": "{language}، {translation}، {provider} سے",
+  "foundWrong": "مجھے کچھ غلط ملا: {what}۔",
+  "reciter": "قاری: {name}",
+  "readAloud": "ترجمہ، سنایا گیا: {what}",
+  "translation": "ترجمہ، لکھا ہوا: {what}",
+  "app": "ایپ: {version}",
+  "noticed": "میں نے کیا دیکھا (آپ اسے خالی چھوڑ سکتے ہیں):",
+  "door": "یہاں کچھ غلط ہے؟",
+  "title": "کیا غلط ہے؟",
+  "ayahBefore": "پچھلی آیت",
+  "ayahAfter": "اگلی آیت",
+  "knownLacking": "ہمیں معلوم ہے کہ اس ریکارڈنگ میں یہ آیت نہیں ہے۔",
+  "letterReady": "آپ کی ای میل ایپ لکھے ہوئے خط کے ساتھ کھلتی ہے۔ خط صرف اس وقت جاتا ہے جب آپ بھیجیں دبائیں۔",
+  "copyLetter": "خط کاپی کریں"
+}

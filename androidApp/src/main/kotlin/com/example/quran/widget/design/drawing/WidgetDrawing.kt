@@ -12,6 +12,7 @@ import android.graphics.Shader
 import androidx.compose.ui.graphics.toArgb
 import com.example.quran.QuranApplication
 import com.example.quran.core.design.scene.painted.WidgetPaintings
+import com.example.quran.core.language.words.WidgetsLooksText
 import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.design.theme.QuranColors
 import com.example.quran.widget.appearance.PaperStyle
@@ -114,7 +115,7 @@ internal class WidgetDrawing(private val app: Context) {
                 app.widgetPreview(scene)
             } else paintings.still(scene,data.sky,bitmap.width,bitmap.height)
             if (art == null) {
-                val words = "Download ${scene.label} in Settings → Widgets"
+                val words = WidgetsLooksText.getScene(scene.label)
                 page.center(words, height / 2, 16f, width-20, inks.text, type.sans)
                 return@withContext Drawing(bitmap,null,words,missing = true)
             }

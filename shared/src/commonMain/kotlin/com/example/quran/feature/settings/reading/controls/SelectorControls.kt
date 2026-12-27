@@ -33,6 +33,8 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SettingsReadingText
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.feature.settings.SettingsTopic
 import com.example.quran.resources.Res
 import kotlinx.coroutines.Dispatchers
@@ -50,10 +52,10 @@ internal fun SelectorControls(choice: SelectorChoice, alone: Boolean, change: ((
         SelectorSample(choice)
         SelectorBackgroundPicker(choice) { picture -> change { it.withBackground(picture) } }
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            QuranText("Try it here", type.entry)
-            NoWidowText("Slide across the player bar to choose an ayah. Move up a little for finer control.", type.body)
-            NoWidowText(style.guidance + " Lift to keep your place or slide back to continue choosing.", type.body)
-            NoWidowText("Trying this here won’t change your recitation.", type.caption, color = colors.textSecondary)
+            QuranText(SettingsReadingText.tryHere, type.entry)
+            NoWidowText(SettingsReadingText.trySlide, type.body)
+            NoWidowText(style.guidance + " " + SettingsReadingText.tryLift, type.body)
+            NoWidowText(SettingsReadingText.tryOnly, type.caption, color = colors.textSecondary)
         }
     }
 }
@@ -80,11 +82,11 @@ private fun SelectorSample(choice: SelectorChoice) {
             Spacer(Modifier.height(LENS_GAP))
             Row(Modifier.padding(horizontal = Spacing.m).fillMaxWidth().selectorAnchor(seek)
                 .clip(ControlStyle.featureCard).background(Color(0xFF1F3939))
-                .border(1.dp, Color(0x44FFE3AA), ControlStyle.featureCard).slideSeek(seek).testTag("Selector sample")
+                .border(1.dp, Color(0x44FFE3AA), ControlStyle.featureCard).slideSeek(seek).testTag(SettingsReadingText.sample)
                 .heightIn(min = Spacing.controlHeight).padding(horizontal = Spacing.l, vertical = Spacing.s),
                 horizontalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
                 LucideIcon(LucideIcons.ArrowLeftRight, gold)
-                QuranText("Ayah $ayah of 83", QuranTheme.typography.compactEntry, color = cream)
+                QuranText(SharedPagesText.ayahOf(ayah, 83), QuranTheme.typography.compactEntry, color = cream)
             }
         }
     }

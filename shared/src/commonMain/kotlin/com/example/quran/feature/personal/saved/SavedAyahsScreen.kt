@@ -14,6 +14,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PersonalSavedText
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.feature.personal.EmptyState
 import com.example.quran.core.design.components.pages.LazyPageScaffold
 import com.example.quran.core.design.components.text.QuranText
@@ -39,22 +42,22 @@ fun SavedAyahsScreen(metadata: QuranMetadata, favorites: Set<SavedPassage>, onOp
     var asked by remember { mutableStateOf<RemoveAsk?>(null) }
     Box(Modifier.fillMaxSize()) {
         // The rows carry the page margin themselves, so their press wash reaches the edges like the rows of the All surahs page, and what is not a row puts the margin on itself.
-        LazyPageScaffold(title = "Saved ayat", onBack = onBack, sidePadding = 0.dp) {
+        LazyPageScaffold(title = SharedPagesText.savedAyat, onBack = onBack, sidePadding = 0.dp) {
             if (favorites.isEmpty()) {
                 item(key = "empty") {
-                    EmptyState(LucideIcons.Star, "Nothing saved yet", "Hold an ayah while you read to save it, and it waits for you here.", Modifier.padding(horizontal = Spacing.pageSide))
+                    EmptyState(LucideIcons.Star, PersonalSavedText.nothingSaved, PersonalSavedText.nothingSavedLine, Modifier.padding(horizontal = Spacing.pageSide))
                 }
             }
             items(favorites.sorted(), key = { it.toString() }) { passage ->
                 val surah = metadata.surah(passage.surah)
                 val place = placeWords(surah, passage)
                 Column(rowMotion()) {
-                    RemovableRow(word = "Remove", description = "Remove $place from saved ayat", onRemove = { onRemove(passage) }) {
-                        PassageRow(surah, passage, onClick = { onOpen(passage) }, onLongClick = { asked = RemoveAsk(placeLine(surah, passage), "Remove", question = null) { onRemove(passage) } }, longClickLabel = "Remove from saved ayat")
+                    RemovableRow(word = SharedActionsText.remove, description = PersonalSavedText.removePlace(place), onRemove = { onRemove(passage) }) {
+                        PassageRow(surah, passage, onClick = { onOpen(passage) }, onLongClick = { asked = RemoveAsk(placeLine(surah, passage), SharedActionsText.remove, question = null) { onRemove(passage) } }, longClickLabel = PersonalSavedText.removeSaved)
                     }
                 }
             }
-            if (favorites.isNotEmpty()) item(key = "hint") { QuranText("Hold an ayah while you read to save it.", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary, modifier = Modifier.padding(horizontal = Spacing.pageSide).padding(top = Spacing.m)) }
+            if (favorites.isNotEmpty()) item(key = "hint") { QuranText(PersonalSavedText.holdToSave, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary, modifier = Modifier.padding(horizontal = Spacing.pageSide).padding(top = Spacing.m)) }
         }
         RemoveSheet(asked) { asked = null }
     }

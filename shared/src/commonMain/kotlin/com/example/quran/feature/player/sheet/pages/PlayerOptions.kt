@@ -1,5 +1,6 @@
 package com.example.quran.feature.player.sheet.pages
 
+import com.example.quran.core.language.words.PlayerControlsText
 import com.example.quran.feature.player.sheet.pages.heard.HeardChoice
 import com.example.quran.feature.player.sheet.pages.heard.WHAT_YOU_HEAR
 import com.example.quran.feature.player.sheet.pages.heard.inWords
@@ -62,28 +63,28 @@ private val SleepMinutes = listOf(10, 20, 30, 60)
 @Composable
 fun PlayerOptionsSection(state: PlayerState.Playing, options: PlayerOptions) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-        OptionGroup("Speed") { Values(PlaybackSpeed.entries, options.speed, PlaybackSpeed::label, options.onSpeed) }
+        OptionGroup(PlayerControlsText.speed) { Values(PlaybackSpeed.entries, options.speed, PlaybackSpeed::label, options.onSpeed) }
 
         // The same controls work for ayah files and verified timed slices. Known recordings without usable timings remain whole-only.
         if (state.following) {
-            OptionGroup("Play each ayah") { Values(RepeatTimes.entries, options.repeatEach, RepeatTimes::label, options.onRepeatEach) }
+            OptionGroup(PlayerControlsText.eachAyah) { Values(RepeatTimes.entries, options.repeatEach, RepeatTimes::label, options.onRepeatEach) }
             // A range, a page or a juz is chosen in the reader (hold an ayah, then choose a range or Listen to the page or the juz). How often it plays is set here, and the choice counts from the next one.
-            OptionGroup("Play a range, a page or a juz") {
+            OptionGroup(PlayerControlsText.range) {
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                     Values(RepeatTimes.entries, options.repeatRange, RepeatTimes::label, options.onRepeatRange)
-                    QuranText("Choose it in the reader: hold an ayah.", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+                    QuranText(PlayerControlsText.rangeHow, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
                 }
             }
         } else {
-            OptionGroup("Play each ayah") {
+            OptionGroup(PlayerControlsText.eachAyah) {
                 // The same words as the first page ([WholeSurahPage]): one name for one thing.
-                QuranText("The app cannot tell where each ayah begins in this recording, so its ayat cannot be repeated or played as a selection.", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+                QuranText(PlayerControlsText.cannotRepeat, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
             }
         }
 
-        OptionGroup("When the surah ends") { Values(AfterSurah.entries, options.afterSurah, AfterSurah::label, options.onAfterSurah) }
+        OptionGroup(PlayerControlsText.whenEnds) { Values(AfterSurah.entries, options.afterSurah, AfterSurah::label, options.onAfterSurah) }
 
-        OptionGroup("Sleep timer") { SleepTimerChoice(options) }
+        OptionGroup(PlayerControlsText.sleepTimer) { SleepTimerChoice(options) }
     }
 }
 
@@ -95,15 +96,15 @@ fun PlayerOptionsSection(state: PlayerState.Playing, options: PlayerOptions) {
 internal fun OptionsPage(state: PlayerState.Playing, options: PlayerOptions, actions: PlayerActions, onOpenHeard: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         RowGroup(null) {
-            row { JumpRow("Reciter", state.reciter.name, LucideIcons.MicVocal, actions.onOpenReciters, chevron = true) }
+            row { JumpRow(PlayerControlsText.reciter, state.reciter.name, LucideIcons.MicVocal, actions.onOpenReciters, chevron = true) }
             if (options.heard != null) row { JumpRow(WHAT_YOU_HEAR, options.heard.inWords(), LucideIcons.Languages, onOpenHeard, chevron = true) }
         }
         PlayerOptionsSection(state, options)
         // The home's picture behind the head is on by default (owner, 2026-12-05); a reader who wants the plain paper turns it off here, where the player is.
         if (options.sceneShown != null) {
-            RowGroup(null) { row { SwitchRow("The home's picture", options.sceneShown, options.onSceneShown, description = "Behind the name of the surah, in the light of the hour") } }
+            RowGroup(null) { row { SwitchRow(PlayerControlsText.homePicture, options.sceneShown, options.onSceneShown, description = PlayerControlsText.homePictureLine) } }
         }
-        TextButton("Stop and close the player", actions.onStop, atStart = true)
+        TextButton(PlayerControlsText.stopAndClose, actions.onStop, atStart = true)
     }
 }
 
@@ -118,13 +119,13 @@ private fun SleepTimerChoice(options: PlayerOptions) {
         is SleepTimer.Counting -> SleepMinutes.indexOf(timer.minutes).also { check(it >= 0) { "The sleep timer counts ${timer.minutes} minutes, which the player does not offer: $SleepMinutes" } }
     }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        UnderlineTabs(SleepMinutes.map { "$it min" } + "End of surah", selected, { index -> if (index < SleepMinutes.size) options.onSleepAfter(SleepMinutes[index]) else options.onSleepAtEnd() })
+        UnderlineTabs(SleepMinutes.map { PlayerControlsText.minutes(it) } + PlayerControlsText.endOfSurah, selected, { index -> if (index < SleepMinutes.size) options.onSleepAfter(SleepMinutes[index]) else options.onSleepAtEnd() })
         when (timer) {
             SleepTimer.Off -> Unit
-            SleepTimer.AtEndOfSurah -> QuranText("Stops at the end of this surah.", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
-            is SleepTimer.Counting -> QuranText("Pauses in ${countdown(timer.secondsLeft)}.", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+            SleepTimer.AtEndOfSurah -> QuranText(PlayerControlsText.stopsAtEnd, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+            is SleepTimer.Counting -> QuranText(PlayerControlsText.pausesIn(countdown(timer.secondsLeft)), QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
         }
-        if (timer != SleepTimer.Off) TextButton("Cancel the timer", options.onCancelSleep, atStart = true)
+        if (timer != SleepTimer.Off) TextButton(PlayerControlsText.cancelTimer, options.onCancelSleep, atStart = true)
     }
 }
 

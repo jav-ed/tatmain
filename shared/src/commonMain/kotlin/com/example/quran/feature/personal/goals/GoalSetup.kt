@@ -23,11 +23,14 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.emblems.EmblemKind
 import com.example.quran.core.design.marks.emblems.EmblemMark
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PersonalGoalText
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.AyahNumbering
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
 
-private val FINISH_IN_DAYS = listOf(30 to "30 days", 60 to "60 days", 90 to "90 days", 365 to "A year")
+private val FINISH_IN_DAYS get() = listOf(30 to PersonalGoalText.inDays(30), 60 to PersonalGoalText.inDays(60), 90 to PersonalGoalText.inDays(90), 365 to PersonalGoalText.aYear)
 
 /** Choosing a goal: how long to take, where to start, and the button that begins it. It is the page until a goal exists, and the page of Change the goal. */
 @Composable
@@ -48,7 +51,7 @@ internal fun ColumnScope.GoalSetup(
 
     GoalIntroduction()
     SegmentedTabs(
-        listOf("Duration", "Daily amount"),
+        listOf(PersonalGoalText.duration, PersonalGoalText.dailyAmount),
         selected = if (daily) 1 else 0,
         onSelect = { daily = it == 1 },
     )
@@ -70,14 +73,14 @@ internal fun ColumnScope.GoalSetup(
     // With no place to start from there is nothing to choose: the goal begins at the first ayah, and a choice of one name would only be a question with one answer.
     if (position != null) {
         Column {
-            SectionLabel("Where to start")
-            SegmentedTabs(listOf("From the beginning", "From where I am"), modifier = Modifier.padding(top = Spacing.s), selected = if (fromHere) 1 else 0, onSelect = { fromHere = it == 1 })
+            SectionLabel(PersonalGoalText.whereToStart)
+            SegmentedTabs(listOf(PersonalGoalText.fromBeginning, PersonalGoalText.fromHere), modifier = Modifier.padding(top = Spacing.s), selected = if (fromHere) 1 else 0, onSelect = { fromHere = it == 1 })
         }
-        if (fromHere) QuranText("${metadata.surah(position.surah).transliteratedName} · ayah ${position.ayah}", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+        if (fromHere) QuranText(SharedPlacesText.surahAyah(metadata.surah(position.surah).transliteratedName, position.ayah), QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
     }
-    if (hasGoal) QuranText("Starting a new goal clears your current progress.", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
-    PrimaryButton("Start this goal", modifier = Modifier.fillMaxWidth(), onClick = { onStart(perDay, if (fromHere && position != null) numbering.indexOf(position) else 0) })
-    if (hasGoal) TextButton("Cancel", onClick = onCancel, modifier = Modifier.fillMaxWidth())
+    if (hasGoal) QuranText(PersonalGoalText.clearsProgress, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+    PrimaryButton(PersonalGoalText.start, modifier = Modifier.fillMaxWidth(), onClick = { onStart(perDay, if (fromHere && position != null) numbering.indexOf(position) else 0) })
+    if (hasGoal) TextButton(SharedActionsText.cancel, onClick = onCancel, modifier = Modifier.fillMaxWidth())
 }
 
 // The small gold line over a group of choices, as on the pages of the calendar and the prayer settings.
@@ -97,9 +100,9 @@ private fun GoalIntroduction() {
     ) {
         // Use the same horizon and palette as the rest of the app. It carries no progress information.
         EmblemMark(EmblemKind.Horizon, Spacing.xxl * 2, colors.background, ornament = colors.ornament)
-        NoWidowText("Read at your own pace", type.title, textAlign = TextAlign.Center)
+        NoWidowText(PersonalGoalText.ownPace, type.title, textAlign = TextAlign.Center)
         NoWidowText(
-            "Mark each portion as you read. No reminders or streaks.",
+            PersonalGoalText.ownPaceLine,
             type.body,
             color = colors.textSecondary,
             textAlign = TextAlign.Center,

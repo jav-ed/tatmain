@@ -1,6 +1,5 @@
 package com.example.quran.core.data
 
-import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.RevelationPlace
@@ -78,8 +77,8 @@ object TanzilMetadataParser {
     private fun sajdahFrom(attributes: Map<String, String>, expectedIndex: Int): Sajdah {
         val start = startFrom(attributes, expectedIndex)
         val obligatory = when (val type = attributes.required("type")) {
-            SharedPlacesText.obligatory -> true
-            SharedPlacesText.recommended -> false
+            "obligatory" -> true
+            "recommended" -> false
             else -> error("Unknown sajdah type '$type'")
         }
         return Sajdah(start, obligatory)

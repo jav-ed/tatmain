@@ -1,5 +1,6 @@
 package com.example.quran.core.prayer.adhan
 
+import com.example.quran.core.prayer.model.PrayerNames
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.download.model.DownloadPack
@@ -85,8 +86,7 @@ object AdhanVoices {
             val duration = f[14].toIntOrNull()
             require(duration != null && duration in 1_000..600_000 && duration > start) { "Adhan ${f[0]} has an invalid length '${f[14]}' (whole milliseconds, longer than its playback start)" }
             val name = f[3].substringAfterLast('/')
-            val purpose = prayers.map { it.name.lowercase().replaceFirstChar { initial -> initial.uppercase() } }.joinedWithAnd()
-            val pack = DownloadPack("adhan:${f[0]}", AssetKind.Adhan, f[1], purpose, DataProvider.Commons, license,
+            val pack = DownloadPack("adhan:${f[0]}", AssetKind.Adhan, { f[1] }, { prayers.map { PrayerNames.title(it) }.joinedWithAnd() }, DataProvider.Commons, license,
                 listOf(PackFile(f[6], "Downloads/adhan/$name", f[4], f[5].toLong())), by = f[9], thanked = listOf(f[9], DataProvider.Commons.displayName))
             AdhanVoice(f[0], f[1], f[9], f[8], pack, start, prayers.toSet(), f[12], f[13], duration)
         }.toList().also { require(it.isNotEmpty()) { "The adhan catalogue contains no voices" } }

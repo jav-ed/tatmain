@@ -1,5 +1,7 @@
 package com.example.quran.core.download.model
 
+import com.example.quran.core.language.words.DownloadsGiversText
+import com.example.quran.core.language.words.DownloadsWordsText
 import com.example.quran.core.language.words.SharedStatesText
 
 /**
@@ -13,28 +15,31 @@ import com.example.quran.core.language.words.SharedStatesText
  * Project_Manag/Docs/Brand/thanks_And_Dua.md. The app does not guess about one person either, so a person is thanked plainly unless the
  * owner has said otherwise.
  */
-enum class DataProvider(val displayName: String, val address: String, val gave: String, val islamicInstitution: Boolean, val creditInApp: Boolean = true) {
-    Tanzil("Tanzil", "tanzil.net", "the Quran text and the translations", islamicInstitution = true),
-    IslamicNetwork("Islamic Network", "alquran.cloud", "the recitations of the audio library", islamicInstitution = true),
-    MP3Quran("MP3Quran.net", "mp3quran.net", "recitations and ayah times where available", islamicInstitution = true),
+enum class DataProvider(private val displayNameWords: () -> String, val address: String, private val gaveWords: () -> String, val islamicInstitution: Boolean, val creditInApp: Boolean = true) {
+    Tanzil({ "Tanzil" }, "tanzil.net", { DownloadsGiversText.tanzil }, islamicInstitution = true),
+    IslamicNetwork({ "Islamic Network" }, "alquran.cloud", { DownloadsGiversText.islamicNetwork }, islamicInstitution = true),
+    MP3Quran({ "MP3Quran.net" }, "mp3quran.net", { DownloadsGiversText.mp3Quran }, islamicInstitution = true),
     // The prayer times site of the Islamic Network, credited by its own name because the files come from it (Project_Manag/Docs/Azan/Adhan/adhan_Voices.md).
-    AlAdhan("AlAdhan", "aladhan.com", "the adhan recordings of its prayer times player", islamicInstitution = true),
+    AlAdhan({ "AlAdhan" }, "aladhan.com", { DownloadsGiversText.alAdhan }, islamicInstitution = true),
 
     // The reading of the German translation (core/audio/spoken/TranslationVoices.kt).
-    IslamHouse("IslamHouse", "islamhouse.com", "readings of translations of the Quran", islamicInstitution = true),
+    IslamHouse({ "IslamHouse" }, "islamhouse.com", { DownloadsGiversText.islamHouse }, islamicInstitution = true),
 
     // Text with explanations (core/data/QuranEncParser.kt). It asks to be named with the version of each text, which TranslationInfo.credit and the credits page do.
-    QuranEnc("QuranEnc.com", "quranenc.com", "translations of the Quran with explanations", islamicInstitution = true),
+    QuranEnc({ "QuranEnc.com" }, "quranenc.com", { DownloadsGiversText.quranEnc }, islamicInstitution = true),
 
-    GoogleFonts("Google Fonts", "github.com/google/fonts", "the original font files and their OFL notices", islamicInstitution = false, creditInApp = false),
-    Commons("Wikimedia Commons", "commons.wikimedia.org", "openly licensed recordings and photographs", islamicInstitution = false),
+    GoogleFonts({ "Google Fonts" }, "github.com/google/fonts", { DownloadsGiversText.googleFonts }, islamicInstitution = false, creditInApp = false),
+    Commons({ "Wikimedia Commons" }, "commons.wikimedia.org", { DownloadsGiversText.commons }, islamicInstitution = false),
 
     // The faces of the reciters come from our own server (core/audio/faces/ReciterFaces.kt); each face names the page it was taken from. Not an institution, so no du'a.
-    ReciterFaces("our own server", "assets.tatmain.javedab.com", "the faces of the reciters, each taken from the page named in its credit", islamicInstitution = false, creditInApp = false),
+    ReciterFaces({ DownloadsGiversText.ourServer }, "assets.tatmain.javedab.com", { DownloadsGiversText.faces }, islamicInstitution = false, creditInApp = false),
     // The pictures we make ourselves (the painted Home landscapes, core/scene/painted/PaintedLandscape.kt), served from the same server. Ours, so nobody is thanked and there is no credit line.
-    OurDrawings("our own server", "assets.tatmain.javedab.com", "the drawings and illustrations made for Tatmain", islamicInstitution = false, creditInApp = false),
+    OurDrawings({ DownloadsGiversText.ourServer }, "assets.tatmain.javedab.com", { DownloadsGiversText.drawings }, islamicInstitution = false, creditInApp = false),
     // An Islamic institution (Brand/thanks_And_Dua.md): the pictures of its imams that a face is taken from are thanked with the du'a.
-    TwoHolyMosques("Presidency of Religious Affairs at the Two Holy Mosques", "prh.gov.sa", "the pictures of its imams", islamicInstitution = true),
+    TwoHolyMosques({ "Presidency of Religious Affairs at the Two Holy Mosques" }, "prh.gov.sa", { DownloadsGiversText.imams }, islamicInstitution = true);
+
+    val displayName: String get() = displayNameWords()
+    val gave: String get() = gaveWords()
 }
 
 /**
@@ -46,20 +51,20 @@ enum class DataProvider(val displayName: String, val address: String, val gave: 
 fun thanksWords(names: List<String>, islamicInstitution: Boolean): String {
     val who = names.joinedWithAnd()
     return if (islamicInstitution) {
-        "JazakAllahu khairan, $who. $DUA_FOR_THEM"
+        DownloadsGiversText.jazakAllah(who, DUA_FOR_THEM)
     } else {
-        "Thank you, $who."
+        DownloadsGiversText.thankYou(who)
     }
 }
 
-/** The two parts of [THANKS_TO_ALL_GIVERS], which the thanks page sets in two sizes. They stand first, because a value is made in the order of the file. */
-const val THANKS_LARGE = "JazakAllahu khairan"
-const val TO_ALL_GIVERS = "to the people who made this work available."
+/** The two parts of [THANKS_TO_ALL_GIVERS], which the thanks page sets in two sizes. */
+val THANKS_LARGE: String get() = DownloadsGiversText.jazakAllahShort
+val TO_ALL_GIVERS: String get() = DownloadsGiversText.toAll
 
 /** The one thanks the thanks page opens with, said once for all its givers, who are Islamic institutions (core/credits/tree/Givers.kt). A screen reader hears it as one sentence. */
-const val THANKS_TO_ALL_GIVERS = "$THANKS_LARGE $TO_ALL_GIVERS"
+val THANKS_TO_ALL_GIVERS: String get() = "$THANKS_LARGE $TO_ALL_GIVERS"
 
-const val DUA_FOR_THEM = "May Ar-Rahman accept from them and reward them in this life and the next."
+val DUA_FOR_THEM: String get() = DownloadsGiversText.dua
 
 /** Names the way we say them: "A", "A and B", "A, B and C". An empty list is broken data, so this stops. */
 fun List<String>.joinedWithAnd(): String {
@@ -90,13 +95,13 @@ fun List<DownloadPack>.addresses(): String =
 
 /** What a pack's source says: the provider's words, and a line for the few files that come from another one. */
 fun DownloadPack.source(): String =
-    provider.source(by) + (alsoFrom?.let { " A few of its files come from ${it.address}, where ${it.displayName} shares ${it.gave}." } ?: "") +
+    provider.source(by) + (alsoFrom?.let { " " + DownloadsGiversText.fewFrom(it.address, it.displayName, it.gave) } ?: "") +
         deliveryNote
 
 /** Authorship and delivery are separate; avoid repeating the address when they are already the same. */
 val DownloadPack.deliveryNote: String
-    get() = if (addresses == listOfNotNull(provider, alsoFrom).distinct().joinToString(" and ") { it.address }) "" else " Delivered from $addresses."
+    get() = if (addresses == listOfNotNull(provider, alsoFrom).distinct().map { it.address }.joinedWithAnd()) "" else " " + DownloadsWordsText.delivered(addresses)
 
 /** Where the data comes from, said plainly above the thanks: the address and what was given, and who made it when that is known. */
 fun DataProvider.source(madeBy: String? = null): String =
-    "These files come from $address, where $displayName shares $gave." + (madeBy?.let { " Made by $it." } ?: "")
+    DownloadsGiversText.filesFrom(address, displayName, gave) + (madeBy?.let { " " + DownloadsGiversText.madeBy(it) } ?: "")

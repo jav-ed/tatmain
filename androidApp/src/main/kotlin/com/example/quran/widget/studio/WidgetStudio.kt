@@ -3,6 +3,8 @@ package com.example.quran.widget.studio
 import android.appwidget.AppWidgetManager
 import android.os.Build
 import com.example.quran.call.countdown.CountdownScreen
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.WidgetsStudioText
 import com.example.quran.notifications.NoticeAccess
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
@@ -89,7 +91,7 @@ internal fun WidgetStudio(center: DownloadCenter?, sky: SkyNow, close: () -> Uni
         return
     }
     if (snapshot == null) {
-        PageScaffold("Widgets",back) { QuranText("Loading widgets…", QuranTheme.typography.body) }
+        PageScaffold(WidgetsStudioText.title,back) { QuranText(WidgetsStudioText.loading, QuranTheme.typography.body) }
         return
     }
     // Demonstration times are confined to the gallery. Pinning always uses the real snapshot below.
@@ -111,17 +113,17 @@ internal fun WidgetStudio(center: DownloadCenter?, sky: SkyNow, close: () -> Uni
         val height = maxHeight
         if (look == null) {
             val selection = rememberBackgroundSelection(center,collection) { collection = it }
-            PageScaffold("Widgets",back,actions = {
+            PageScaffold(WidgetsStudioText.title,back,actions = {
                 IconSymbolButton(if (searching) LucideIcons.X else LucideIcons.Search,
-                    if (searching) "Close search" else "Search widgets", { searching = !searching; query = "" })
+                    if (searching) WidgetsStudioText.closeSearch else WidgetsStudioText.search, { searching = !searching; query = "" })
             },pinned = {
-                NavigationTabs(listOf("Gallery","Collections","My widgets"),tab,{ tab = it },Modifier.padding(horizontal=20.dp))
+                NavigationTabs(listOf(WidgetsStudioText.gallery,SharedPagesText.collections,WidgetsStudioText.mine),tab,{ tab = it },Modifier.padding(horizontal=20.dp))
                 if (searching) Box(Modifier.padding(horizontal=24.dp,vertical=8.dp)) {
-                    SearchField(query,{ query = it },"Search widgets")
+                    SearchField(query,{ query = it },WidgetsStudioText.search)
                 }
             },panelKey=tab) {
                 if (tab == 1) BackgroundStrip(collection,selection,sky)
-                if (example && tab != 2) QuranText("Example prayer times for ${samplePlace.name}",QuranTheme.typography.caption)
+                if (example && tab != 2) QuranText(WidgetsStudioText.exampleTimes(samplePlace.name),QuranTheme.typography.caption)
                 WidgetGallery(if(tab==2) snapshot else displayed,tab,query,collection,choose,
                     timetable = { timetable = true }, live = { live = true })
             }
@@ -143,7 +145,7 @@ internal fun WidgetStudio(center: DownloadCenter?, sky: SkyNow, close: () -> Uni
                             } else {
                                 val art = app.widgetDrawing.render(target,snapshot,look,size.width,size.height,false,density.density,density.fontScale)
                                 if (!requestPlacement(context,target,look,art.pickerViews(context))) {
-                                    error = "This launcher can’t add widgets from the app. Add one from the home screen and edit it under My widgets."
+                                    error = WidgetsStudioText.cannotAdd
                                     return@launch
                                 }
                             }

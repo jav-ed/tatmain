@@ -28,8 +28,8 @@ object TranslationPacks {
         DownloadPack(
             id = ID_PREFIX + id,
             kind = AssetKind.Translation,
-            title = fields[3],
-            detail = fields[2],
+            titleWords = { fields[3] },
+            detailWords = { fields[2] },
             provider = if (fromQuranEnc) DataProvider.QuranEnc else DataProvider.Tanzil,
             license = if (fromQuranEnc) License.QuranEnc else License.TanzilTranslation,
             files = listOf(PackFile(url = fields[7], path = "${PATH_DIR}/$id.${if (fromQuranEnc) "csv" else "txt"}", sha256 = null, bytes = fields[6].toLong(), olderStays = true)),

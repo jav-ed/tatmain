@@ -11,6 +11,7 @@ import com.example.quran.core.design.components.text.NameText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedPagesText
 
 /**
  * The name of the pack (or of the reciter) with what it is under it, and the cross that closes the sheet: the one way out that every phase has. It stands at the top of the
@@ -23,6 +24,6 @@ internal fun DownloadSheetHeader(title: String, caption: String, onClose: () -> 
             NameText(title, QuranTheme.typography.title)
             QuranText(caption, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
         }
-        IconSymbolButton(LucideIcons.X, "Close", onClose)
+        IconSymbolButton(LucideIcons.X, SharedPagesText.close, onClose)
     }
 }

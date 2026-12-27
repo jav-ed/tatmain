@@ -28,6 +28,7 @@ import com.example.quran.core.design.signature.TatmainName
 import com.example.quran.core.design.signature.TatmainReflection
 import com.example.quran.core.design.signature.WelcomeScene
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.WelcomeText
 import com.example.quran.core.model.words.BrandName
 import com.example.quran.core.model.Quran
 
@@ -57,9 +58,9 @@ internal fun SignaturePanel(
             }, playback::seconds)
             if (!playback.reduced && (replay == null || !playback.finished)) {
                 val (symbol, action) = when {
-                    playback.finished -> LucideIcons.RefreshCw to "Replay animation"
-                    playback.paused -> LucideIcons.PlayFilled to "Resume animation"
-                    else -> LucideIcons.PauseFilled to "Pause animation"
+                    playback.finished -> LucideIcons.RefreshCw to WelcomeText.replayAnimation
+                    playback.paused -> LucideIcons.PlayFilled to WelcomeText.resumeAnimation
+                    else -> LucideIcons.PauseFilled to WelcomeText.pauseAnimation
                 }
                 IconSymbolButton(symbol, action, playback::toggle,
                     Modifier.align(Alignment.TopEnd).size(Spacing.touchTarget), tint = scene.ink)
@@ -114,7 +115,7 @@ private fun SignatureVerse(scene: WelcomeScene, quran: Quran) {
 private fun ColumnScope.SignatureReflection(scene: WelcomeScene) {
     val type = QuranTheme.typography
     Spacer(Modifier.height(Spacing.xl))
-    QuranText("Our reflection", type.label, Modifier.semantics { heading() }, scene.secondary)
+    QuranText(WelcomeText.reflection, type.label, Modifier.semantics { heading() }, scene.secondary)
     Spacer(Modifier.height(Spacing.s))
     TatmainReflection(scene.ink)
 }

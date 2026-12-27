@@ -5,7 +5,11 @@ import com.example.quran.core.credits.CreditInventory
 import com.example.quran.core.credits.CreditSection
 import com.example.quran.core.credits.sections.TRANSLATIONS_READ_ALOUD
 import com.example.quran.core.download.model.joinedWithAnd
-import com.example.quran.core.model.words.plural
+import com.example.quran.core.language.words.DownloadsKindsText
+import com.example.quran.core.language.words.PlayerRecitersText
+import com.example.quran.core.language.words.SettingsThanksText
+import com.example.quran.core.language.words.SharedCountsText
+import com.example.quran.core.language.words.SharedPagesText
 
 /**
  * The eight kinds of the sources page, in the order the reader sees them. Every section of the inventory has to get a place here: a section that is not placed stops the tree, so a new source
@@ -24,21 +28,21 @@ internal fun creditCategories(inventory: CreditInventory, reciters: List<Reciter
     // The readings have a kind of their own: a reader who opens the reciters wants to see reciters, not fifteen blocks on translations first (owner, 2026-12-24: not much text).
     val readings = sections.take("translation-readings")
     val categories = listOf(
-        CreditCategory("text", "Quran text", "The Arabic text and the translations", null, listOf(sections.blocks("text"))),
+        CreditCategory("text", SettingsThanksText.arabicKind, SettingsThanksText.arabicKindLine, null, listOf(sections.blocks("text"))),
         CreditCategory(
-            "recitations", "Recitations", "${plural(reciters.size, "reciter", "reciters")}, and where the recordings come from",
-            "Thank you to the reciters, and to the sources that share the recordings: ${reciters.flatMap { it.sources }.distinct().map { it.displayName }.joinedWithAnd()}.",
-            listOf(CreditPart.ReciterList(null, reciters)) + (if (times.isEmpty()) emptyList() else listOf(CreditPart.Blocks("Ayah times", times))),
+            "recitations", DownloadsKindsText.recitations, SettingsThanksText.recitersAndSources(SharedCountsText.reciters(reciters.size)),
+            SettingsThanksText.thankReciters(reciters.flatMap { it.sources }.distinct().map { it.displayName }.joinedWithAnd()),
+            listOf(CreditPart.ReciterList(null, reciters)) + (if (times.isEmpty()) emptyList() else listOf(CreditPart.Blocks(SettingsThanksText.ayahTimes, times))),
         ),
-        CreditCategory("readings", TRANSLATIONS_READ_ALOUD, plural(readings.entries.size, "language", "languages"), null, listOf(sections.blocks(readings))),
+        CreditCategory("readings", TRANSLATIONS_READ_ALOUD, SharedCountsText.languages(readings.entries.size), null, listOf(sections.blocks(readings))),
         CreditCategory(
-            "photographs", "Photographs", plural(withPhotographs.size, "reciter", "reciters"), listOfNotNull(photographSection.intro, faceSection?.intro).joinToString("\n\n"),
+            "photographs", PlayerRecitersText.photographs, SharedCountsText.reciters(withPhotographs.size), listOfNotNull(photographSection.intro, faceSection?.intro).joinToString("\n\n"),
             listOf(CreditPart.ReciterList(null, withPhotographs, ReciterCaption.Photographs, note = markWords(reciters.size - withPhotographs.size), address = photographSection.address)),
         ),
-        CreditCategory("adhan", "Adhan voices", plural(adhan.entries.size, "voice", "voices"), null, listOf(sections.blocks(adhan))),
-        CreditCategory("fonts", "Fonts", "The fonts of the Quran text and the Urdu translation", null, listOf(sections.blocks("fonts"))),
-        CreditCategory("prayer", "Prayer times", "How they are worked out, and the places", null, listOf(sections.blocks("prayer"))),
-        CreditCategory("software", "Software and icons", "The libraries, and the Lucide icons", null, listOf(sections.blocks("software"))),
+        CreditCategory("adhan", DownloadsKindsText.adhanVoices, SharedCountsText.voices(adhan.entries.size), null, listOf(sections.blocks(adhan))),
+        CreditCategory("fonts", DownloadsKindsText.fonts, SettingsThanksText.fontsLine, null, listOf(sections.blocks("fonts"))),
+        CreditCategory("prayer", SharedPagesText.prayerTimes, SettingsThanksText.prayerTimesLine, null, listOf(sections.blocks("prayer"))),
+        CreditCategory("software", SettingsThanksText.softwareAndIcons, SettingsThanksText.softwareLine, null, listOf(sections.blocks("software"))),
     )
     sections.requireAllPlaced()
     return categories
@@ -47,8 +51,8 @@ internal fun creditCategories(inventory: CreditInventory, reciters: List<Reciter
 /** The line under the list of photographs: honest about the reciters that show their mark instead. Nothing to say when every reciter has one. */
 private fun markWords(marked: Int): String? = when (marked) {
     0 -> null
-    1 -> "1 more reciter shows a mark instead of a photograph."
-    else -> "$marked more reciters show a mark instead of a photograph."
+    1 -> SettingsThanksText.oneMark
+    else -> SettingsThanksText.marks(marked)
 }
 
 /** Reads the sections of the inventory by id and remembers which were placed. */

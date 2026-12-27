@@ -1,5 +1,6 @@
 package com.example.quran.feature.settings.about.credits
 
+import com.example.quran.core.language.words.SettingsThanksText
 import com.example.quran.core.language.words.SharedPagesText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,8 +32,8 @@ fun rememberCreditTree(translations: List<TranslationChoice>): CreditTree? {
 /** What a page of the tree shows while [rememberCreditTree] is still null: the one way the app waits (the Bismillah banner), under the title the hub has. */
 @Composable
 fun CreditsLoading(onBack: () -> Unit) {
-    PageScaffold(title = SharedPagesText.thanks, onBack = onBack) { LoadingBanner("Gathering the sources") }
+    PageScaffold(title = SharedPagesText.thanks, onBack = onBack) { LoadingBanner(SettingsThanksText.gathering) }
 }
 
 /** The page of every source by kind, and the row that opens it. */
-const val SOURCES_TITLE = "Sources and licences"
+val SOURCES_TITLE: String get() = SettingsThanksText.sources

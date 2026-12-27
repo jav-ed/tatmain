@@ -19,6 +19,8 @@ import com.example.quran.core.design.components.sheets.SheetSurface
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SettingsNewsText
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.core.release.REPORT_BUG
 import com.example.quran.feature.settings.about.credits.source.LinkText
 
@@ -40,15 +42,15 @@ internal fun EarlyReleaseNotice(onFeedback: () -> Unit, content: @Composable (on
             content { open = true }
         }
         SheetHost(visible = open, onDismiss = dismiss) {
-            val action = FootAction.Ready("Close", dismiss, icon = LucideIcons.X, quiet = true)
+            val action = FootAction.Ready(SharedPagesText.close, dismiss, icon = LucideIcons.X, quiet = true)
             SheetSurface(foot = action) {
                 val type = QuranTheme.typography
                 ReleaseDawn()
-                NoWidowText("Back up and restore", type.title, Modifier.semantics { heading() })
-                NoWidowText("On Android 8 and later, open Back up and restore in Settings to save a protected file. You can choose what to bring to another phone.", type.body)
-                NoWidowText("We welcome your ideas for Tatmain, too.", type.body)
-                NoWidowText("JazakAllahu khairan for helping us improve Tatmain.", type.compactEntry, color = QuranTheme.colors.ornamentText)
-                PrimaryButton("Open Feedback", {
+                NoWidowText(SettingsNewsText.backupAndRestore, type.title, Modifier.semantics { heading() })
+                NoWidowText(SettingsNewsText.backupHow, type.body)
+                NoWidowText(SettingsNewsText.ideasWelcome, type.body)
+                NoWidowText(SettingsNewsText.jazakAllah, type.compactEntry, color = QuranTheme.colors.ornamentText)
+                PrimaryButton(SettingsNewsText.openFeedback, {
                     dismiss()
                     onFeedback()
                 }, Modifier.fillMaxWidth(), icon = LucideIcons.Mail)

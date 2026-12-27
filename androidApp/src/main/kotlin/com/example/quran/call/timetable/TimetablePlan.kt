@@ -1,21 +1,30 @@
 package com.example.quran.call.timetable
 
+import com.example.quran.core.language.words.LookScenesText
+import com.example.quran.core.language.words.PrayerTimetableText
+import com.example.quran.core.language.words.SettingsChoicesText
 import com.example.quran.feature.prayer.widget.PrayerWidgetState
 import com.example.quran.feature.prayer.widget.WidgetNextPrayer
 import com.example.quran.feature.prayer.widget.WidgetTime
 
-internal const val TIMETABLE_TITLE = "Prayer times notification"
+internal val TIMETABLE_TITLE: String get() = PrayerTimetableText.notice
 
-internal enum class TimetableDesign(val title: String) {
-    AllSix("All six"), Pair("Now & next"), Horizon("Horizon")
+internal enum class TimetableDesign(private val titleWords: () -> String) {
+    AllSix({ PrayerTimetableText.allSix }), Pair({ PrayerTimetableText.nowAndNext }), Horizon({ SettingsChoicesText.horizon });
+
+    val title: String get() = titleWords()
 }
 
-internal enum class Visibility(val title: String) {
-    Always("Always visible"), Alternate("One at a time")
+internal enum class Visibility(private val titleWords: () -> String) {
+    Always({ PrayerTimetableText.always }), Alternate({ PrayerTimetableText.oneAtATime });
+
+    val title: String get() = titleWords()
 }
 
-internal enum class Highlight(val title: String) {
-    Current("Current prayer"), Next("Next prayer")
+internal enum class Highlight(private val titleWords: () -> String) {
+    Current({ PrayerTimetableText.current }), Next({ PrayerTimetableText.nextPrayer });
+
+    val title: String get() = titleWords()
 }
 
 internal data class TimetableChoices(
@@ -46,9 +55,9 @@ internal data class TimetablePlan(
 
     private fun moment(index: Int, label: String) = Moment(times[index].name, times[index].clock, index, label)
     private val last = times.indexOfLast(WidgetTime::passed)
-    val current = last.takeIf { it >= 0 && it != SUNRISE }?.let { moment(it, "Now") }
-    val next = times.indices.firstOrNull { it != SUNRISE && !times[it].passed }?.let { moment(it, "Next") }
-        ?: Moment(following.name, following.clock, null, "Tomorrow")
+    val current get() = last.takeIf { it >= 0 && it != SUNRISE }?.let { moment(it, LookScenesText.now) }
+    val next get() = times.indices.firstOrNull { it != SUNRISE && !times[it].passed }?.let { moment(it, PrayerTimetableText.next) }
+        ?: Moment(following.name, following.clock, null, PrayerTimetableText.tomorrow)
     val first = current ?: next
     val second = if (current != null) next else moment(SUNRISE, "")
     val selected = if (choices.highlight == Highlight.Next) next else current

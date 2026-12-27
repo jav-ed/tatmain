@@ -3,6 +3,8 @@ package com.example.quran.core.download
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.InstallProgress
 import com.example.quran.core.download.model.PackState
+import com.example.quran.core.language.words.DownloadsReadingText
+import com.example.quran.core.language.words.SharedActionsText
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -11,20 +13,25 @@ import kotlinx.coroutines.flow.StateFlow
  * (Project_Manag/Docs/Brand/honoring_The_Quran.md): we name what is fetched by its language, [READING_NAME], never "the Quran" as a thing that is downloaded; the check is of the download,
  * never of the Quran.
  */
-enum class LoaderStep(val label: String, val words: String) {
-    Downloaded("Downloaded", "Downloading $READING_NAME"),
-    FinalChecks("Final checks", "Checking the download"),
-    Inclusion("Inclusion", "Adding $READING_NAME to the app"),
+enum class LoaderStep(private val labelWords: () -> String, private val wordsWords: () -> String) {
+    Downloaded({ DownloadsReadingText.downloaded }, { DownloadsReadingText.downloading(READING_NAME) }),
+    FinalChecks({ DownloadsReadingText.finalChecks }, { DownloadsReadingText.checking }),
+    Inclusion({ DownloadsReadingText.inclusion }, { DownloadsReadingText.adding(READING_NAME) });
+
+    val label: String get() = labelWords()
+    val words: String get() = wordsWords()
 }
 
 /** How the reading pack is named wherever a reader sees it: the language, then (Quran). The one place to change it (Brand/honoring_The_Quran.md). */
-const val READING_NAME = "Arabic (Quran)"
+val READING_NAME: String get() = DownloadsReadingText.arabicQuran
 
 /** The one thing a reader can do from the loader once it has stopped. */
-enum class LoaderAction(val word: String) {
-    TryAgain("Try again"),
-    Continue("Continue"),
-    OpenDownloads("Open Downloads"),
+enum class LoaderAction(private val wordWords: () -> String) {
+    TryAgain({ SharedActionsText.tryAgain }),
+    Continue({ SharedActionsText.goOn }),
+    OpenDownloads({ DownloadsReadingText.openDownloads });
+
+    val word: String get() = wordWords()
 }
 
 /**
@@ -51,11 +58,11 @@ sealed interface ReadingLoad {
 class ReadingLoader(val load: StateFlow<ReadingLoad>, val perform: (LoaderAction) -> Unit)
 
 /** What a finished first install says: the one alhamdulillah of the moment, then it leaves. */
-const val READING_DONE_WORDS = "Alhamdulillah, $READING_NAME is ready to read."
+val READING_DONE_WORDS: String get() = DownloadsReadingText.ready(READING_NAME)
 
-private const val NOT_DOWNLOADED_WORDS = "$READING_NAME has not been downloaded yet."
-private const val PAUSED_WORDS = "The download of $READING_NAME is paused."
-private const val WAITING_FOR_WIFI_WORDS = "Waiting for Wi-Fi to download $READING_NAME. It begins when you are connected, or turn Wi-Fi only off in Downloads."
+private val NOT_DOWNLOADED_WORDS: String get() = DownloadsReadingText.notYet(READING_NAME)
+private val PAUSED_WORDS: String get() = DownloadsReadingText.paused(READING_NAME)
+private val WAITING_FOR_WIFI_WORDS: String get() = DownloadsReadingText.waitingWifi(READING_NAME)
 
 /**
  * What the loader shows for [state] of [pack]. The pack is ready when it is placed, but the text is in the app only once it is read: until [textRead] the last step still runs.

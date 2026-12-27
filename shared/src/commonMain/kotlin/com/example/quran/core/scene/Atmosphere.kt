@@ -1,8 +1,12 @@
 package com.example.quran.core.scene
 
+import com.example.quran.core.language.words.LookAtmosphereText
+
 /** Each effect has its own switch. The scene's authored weather stays a separate choice. */
-enum class Atmosphere(val label: String) {
-    Rain("Rain"), Snow("Snow"), Fireflies("Fireflies"), Leaves("Leaves & petals");
+enum class Atmosphere(private val labelWords: () -> String) {
+    Rain({ LookAtmosphereText.rain }), Snow({ LookAtmosphereText.snow }), Fireflies({ LookAtmosphereText.fireflies }), Leaves({ LookAtmosphereText.leavesAndPetals });
+
+    val label: String get() = labelWords()
 
     fun availableOn(picture: ScenePicture): Boolean {
         if (!hasAtmosphereShader || picture == ScenePicture.Ebru || picture == ScenePicture.Quiet || picture == ScenePicture.PlainSky) return false

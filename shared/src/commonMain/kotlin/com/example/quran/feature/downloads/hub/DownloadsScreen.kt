@@ -28,6 +28,8 @@ import com.example.quran.core.download.policy.DownloadNetwork
 import com.example.quran.core.download.storage.DiskRoom
 import com.example.quran.core.download.storage.readDiskRoom
 import com.example.quran.core.download.storage.storageByKind
+import com.example.quran.core.language.words.DownloadsPageText
+import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.updates.Updates
 import com.example.quran.feature.downloads.controls.DownloadControls
 import com.example.quran.feature.downloads.controls.DownloadRemovalSheet
@@ -99,7 +101,7 @@ fun DownloadsScreen(
     val scope = rememberCoroutineScope()
 
     Box {
-        PageScaffold(title = "Downloads", onBack = onBack) {
+        PageScaffold(title = DownloadsPageText.title, onBack = onBack) {
             if (offline) OfflineNotice()
             if (waits) {
                 UpdatesHeading()
@@ -108,7 +110,7 @@ fun DownloadsScreen(
             }
             StorageCard(byKind, room?.free, checking = totals?.complete != true)
             if (onItsWay.isNotEmpty()) OnItsWay(center, onItsWay, states) { openId = it }
-            SectionLabel("What you can add")
+            SectionLabel(DownloadsPageText.canAdd)
             // The page spaces its children; rows and their dividers sit together in one child, so the list keeps the rhythm of one list.
             Column {
                 totals?.summaries.orEmpty().forEachIndexed { index, summary ->
@@ -120,10 +122,10 @@ fun DownloadsScreen(
                         end = when {
                             summary.pending -> KindEnd.None
                             byKind.getValue(summary.kind) > 0 -> KindEnd.Size(formatBytes(byKind.getValue(summary.kind)))
-                            else -> KindEnd.Word("Browse")
+                            else -> KindEnd.Word(SharedActionsText.browse)
                         },
                         onClick = if (summary.pending) null else { { onOpenKind(summary.kind) } },
-                        onClickLabel = "Open ${summary.kind.plural.lowercase()}",
+                        onClickLabel = DownloadsPageText.open(summary.kind.plural),
                     )
                 }
             }
@@ -134,15 +136,15 @@ fun DownloadsScreen(
             val cache = room?.listeningCache
             val clear = support?.clearListeningCache
             if (cache != null && clear != null) {
-                SectionLabel("Temporary")
+                SectionLabel(DownloadsPageText.temporary)
                 val action = { scope.launch { withContext(Dispatchers.IO) { clear() }; diskRevision++ }; Unit }
                 KindRow(
                     icon = LucideIcons.AudioLines,
-                    name = "Listening cache",
-                    line = if (cache > 0) "Heard online${FACT_SEPARATOR}${formatBytes(cache)}" else "Empty. Online listening fills it.",
-                    end = if (cache > 0) KindEnd.Word("Clear") else KindEnd.Word("Empty", quiet = true),
+                    name = DownloadsPageText.cache,
+                    line = if (cache > 0) DownloadsPageText.heardOnline(FACT_SEPARATOR, formatBytes(cache)) else DownloadsPageText.cacheEmpty,
+                    end = if (cache > 0) KindEnd.Word(SharedActionsText.clear) else KindEnd.Word(DownloadsPageText.empty, quiet = true),
                     onClick = if (cache > 0) action else null,
-                    onClickLabel = "Clear the listening cache",
+                    onClickLabel = DownloadsPageText.clearCache,
                 )
             }
             DownloadControls(center, plan) { requested = it.packs.mapTo(mutableSetOf()) { pack -> pack.id } }

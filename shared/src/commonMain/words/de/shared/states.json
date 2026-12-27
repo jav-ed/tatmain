@@ -6,5 +6,6 @@
   "comma": "{first}, {second}",
   "expanded": "Aufgeklappt",
   "collapsed": "Zugeklappt",
-  "thousands": "."
+  "thousands": ".",
+  "decimal": ","
 }

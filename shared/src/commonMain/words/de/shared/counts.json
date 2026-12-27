@@ -1,0 +1,13 @@
+{
+  "surahs": {"one": "{count} Sure", "other": "{count} Suren"},
+  "juz": {"one": "{count} Juz", "other": "{count} Juz"},
+  "languages": {"one": "{count} Sprache", "other": "{count} Sprachen"},
+  "reciters": {"one": "{count} Rezitator", "other": "{count} Rezitatoren"},
+  "voices": {"one": "{count} Stimme", "other": "{count} Stimmen"},
+  "photographs": {"one": "{count} Foto", "other": "{count} Fotos"},
+  "translations": {"one": "{count} Übersetzung", "other": "{count} Übersetzungen"},
+  "fonts": {"one": "{count} Schrift", "other": "{count} Schriften"},
+  "backgrounds": {"one": "{count} Hintergrund", "other": "{count} Hintergründe"},
+  "texts": {"one": "{count} Text", "other": "{count} Texte"},
+  "downloads": {"one": "{count} Download", "other": "{count} Downloads"}
+}

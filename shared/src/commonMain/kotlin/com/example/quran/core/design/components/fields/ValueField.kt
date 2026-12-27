@@ -41,6 +41,8 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedControlsText
 
 /**
  * A one-line field with its name above it, for a value the reader types in (a latitude, a time zone). [hint] shows while the field is empty, [problem] is a sentence under
@@ -95,10 +97,10 @@ fun ValueField(
                     // Words, not an eye: a single eye recalls the Dajjal, so no eye is drawn anywhere (owner's rule, DESIGN.md).
                     if (secret) {
                         Box(
-                            Modifier.heightIn(min = Spacing.touchTarget).clip(ControlStyle.inline).semantics { contentDescription = if (shown) "Hide what you typed" else "Show what you typed" }
+                            Modifier.heightIn(min = Spacing.touchTarget).clip(ControlStyle.inline).semantics { contentDescription = if (shown) SharedControlsText.hideTyped else SharedControlsText.showTyped }
                                 .clickable(role = Role.Button) { shown = !shown }.padding(horizontal = Spacing.m),
                             contentAlignment = Alignment.Center,
-                        ) { QuranText(if (shown) "Hide" else "Show", typography.label, color = colors.textSecondary) }
+                        ) { QuranText(if (shown) SharedActionsText.hide else SharedActionsText.show, typography.label, color = colors.textSecondary) }
                     }
                 }
             },

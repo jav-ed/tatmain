@@ -1,6 +1,9 @@
 package com.example.quran.core.scene
 
 import com.example.quran.core.download.model.DownloadPack
+import com.example.quran.core.language.words.LookScenesText
+import com.example.quran.core.language.words.LookStylesText
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.scene.painted.PaintedLandscape
 import com.example.quran.core.scene.painted.pack
 import com.example.quran.core.scene.painted.packId
@@ -16,38 +19,41 @@ import com.example.quran.core.scene.web.WebPlace
  * with its own scene shader, so it offers no light and the motion of its scene and the available atmosphere effects ([offers]). The plain sky is the one background that needs no download besides Ebru and the quiet page.
  */
 enum class ScenePicture(
-    val label: String,
-    val line: String,
+    private val labelWords: () -> String,
+    private val lineWords: () -> String,
     val usesTheme: Boolean,
     val followsLight: Boolean,
     val painted: PaintedLandscape? = null,
     val place: WebPlace? = null,
 ) {
-    Dunes("Dunes by the hour", "The sun and the sky follow the hour", usesTheme = false, followsLight = true, painted = PaintedLandscape.Dunes),
-    Oasis("Oasis", "Palms by still water, in the light of the hour", usesTheme = false, followsLight = true, painted = PaintedLandscape.Oasis),
-    OliveTree("Olive tree", "An old olive tree on pale hills", usesTheme = false, followsLight = true, painted = PaintedLandscape.Olive),
-    Coast("By the sea", "A boat on the sea, its light on the water", usesTheme = false, followsLight = true, painted = PaintedLandscape.Coast),
-    MountainLake("Mountain lake", "A painted lake under mountains, in the light of the hour", usesTheme = false, followsLight = true, painted = PaintedLandscape.Stillwater),
-    SunlitCourtyard("Sunlit courtyard", "A painted courtyard; the sun crosses its tiles with the hour", usesTheme = false, followsLight = true, painted = PaintedLandscape.Courtyard),
-    DistantStorm("Distant storm", "A painted plain with a storm turning far away", usesTheme = false, followsLight = true, painted = PaintedLandscape.Tornado),
-    Grotto("Blue grotto", "Light falls into a cave over clear water", usesTheme = false, followsLight = true, painted = PaintedLandscape.Grotto),
-    RainOnGlass("Rain on glass", "A garden seen through a window in the rain", usesTheme = false, followsLight = true, painted = PaintedLandscape.Rain),
-    Lattice("Lattice light", "Light through a lattice moves across a wall with the hour", usesTheme = false, followsLight = true, painted = PaintedLandscape.Lattice),
-    Moon("Moon of the month", "A night with the moon of the day", usesTheme = false, followsLight = true, painted = PaintedLandscape.Moon),
+    Dunes({ LookScenesText.dunes }, { LookScenesText.dunesLine }, usesTheme = false, followsLight = true, painted = PaintedLandscape.Dunes),
+    Oasis({ LookScenesText.oasis }, { LookScenesText.oasisLine }, usesTheme = false, followsLight = true, painted = PaintedLandscape.Oasis),
+    OliveTree({ LookScenesText.oliveTree }, { LookScenesText.oliveTreeLine }, usesTheme = false, followsLight = true, painted = PaintedLandscape.Olive),
+    Coast({ LookScenesText.sea }, { LookScenesText.seaLine }, usesTheme = false, followsLight = true, painted = PaintedLandscape.Coast),
+    MountainLake({ LookScenesText.lake }, { LookScenesText.lakeLine }, usesTheme = false, followsLight = true, painted = PaintedLandscape.Stillwater),
+    SunlitCourtyard({ LookScenesText.courtyard }, { LookScenesText.courtyardLine }, usesTheme = false, followsLight = true, painted = PaintedLandscape.Courtyard),
+    DistantStorm({ LookScenesText.storm }, { LookScenesText.stormLine }, usesTheme = false, followsLight = true, painted = PaintedLandscape.Tornado),
+    Grotto({ LookScenesText.grotto }, { LookScenesText.grottoLine }, usesTheme = false, followsLight = true, painted = PaintedLandscape.Grotto),
+    RainOnGlass({ LookScenesText.glass }, { LookScenesText.glassLine }, usesTheme = false, followsLight = true, painted = PaintedLandscape.Rain),
+    Lattice({ LookScenesText.lattice }, { LookScenesText.latticeLine }, usesTheme = false, followsLight = true, painted = PaintedLandscape.Lattice),
+    Moon({ LookScenesText.moon }, { LookScenesText.moonLine }, usesTheme = false, followsLight = true, painted = PaintedLandscape.Moon),
     // Marbling drawn by its shader alone: in the app, no download, so it is the picture of the home while a chosen painting is not on the phone
     // (the first finished look). Its shader has no weather, so Breeze only runs the marbling and a still picture stands still.
-    Ebru("Ebru", "Combed marbling that slowly moves", usesTheme = false, followsLight = true, painted = PaintedLandscape.Ebru),
-    AqsaSunset("Al-Aqsa at sunset", "Al-Aqsa and its olive trees as the sun sets", usesTheme = false, followsLight = false, place = WebPlace.Aqsa),
-    AqsaBlue("Al-Aqsa at blue hour", "Al-Aqsa under the blue sky after sunset", usesTheme = false, followsLight = false, place = WebPlace.AqsaBlue),
-    Makkah("Makkah", "The Kaaba and its courtyard under a young moon", usesTheme = false, followsLight = false, place = WebPlace.Makkah),
-    Madinah("Madinah", "Masjid an-Nabawi under an evening sky", usesTheme = false, followsLight = false, place = WebPlace.Madinah),
-    Java("Java", "Rice terraces and a mosque among palms", usesTheme = false, followsLight = false, place = WebPlace.Java),
-    Sahel("Sahel", "A mosque of earth after sunset", usesTheme = false, followsLight = false, place = WebPlace.Sahel),
-    Andalusia("Andalusia", "A garden of Al-Andalus by night", usesTheme = false, followsLight = false, place = WebPlace.Andalusia),
-    Dusk("Dusk", "A mosque by the water at dusk", usesTheme = false, followsLight = false, place = WebPlace.Dusk),
-    Fjord("Fjord", "Snowy mountains over still water at night", usesTheme = false, followsLight = false, place = WebPlace.Fjord),
-    PlainSky("Plain sky", "A calm night sky, nothing to download", usesTheme = false, followsLight = false),
-    Quiet("Quiet page", "No picture, only the day", usesTheme = true, followsLight = false);
+    Ebru({ LookScenesText.ebru }, { LookScenesText.ebruLine }, usesTheme = false, followsLight = true, painted = PaintedLandscape.Ebru),
+    AqsaSunset({ LookScenesText.aqsaSunset }, { LookScenesText.aqsaSunsetLine }, usesTheme = false, followsLight = false, place = WebPlace.Aqsa),
+    AqsaBlue({ LookScenesText.aqsaBlue }, { LookScenesText.aqsaBlueLine }, usesTheme = false, followsLight = false, place = WebPlace.AqsaBlue),
+    Makkah({ SharedPlacesText.makkah }, { LookScenesText.makkahLine }, usesTheme = false, followsLight = false, place = WebPlace.Makkah),
+    Madinah({ SharedPlacesText.madinah }, { LookScenesText.madinahLine }, usesTheme = false, followsLight = false, place = WebPlace.Madinah),
+    Java({ LookScenesText.java }, { LookScenesText.javaLine }, usesTheme = false, followsLight = false, place = WebPlace.Java),
+    Sahel({ LookScenesText.sahel }, { LookScenesText.sahelLine }, usesTheme = false, followsLight = false, place = WebPlace.Sahel),
+    Andalusia({ LookScenesText.andalusia }, { LookScenesText.andalusiaLine }, usesTheme = false, followsLight = false, place = WebPlace.Andalusia),
+    Dusk({ LookStylesText.dusk }, { LookScenesText.mosqueLine }, usesTheme = false, followsLight = false, place = WebPlace.Dusk),
+    Fjord({ LookScenesText.fjord }, { LookScenesText.fjordLine }, usesTheme = false, followsLight = false, place = WebPlace.Fjord),
+    PlainSky({ LookScenesText.plainSky }, { LookScenesText.plainSkyLine }, usesTheme = false, followsLight = false),
+    Quiet({ LookScenesText.quietPage }, { LookScenesText.quietPageLine }, usesTheme = true, followsLight = false);
+
+    val label: String get() = labelWords()
+    val line: String get() = lineWords()
 
     companion object {
         // Both stores save names. A picture taken out of the app opens the one that took its place: the photograph the dunes (owner, 2026-11), the tree, the town,
@@ -116,7 +122,10 @@ enum class ScenePicture(
 fun picturesWith(ready: ReadyPlaces): List<ScenePicture> = ScenePicture.entries.filter(ready::has)
 
 /** What the light of a picture does with the hour. The fixed light stays a bright day; sun and moon cross the sky and the sky takes the colors of the hour. */
-enum class SceneLight(val label: String, val line: String) {
-    Fixed("Fixed light", "A bright sky that stays as it is"),
-    SunAndMoon("Follow the day", "They cross the sky with the hour"),
+enum class SceneLight(private val labelWords: () -> String, private val lineWords: () -> String) {
+    Fixed({ LookScenesText.fixedLight }, { LookScenesText.fixedLightLine }),
+    SunAndMoon({ LookScenesText.followDay }, { LookScenesText.followDayLine });
+
+    val label: String get() = labelWords()
+    val line: String get() = lineWords()
 }

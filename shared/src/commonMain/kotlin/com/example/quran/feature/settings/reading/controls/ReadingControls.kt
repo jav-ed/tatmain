@@ -12,6 +12,8 @@ import com.example.quran.core.design.components.pickers.TabsSection
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.pickers.ReciterPicker
 import com.example.quran.core.design.components.pickers.TranslationPicker
+import com.example.quran.core.language.words.DownloadsKindsText
+import com.example.quran.core.language.words.SettingsReadingText
 import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.ReaderLayout
 import com.example.quran.core.design.backdrop.ReaderBackground
@@ -69,12 +71,12 @@ fun TopicControls(
                 // Side by side is offered where there is room for it. A saved choice of it stays shown, so the control tells the truth.
                 val layouts = ReaderLayout.entries.filter { it != ReaderLayout.SideBySide || wide || settings.layout == it }
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    if (!alone) QuranText("View", typography.label, color = QuranTheme.colors.ornamentText)
+                    if (!alone) QuranText(SettingsReadingText.view, typography.label, color = QuranTheme.colors.ornamentText)
                     LayoutPicker(settings.layout, layouts, { layout -> onChange { it.copy(layout = layout) } })
                 }
                 SpacingSection(settings, onChange)
                 if (settings.layout == ReaderLayout.SideBySide && !wide) {
-                    QuranText("Side by side needs a wider screen, so the reader shows it stacked here.", typography.caption, color = QuranTheme.colors.textSecondary)
+                    QuranText(SettingsReadingText.needsWider, typography.caption, color = QuranTheme.colors.textSecondary)
                 }
             }
             SettingsTopic.Translation -> {
@@ -104,18 +106,18 @@ private fun BackgroundControls(settings: ReadingSettings, onChange: ((ReadingSet
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
         // Each background is shown as the reader draws it, so the choice is made by looking.
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            if (!alone) QuranText("Background", typography.label, color = QuranTheme.colors.ornamentText)
+            if (!alone) QuranText(DownloadsKindsText.background, typography.label, color = QuranTheme.colors.ornamentText)
             BackgroundPicker(settings.background, { background -> onChange { it.copy(background = background) } })
-            QuranText("The text always sits on a calm veil of the page color, so it reads the same on every background.", typography.caption, color = QuranTheme.colors.textSecondary)
+            QuranText(SettingsReadingText.veil, typography.caption, color = QuranTheme.colors.textSecondary)
         }
         // Only a background that moves has a movement to choose. Still is the reduce-motion choice (Q13).
         if (settings.background.moves) {
             if (LocalSystemReducesMotion.current) {
-                QuranText("Your phone asks for less motion, so the background stays still for now.", typography.caption, color = QuranTheme.colors.textSecondary)
+                QuranText(SettingsReadingText.lessMotion, typography.caption, color = QuranTheme.colors.textSecondary)
             }
-            TabsSection("Movement", listOf("Moving", "Still"), if (settings.animateBackground) 0 else 1, onSelect = { index -> onChange { it.copy(animateBackground = index == 0) } })
+            TabsSection(SettingsReadingText.movement, listOf(SettingsReadingText.moving, SettingsReadingText.still), if (settings.animateBackground) 0 else 1, onSelect = { index -> onChange { it.copy(animateBackground = index == 0) } })
             if (settings.background.moves && settings.animateBackground) {
-                QuranText("The background moves while a surah plays. While you read, it rests and saves your battery.", typography.caption, color = QuranTheme.colors.textSecondary)
+                QuranText(SettingsReadingText.movesWhilePlaying, typography.caption, color = QuranTheme.colors.textSecondary)
             }
         }
     }
@@ -124,7 +126,7 @@ private fun BackgroundControls(settings: ReadingSettings, onChange: ((ReadingSet
 @Composable
 private fun SpacingSection(settings: ReadingSettings, onChange: ((ReadingSettings) -> ReadingSettings) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        QuranText("Line spacing", QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
+        QuranText(SettingsReadingText.lineSpacing, QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
         LineSpacingPicker(settings.lineSpacing) { spacing -> onChange { it.copy(lineSpacing = spacing) } }
     }
 }

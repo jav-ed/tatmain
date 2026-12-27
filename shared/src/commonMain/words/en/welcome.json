@@ -6,5 +6,18 @@
   "continueOn": "Continue",
   "readingPreferences": "Reading preferences",
   "releaseLine": "What’s new and how to send feedback.",
-  "reciter": "Reciter"
+  "reciter": "Reciter",
+  "homeBackground": "Home background",
+  "pictureHere": "{name} is on your home. Tap another one to change it.",
+  "pictureComing": "{name} is downloading ({size}). You can go on: it opens on your home by itself.",
+  "pictureWifi": "{name} ({size}) comes when you are on Wi-Fi.",
+  "pictureTap": "{name} is not downloaded yet ({size}). Tap it to get it.",
+  "pictureNotYet": "{name} is not downloaded yet.",
+  "salam": "Assalamu alaikum",
+  "baraka": "May Allah put baraka in your reading.",
+  "replayAnimation": "Replay animation",
+  "resumeAnimation": "Resume animation",
+  "pauseAnimation": "Pause animation",
+  "reflection": "Our reflection",
+  "replayWelcome": "Replay welcome"
 }

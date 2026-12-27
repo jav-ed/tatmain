@@ -17,6 +17,11 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.LookScenesText
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.WidgetsLooksText
+import com.example.quran.core.language.words.WidgetsStudioText
 import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.scene.painted.readyPlaces
 import com.example.quran.widget.WidgetKind
@@ -35,7 +40,7 @@ internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection
     if (tab==2) {
         val list = owned ?: return
         val filtered = list.filter { matches(it.kind.title+" "+it.look.title+" "+it.kind.name+" "+it.look.treatment.title) }
-        if (filtered.isEmpty()) QuranText(if(list.isEmpty()) "Widgets you add to the home screen appear here." else "No matching widgets",QuranTheme.typography.body)
+        if (filtered.isEmpty()) QuranText(if(list.isEmpty()) WidgetsStudioText.none else WidgetsStudioText.noMatch,QuranTheme.typography.body)
         filtered.forEach { item ->
             key(item.id) {
                 Row(Modifier.fillMaxWidth().clickable { choose(item, item.preview) },verticalAlignment=Alignment.CenterVertically,
@@ -58,38 +63,38 @@ internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection
     val shared = Appearance(Treatment.Picture,collection)
     val paper = Appearance()
     val searchPaper = tab == 0 && query.isNotBlank() && query.trim().split(" ").any { part ->
-        part.length >= 3 && ("paper".startsWith(part, true) || PaperStyle.entries.any { it.title.startsWith(part, true) })
+        part.length >= 3 && (WidgetsLooksText.paper.startsWith(part, true) || PaperStyle.entries.any { it.title.startsWith(part, true) })
     }
     if (searchPaper) {
         var found = false
         for (style in PaperStyle.entries) {
-            val matching = WidgetKind.entries.filter { it != WidgetKind.Player && matches("Paper " + style.title + " " + it.title) }
+            val matching = WidgetKind.entries.filter { it != WidgetKind.Player && matches(WidgetsLooksText.paper + " " + style.title + " " + it.title) }
             if (matching.isEmpty()) continue
             found = true
             QuranText(style.title, QuranTheme.typography.entry)
             for (kind in matching) Tile(data, kind, paper.copy(paper = style), kind.sizes.first(), choose)
         }
-        if (!found) QuranText("No matching widgets", QuranTheme.typography.body)
+        if (!found) QuranText(WidgetsStudioText.noMatch, QuranTheme.typography.body)
         return
     }
     val arch = Appearance(Treatment.Arch)
     val landscape = Appearance(Treatment.Picture)
     val tree = Appearance(Treatment.Picture,ScenePicture.OliveTree)
     var allPrayer by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-    val prayer = matches("Prayer times next prayer timetable countdown adhan salah arch olive tree Al-Aqsa paper")
-    val reading = matches("Continue reading bookmark page ayah")
-    val date = matches("Hijri date calendar Gregorian")
+    val prayer = matches(WidgetsStudioText.findPrayer)
+    val reading = matches(WidgetsStudioText.findReading)
+    val date = matches(WidgetsStudioText.findDate)
     val players = listOf(Treatment.Halo, Treatment.Madinah, Treatment.Folio).filter {
-        tab == 0 && matches("Recitation player listen reciter audio play pause " + it.title)
+        tab == 0 && matches(WidgetsStudioText.findPlayer + " " + it.title)
     }
-    val daily = tab == 0 && matches("$TIMETABLE_TITLE daily timetable shade status bar all six horizon now next")
+    val daily = tab == 0 && matches(TIMETABLE_TITLE + " " + WidgetsStudioText.findTimetable)
     val countdown = Build.VERSION.SDK_INT >= 36 && tab == 0 &&
-        matches("$COUNTDOWN_TITLE notification timer progress lock screen status bar Now Bar")
-    if (!daily && !countdown && !prayer && !reading && !date && players.isEmpty()) QuranText("No matching widgets",QuranTheme.typography.body)
+        matches(COUNTDOWN_TITLE + " " + WidgetsStudioText.findCountdown)
+    if (!daily && !countdown && !prayer && !reading && !date && players.isEmpty()) QuranText(WidgetsStudioText.noMatch,QuranTheme.typography.body)
     if (prayer) {
         if (tab==0) Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-            QuranText("Prayer",QuranTheme.typography.entry,Modifier.weight(1f))
-            TextButton(if (allPrayer) "Show less" else "View all",{ allPrayer = !allPrayer })
+            QuranText(WidgetsStudioText.prayer,QuranTheme.typography.entry,Modifier.weight(1f))
+            TextButton(if (allPrayer) WidgetsStudioText.showLess else LookScenesText.viewAll,{ allPrayer = !allPrayer })
         }
         Tile(data,WidgetKind.Prayer,if(tab==1) shared else landscape,WidgetSize.Wide,choose)
         Row(horizontalArrangement=Arrangement.spacedBy(14.dp)) {
@@ -107,14 +112,14 @@ internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection
             Tile(data,WidgetKind.Prayer,arch,WidgetSize.Tall,choose)
         }
     }
-    if (daily) NotificationRow(TIMETABLE_TITLE, "Today’s times in the notification panel", LucideIcons.Bell, timetable)
-    if (countdown) NotificationRow(COUNTDOWN_TITLE, "Status bar and lock screen", LucideIcons.Timer, live)
+    if (daily) NotificationRow(TIMETABLE_TITLE, WidgetsStudioText.timetableWhere, LucideIcons.Bell, timetable)
+    if (countdown) NotificationRow(COUNTDOWN_TITLE, WidgetsStudioText.countdownWhere, LucideIcons.Timer, live)
     if (players.isNotEmpty()) {
         var expanded by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            QuranText("Listen", QuranTheme.typography.entry, Modifier.weight(1f))
+            QuranText(SharedActionsText.listen, QuranTheme.typography.entry, Modifier.weight(1f))
             if (players.size > 1 && query.isBlank()) {
-                TextButton(if (expanded) "Show less" else "View all", { expanded = !expanded })
+                TextButton(if (expanded) WidgetsStudioText.showLess else LookScenesText.viewAll, { expanded = !expanded })
             }
         }
         val visible = if (expanded || query.isNotBlank()) players else players.take(1)
@@ -124,11 +129,11 @@ internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection
         }
     }
     if (reading) {
-        if (tab==0) QuranText("Reading",QuranTheme.typography.entry)
+        if (tab==0) QuranText(WidgetsStudioText.reading,QuranTheme.typography.entry)
         Tile(data,WidgetKind.Reading,if(tab==1) shared else paper,WidgetSize.Strip,choose)
     }
     if (date && (tab==0 || !prayer)) {
-        QuranText("Calendar",QuranTheme.typography.entry)
+        QuranText(SharedPagesText.calendar,QuranTheme.typography.entry)
         Tile(data,WidgetKind.Date,if(tab==1) shared else paper,WidgetSize.Wide,choose)
     }
 }
@@ -144,7 +149,7 @@ private fun Tile(data: WidgetData,kind: WidgetKind,look: Appearance,size: Widget
         }
         val picture = look.scene(data.home)
         if (picture != null && !readyPlaces().has(picture)) {
-            QuranText("${picture.label} · Preview",QuranTheme.typography.caption,color=QuranTheme.colors.textSecondary)
+            QuranText(WidgetsStudioText.previewOf(picture.label),QuranTheme.typography.caption,color=QuranTheme.colors.textSecondary)
         }
     }
 }

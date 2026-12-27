@@ -8,6 +8,7 @@ import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.install.DownloadStore
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.transfer.DownloadFailure
+import com.example.quran.core.language.words.DownloadsFontsText
 import com.example.quran.core.settings.ReadingSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -85,7 +86,7 @@ class FontLibrary(private val store: DownloadStore?, private val scope: Coroutin
             val problems = mutableMapOf<LatinFont, String>()
             for (entry in catalog) {
                 if (store == null || !store.isReady(entry.pack)) {
-                    problems[entry.font] = previous.problems[entry.font] ?: "This font is not available on this phone."
+                    problems[entry.font] = previous.problems[entry.font] ?: DownloadsFontsText.notHere
                     continue
                 }
                 val loaded = previous.families[entry.font]
@@ -100,10 +101,10 @@ class FontLibrary(private val store: DownloadStore?, private val scope: Coroutin
                         memoryFont("${face.file.sha256}:$weight", bytes.getValue(face.file), FontWeight(weight), face.variable, checkNotNull(fontLoadingRoot) { "Installed fonts need a platform font-loading folder" })
                     } })
                 } catch (failure: DownloadFailure.ChangedAtSource) {
-                    problems[entry.font] = "The downloaded font could not be verified. Get it again to continue."
+                    problems[entry.font] = DownloadsFontsText.unverified
                 } catch (failure: IOException) {
                     store.remove(entry.pack)
-                    problems[entry.font] = "The downloaded font could not be opened. Get it again to continue."
+                    problems[entry.font] = DownloadsFontsText.notOpened
                 }
             }
             FontSnapshot(checked = true, families, problems)

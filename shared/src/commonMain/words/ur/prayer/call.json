@@ -96,5 +96,6 @@
   "preparingCall": "نماز کی اذان تیار ہو رہی ہے…",
   "callPlaying": "نماز کی اذان چل رہی ہے",
   "stopAdhan": "اذان روکیں",
-  "dismiss": "ہٹائیں"
+  "dismiss": "ہٹائیں",
+  "soundOf": "{prayer} کی آواز: {sound}"
 }

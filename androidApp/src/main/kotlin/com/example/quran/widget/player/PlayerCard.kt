@@ -1,5 +1,9 @@
 package com.example.quran.widget.player
 
+import com.example.quran.core.language.words.LookScenesText
+import com.example.quran.core.language.words.PlayerControlsText
+import com.example.quran.core.language.words.PrayerCallText
+import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.QuranApplication
 import com.example.quran.adhan.AdhanStatus
@@ -8,6 +12,7 @@ import com.example.quran.core.audio.Reciter
 import com.example.quran.core.audio.Reciters
 import com.example.quran.core.audio.resting.resting
 import com.example.quran.core.audio.spoken.TranslationVoice
+import com.example.quran.core.language.words.WidgetsLooksText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.SurahInfo
@@ -15,9 +20,11 @@ import com.example.quran.core.prayer.adhan.AdhanPlayback
 import com.example.quran.core.settings.DEFAULT_RECITER_ID
 import com.example.quran.widget.reading.Metadata
 
-internal enum class Command(val label: String) {
-    Play("Play"), Pause("Pause"), Previous("Previous ayah"), Next("Next ayah"),
-    Retry("Try again"), Cancel("Cancel loading")
+internal enum class Command(private val labelWords: () -> String) {
+    Play({ SharedActionsText.play }), Pause({ SharedActionsText.pause }), Previous({ PlayerControlsText.previousAyah }), Next({ PlayerControlsText.nextAyah }),
+    Retry({ SharedActionsText.tryAgain }), Cancel({ WidgetsLooksText.cancelLoading });
+
+    val label: String get() = labelWords()
 }
 
 internal fun adhanActive() = when (AdhanStatus.state.value) {
@@ -40,7 +47,7 @@ internal data class PlayerCard(
 ) {
     val voiceName get() = reading?.title ?: reciter.name
     val progress get() = ref.ayah.toFloat() / surah.ayahCount
-    val position get() = status ?: if (following) SharedPagesText.ayahOf(ref.ayah, surah.ayahCount) else "Whole surah"
+    val position get() = status ?: if (following) SharedPagesText.ayahOf(ref.ayah, surah.ayahCount) else PlayerControlsText.wholeSurah
     val spoken get() = listOf(surah.transliteratedName, voiceName, position).joinToString(", ")
 
     companion object {
@@ -68,15 +75,15 @@ internal data class PlayerCard(
                     state.reciter, metadata.surah(state.ayah.surah), state.ayah,
                     if (state.isPlaying) Command.Pause else Command.Play,
                     state.hasPrevious, state.hasNext, state.following,
-                    if (state.isBuffering && state.isPlaying) "Buffering…" else null, state.heard.aloneVoice,
+                    if (state.isBuffering && state.isPlaying) WidgetsLooksText.buffering else null, state.heard.aloneVoice,
                 )
                 is PlayerState.Preparing -> PlayerCard(state.reciter, metadata.surah(state.ayah.surah),
-                    state.ayah, Command.Cancel, false, false, false, "Loading…", app.player.mode.value.heard.aloneVoice)
+                    state.ayah, Command.Cancel, false, false, false, LookScenesText.loading, app.player.mode.value.heard.aloneVoice)
                 is PlayerState.Problem -> PlayerCard(state.reciter, metadata.surah(state.ayah.surah),
-                    state.ayah, if (state.retryable) Command.Retry else null, false, false, false, if (state.retryable) "Couldn’t play" else "Open app for details",
+                    state.ayah, if (state.retryable) Command.Retry else null, false, false, false, if (state.retryable) WidgetsLooksText.couldNotPlay else WidgetsLooksText.openForDetails,
                     app.player.mode.value.heard.aloneVoice)
             }
-            return if (adhanActive()) card.copy(action = null, previous = false, next = false, status = "Adhan")
+            return if (adhanActive()) card.copy(action = null, previous = false, next = false, status = PrayerCallText.adhan)
             else card
         }
     }

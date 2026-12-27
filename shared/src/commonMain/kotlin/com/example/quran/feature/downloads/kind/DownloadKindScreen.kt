@@ -42,14 +42,19 @@ import com.example.quran.core.download.actionWord
 import com.example.quran.core.download.countWords
 import com.example.quran.core.download.formatBytes
 import com.example.quran.core.download.rowWords
+import com.example.quran.core.language.words.DownloadsPageText
+import com.example.quran.core.language.words.PlayerRecitersText
+import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.feature.downloads.hub.FACT_SEPARATOR
 import com.example.quran.feature.downloads.hub.onRowAction
 
 /** What the list of a kind shows: everything, only what is on the phone, or only what can still be got. */
-private enum class Show(val label: String) {
-    All("All"),
-    OnPhone("On this phone"),
-    ToGet("To get"),
+private enum class Show(private val labelWords: () -> String) {
+    All({ DownloadsPageText.all }),
+    OnPhone({ PlayerRecitersText.onThisPhone }),
+    ToGet({ DownloadsPageText.toGet });
+
+    val label: String get() = labelWords()
 }
 
 /**
@@ -84,7 +89,7 @@ fun DownloadKindScreen(kind: AssetKind, center: DownloadCenter, onUse: ((Downloa
         }
         wanted && pack.matches(query)
     }
-    val groups = shown.groupBy { it.detail }.entries.sortedBy { it.key }
+    val groups = shown.groupBy { it.shownDetail }.entries.sortedBy { it.key }
     val picked = pick.picked(ofKind, states)
     // "Select all" is for what is in view: a search that narrows the list narrows it too.
     val inView = shown.filter { states.getValue(it.id).canBePicked() }
@@ -96,14 +101,14 @@ fun DownloadKindScreen(kind: AssetKind, center: DownloadCenter, onUse: ((Downloa
             title = kind.plural,
             onBack = onBack,
             actions = {
-                if (pick.picking) TextButton("Cancel", pick::stop)
-                else if (ofKind.any { states.getValue(it.id).canBePicked() }) TextButton("Select", pick::start)
+                if (pick.picking) TextButton(SharedActionsText.cancel, pick::stop)
+                else if (ofKind.any { states.getValue(it.id).canBePicked() }) TextButton(SharedActionsText.select, pick::start)
             },
             bottomBar = {
                 if (pick.picking) PickBar(
-                    chosen = if (picked.isEmpty()) "Nothing chosen yet" else "${picked.size} chosen",
-                    detail = if (picked.isEmpty()) "Tap the ones you want" else picked.totalWords(),
-                    getWords = if (picked.isEmpty()) "Get" else "Get ${picked.size}",
+                    chosen = if (picked.isEmpty()) DownloadsPageText.nothingChosen else DownloadsPageText.chosen(picked.size),
+                    detail = if (picked.isEmpty()) DownloadsPageText.tapWanted else picked.totalWords(),
+                    getWords = if (picked.isEmpty()) SharedActionsText.get else SharedActionsText.getThese(picked.size),
                     enabled = picked.isNotEmpty(),
                     onGet = { asking = true },
                 )
@@ -116,15 +121,15 @@ fun DownloadKindScreen(kind: AssetKind, center: DownloadCenter, onUse: ((Downloa
                 UnderlineTabs(Show.entries.map { it.label }, selected = show.ordinal, onSelect = { show = Show.entries[it] }, modifier = Modifier.padding(bottom = Spacing.s))
             }
             item(key = "count") {
-                QuranText("$here of ${ofKind.size} on this phone", typography.caption, color = colors.textSecondary, modifier = Modifier.padding(bottom = Spacing.s))
+                QuranText(DownloadsPageText.ofOnPhone(here, ofKind.size), typography.caption, color = colors.textSecondary, modifier = Modifier.padding(bottom = Spacing.s))
             }
             if (shown.isEmpty()) {
-                item(key = "none") { QuranText("Nothing fits that.", typography.body, color = colors.textSecondary) }
+                item(key = "none") { QuranText(DownloadsPageText.nothingFits, typography.body, color = colors.textSecondary) }
             }
             if (pick.picking && inView.isNotEmpty()) {
                 item(key = "select-all") {
                     Column(rowMotion()) {
-                        PickRow("Select all", "${inView.countWords()}${FACT_SEPARATOR}${formatBytes(inView.sumOf { it.bytes })}", allInView, onToggle = { pick.setAll(inView.map { it.id }, !allInView) })
+                        PickRow(SharedActionsText.selectAll, "${inView.countWords()}${FACT_SEPARATOR}${formatBytes(inView.sumOf { it.bytes })}", allInView, onToggle = { pick.setAll(inView.map { it.id }, !allInView) })
                         HairlineDivider()
                     }
                 }
@@ -168,11 +173,11 @@ fun DownloadKindScreen(kind: AssetKind, center: DownloadCenter, onUse: ((Downloa
 
 // The hint says what the search looks at: a translation has a translator and a language, a photograph only the reciter whose face it is.
 private fun AssetKind.searchHint(): String = when (this) {
-    AssetKind.Translation -> "Name, translator or language"
-    AssetKind.Font -> "Font name or style"
-    AssetKind.Adhan -> "Voice name"
-    AssetKind.Picture -> "Reciter's name"
-    AssetKind.Background -> "Background name"
+    AssetKind.Translation -> DownloadsPageText.hintTranslation
+    AssetKind.Font -> DownloadsPageText.hintFont
+    AssetKind.Adhan -> DownloadsPageText.hintVoice
+    AssetKind.Picture -> DownloadsPageText.hintReciter
+    AssetKind.Background -> DownloadsPageText.hintBackground
     AssetKind.SpokenTranslation -> error("The translations read aloud are listed by language, not in a list of a kind")
     AssetKind.Recitation -> error("Recitations are listed on the page of their reciters, not in a list of a kind")
     AssetKind.QuranText -> error("The Quran text has no list of its own")
@@ -182,6 +187,6 @@ private fun AssetKind.searchHint(): String = when (this) {
 private fun DownloadPack.matches(query: String): Boolean {
     val words = query.trim().split(' ').filter { it.isNotEmpty() }
     if (words.isEmpty()) return true
-    val haystack = listOfNotNull(title, detail, by).joinToString(" ")
+    val haystack = listOfNotNull(title, detail, shownDetail, by).joinToString(" ")
     return words.all { haystack.contains(it, ignoreCase = true) }
 }

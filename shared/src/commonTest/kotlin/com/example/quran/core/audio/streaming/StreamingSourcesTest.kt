@@ -44,6 +44,6 @@ class StreamingSourcesTest {
         assertNull(catalogue.source(file.path))
     }
 
-    private fun pack(file: PackFile) = DownloadPack("recitation:example:1", AssetKind.Recitation, "Example", "Example",
+    private fun pack(file: PackFile) = DownloadPack("recitation:example:1", AssetKind.Recitation, { "Example" }, { "Example" },
         Reciters.RaadAlKurdi.source.provider, License.MP3Quran, listOf(file))
 }

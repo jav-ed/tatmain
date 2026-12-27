@@ -29,6 +29,8 @@ import com.example.quran.core.design.marks.quran.ReadingNameText
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.formatBytes
 import com.example.quran.core.download.model.AssetKind
+import com.example.quran.core.language.words.DownloadsPageText
+import com.example.quran.core.language.words.PlayerRecitersText
 
 /**
  * The one strong moment of the downloads center: the room the downloads take, as the large figure of the app's serif, split in one bar with the names under it
@@ -41,28 +43,28 @@ internal fun StorageCard(byKind: Map<AssetKind, Long>, free: Long?, checking: Bo
     val typography = QuranTheme.typography
     val figures = typography.caption.copy(textDirection = TextDirection.ContentOrLtr)
     val total = byKind.values.sum()
-    val room = free?.let { "${formatBytes(it)} free" }
+    val room = free?.let { DownloadsPageText.free(formatBytes(it)) }
     // The recitations are read last. A figure shown before they are in would be too low and then change, so the card says what it is doing instead.
     if (checking) {
         // As tall as the finished card (measured on the emulator, 2026-10-29), so the rows below do not drop when the figure arrives.
         Column(modifier = Modifier.heightIn(min = CHECKING_CARD_HEIGHT), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            QuranText("On this phone", figures, color = colors.textSecondary)
-            QuranText("Checking your downloads", typography.body, color = colors.textSecondary)
+            QuranText(PlayerRecitersText.onThisPhone, figures, color = colors.textSecondary)
+            QuranText(DownloadsPageText.checking, typography.body, color = colors.textSecondary)
         }
         return
     }
     if (total == 0L) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-            QuranText("Read. Listen.\nEven offline.", typography.brand)
-            QuranText(listOfNotNull("Nothing downloaded yet", room?.let { "$it on this phone" }).joinToString(FACT_SEPARATOR), figures, color = colors.textSecondary)
+            QuranText(DownloadsPageText.hero, typography.brand)
+            QuranText(listOfNotNull(DownloadsPageText.nothingYet, room?.let { DownloadsPageText.roomOnPhone(it) }).joinToString(FACT_SEPARATOR), figures, color = colors.textSecondary)
         }
         return
     }
     val parts = storageSegments(byKind)
     Column(modifier = Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-        QuranText("On this phone", figures, color = colors.textSecondary)
+        QuranText(PlayerRecitersText.onThisPhone, figures, color = colors.textSecondary)
         QuranText(formatBytes(total), typography.display.copy(textDirection = TextDirection.ContentOrLtr))
-        QuranText(listOfNotNull("used by your downloads", room).joinToString(FACT_SEPARATOR), figures, color = colors.textSecondary)
+        QuranText(listOfNotNull(DownloadsPageText.usedBy, room).joinToString(FACT_SEPARATOR), figures, color = colors.textSecondary)
         Row(Modifier.padding(top = Spacing.m).fillMaxWidth().height(BAR_HEIGHT).clip(RoundedCornerShape(BAR_HEIGHT / 2)), horizontalArrangement = Arrangement.spacedBy(BAR_GAP)) {
             // A part too small to see still shows as a sliver, so it is not mistaken for nothing.
             parts.forEach { part -> Box(Modifier.weight(maxOf(part.bytes.toFloat(), total * MIN_SHARE)).fillMaxHeight().background(part.tone.color())) }

@@ -96,5 +96,6 @@
   "preparingCall": "Preparing the adhan of a call…",
   "callPlaying": "The adhan of a call is playing",
   "stopAdhan": "Stop adhan",
-  "dismiss": "Dismiss"
+  "dismiss": "Dismiss",
+  "soundOf": "{prayer} sound: {sound}"
 }

@@ -23,9 +23,11 @@ import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.signature.TatmainName
 import com.example.quran.core.design.signature.TatmainReflection
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.DownloadsSheetText
+import com.example.quran.core.language.words.PlayerQueueText
 import kotlinx.coroutines.delay
 
-private const val MESSAGE = "Getting everything ready"
+private val MESSAGE: String get() = DownloadsSheetText.gettingReady
 private const val LATE_MILLIS = 1_500L
 
 // Android's splash draws the drop (splash_drop.xml) in the middle of the window, its 108-unit icon at 288 dp. The drop's 64-unit square is
@@ -75,7 +77,7 @@ fun LoadingScreen(modifier: Modifier = Modifier) {
 
 @Composable
 private fun Bismillah(modifier: Modifier) {
-    QuranText("Bismillah", QuranTheme.typography.title, modifier, color = QuranTheme.colors.ornamentText)
+    QuranText(PlayerQueueText.bismillah, QuranTheme.typography.title, modifier, color = QuranTheme.colors.ornamentText)
 }
 
 @Composable

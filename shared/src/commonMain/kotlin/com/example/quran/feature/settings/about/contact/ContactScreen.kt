@@ -10,6 +10,7 @@ import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.components.rows.RowGroup
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SettingsContactText
 
 /**
  * How to reach us (owner, 2026-10-30; Project_Manag/Docs/Contact/contact_Plan.md): three reasons, each opening the reader's own email app with a draft, then the address to copy for anyone who
@@ -20,23 +21,23 @@ import com.example.quran.core.design.theme.QuranTheme
 fun ContactScreen(onBack: () -> Unit, found: String? = null) {
     val typography = QuranTheme.typography
     val opener = rememberMailOpener()
-    PageScaffold(title = "Contact us", onBack = onBack) {
-        NoWidowText("You can write to us about anything.", typography.entry)
+    PageScaffold(title = SettingsContactText.title, onBack = onBack) {
+        NoWidowText(SettingsContactText.lead, typography.entry)
         NoWidowText(
-            "A question, a mistake, a thought, or something in the app that you would like us to look at. We will inshallah answer.",
+            SettingsContactText.leadMore,
             typography.body, color = QuranTheme.colors.textSecondary,
         )
-        if (found != null) NoWidowText("What the check found is written into your letter.", typography.body)
-        RowGroup("What is it about?") {
+        if (found != null) NoWidowText(SettingsContactText.foundInLetter, typography.body)
+        RowGroup(SettingsContactText.whatAbout) {
             ContactReason.entries.forEach { reason ->
                 row { MenuRow(reason.title, reason.summary, { opener.open(contactDraft(reason, found)) }, icon = reason.icon) }
             }
         }
         if (opener.failed) NoMailNotice()
-        PageSection("Or write yourself") {
-            NoWidowText("Write from your own email app to", typography.body)
+        PageSection(SettingsContactText.writeYourself) {
+            NoWidowText(SettingsContactText.writeFrom, typography.body)
             AddressCopy()
-            NoWidowText("This app sends nothing. Your email app sends the letter, and only when you press send.", typography.caption, color = QuranTheme.colors.textSecondary)
+            NoWidowText(SettingsContactText.sendsNothing, typography.caption, color = QuranTheme.colors.textSecondary)
         }
     }
 }

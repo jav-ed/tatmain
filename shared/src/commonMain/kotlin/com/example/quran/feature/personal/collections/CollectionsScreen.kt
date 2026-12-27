@@ -20,6 +20,8 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.rowMotion
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PersonalSavedText
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.core.personal.AyahCollection
 import com.example.quran.core.personal.placesText
 import com.example.quran.feature.personal.EmptyState
@@ -34,19 +36,19 @@ fun CollectionsScreen(collections: List<AyahCollection>, onOpen: (id: String) ->
     val list = rememberLazyListState()
     LazyPageScaffold(
         state = list,
-        title = "Collections",
+        title = SharedPagesText.collections,
         onBack = onBack,
         actions = {
             if (collections.isNotEmpty() && !naming) {
-                IconSymbolButton(LucideIcons.Plus, "New collection", { list.requestScrollToItem(0); naming = true }, tint = QuranTheme.colors.text)
+                IconSymbolButton(LucideIcons.Plus, PersonalSavedText.newCollection, { list.requestScrollToItem(0); naming = true }, tint = QuranTheme.colors.text)
             }
         },
     ) {
         if (collections.isEmpty()) {
             item(key = "empty") {
                 EmptyState(
-                    LucideIcons.FolderPlus, "No collections yet",
-                    "Name your first collection, or hold an ayah while you read and choose Add to a collection.",
+                    LucideIcons.FolderPlus, PersonalSavedText.noCollections,
+                    PersonalSavedText.noCollectionsLine,
                     Modifier.padding(bottom = Spacing.xl),
                 )
             }
@@ -54,7 +56,7 @@ fun CollectionsScreen(collections: List<AyahCollection>, onOpen: (id: String) ->
         if (naming || collections.isEmpty()) {
             item(key = "create") {
                 NameEditor(
-                    "Name of the collection", "Create",
+                    PersonalSavedText.nameOfCollection, PersonalSavedText.create,
                     onSave = { naming = false; onCreate(it) },
                     modifier = Modifier.padding(bottom = Spacing.l),
                     focused = naming,

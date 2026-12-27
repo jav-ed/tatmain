@@ -8,6 +8,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.example.quran.core.design.components.controls.buttons.PlayRing
 import com.example.quran.core.design.components.controls.buttons.PlayRingState
+import com.example.quran.core.language.words.PlayerRecitersText
 
 /**
  * The round button that lets the reader hear a short recitation of a reciter before choosing the voice (feature A5): the shared [PlayRing], with the few files of the sample on their way
@@ -37,8 +38,8 @@ private fun SampleMark(state: SampleState, modifier: Modifier, onStage: Boolean)
 }
 
 internal fun sampleDescription(state: SampleState, reciterName: String): String = when (state) {
-    SampleState.Playing -> "Stop the recitation of $reciterName"
-    is SampleState.Getting -> "Getting the recitation of $reciterName"
-    is SampleState.Problem -> "Try again to hear $reciterName"
-    else -> "Hear a short recitation by $reciterName"
+    SampleState.Playing -> PlayerRecitersText.stopSample(reciterName)
+    is SampleState.Getting -> PlayerRecitersText.gettingSample(reciterName)
+    is SampleState.Problem -> PlayerRecitersText.retrySample(reciterName)
+    else -> PlayerRecitersText.hearSample(reciterName)
 }

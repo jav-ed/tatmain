@@ -27,6 +27,11 @@ import com.example.quran.core.design.scene.SkyNow
 import com.example.quran.core.design.scene.choice.gallery.BackgroundSelection
 import com.example.quran.core.design.scene.choice.gallery.BackgroundStrip
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.DownloadsKindsText
+import com.example.quran.core.language.words.PrayerTimetableText
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.WidgetsLooksText
+import com.example.quran.core.language.words.WidgetsStudioText
 import com.example.quran.feature.prayer.widget.PrayerWidgetState
 import com.example.quran.widget.WidgetKind
 import com.example.quran.widget.design.WidgetSize
@@ -59,7 +64,7 @@ internal fun WidgetEditor(
                 Preview(data,kind,look,size,Modifier.widthIn(max=height*size.ratio).padding(horizontal=4.dp).fillMaxWidth())
             }
             Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-                QuranText("Preview size",style.caption,Modifier.weight(1f),color.textSecondary)
+                QuranText(WidgetsStudioText.previewSize,style.caption,Modifier.weight(1f),color.textSecondary)
                 for (choice in kind.sizes.sortedBy { it.height }) {
                     val selected = size == choice
                     Box(Modifier.sizeIn(minWidth=54.dp,minHeight=48.dp).clip(CircleShape)
@@ -68,16 +73,16 @@ internal fun WidgetEditor(
                         QuranText(choice.label,style.label,edge.padding(horizontal=9.dp,vertical=7.dp),if(selected) color.ornamentText else color.textSecondary)
                     }
                 }
-                IconSymbolButton(LucideIcons.Maximize2,"Expand preview",{ expanded=true },Modifier.size(48.dp))
+                IconSymbolButton(LucideIcons.Maximize2,PrayerTimetableText.expand,{ expanded=true },Modifier.size(48.dp))
             }
         }
         val controls = @Composable {
-            if (player) NavigationTabs(listOf("Layout", "Details"), if (tab == 2) 1 else 0,
+            if (player) NavigationTabs(listOf(WidgetsStudioText.layout, SharedActionsText.details), if (tab == 2) 1 else 0,
                 { tab = if (it == 1) 2 else 0 }, Modifier.fillMaxWidth())
-            else NavigationTabs(listOf("Layout","Background","Details"),tab,{ tab=it },Modifier.fillMaxWidth())
+            else NavigationTabs(listOf(WidgetsStudioText.layout,DownloadsKindsText.background,SharedActionsText.details),tab,{ tab=it },Modifier.fillMaxWidth())
         }
         PageScaffold(kind.title,back,actions={
-            if (!busy && !missing) TextButton(if(editing) "Save" else "Add",{submit(size)})
+            if (!busy && !missing) TextButton(if(editing) SharedActionsText.save else WidgetsStudioText.add,{submit(size)})
         },pinned={
             if (!short) {
                 Column(Modifier.fillMaxWidth().padding(horizontal=20.dp)) { preview() }
@@ -87,18 +92,18 @@ internal fun WidgetEditor(
         },panelKey=tab,panelModifier=Modifier.background(if(short) color.background else color.surface)) {
             if (short) { preview(); controls() }
             if (example && (kind==WidgetKind.Next || kind==WidgetKind.Prayer)) {
-                QuranText("Example times for ${com.example.quran.widget.design.samplePlace.name}. Choose your place in Prayer times.",style.caption)
+                QuranText(WidgetsStudioText.exampleFor(com.example.quran.widget.design.samplePlace.name),style.caption)
             }
             if (problem!=null) QuranText(problem,style.body)
             if (missing) {
                 val wanted = checkNotNull(picture)
                 val status = selection.status(wanted)
-                TextButton(listOfNotNull("Download ${wanted.label}",status).joinToString(" · "),{ selection.tap(wanted) })
+                TextButton(listOfNotNull(WidgetsStudioText.getPicture(wanted.label),status).joinToString(" · "),{ selection.tap(wanted) })
             }
             when (tab) {
                 0 -> LayoutPanel(data,kind,look,change)
                 1 -> {
-                    SwitchRow("Follow Home",look.treatment==Treatment.Home,{ follow ->
+                    SwitchRow(WidgetsLooksText.followHome,look.treatment==Treatment.Home,{ follow ->
                         change(look.copy(treatment=if(follow) Treatment.Home else Treatment.Picture))
                     })
                     BackgroundStrip(picture ?: look.picture,selection,sky)
@@ -109,7 +114,7 @@ internal fun WidgetEditor(
         if(expanded) {
             Column(Modifier.fillMaxSize().background(color.background).safeDrawingPadding().padding(16.dp),
                 horizontalAlignment=Alignment.CenterHorizontally) {
-                IconSymbolButton(LucideIcons.X,"Close preview",{ expanded=false },Modifier.align(Alignment.End).size(48.dp))
+                IconSymbolButton(LucideIcons.X,WidgetsStudioText.closePreview,{ expanded=false },Modifier.align(Alignment.End).size(48.dp))
                 Box(Modifier.weight(1f).fillMaxWidth(),contentAlignment=Alignment.Center) {
                     Preview(data,kind,look,size,Modifier.fillMaxWidth())
                 }
@@ -124,7 +129,7 @@ private fun LayoutPanel(data: WidgetData, kind: WidgetKind, look: Appearance, ch
     val type = QuranTheme.typography
     val looks = if (kind == WidgetKind.Player) listOf(Treatment.Halo, Treatment.Madinah, Treatment.Folio)
         else listOf(Treatment.Paper,Treatment.Arch,Treatment.Picture)
-    QuranText("Design",type.entry)
+    QuranText(PrayerTimetableText.design,type.entry)
     SegmentedTabs(looks.map { it.title },if(look.treatment==Treatment.Home) 2 else looks.indexOf(look.treatment),{
         change(look.copy(treatment=looks[it]))
     })
@@ -132,10 +137,10 @@ private fun LayoutPanel(data: WidgetData, kind: WidgetKind, look: Appearance, ch
         PaperChoices(look.paper) { change(look.copy(paper = it)) }
     }
     if(kind==WidgetKind.Prayer) {
-        QuranText("Timetable",type.entry)
+        QuranText(WidgetsStudioText.timetable,type.entry)
         TimetableChoices(data.prayer,look.layout) { change(look.copy(layout=it)) }
     }
-    QuranText("Lettering",type.entry)
+    QuranText(WidgetsStudioText.lettering,type.entry)
     SegmentedTabs(listOf("Newsreader","Figtree"),if(look.serif) 0 else 1,{change(look.copy(serif=it==0))})
 }
 
@@ -148,23 +153,23 @@ private fun DetailPanel(kind: WidgetKind, look: Appearance, data: WidgetData, si
     Column {
         when (kind) {
             WidgetKind.Next,WidgetKind.Prayer -> {
-                SwitchRow("Time left",look.countdown,{change(look.copy(countdown=it))})
+                SwitchRow(WidgetsStudioText.timeLeft,look.countdown,{change(look.copy(countdown=it))})
                 if (look.countdown && !data.exactRedraw) {
-                    QuranText("To show time left, allow Alarms & reminders for Tatmain in Android settings.",
+                    QuranText(WidgetsStudioText.timeLeftLine,
                         QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
                 }
                 if (!onlyTimes) {
-                    SwitchRow("Date",look.date,{change(look.copy(date=it))})
+                    SwitchRow(WidgetsStudioText.date,look.date,{change(look.copy(date=it))})
                     // A place the phone found by itself has no name to show, so there is nothing to switch.
-                    if (ready?.place != null) SwitchRow("Place",look.place,{change(look.copy(place=it))})
-                    SwitchRow("Arabic prayer names",look.arabic,{change(look.copy(arabic=it))})
+                    if (ready?.place != null) SwitchRow(WidgetsStudioText.place,look.place,{change(look.copy(place=it))})
+                    SwitchRow(WidgetsStudioText.arabicPrayerNames,look.arabic,{change(look.copy(arabic=it))})
                 }
             }
-            WidgetKind.Player -> SwitchRow("Show progress", look.progress, { change(look.copy(progress = it)) })
-            WidgetKind.Date -> SwitchRow("Upcoming occasion",look.date,{change(look.copy(date=it))})
+            WidgetKind.Player -> SwitchRow(WidgetsStudioText.showProgress, look.progress, { change(look.copy(progress = it)) })
+            WidgetKind.Date -> SwitchRow(WidgetsStudioText.upcoming,look.date,{change(look.copy(date=it))})
             WidgetKind.Reading -> {
-                SwitchRow("Arabic name",look.arabic,{change(look.copy(arabic=it))})
-                SwitchRow("Reading progress",look.progress,{change(look.copy(progress=it))})
+                SwitchRow(WidgetsStudioText.arabicName,look.arabic,{change(look.copy(arabic=it))})
+                SwitchRow(WidgetsStudioText.readingProgress,look.progress,{change(look.copy(progress=it))})
             }
         }
     }

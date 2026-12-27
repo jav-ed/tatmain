@@ -1,0 +1,8 @@
+{
+  "changing": "Symbol wird geändert",
+  "wait": "Bitte warten",
+  "use": "{name} nehmen",
+  "title": "App-Symbol",
+  "lead": "Wähle, wie Tatmain auf deinem Startbildschirm aussieht.",
+  "failed": "Android konnte das App-Symbol nicht ändern. {why}"
+}

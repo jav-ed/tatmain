@@ -22,6 +22,7 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.theme.TypographyPreview
 import com.example.quran.core.design.typography.resized
 import com.example.quran.core.design.typography.translationFace
+import com.example.quran.core.language.words.SettingsReadingText
 import com.example.quran.feature.settings.reading.TextPreview
 import com.example.quran.feature.settings.reading.TextSample
 import com.example.quran.core.model.translation.TranslationChoice
@@ -47,12 +48,12 @@ fun TextSizeControls(
             SizePreview(sample, settings, arabic.value, translation.value)
             Spacer(Modifier.height(Spacing.l))
         }
-        SizeRuler("Arabic size", settings.arabicSize, MIN_ARABIC_SIZE..MAX_ARABIC_SIZE, draft = arabic,
+        SizeRuler(SettingsReadingText.arabicSize, settings.arabicSize, MIN_ARABIC_SIZE..MAX_ARABIC_SIZE, draft = arabic,
             onStep = { delta -> onChange { it.copy(arabicSize = (it.arabicSize + delta).coerceIn(MIN_ARABIC_SIZE, MAX_ARABIC_SIZE)) } },
             onSet = { size -> onChange { it.copy(arabicSize = size) } },
         )
         HairlineDivider(Modifier.padding(vertical = Spacing.s))
-        SizeRuler("Translation size", settings.translationSize, MIN_TRANSLATION_SIZE..MAX_TRANSLATION_SIZE, draft = translation,
+        SizeRuler(SettingsReadingText.translationSize, settings.translationSize, MIN_TRANSLATION_SIZE..MAX_TRANSLATION_SIZE, draft = translation,
             onStep = { delta -> onChange { it.copy(translationSize = (it.translationSize + delta).coerceIn(MIN_TRANSLATION_SIZE, MAX_TRANSLATION_SIZE)) } },
             onSet = { size -> onChange { it.copy(translationSize = size) } },
         )
@@ -87,8 +88,8 @@ internal fun SizeRuler(
     onSet: (Float) -> Unit,
     draft: MutableState<Float?> = remember(label, size) { mutableStateOf<Float?>(null) },
     labelStyle: TextStyle = QuranTheme.typography.entry,
-    decreaseLabel: String = "Decrease $label",
-    increaseLabel: String = "Increase $label",
+    decreaseLabel: String = SettingsReadingText.decrease(label),
+    increaseLabel: String = SettingsReadingText.increase(label),
 ) {
     // Pinch zoom keeps its fractional size until the reader moves the ruler.
     val shown = draft.value ?: size

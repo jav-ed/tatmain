@@ -39,6 +39,7 @@ import com.example.quran.core.design.marks.ReciterPortrait
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PlayerRecitersText
 
 /** How many faces stand side by side: three on a phone, two where large text needs the room for the names, five on a wide window. */
 @Composable
@@ -67,7 +68,7 @@ private fun Face(reciter: Reciter, chosen: Boolean, onChoose: () -> Unit, onOpen
     val ring by animateColorAsState(if (chosen) colors.accent else colors.accent.copy(alpha = 0f), motionSpec(Motion.QUICK_MILLIS))
     Column(
         modifier.clip(RoundedCornerShape(CELL_CORNER))
-            .combinedClickable(onLongClickLabel = "Open the page of ${reciter.name}", onLongClick = onOpen, onClickLabel = "Use this reciter", onClick = onChoose)
+            .combinedClickable(onLongClickLabel = PlayerRecitersText.openPage(reciter.name), onLongClick = onOpen, onClickLabel = PlayerRecitersText.useThis, onClick = onChoose)
             .semantics(mergeDescendants = true) { role = Role.RadioButton; selected = chosen }
             .padding(vertical = Spacing.s, horizontal = Spacing.xs),
         horizontalAlignment = Alignment.CenterHorizontally,

@@ -30,6 +30,9 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SettingsIconText
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.core.settings.AppIcon
 import com.example.quran.core.settings.AppIcons
 import com.example.quran.resources.Res
@@ -73,9 +76,9 @@ internal fun AppIconHost(icons: AppIcons?, content: @Composable (AppIcon?, () ->
             var choice by rememberSaveable(showing) { mutableStateOf(current.name) }
             val selected = AppIcon.valueOf(choice)
             val foot = when {
-                busy -> FootAction.Blocked("Changing icon", "Please wait")
-                selected == current -> FootAction.Ready("Done", dismiss, icon = LucideIcons.Check)
-                else -> FootAction.Ready("Use ${selected.label}", {
+                busy -> FootAction.Blocked(SettingsIconText.changing, SettingsIconText.wait)
+                selected == current -> FootAction.Ready(SharedActionsText.done, dismiss, icon = LucideIcons.Check)
+                else -> FootAction.Ready(SettingsIconText.use(selected.label), {
                     if (!busy) {
                         busy = true
                         scope.launch {
@@ -97,10 +100,10 @@ internal fun AppIconHost(icons: AppIcons?, content: @Composable (AppIcon?, () ->
                 val colors = QuranTheme.colors
                 val type = QuranTheme.typography
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    QuranText("App icon", type.title, Modifier.weight(1f))
-                    IconSymbolButton(LucideIcons.X, "Close", dismiss)
+                    QuranText(SettingsIconText.title, type.title, Modifier.weight(1f))
+                    IconSymbolButton(LucideIcons.X, SharedPagesText.close, dismiss)
                 }
-                QuranText("Choose how Tatmain looks on your Home screen.", type.body, color = colors.textSecondary)
+                QuranText(SettingsIconText.lead, type.body, color = colors.textSecondary)
                 Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                     AppIcon.entries.forEach { icon ->
                         PreviewFrame(

@@ -26,9 +26,12 @@ import com.example.quran.core.design.components.rows.ChoiceRows
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PlayerHeardText
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.TranslationsChooseText
 
 /** The name of the page with every language, as the label over those at hand says it. */
-const val LANGUAGE = "Language"
+val LANGUAGE: String get() = SharedPagesText.language
 
 /** The languages this listener is likely to want ([TranslationVoices.atHand]) and the way to all of them. */
 @Composable
@@ -40,7 +43,7 @@ internal fun LanguagesAtHand(choice: HeardChoice, onAll: () -> Unit) {
             TranslationVoices.atHand(choice.voice, device, choice.used).forEach { other ->
                 ChoiceChip(other.ownName, selected = choice.translated && other == choice.voice, waiting = !choice.translated && other == choice.voice, onClick = { choice.hear(other) })
             }
-            ActionChip("All ${TranslationVoices.all.size} languages", onAll)
+            ActionChip(PlayerHeardText.allLanguages(TranslationVoices.all.size), onAll)
         }
     }
 }
@@ -51,21 +54,21 @@ internal fun LanguagesPage(choice: HeardChoice, onChosen: () -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     val found = remember(query) { TranslationVoices.all.filter { it.answers(query) } }
     Column {
-        SearchField(query, { query = it }, hint = "Language or reader", shortHint = "Search")
+        SearchField(query, { query = it }, hint = PlayerHeardText.languageOrReader, shortHint = SharedPagesText.search)
         ChoiceRows(found) { voice ->
-            ChoiceRow(voice.language, selected = choice.translated && voice == choice.voice, onClick = { choice.hear(voice); onChosen() }, titleStyle = QuranTheme.typography.body) {
+            ChoiceRow(voice.languageName, selected = choice.translated && voice == choice.voice, onClick = { choice.hear(voice); onChosen() }, titleStyle = QuranTheme.typography.body) {
                 // The language stands first in its own script; the line itself still runs like the page's own words.
                 QuranText(voice.inList, QuranTheme.typography.caption.copy(textDirection = TextDirection.Ltr), color = QuranTheme.colors.textSecondary)
             }
         }
-        if (found.isEmpty()) QuranText("No matches. Try another language or name.", QuranTheme.typography.body, Modifier.padding(vertical = Spacing.xl), color = QuranTheme.colors.textSecondary)
+        if (found.isEmpty()) QuranText(TranslationsChooseText.noMatch, QuranTheme.typography.body, Modifier.padding(vertical = Spacing.xl), color = QuranTheme.colors.textSecondary)
     }
 }
 
-private val TranslationVoice.inList: String get() = if (ownName == language) title else "$ownName · $title"
+private val TranslationVoice.inList: String get() = if (ownName == languageName) title else "$ownName · $title"
 
 /** Every word that was typed is found in a name of the language, the reader or the translation. */
 private fun TranslationVoice.answers(query: String): Boolean {
-    val names = listOf(language, ownName, title, translation)
+    val names = listOf(language, languageName, ownName, title, translation)
     return query.trim().split(' ').filter(String::isNotEmpty).all { word -> names.any { it.contains(word, ignoreCase = true) } }
 }

@@ -16,6 +16,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.example.quran.core.audio.PlayerState
 import com.example.quran.core.design.icons.IconSize
+import com.example.quran.core.language.words.PlayerControlsText
 import com.example.quran.feature.player.sheet.GlyphButton
 import com.example.quran.core.design.components.sheets.SHEET_SIDES
 import com.example.quran.core.design.components.sheets.SHEET_TOP
@@ -29,7 +30,7 @@ import com.example.quran.feature.player.sheet.PinnedLine
 import com.example.quran.feature.player.sheet.PlayerActions
 
 /** What a screen reader says for the way from a page of the player (Go to, Options) back to its face. */
-const val BACK_TO_PLAYER = "Back to the player"
+val BACK_TO_PLAYER: String get() = PlayerControlsText.backToPlayer
 
 /**
  * A page that a door of the face opens ("Go to", "Options"): the way back and the name of the page in the serif, then what the page holds, and the pinned line under them so the recitation can still be paused and

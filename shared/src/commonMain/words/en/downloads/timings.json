@@ -1,0 +1,19 @@
+{
+  "title": "Adhan word timings",
+  "about": "The times of the words come with your downloaded voices. You can also get them without the audio.",
+  "pending": "Update pending",
+  "noneHere": "No timings on this phone",
+  "only": "Timings only",
+  "withVoice": "Included with the voice",
+  "forVoice": "{action} timings for {name}",
+  "checking": "Checking…",
+  "notChecked": "Not checked yet",
+  "upToDate": "Up to date",
+  "justNow": "just now",
+  "minutesAgo": "{count} min ago",
+  "hoursAgo": "{count} h ago",
+  "daysAgo": "{count} d ago",
+  "summary": "{count} · {lead}\nChecked {age} · Release {release}",
+  "check": "Check for updates",
+  "getAll": "Get all timings"
+}

@@ -1,0 +1,21 @@
+{
+  "hijriDate": "Datum nach der Hijra",
+  "paper": "Papier",
+  "arch": "Bogen",
+  "landscape": "Landschaft",
+  "followHome": "Wie die Startseite",
+  "halo": "Lichtkranz",
+  "folio": "Buchseite",
+  "bookplate": "Buchschmuck",
+  "meridian": "Meridian",
+  "auto": "Automatisch",
+  "rows": "Reihen",
+  "list": "Liste",
+  "nextOnly": "Nur das nächste",
+  "getScene": "{name} unter Einstellungen → Widgets laden",
+  "cancelLoading": "Laden abbrechen",
+  "buffering": "Lädt nach…",
+  "couldNotPlay": "Ging nicht",
+  "openForDetails": "Öffne die App für mehr",
+  "inTime": "in {time}"
+}

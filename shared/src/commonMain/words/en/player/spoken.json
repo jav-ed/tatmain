@@ -1,0 +1,13 @@
+{
+  "title": "Translations read aloud",
+  "streams": "Heard over the internet, or kept on this phone.",
+  "downloads": "Download what you want to hear, by surah, by juz or whole.",
+  "gettingList": "Getting the list ready",
+  "theTranslation": "The translation",
+  "whole": "The whole translation",
+  "from": "From {name} ({address})",
+  "version": ", version {version}",
+  "hearing": "You hear this translation",
+  "hearThis": "Hear this translation",
+  "keptHere": "{what} on this phone"
+}

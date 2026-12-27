@@ -9,6 +9,7 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.download.model.License
+import com.example.quran.core.language.words.DownloadsSheetText
 
 /**
  * The ask before a download, said the same for one pack, for the whole recitation of a reciter and for the packs the reader picked: what it is and where it comes from, the terms in one line
@@ -21,10 +22,10 @@ import com.example.quran.core.download.model.License
  * The note under every offer to download (owner, 2026-12-02): we are not the provider, the app only fetches each file from its source and does not change it, and a
  * problem is welcome under Contact us. It promises no check: a file whose source gives no hash is only held to its size (PackInstaller).
  */
-private const val REUSED = "Files already on this phone are used again."
-private const val THEIRS = "These files are not ours: the app only fetches them from their source, unchanged."
-private const val TELL_US = "If you notice a problem with one, please tell us under Contact us in the menu."
-internal const val FROM_THEIR_SOURCE = "$REUSED $THEIRS $TELL_US"
+private val REUSED: String get() = DownloadsSheetText.usedAgain
+private val THEIRS: String get() = DownloadsSheetText.notOurs
+private val TELL_US: String get() = DownloadsSheetText.tellUs
+internal val FROM_THEIR_SOURCE: String get() = "$REUSED $THEIRS $TELL_US"
 
 /**
  * The note under an offer, true to who made the files (owner, 2026-12-17: a drawing of ours said "These files are not ours").
@@ -36,9 +37,9 @@ internal fun downloadNote(providers: Collection<DataProvider>): String {
 }
 
 private fun origin(provider: DataProvider): String = when (provider) {
-    DataProvider.OurDrawings -> "These drawings are our own, made for Tatmain and sent from our own server."
+    DataProvider.OurDrawings -> DownloadsSheetText.ourDrawings
     // Each face is cut to a square on our server, so "unchanged" would not be true here.
-    DataProvider.ReciterFaces -> "These pictures are not ours: our own server sends each one cut around the face, with the page it was taken from named in its credit."
+    DataProvider.ReciterFaces -> DownloadsSheetText.faces
     DataProvider.Tanzil, DataProvider.IslamicNetwork, DataProvider.MP3Quran, DataProvider.IslamHouse, DataProvider.QuranEnc, DataProvider.AlAdhan,
     DataProvider.GoogleFonts, DataProvider.Commons, DataProvider.TwoHolyMosques -> THEIRS
 }

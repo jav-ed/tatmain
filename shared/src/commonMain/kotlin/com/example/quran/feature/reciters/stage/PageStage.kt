@@ -29,6 +29,8 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.ReciterPortrait
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PlayerRecitersText
+import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.feature.reciters.ReciterLine
 import com.example.quran.feature.reciters.listLine
 import com.example.quran.feature.reciters.sample.SampleState
@@ -65,15 +67,15 @@ internal fun PageStage(reciter: Reciter, chosen: Boolean, sample: SampleState, o
             if (chosen) {
                 Row(Modifier.heightIn(min = Spacing.touchTarget).padding(horizontal = Spacing.m), Arrangement.spacedBy(Spacing.s), Alignment.CenterVertically) {
                     LucideIcon(LucideIcons.Check, colors.heroOrnament, size = IconSize.small)
-                    QuranText("This is your reciter", typography.label, color = colors.heroOrnament)
+                    QuranText(PlayerRecitersText.isYours, typography.label, color = colors.heroOrnament)
                 }
             } else {
-                StagePill(onChoose, filled = true) { QuranText("Use this reciter", typography.label, color = colors.heroDeep) }
+                StagePill(onChoose, filled = true) { QuranText(PlayerRecitersText.useThis, typography.label, color = colors.heroDeep) }
             }
         }
         val more = when (sample) {
             is SampleState.Problem -> sample.words
-            SampleState.Unavailable -> "Its recording is not on this phone"
+            SampleState.Unavailable -> PlayerRecitersText.recordingNotHere
             else -> null
         }
         if (more != null) QuranText(more, typography.caption, Modifier.padding(top = Spacing.m), color = colors.heroQuiet, textAlign = TextAlign.Center)
@@ -81,10 +83,10 @@ internal fun PageStage(reciter: Reciter, chosen: Boolean, sample: SampleState, o
 }
 
 private fun SampleState.word(): String = when (this) {
-    is SampleState.Getting -> "Getting it"
-    SampleState.Playing -> "Stop"
-    is SampleState.Problem -> "Try again"
-    else -> "Hear"
+    is SampleState.Getting -> PlayerRecitersText.gettingIt
+    SampleState.Playing -> SharedActionsText.stop
+    is SampleState.Problem -> SharedActionsText.tryAgain
+    else -> PlayerRecitersText.hear
 }
 
 private val FACE = 116.dp

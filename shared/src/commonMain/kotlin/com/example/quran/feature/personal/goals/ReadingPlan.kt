@@ -1,5 +1,6 @@
 package com.example.quran.feature.personal.goals
 
+import com.example.quran.core.language.words.SharedStatesText
 import com.example.quran.core.model.AyahNumbering
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.personal.ReadingGoal
@@ -66,8 +67,8 @@ fun ayahsPerDayToFinishIn(days: Int, total: Int): Int {
 /** The numbers the reader can step through for a goal of their own: small steps where a few ayat matter, larger ones where they do not. */
 val AYAHS_PER_DAY_STEPS: List<Int> = listOf(1, 2, 3, 5, 7, 10, 15, 20, 25, 30, 40, 50, 75, 100, 150, 200, 300, 500)
 
-/** A number with a comma between thousands: 6236 becomes "6,236". */
+/** A number with the sign the language puts between thousands: 6236 becomes "6,236", in German "6.236". */
 fun withThousands(number: Int): String {
     val digits = number.toString()
-    return digits.reversed().chunked(3).joinToString(",").reversed()
+    return digits.reversed().chunked(3).joinToString(SharedStatesText.thousands).reversed()
 }

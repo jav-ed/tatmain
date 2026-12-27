@@ -12,6 +12,7 @@ import com.example.quran.MainActivity
 import com.example.quran.OPEN_NOTICE_ACTION
 import com.example.quran.R
 import com.example.quran.START_ROUTE_EXTRA
+import com.example.quran.core.language.words.WidgetsLooksText
 import com.example.quran.navigation.readerLink
 import com.example.quran.widget.WidgetKind
 import com.example.quran.widget.design.drawing.Drawing
@@ -40,7 +41,7 @@ internal fun Drawing.views(context: Context, height: Float): RemoteViews = Remot
         setViewPadding(id, px(left), px(slot.y-slot.size), px(width-left-slot.width), px(height-slot.y-slot.size))
         setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_PX, density * slot.size)
         setTextColor(id,slot.color)
-        setChronometer(id,SystemClock.elapsedRealtime() + slot.target * 1000 - now,"in %s",true)
+        setChronometer(id,SystemClock.elapsedRealtime() + slot.target * 1000 - now,WidgetsLooksText.inTime("%s"),true)
         setChronometerCountDown(id,true)
     } else {
         setViewVisibility(id,View.GONE)

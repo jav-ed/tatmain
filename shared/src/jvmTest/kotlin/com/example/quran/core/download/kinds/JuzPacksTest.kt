@@ -27,7 +27,7 @@ class JuzPacksTest {
     )
     private val surahs = (1..114).map { surah ->
         DownloadPack(
-            RecitationPacks.packId(reciter.id, surah), AssetKind.Recitation, "Fixture $surah", reciter.name,
+            RecitationPacks.packId(reciter.id, surah), AssetKind.Recitation, { "Fixture $surah" }, { reciter.name },
             reciter.source.provider, License.Recitation,
             (1..5).map { ayah ->
                 val name = reciter.fileName(AyahRef(surah, ayah))
@@ -63,7 +63,7 @@ class JuzPacksTest {
     @Test
     fun aMisplacedCatalogueFileStopsWithItsExpectedAndActualPaths() {
         val broken = surahs.mapIndexed { index, pack ->
-            if (index != 1) pack else DownloadPack(pack.id, pack.kind, pack.title, pack.detail, pack.provider, pack.license,
+            if (index != 1) pack else DownloadPack(pack.id, pack.kind, { pack.title }, { pack.detail }, pack.provider, pack.license,
                 listOf(PackFile(pack.files[0].url, "Audio/wrong/002001.mp3", pack.files[0].sha256, 2)) + pack.files.drop(1))
         }
         val error = assertFailsWith<IllegalArgumentException> { JuzPacks.packsOf(reciter, metadata, broken) }

@@ -21,5 +21,19 @@
   "obligatory": "verpflichtend",
   "recommended": "empfohlen",
   "makkah": "Makkah",
-  "madinah": "Madinah"
+  "madinah": "Madinah",
+  "surahAyah": "{surah} · Ayah {ayah}",
+  "ayatListed": "die Ayat {numbers}",
+  "surahs": "Suren",
+  "from": "Von: {source}",
+  "namedAyah": "{surah}, Ayah {ayah}",
+  "namedAyat": "{surah}, Ayat {first} bis {last}",
+  "surahAyat": "{surah} · Ayat {first} bis {last}",
+  "ayahOfTotal": "Ayah {number} von {total}",
+  "ayatOfTotal": "Ayat {first} bis {last} von {total}",
+  "playing": "Läuft",
+  "paused": "Angehalten",
+  "listenTo": "{what} anhören",
+  "pauseThis": "{what} anhalten",
+  "resumeThis": "{what} fortsetzen"
 }

@@ -7,6 +7,7 @@ import android.media.session.PlaybackState
 import android.os.Build
 import android.os.SystemClock
 import android.view.KeyEvent
+import com.example.quran.core.language.words.PrayerCallText
 import com.example.quran.core.prayer.adhan.AdhanPlayback
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -25,7 +26,7 @@ import kotlinx.coroutines.launch
  * the rest are swallowed: there is nothing to skip to, and they must not wake the recitation either.
  */
 internal class AdhanButtons(context: Context, private val preview: Boolean, private val stop: () -> Unit, private val control: (Intent) -> Unit) {
-    private val session = MediaSession(context, "Adhan")
+    private val session = MediaSession(context, PrayerCallText.adhan)
     private var job: Job? = null
     private var released = false
 

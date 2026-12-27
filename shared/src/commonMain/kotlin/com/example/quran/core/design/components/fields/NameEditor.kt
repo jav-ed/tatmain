@@ -34,6 +34,7 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.SharedActionsText
 
 /** The editor owns the selection as well as the text. An explicit request to name something opens the keyboard. */
 @Composable
@@ -82,7 +83,7 @@ fun NameEditor(
             Modifier.fillMaxWidth(), enabled = name.text.isNotBlank(),
             icon = if (initial.isEmpty()) LucideIcons.Plus else LucideIcons.Check,
         )
-        if (onCancel != null) TextButton("Cancel", {
+        if (onCancel != null) TextButton(SharedActionsText.cancel, {
             manager.clearFocus()
             onCancel()
         }, Modifier.fillMaxWidth())

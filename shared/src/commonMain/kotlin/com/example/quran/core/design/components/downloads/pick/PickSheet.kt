@@ -22,6 +22,9 @@ import com.example.quran.core.download.askWords
 import com.example.quran.core.download.formatBytes
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.model.DownloadPack
+import com.example.quran.core.language.words.DownloadsPageText
+import com.example.quran.core.language.words.DownloadsSheetText
+import com.example.quran.core.language.words.SharedActionsText
 
 /**
  * The one ask before the packs the reader picked in a list: how many, how big in total and where they come from (said in the facts), the terms (one line for each licence), the choice. It is the frame and the
@@ -35,8 +38,8 @@ fun BoxScope.PickSheetLayer(
     onClose: () -> Unit,
     onGet: () -> Unit,
     /** The line under the kind's name: "3 chosen" for a pick in a list, the screen's own words for an ask it made itself (smart capture). */
-    heading: (List<DownloadPack>) -> String = { "${it.size} chosen" },
-    getWords: (List<DownloadPack>) -> String = { "Get ${it.size}" },
+    heading: (List<DownloadPack>) -> String = { DownloadsPageText.chosen(it.size) },
+    getWords: (List<DownloadPack>) -> String = { SharedActionsText.getThese(it.size) },
 ) {
     // The last picked packs are kept so closing the sheet (which clears the ticks) does not blank it before it has slid away.
     val last = remember { arrayOfNulls<List<DownloadPack>>(1) }
@@ -50,12 +53,12 @@ fun BoxScope.PickSheetLayer(
             DownloadSheetHeader(kind.plural, heading(shown), onClose)
             // Fonts are an ordinary size-and-Get choice, as in the sheet of a single font (owner, 2026-10-25).
             if (kind == AssetKind.Font) {
-                QuranText("Available offline after download", QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr), Modifier.fillMaxWidth())
+                QuranText(DownloadsSheetText.offlineAfter, QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr), Modifier.fillMaxWidth())
             } else {
                 AskBody(
                     facts = shown.askWords(),
                     licenses = shown.map { it.license }.distinct(),
-                    note = "They come one after the other. ${downloadNote(shown.map { it.provider })}",
+                    note = DownloadsSheetText.oneAfterOther(downloadNote(shown.map { it.provider })),
                 )
             }
         }

@@ -21,6 +21,9 @@ import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.install.DownloadRemovalPlan
 import com.example.quran.core.download.policy.DownloadNetwork
 import com.example.quran.core.download.WIFI_VPN_WORDS
+import com.example.quran.core.language.words.DownloadsPageText
+import com.example.quran.core.language.words.SharedCountsText
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.feature.downloads.hub.SectionLabel
 import com.example.quran.feature.downloads.hub.icon
 
@@ -36,27 +39,27 @@ internal fun DownloadControls(center: DownloadCenter, plan: DownloadRemovalPlan?
     center.policy?.let { policy ->
         val state by policy.state.collectAsState()
         if (state.canChoose || state.wifiOnly) {
-            SectionLabel("How it downloads")
-            SwitchRow("Download on Wi-Fi only", state.wifiOnly, policy::chooseWifiOnly, description = when {
-                !state.canChoose -> "This device cannot check Wi-Fi. Turn this off to download."
-                !state.wifiOnly -> "Uses your current connection, including mobile data."
+            SectionLabel(DownloadsPageText.how)
+            SwitchRow(DownloadsPageText.wifiOnly, state.wifiOnly, policy::chooseWifiOnly, description = when {
+                !state.canChoose -> DownloadsPageText.cannotCheck
+                !state.wifiOnly -> DownloadsPageText.anyConnection
                 state.network == DownloadNetwork.Vpn -> WIFI_VPN_WORDS
-                state.network == DownloadNetwork.Wifi -> "Downloads continue while Wi-Fi is available."
-                else -> "Downloads wait for a Wi-Fi connection."
+                state.network == DownloadNetwork.Wifi -> DownloadsPageText.whileWifi
+                else -> DownloadsPageText.waitWifi
             })
-            QuranText("This choice also applies to online listening.", caption, color = colors.textSecondary)
+            QuranText(DownloadsPageText.alsoListening, caption, color = colors.textSecondary)
         }
     }
     when {
-        removing != null -> QuranText("Removing downloads · ${removing!!.completed} of ${removing!!.total}", caption)
-        !complete -> QuranText("Checking your downloads", caption, color = colors.textSecondary)
+        removing != null -> QuranText(DownloadsPageText.removing(removing!!.completed, removing!!.total), caption)
+        !complete -> QuranText(DownloadsPageText.checking, caption, color = colors.textSecondary)
         // Apart from the kinds above, so a row that removes is never mistaken for one that adds.
         plan != null && plan.packs.isNotEmpty() -> Column {
-            SectionLabel("Clean up")
-            MenuRow("Remove downloads", "Extra files and unfinished downloads", { onAskRemoval(plan) }, icon = LucideIcons.Trash)
+            SectionLabel(DownloadsPageText.cleanUp)
+            MenuRow(DownloadsPageText.remove, DownloadsPageText.removeLine, { onAskRemoval(plan) }, icon = LucideIcons.Trash)
         }
     }
-    if (plan?.retained?.isNotEmpty() == true) QuranText("Kept because you're using them: ${plan.retained.joinToString()}.", caption, color = colors.textSecondary)
+    if (plan?.retained?.isNotEmpty() == true) QuranText(DownloadsPageText.kept(plan.retained.joinToString()), caption, color = colors.textSecondary)
 }
 
 /** This belongs to the page's full-screen Box, outside its scroll column. */
@@ -69,22 +72,22 @@ internal fun BoxScope.DownloadRemovalSheet(center: DownloadCenter, plan: Downloa
     val colors = QuranTheme.colors
     SheetHost(visible = asking, onDismiss = onDismiss) {
         SheetSurface(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-            QuranText("Remove downloads?", title)
+            QuranText(DownloadsPageText.removeAsk, title)
             if (plan == null || plan.packs.isEmpty()) {
-                QuranText("There are no extra downloads to remove just now.", body)
-                TextButton("Close", onDismiss)
+                QuranText(DownloadsPageText.nothingToRemove, body)
+                TextButton(SharedPagesText.close, onDismiss)
             } else {
-                val count = if (plan.packs.size == 1) "1 download" else "${plan.packs.size} downloads"
-                QuranText("$count will be removed from this phone. Unfinished downloads will be cancelled. You can get them again.", body)
-                QuranText("The files included with Tatmain, your notes and saved places stay.", caption, color = colors.textSecondary)
-                if (plan.retained.isNotEmpty()) QuranText("Kept because you're using them: ${plan.retained.joinToString()}.", caption, color = colors.textSecondary)
-                if (plan.packs.any { it.kind.isRecording }) QuranText("Playback will stop before recordings are removed.", caption, color = colors.textSecondary)
-                PrimaryButton("Remove downloads", {
+                val count = SharedCountsText.downloads(plan.packs.size)
+                QuranText(DownloadsPageText.willBeRemoved(count), body)
+                QuranText(DownloadsPageText.stays, caption, color = colors.textSecondary)
+                if (plan.retained.isNotEmpty()) QuranText(DownloadsPageText.kept(plan.retained.joinToString()), caption, color = colors.textSecondary)
+                if (plan.packs.any { it.kind.isRecording }) QuranText(DownloadsPageText.playbackStops, caption, color = colors.textSecondary)
+                PrimaryButton(DownloadsPageText.remove, {
                     if (plan.packs.any { it.kind.isRecording }) onBeforeAudioRemoval()
                     center.removeDownloads(plan)
                     onDismiss()
                 })
-                TextButton("Keep downloads", onDismiss)
+                TextButton(DownloadsPageText.keep, onDismiss)
             }
         }
     }

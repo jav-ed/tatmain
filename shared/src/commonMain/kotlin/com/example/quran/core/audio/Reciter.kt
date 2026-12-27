@@ -2,6 +2,7 @@ package com.example.quran.core.audio
 
 import com.example.quran.core.audio.timing.qud.QudVoice
 import com.example.quran.core.download.model.DataProvider
+import com.example.quran.core.language.words.PlayerQueueText
 import com.example.quran.core.model.AyahRef
 
 /**
@@ -61,17 +62,22 @@ data class Reciter(
  * What a page tells where a voice cannot start at an ayah (see [Reciter.startsAtAyah]): one sentence on every page that offers "from here" or Listen, so the listener learns it once. The reader's two
  * strips and the page of a dua use it.
  */
-const val CANNOT_START_AT_AYAH = "This recording cannot start at an ayah"
+val CANNOT_START_AT_AYAH: String get() = PlayerQueueText.cannotStart
 
 /** What the player says while a surah plays whose recording has a fault by QUD's report, as QUD asks of everyone who uses its times for such a recitation. */
-const val FAULT_REPORTED = "Part of this surah has a fault in this recording, as QUD Technologies reports"
+val FAULT_REPORTED: String get() = PlayerQueueText.fault
 
 /**
  * What is known about a recording, for the details under the reciter choice (feature A13). [recitation] is the narration and style in the
  * words the source uses, or null when the source does not say: the app never fills that in from memory. [bitrate] is how the audio is
  * encoded, as measured on the files.
  */
-data class ReciterDetails(val recitation: String?, val bitrate: String)
+class ReciterDetails(val recitation: String?, private val bitrateWords: () -> String) {
+    val bitrate: String get() = bitrateWords()
+}
+
+/** The files of a recording are not all encoded alike: "96 to 128 kbps". The generated list of voices (buildSrc, GenerateReciterCatalogue.kt) says it with this too. */
+fun bitrateBetween(lowest: Int, highest: Int): String = PlayerQueueText.bitrateBetween(lowest, highest)
 
 /** How a recitation is cut into files. The two shapes need different playing, see [PlaybackController]. */
 sealed interface AudioShape {
@@ -98,19 +104,21 @@ sealed interface AudioShape {
 enum class TimesSource { Files, Published, Qud, None }
 
 /** Where a recitation comes from, for the credits. The credit says where we get it from and no more: whose a recording is, is not ours to state (owner, 2026-12-02). */
-enum class AudioSource(val displayName: String, val credit: String, val address: String, val provider: DataProvider) {
+enum class AudioSource(val displayName: String, private val creditWords: () -> String, val address: String, val provider: DataProvider) {
     AlQuranCloud(
         "Al Quran Cloud",
-        "The recitations come from the audio library of the Islamic Network (Al Quran Cloud).",
+        { PlayerQueueText.fromIslamicNetwork },
         "alquran.cloud",
         DataProvider.IslamicNetwork,
     ),
     MP3Quran(
         "MP3Quran.net",
-        "The recitations come from MP3Quran.net, which also gives the ayah times of many of them.",
+        { PlayerQueueText.fromMp3Quran },
         "mp3quran.net",
         DataProvider.MP3Quran,
-    ),
+    );
+
+    val credit: String get() = creditWords()
 }
 
 /** Held voices plus complete remotely inspected sources. New recordings require full-file evidence, never just an API listing. */
@@ -123,14 +131,14 @@ object Reciters {
         name = "Mishary Alafasy",
         folder = "ar.alafasy-64kbps",
         source = AudioSource.AlQuranCloud,
-        details = ReciterDetails(recitation = null, bitrate = "64 kbps"),
+        details = ReciterDetails(recitation = null, bitrateWords = { "64 kbps" }),
     )
     val Husary = Reciter(
         id = "ar.husary",
         name = "Mahmoud Khalil Al-Husary",
         folder = "ar.husary-64kbps",
         source = AudioSource.AlQuranCloud,
-        details = ReciterDetails(recitation = null, bitrate = "64 kbps"),
+        details = ReciterDetails(recitation = null, bitrateWords = { "64 kbps" }),
     )
 
     /**
@@ -144,7 +152,7 @@ object Reciters {
         name = "Raad Al-Kurdi",
         folder = "raad-kurdi-r1",
         source = AudioSource.MP3Quran,
-        details = ReciterDetails(recitation = "Rewayat Hafs A'n Assem - Murattal", bitrate = "mostly 128 kbps, some files between 96 and 320 kbps"),
+        details = ReciterDetails(recitation = "Rewayat Hafs A'n Assem - Murattal", bitrateWords = { PlayerQueueText.bitrateMostly128 }),
         shape = AudioShape.PerSurah(withoutTimes = setOf(23, 100)),
     )
 
@@ -158,35 +166,35 @@ object Reciters {
         name = "Abdul Rahman Al-Sudais",
         folder = "ar.abdurrahmaansudais-64kbps",
         source = AudioSource.AlQuranCloud,
-        details = ReciterDetails(recitation = null, bitrate = "64 kbps"),
+        details = ReciterDetails(recitation = null, bitrateWords = { "64 kbps" }),
     )
     val Shuraim = Reciter(
         id = "ar.saoodshuraym",
         name = "Saud Al-Shuraim",
         folder = "ar.saoodshuraym-64kbps",
         source = AudioSource.AlQuranCloud,
-        details = ReciterDetails(recitation = null, bitrate = "128 kbps"),
+        details = ReciterDetails(recitation = null, bitrateWords = { "128 kbps" }),
     )
     val Ajamy = Reciter(
         id = "ar.ahmedajamy",
         name = "Ahmed Al-Ajamy",
         folder = "ar.ahmedajamy-64kbps",
         source = AudioSource.AlQuranCloud,
-        details = ReciterDetails(recitation = null, bitrate = "64 kbps"),
+        details = ReciterDetails(recitation = null, bitrateWords = { "64 kbps" }),
     )
     val Hudhaify = Reciter(
         id = "ar.hudhaify",
         name = "Ali Al-Hudhaify",
         folder = "ar.hudhaify-64kbps",
         source = AudioSource.AlQuranCloud,
-        details = ReciterDetails(recitation = null, bitrate = "mostly 64 kbps, some files between 24 and 128 kbps"),
+        details = ReciterDetails(recitation = null, bitrateWords = { PlayerQueueText.bitrateMostly64 }),
     )
     val Shaatree = Reciter(
         id = "ar.shaatree",
         name = "Abu Bakr Al-Shatri",
         folder = "ar.shaatree-64kbps",
         source = AudioSource.AlQuranCloud,
-        details = ReciterDetails(recitation = null, bitrate = "mostly 64 kbps, a few files at 128 kbps"),
+        details = ReciterDetails(recitation = null, bitrateWords = { PlayerQueueText.bitrateFew128 }),
     )
 
     // Two more voices of the Islamic Network, one file per ayah, fetched on 2026-12-03 with fetch_audio.py: every ayah has its own file, so they follow along in every surah
@@ -197,14 +205,14 @@ object Reciters {
         name = "Muhammad Jibreel",
         folder = "ar.muhammadjibreel-128kbps",
         source = AudioSource.AlQuranCloud,
-        details = ReciterDetails(recitation = null, bitrate = "64 to 70 kbps"),
+        details = ReciterDetails(recitation = null, bitrateWords = { bitrateBetween(64, 70) }),
     )
     val HusaryMujawwad = Reciter(
         id = "ar.husarymujawwad",
         name = "Mahmoud Khalil Al-Husary (Mujawwad)",
         folder = "ar.husarymujawwad-64kbps",
         source = AudioSource.AlQuranCloud,
-        details = ReciterDetails(recitation = null, bitrate = "64 kbps, two files at 128 kbps"),
+        details = ReciterDetails(recitation = null, bitrateWords = { PlayerQueueText.bitrateTwo128 }),
         samePersonAs = "ar.husary",
     )
 

@@ -6,6 +6,9 @@ import com.example.quran.core.download.formatBytes
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.model.PackState
 import com.example.quran.core.design.components.downloads.pack.fraction
+import com.example.quran.core.language.words.LookScenesText
+import com.example.quran.core.language.words.ReaderMistakesText
+import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.scene.ReadyPlaces
 import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.scene.painted.readyPlaces
@@ -59,22 +62,22 @@ class BackgroundSelection internal constructor(
     fun status(picture: ScenePicture): String? {
         if (ready.has(picture)) return null
         val id = checkNotNull(picture.packId) { "Built-in picture $picture is missing" }
-        if (center == null) return "Unavailable"
+        if (center == null) return LookScenesText.unavailable
         val state = states[id]
         if (state == null) {
-            val catalogue = center.backgrounds ?: return "Unavailable"
+            val catalogue = center.backgrounds ?: return LookScenesText.unavailable
             val problem by catalogue.problem.collectAsState()
-            return if (problem == null) "Loading…" else "Retry"
+            return if (problem == null) LookScenesText.loading else LookScenesText.retry
         }
         val pack = center.pack(id)
         return when (state) {
             PackState.NotYet -> formatBytes(pack.bytes)
-            PackState.Waiting -> "Queued"
-            PackState.WaitingForWifi -> "Waiting for Wi-Fi"
-            is PackState.Working -> state.fraction(pack)?.let { "${(it * 100).toInt()}%" } ?: "Preparing…"
-            is PackState.Paused -> "Continue"
-            is PackState.Failed -> "Retry"
-            PackState.Ready -> "Preparing…"
+            PackState.Waiting -> LookScenesText.queued
+            PackState.WaitingForWifi -> ReaderMistakesText.waitingWifi
+            is PackState.Working -> state.fraction(pack)?.let { "${(it * 100).toInt()}%" } ?: LookScenesText.preparing
+            is PackState.Paused -> SharedActionsText.goOn
+            is PackState.Failed -> LookScenesText.retry
+            PackState.Ready -> LookScenesText.preparing
         }
     }
 }

@@ -7,10 +7,12 @@ import com.example.quran.core.audio.spoken.SpokenLibrary
 import com.example.quran.core.audio.spoken.TranslationVoice
 import com.example.quran.core.audio.spoken.notHereNote
 import com.example.quran.core.audio.spoken.notReadNote
+import com.example.quran.core.language.words.PlayerQueueText
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.AyahRef
 
 /** Why no translation is read although it was chosen: it is read after each ayah, and this recording does not say where an ayah ends. Nothing is cut on a guess. */
-internal const val NO_TURNS = "This recording does not say where each ayah ends, so no translation can be read in between. Another reciter or the translation alone will work."
+internal val NO_TURNS: String get() = PlayerQueueText.noTurns
 
 /**
  * Puts the reading of a translation into a queue (feature A14): after each ayah of the recitation, or alone. The recitation is whole and first in every turn, and no recording is changed: a turn is an item of the
@@ -52,7 +54,7 @@ internal class TranslationTurns(private val library: SpokenLibrary?) {
     // Repeating an ayah repeats what is learned by heart, the recitation; its translation follows once. Heard alone, the translation is what repeats.
     private fun itemOf(request: PlaybackRequest, voice: TranslationVoice, ayah: Int, repeatable: Boolean): AudioItem? {
         val place = places(voice).placeOf(voice, AyahRef(request.surah, ayah))?.takeIf { it.onPhone != null || places(voice).streams } ?: return null
-        return AudioItem(place.onPhone ?: place.source.url, "${request.surahName} · ayah $ayah", "${voice.title} · ${voice.language}", voice.id, clip = place.clip, repeatableAyah = repeatable, stream = place.source.takeIf { place.onPhone == null })
+        return AudioItem(place.onPhone ?: place.source.url, SharedPlacesText.surahAyah(request.surahName, ayah), "${voice.title} · ${voice.languageName}", voice.id, clip = place.clip, repeatableAyah = repeatable, stream = place.source.takeIf { place.onPhone == null })
     }
 
     private fun places(voice: TranslationVoice) = checkNotNull(library) { "The translation of ${voice.id} was chosen where no translation can be played" }
@@ -64,6 +66,6 @@ internal class TranslationTurns(private val library: SpokenLibrary?) {
     }
 
     private fun emptyWords(request: PlaybackRequest, voice: TranslationVoice): String =
-        if (request.range.any { places(voice).placeOf(voice, AyahRef(request.surah, it)) != null }) "The ${voice.language} of ${request.surahName} is not on this phone yet. Download it to hear it."
-        else "The ${voice.language} reading does not have these ayat"
+        if (request.range.any { places(voice).placeOf(voice, AyahRef(request.surah, it)) != null }) PlayerQueueText.notHere(voice.languageName, request.surahName)
+        else PlayerQueueText.lacksAyat(voice.languageName)
 }

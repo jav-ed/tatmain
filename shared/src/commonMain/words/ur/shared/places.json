@@ -21,5 +21,19 @@
   "obligatory": "واجب",
   "recommended": "مستحب",
   "makkah": "مکہ",
-  "madinah": "مدینہ"
+  "madinah": "مدینہ",
+  "surahAyah": "{surah} · آیت {ayah}",
+  "ayatListed": "آیات {numbers}",
+  "surahs": "سورتیں",
+  "from": "ماخذ: {source}",
+  "namedAyah": "{surah} آیت {ayah}",
+  "namedAyat": "{surah} آیات {first} تا {last}",
+  "surahAyat": "{surah} · آیات {first} تا {last}",
+  "ayahOfTotal": "{total} میں سے آیت {number}",
+  "ayatOfTotal": "{total} میں سے آیات {first} تا {last}",
+  "playing": "چل رہا ہے",
+  "paused": "رکا ہوا",
+  "listenTo": "{what} سنیں",
+  "pauseThis": "{what} روکیں",
+  "resumeThis": "{what} جاری رکھیں"
 }

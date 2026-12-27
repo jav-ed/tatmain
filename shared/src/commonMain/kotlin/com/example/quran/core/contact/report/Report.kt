@@ -3,24 +3,33 @@ package com.example.quran.core.contact.report
 import com.example.quran.core.audio.spoken.ListenTo
 import com.example.quran.core.contact.MailDraft
 import com.example.quran.core.contact.SupportContact
+import com.example.quran.core.language.words.PlayerSpokenText
+import com.example.quran.core.language.words.SettingsContactText
+import com.example.quran.core.language.words.SettingsReportText
+import com.example.quran.core.language.words.SharedPlacesText
 import com.example.quran.core.model.translation.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
 
 /**
  * What can be wrong with an ayah, in the words of the person who noticed it (owner, 2026-12-23: "they should have a very easy time to reach out to us"; Project_Manag/Docs/Contact/report_A_Mistake.md).
- * [subject] goes into the subject of the letter and into its first sentence.
+ * [subject] goes into the subject of the letter. It stays English in every language, because we sort the letters by it; the letter itself is in the language of the reader, who must know what they send.
  */
-enum class ReportReason(val label: String, val subject: String) {
-    WordsMissing("Words are missing", "words are missing"),
-    OtherWords("It says something else than the text", "it says something else than the text"),
-    Sound("The sound is not good", "the sound is not good"),
-    Written("A mistake in the written text", "a mistake in the written text"),
-    Other("Something else", "something else"),
+enum class ReportReason(private val labelWords: () -> String, val subject: String) {
+    WordsMissing({ SettingsReportText.wordsMissing }, "words are missing"),
+    OtherWords({ SettingsReportText.otherWords }, "it says something else than the text"),
+    Sound({ SettingsReportText.sound }, "the sound is not good"),
+    Written({ SettingsReportText.written }, "a mistake in the written text"),
+    Other({ SettingsReportText.other }, "something else");
+
+    val label: String get() = labelWords()
 }
 
 /** The place a report is about. [ayah] is null for a recording that does not say which ayah is heard. */
 data class ReportPlace(val surah: Int, val surahName: String, val ayah: Int?) {
-    val words: String get() = if (ayah == null) "Surah $surah" else "Ayah $surah:$ayah"
+    val words: String get() = if (ayah == null) SettingsReportText.surah(surah) else SharedPlacesText.ayah("$surah:$ayah")
+
+    /** For the subject of the letter, which is English in every language. */
+    val inSubject: String get() = if (ayah == null) "surah $surah" else "ayah $surah:$ayah"
 }
 
 /** What the app knows and the reader would otherwise have to look up: who is heard, what is read and which version of the app it is. Nothing about the reader or the phone. */
@@ -30,10 +39,11 @@ data class ReportFacts(val reciter: String, val readAloud: String?, val written:
         fun of(settings: ReadingSettings, choices: List<TranslationChoice>, version: String?): ReportFacts = ReportFacts(
             reciter = settings.reciter.name,
             readAloud = settings.translationVoice.takeIf { settings.listenTo != ListenTo.Arabic }?.let { voice ->
-                "${voice.language}, " + (voice.reader?.let { "$it reads " } ?: "") + "${voice.translation}, from ${voice.provider.displayName}"
+                voice.reader?.let { SettingsReportText.readBy(voice.languageName, it, voice.translation, voice.provider.displayName) }
+                    ?: SettingsReportText.readUnnamed(voice.languageName, voice.translation, voice.provider.displayName)
             },
             written = (listOfNotNull(settings.translationId) + settings.extraTranslationIds).mapNotNull { id ->
-                choices.firstOrNull { it.id == id }?.let { it.label + (it.version?.let { version -> ", version $version" } ?: "") }
+                choices.firstOrNull { it.id == id }?.let { it.label + (it.version?.let { version -> PlayerSpokenText.version(version) } ?: "") }
             },
             app = version,
         )
@@ -43,13 +53,13 @@ data class ReportFacts(val reciter: String, val readAloud: String?, val written:
 /** The letter, finished but for what the reader wants to add. No word of the Quran or of a translation is in it, only where it is. */
 fun reportDraft(reason: ReportReason, place: ReportPlace, facts: ReportFacts): MailDraft {
     val body = buildString {
-        append("Hello,\n\nI found something wrong: ${reason.subject}.\n\n")
+        append(SettingsContactText.hello).append("\n\n").append(SettingsReportText.foundWrong(reason.label)).append("\n\n")
         append("${place.words} (${place.surahName})\n")
-        append("Reciter: ${facts.reciter}\n")
-        facts.readAloud?.let { append("Translation, read aloud: $it\n") }
-        facts.written.forEach { append("Translation, written: $it\n") }
-        facts.app?.let { append("App: $it\n") }
-        append("\nWhat I noticed (you can leave this empty):\n")
+        append(SettingsReportText.reciter(facts.reciter)).append("\n")
+        facts.readAloud?.let { append(SettingsReportText.readAloud(it)).append("\n") }
+        facts.written.forEach { append(SettingsReportText.translation(it)).append("\n") }
+        facts.app?.let { append(SettingsReportText.app(it)).append("\n") }
+        append("\n").append(SettingsReportText.noticed).append("\n")
     }
-    return MailDraft(SupportContact.EMAIL, "Tatmain: ${reason.subject}, ${place.words.lowercase()}", body)
+    return MailDraft(SupportContact.EMAIL, "Tatmain: ${reason.subject}, ${place.inSubject}", body)
 }

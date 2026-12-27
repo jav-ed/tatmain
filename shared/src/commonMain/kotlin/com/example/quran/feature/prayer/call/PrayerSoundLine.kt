@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.call
 
+import com.example.quran.core.prayer.model.PrayerNames
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
@@ -22,7 +23,6 @@ import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.call.CallKind
 import com.example.quran.core.prayer.call.CallSettings
 import com.example.quran.core.prayer.model.Prayer
-import com.example.quran.feature.prayer.PrayerNames
 
 internal data class SoundChoice(val name: String, val matchesDefault: Boolean, val note: String?)
 
@@ -52,7 +52,7 @@ internal fun CallSettings.soundChoice(
 @Composable
 internal fun PrayerSoundPicker(prayer: Prayer, sound: SoundChoice, onOpen: () -> Unit) {
     val colors = QuranTheme.colors
-    val label = "${PrayerNames.title(prayer)} sound: ${sound.name}"
+    val label = PrayerCallText.soundOf(PrayerNames.title(prayer), sound.name)
     Row(Modifier.heightIn(min = Spacing.touchTarget).clickable(role = Role.Button, onClick = onOpen)
         .clearAndSetSemantics { contentDescription = label }.padding(horizontal = Spacing.s),
         horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically) {

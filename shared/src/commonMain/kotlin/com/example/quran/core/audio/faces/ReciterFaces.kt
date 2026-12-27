@@ -7,6 +7,8 @@ import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.License
 import com.example.quran.core.download.model.PackFile
+import com.example.quran.core.language.words.PlayerQueueText
+import com.example.quran.core.language.words.SharedCountsText
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -65,8 +67,8 @@ object ReciterFaces {
     fun pack(list: FaceList): DownloadPack {
         val (mosques, others) = list.faces.map { it.credit.substringBefore(',') }.distinct().partition { it == DataProvider.TwoHolyMosques.displayName }
         return DownloadPack(
-            id = PACK_ID, kind = AssetKind.Picture, title = "Faces of the reciters",
-            detail = if (list.faces.size == 1) "1 photograph" else "${list.faces.size} photographs",
+            id = PACK_ID, kind = AssetKind.Picture, titleWords = { PlayerQueueText.faces },
+            detailWords = { SharedCountsText.photographs(list.faces.size) },
             provider = DataProvider.ReciterFaces, license = License.ReciterFaces,
             files = list.faces.map { PackFile("$ORIGIN/$PATH/${it.file}", pathOf(it.file), it.sha256, it.bytes) },
             thanked = others.ifEmpty { listOf(DataProvider.ReciterFaces.displayName) },

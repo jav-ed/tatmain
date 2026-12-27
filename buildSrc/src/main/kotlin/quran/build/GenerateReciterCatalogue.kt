@@ -91,11 +91,11 @@ abstract class GenerateReciterCatalogue : DefaultTask() {
                 // The evidence keeps the hashes it saw when the file was inspected; the app list holds sizes only, the recordings are MP3Quran's.
                 catalogue += line(surah, row.long("bytes"), audioUrl, if (accepted) row.long("timing_bytes") else 0, if (accepted) timesUrl else "")
             }
-            val rate = rates.sorted().let { if (it.size == 1) "${it.single()} kbps" else "${it.first()} to ${it.last()} kbps" }
+            val rate = rates.sorted().let { if (it.size == 1) "\"${it.single()} kbps\"" else "bitrateBetween(${it.first()}, ${it.last()})" }
             // The name MP3Quran gives, unless the selection names the reciter as the app already did (Maher Al-Muaiqly, who came over from the Islamic Network on 2026-12-02).
             val name = (chosen["name"] as? String) ?: source.string("name")
             definitions += "        Reciter(${quoted(id)}, ${quoted(name)}, ${quoted(folder)}, AudioSource.MP3Quran,"
-            definitions += "            ReciterDetails(${quoted(source.string("style"))}, ${quoted(rate)}), AudioShape.PerSurah(setOf(${without.joinToString()})${qud?.let { ", ${qudVoice(it)}" } ?: ""})),"
+            definitions += "            ReciterDetails(${quoted(source.string("style"))}, { $rate }), AudioShape.PerSurah(setOf(${without.joinToString()})${qud?.let { ", ${qudVoice(it)}" } ?: ""})),"
         }
         require(qudVoices.keys == qudUsed) { "QUD's times are selected for voices the app does not have: ${qudVoices.keys - qudUsed}" }
         val code = (listOf(

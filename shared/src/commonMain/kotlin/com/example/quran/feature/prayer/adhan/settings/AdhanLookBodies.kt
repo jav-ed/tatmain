@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.adhan.settings
 
+import com.example.quran.core.prayer.model.PrayerNames
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -29,7 +30,6 @@ import com.example.quran.core.prayer.adhan.look.AdhanLook
 import com.example.quran.core.prayer.call.CallKind
 import com.example.quran.core.prayer.call.CallSettings
 import com.example.quran.core.prayer.model.Prayer
-import com.example.quran.feature.prayer.PrayerNames
 import com.example.quran.feature.prayer.adhan.AdhanLookControl
 import com.example.quran.feature.prayer.call.AdhanVoicesRow
 import com.example.quran.feature.prayer.call.CallControl

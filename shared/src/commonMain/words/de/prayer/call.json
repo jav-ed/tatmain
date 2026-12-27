@@ -96,5 +96,6 @@
   "preparingCall": "Der Adhan eines Gebetsrufs wird vorbereitet…",
   "callPlaying": "Der Adhan eines Gebetsrufs läuft",
   "stopAdhan": "Adhan beenden",
-  "dismiss": "Ausblenden"
+  "dismiss": "Ausblenden",
+  "soundOf": "Klang für {prayer}: {sound}"
 }

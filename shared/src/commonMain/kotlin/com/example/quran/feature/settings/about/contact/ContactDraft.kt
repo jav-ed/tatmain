@@ -2,6 +2,7 @@ package com.example.quran.feature.settings.about.contact
 
 import com.example.quran.core.contact.MailDraft
 import com.example.quran.core.contact.SupportContact
+import com.example.quran.core.language.words.SettingsContactText
 
 /**
  * The letter the reader's email app opens: the subject starts with the app's name so the owner knows at a glance where it came from, the body is in the reader's voice with a neutral greeting
@@ -10,8 +11,8 @@ import com.example.quran.core.contact.SupportContact
  */
 fun contactDraft(reason: ContactReason, found: String? = null): MailDraft {
     val body = buildString {
-        append("Hello,\n\n").append(reason.opening).append("\n\n")
-        if (found != null) append("What the check of Arabic (Quran) found:\n").append(found).append("\n\n")
+        append(SettingsContactText.hello).append("\n\n").append(reason.opening).append("\n\n")
+        if (found != null) append(SettingsContactText.foundLead).append("\n").append(found).append("\n\n")
         reason.questions.forEach { append(it).append("\n\n") }
     }.trimEnd()
     return MailDraft(SupportContact.EMAIL, "Tatmain: ${reason.subjectPart}", body)

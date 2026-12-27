@@ -1,0 +1,23 @@
+{
+  "wordsMissing": "Es fehlen Worte",
+  "otherWords": "Es sagt etwas anderes als der Text",
+  "sound": "Der Ton ist nicht gut",
+  "written": "Ein Fehler im geschriebenen Text",
+  "other": "Etwas anderes",
+  "surah": "Sure {number}",
+  "readBy": "{language}, {reader} liest {translation}, von {provider}",
+  "readUnnamed": "{language}, {translation}, von {provider}",
+  "foundWrong": "Mir ist etwas aufgefallen: {what}.",
+  "reciter": "Rezitator: {name}",
+  "readAloud": "Übersetzung, vorgelesen: {what}",
+  "translation": "Übersetzung, geschrieben: {what}",
+  "app": "App: {version}",
+  "noticed": "Was mir aufgefallen ist (du kannst das leer lassen):",
+  "door": "Stimmt hier etwas nicht?",
+  "title": "Was stimmt nicht?",
+  "ayahBefore": "Die Ayah davor",
+  "ayahAfter": "Die nächste Ayah",
+  "knownLacking": "Wir wissen, dass diese Ayah in dieser Lesung fehlt.",
+  "letterReady": "Deine E-Mail-App öffnet sich mit dem fertigen Brief. Er wird erst verschickt, wenn du auf Senden tippst.",
+  "copyLetter": "Den Brief kopieren"
+}

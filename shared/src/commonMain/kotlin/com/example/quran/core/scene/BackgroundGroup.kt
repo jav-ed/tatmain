@@ -1,15 +1,18 @@
 package com.example.quran.core.scene
 
+import com.example.quran.core.language.words.LookScenesText
+
 import com.example.quran.core.scene.ScenePicture.*
 
 /** One order for the compact strip, the gallery and the voice player, even before a download. */
-internal enum class BackgroundGroup(val title: String, vararg entries: ScenePicture) {
-    Sacred("Sacred places", Makkah, Madinah, AqsaSunset, AqsaBlue),
-    Gardens("Gardens & courtyards", Andalusia, SunlitCourtyard, OliveTree, Oasis, Java),
-    Land("Land & water", MountainLake, Coast, Grotto, Fjord, Dunes),
-    Skies("Skies & weather", Moon, DistantStorm, RainOnGlass, Sahel, Dusk),
-    Simple("Simple", Ebru, Lattice, PlainSky, Quiet);
+internal enum class BackgroundGroup(private val titleWords: () -> String, vararg entries: ScenePicture) {
+    Sacred({ LookScenesText.sacredPlaces }, Makkah, Madinah, AqsaSunset, AqsaBlue),
+    Gardens({ LookScenesText.gardens }, Andalusia, SunlitCourtyard, OliveTree, Oasis, Java),
+    Land({ LookScenesText.landAndWater }, MountainLake, Coast, Grotto, Fjord, Dunes),
+    Skies({ LookScenesText.skies }, Moon, DistantStorm, RainOnGlass, Sahel, Dusk),
+    Simple({ LookScenesText.simple }, Ebru, Lattice, PlainSky, Quiet);
 
+    val title: String get() = titleWords()
     val pictures = entries.toList()
 
     companion object {

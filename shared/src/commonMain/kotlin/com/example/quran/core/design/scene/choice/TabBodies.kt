@@ -16,6 +16,8 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.home.HomeSettings
+import com.example.quran.core.language.words.LookAtmosphereText
+import com.example.quran.core.language.words.SettingsReadingText
 import com.example.quran.core.scene.Atmosphere
 import com.example.quran.core.scene.SceneLight
 import com.example.quran.core.scene.SceneMovement
@@ -50,14 +52,14 @@ internal fun Caption(text: String) {
 
 // The original weather is drawn inside the landscape. A second rain pass would double the shower.
 private fun ScenePicture.weatherName() = when (this) {
-    ScenePicture.Dunes -> "Dust"
-    ScenePicture.MountainLake -> "Storm"
-    ScenePicture.RainOnGlass -> "Heavy rain"
-    ScenePicture.DistantStorm -> "Overcast"
-    ScenePicture.Moon -> "Mist"
-    ScenePicture.Lattice -> "Overcast"
-    ScenePicture.Grotto -> "Ripples"
-    else -> "Shower"
+    ScenePicture.Dunes -> LookAtmosphereText.dust
+    ScenePicture.MountainLake -> LookAtmosphereText.storm
+    ScenePicture.RainOnGlass -> LookAtmosphereText.heavyRain
+    ScenePicture.DistantStorm -> LookAtmosphereText.overcast
+    ScenePicture.Moon -> LookAtmosphereText.mist
+    ScenePicture.Lattice -> LookAtmosphereText.overcast
+    ScenePicture.Grotto -> LookAtmosphereText.ripples
+    else -> LookAtmosphereText.shower
 }
 
 @Composable
@@ -71,13 +73,13 @@ private fun MovementBody(settings: HomeSettings, change: Change) {
         AtmosphereChoices(active, settings.tuning, change) { adjusting = false }
         return
     }
-    if (LocalSystemReducesMotion.current) Caption("Reduced motion is on.")
-    if (choices.isNotEmpty()) Caption("Landscape")
+    if (LocalSystemReducesMotion.current) Caption(LookAtmosphereText.reducedMotion)
+    if (choices.isNotEmpty()) Caption(LookAtmosphereText.landscape)
     val motions = listOf(SceneMovement.None, SceneMovement.Breeze, SceneMovement.Rain).filter(scene.picture::offers)
     val names = motions.map { movement ->
         when (movement) {
-            SceneMovement.None -> "Still"
-            SceneMovement.Breeze -> "Animated"
+            SceneMovement.None -> SettingsReadingText.still
+            SceneMovement.Breeze -> LookAtmosphereText.animated
             SceneMovement.Rain -> scene.picture.weatherName()
         }
     }
@@ -92,9 +94,9 @@ private fun MovementBody(settings: HomeSettings, change: Change) {
         // Keep the switches under the finger when an effect is toggled. Details open separately.
         Row(Modifier.fillMaxWidth().heightIn(min = Spacing.touchTarget).padding(end = Spacing.xs),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-            QuranText("Atmosphere", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary,
+            QuranText(LookAtmosphereText.atmosphere, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary,
                 modifier = Modifier.weight(1f).padding(start = Spacing.l))
-            if (active.isNotEmpty()) TextButton("Adjust", { adjusting = true }, Modifier.heightIn(min = Spacing.touchTarget))
+            if (active.isNotEmpty()) TextButton(LookAtmosphereText.adjust, { adjusting = true }, Modifier.heightIn(min = Spacing.touchTarget))
         }
         FlowRow(inset.fillMaxWidth(), maxItemsInEachRow = if (choices.size == 4) 2 else choices.size,
             horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {

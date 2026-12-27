@@ -20,6 +20,9 @@ import com.example.quran.core.design.icons.LucideIcons as Icons
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.model.PackState
+import com.example.quran.core.language.words.DownloadsReadingText
+import com.example.quran.core.language.words.PersonalProtectedText
+import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.prayer.adhan.AdhanVoices
 import com.example.quran.core.settings.portable.WidgetCopy
 import com.example.quran.widget.appearance.requestPlacement
@@ -37,12 +40,12 @@ internal fun Finish(s: BackupSession) {
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
             .putExtra(START_ROUTE_EXTRA, route))
     }
-    Horizon("Backup restored", "Welcome back", current.position?.let(s::label) ?: "Your choices are saved.")
-    Copy("You can return to this list from Back up & restore.")
+    Horizon(PersonalProtectedText.restored, PersonalProtectedText.welcomeBack, current.position?.let(s::label) ?: PersonalProtectedText.choicesSaved)
+    Copy(PersonalProtectedText.canReturn)
     Column {
-        Choice(Icons.MapPin, "Prayer place", place ?: "Choose a place to calculate times") { visit("prayer:place") }
+        Choice(Icons.MapPin, PersonalProtectedText.prayerPlace, place ?: PersonalProtectedText.prayerPlaceLine) { visit("prayer:place") }
         HairlineDivider()
-        Choice(Icons.Bell, "Adhan & notifications", "Review voices, alarms and access on this phone") { visit("prayer:call") }
+        Choice(Icons.Bell, PersonalProtectedText.adhanAndNotices, PersonalProtectedText.adhanAndNoticesLine) { visit("prayer:call") }
     }
     result.widgets?.let { Widgets(s, it) }
     val center = s.center
@@ -53,8 +56,8 @@ internal fun Finish(s: BackupSession) {
         }
         missingVoices?.let { LibrarySetup(center, (it + result.library.orEmpty()).distinct()) { visit("downloads") } }
     }
-    PrimaryButton("Done", { s.go(Stage.Home) }, Modifier.fillMaxWidth(), icon = Icons.Check)
-    TextButton("Remove setup list", {
+    PrimaryButton(SharedActionsText.done, { s.go(Stage.Home) }, Modifier.fillMaxWidth(), icon = Icons.Check)
+    TextButton(PersonalProtectedText.removeSetup, {
         s.store.finishSetup()
         s.setup = null
         s.go(Stage.Home)
@@ -78,17 +81,17 @@ private fun Widgets(s: BackupSession, copies: List<WidgetCopy>) {
         placed = s.app.designs()
     }
     val missing = copies.missingFrom(placed)
-    QuranText("Home screen", QuranTheme.typography.entry)
-    if (missing.isEmpty()) Copy("These widgets are already on your home screen.")
+    QuranText(PersonalProtectedText.homeScreen, QuranTheme.typography.entry)
+    if (missing.isEmpty()) Copy(PersonalProtectedText.widgetsThere)
     else {
-        Copy("Tap a design to add it. Your launcher chooses its position and may change its size.")
+        Copy(PersonalProtectedText.widgetsTap)
         Column {
             for (item in missing) {
                 val design = item.placement()
                 HairlineDivider()
                 Choice(Icons.Columns2, design.kind.title, "${design.look.title} · ${design.preview.label}") {
                     if (!requestPlacement(context, design.kind, design.look)) {
-                        s.error = "This launcher needs you to add widgets from the home screen."
+                        s.error = PersonalProtectedText.widgetsSelf
                     }
                 }
             }
@@ -109,27 +112,27 @@ private fun LibrarySetup(center: DownloadCenter, ids: List<String>, manage: () -
     val selection = missing.filter { it in chosen && states[it] !is PackState.Working &&
         states[it] != PackState.Waiting && states[it] != PackState.WaitingForWifi }
     val size = Formatter.formatShortFileSize(context, center.resolveLibrary(selection).bytes)
-    QuranText("Offline library", QuranTheme.typography.entry)
+    QuranText(PersonalProtectedText.library, QuranTheme.typography.entry)
     when {
-        !ready -> Copy("Checking available downloads…")
-        missing.isEmpty() && required.unavailable.isEmpty() -> Copy("Your downloads are ready on this phone.")
+        !ready -> Copy(PersonalProtectedText.checkingAvailable)
+        missing.isEmpty() && required.unavailable.isEmpty() -> Copy(PersonalProtectedText.allReady)
         else -> {
-            if (required.unavailable.isNotEmpty()) Copy("Unavailable in this catalogue: ${required.unavailable.size}.")
+            if (required.unavailable.isNotEmpty()) Copy(PersonalProtectedText.unavailable(required.unavailable.size))
             if (missing.isNotEmpty()) {
-                Copy("${packCount(missing.size)} still needed. Review the list before starting a transfer.")
-                if (!review) TextButton("Review downloads", { review = true })
+                Copy(PersonalProtectedText.stillNeeded(packCount(missing.size)))
+                if (!review) TextButton(PersonalProtectedText.reviewDownloads, { review = true })
                 else {
                     center.policy?.let { policy ->
                         val status by policy.state.collectAsState()
-                        Choice(Icons.Download, "Download over Wi-Fi only", "Applies to all downloads", status.wifiOnly) {
+                        Choice(Icons.Download, PersonalProtectedText.wifiOnly, PersonalProtectedText.wifiOnlyLine, status.wifiOnly) {
                             policy.chooseWifiOnly(!status.wifiOnly)
                         }
                     }
-                    PrimaryButton("Download selected · $size", {
+                    PrimaryButton(PersonalProtectedText.downloadSelected(size), {
                         center.getAll(selection)
                         review = false
                     }, Modifier.fillMaxWidth(), selection.isNotEmpty())
-                    TextButton(if (chosen.isEmpty()) "Select all" else "Clear selection", {
+                    TextButton(if (chosen.isEmpty()) SharedActionsText.selectAll else PersonalProtectedText.clearSelection, {
                         chosen = if (chosen.isEmpty()) missing.toSet() else emptySet()
                     })
                     Column {
@@ -143,7 +146,7 @@ private fun LibrarySetup(center: DownloadCenter, ids: List<String>, manage: () -
                     }
                 }
             }
-            TextButton("Open Downloads", manage)
+            TextButton(DownloadsReadingText.openDownloads, manage)
         }
     }
 }

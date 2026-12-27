@@ -28,6 +28,9 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.rowMotion
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PersonalSavedText
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.SavedPassage
 import com.example.quran.core.personal.Note
@@ -46,31 +49,31 @@ fun NotesScreen(metadata: QuranMetadata, notes: List<Note>, onOpen: (SavedPassag
     // The rows carry the page margin themselves, so a slid row reaches the edge of the screen, and what is not a row puts the margin on itself.
     val margin = Modifier.padding(horizontal = Spacing.pageSide)
     RemovalHost(asked, onClose = { asked = null }) {
-        LazyPageScaffold(title = "Notes", onBack = onBack, sidePadding = 0.dp) {
+        LazyPageScaffold(title = SharedPagesText.notes, onBack = onBack, sidePadding = 0.dp) {
             if (notes.isEmpty()) {
                 item(key = "empty") {
-                    EmptyState(LucideIcons.NotebookPen, "No notes yet", "Hold an ayah while you read and choose Write a note.", margin)
+                    EmptyState(LucideIcons.NotebookPen, PersonalSavedText.noNotes, PersonalSavedText.noNotesLine, margin)
                 }
                 return@LazyPageScaffold
             }
             item(key = "search") {
-                SearchField(value = query, onValueChange = { query = it }, hint = "Search your notes", modifier = margin.padding(bottom = Spacing.l))
+                SearchField(value = query, onValueChange = { query = it }, hint = PersonalSavedText.searchNotes, modifier = margin.padding(bottom = Spacing.l))
             }
             if (shown.isEmpty()) {
-                item(key = "none") { QuranText("No note fits that.", QuranTheme.typography.body, color = QuranTheme.colors.textSecondary, modifier = margin) }
+                item(key = "none") { QuranText(PersonalSavedText.noNoteFits, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary, modifier = margin) }
             }
             items(shown, key = { it.id }) { note ->
                 val place = placeOf(note.passage, metadata)
-                val ask = RemoveAsk(place, "Delete", "Delete this note?") { onDelete(note.id) }
+                val ask = RemoveAsk(place, SharedActionsText.delete, PersonalSavedText.deleteNoteAsk) { onDelete(note.id) }
                 Column(rowMotion()) {
-                    RemovableRow(word = "Delete", description = "Delete the note on $place", onRemove = { asked = ask }) {
+                    RemovableRow(word = SharedActionsText.delete, description = PersonalSavedText.deleteNoteOn(place), onRemove = { asked = ask }) {
                         // The whole row is one target, its room and its rule included: a tap opens the reader at its place, a hold offers Delete.
                         Column(
                             Modifier.fillMaxWidth().combinedClickable(
                                 role = Role.Button,
-                                onClickLabel = "Open the reader here",
+                                onClickLabel = PersonalSavedText.openHere,
                                 onClick = { onOpen(note.passage) },
-                                onLongClickLabel = "Delete this note",
+                                onLongClickLabel = PersonalSavedText.deleteNote,
                                 onLongClick = { asked = ask },
                             ),
                         ) {

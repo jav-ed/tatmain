@@ -1,0 +1,22 @@
+{
+  "tanzil": "the Quran text and the translations",
+  "islamicNetwork": "the recitations of the audio library",
+  "mp3Quran": "recitations and ayah times where available",
+  "alAdhan": "the adhan recordings of its prayer times player",
+  "islamHouse": "readings of translations of the Quran",
+  "quranEnc": "translations of the Quran with explanations",
+  "googleFonts": "the original font files and their OFL notices",
+  "commons": "openly licensed recordings and photographs",
+  "ourServer": "our own server",
+  "faces": "the faces of the reciters, each taken from the page named in its credit",
+  "drawings": "the drawings and illustrations made for Tatmain",
+  "imams": "the pictures of its imams",
+  "jazakAllah": "JazakAllahu khairan, {who}. {dua}",
+  "thankYou": "Thank you, {who}.",
+  "jazakAllahShort": "JazakAllahu khairan",
+  "toAll": "to the people who made this work available.",
+  "dua": "May Ar-Rahman accept from them and reward them in this life and the next.",
+  "fewFrom": "A few of its files come from {address}, where {name} shares {gave}.",
+  "filesFrom": "These files come from {address}, where {name} shares {gave}.",
+  "madeBy": "Made by {maker}."
+}

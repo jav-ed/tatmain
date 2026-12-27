@@ -22,5 +22,8 @@
   "showNow": "Show a notice now",
   "stay": "Your chosen dates stay saved while notices are blocked.",
   "allOff": "Turn all calendar notices off",
-  "chooseDays": "Choose days"
+  "chooseDays": "Choose days",
+  "channel": "Calendar notices",
+  "channelLine": "Quiet reminders before calendar dates you choose.",
+  "preview": "Calendar notice preview"
 }

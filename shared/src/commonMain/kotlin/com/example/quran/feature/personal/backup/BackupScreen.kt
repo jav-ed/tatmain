@@ -26,6 +26,9 @@ import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.fields.WritingField
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PersonalBackupText
+import com.example.quran.core.language.words.SettingsNewsText
+import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.personal.RestoreResult
 import kotlinx.coroutines.launch
 
@@ -62,17 +65,17 @@ fun BackupScreen(
     // What happened to the last file the reader saved, shown under the buttons that make a backup.
     var saveNote by remember { mutableStateOf<String?>(null) }
 
-    PageScaffold(title = "Back up and restore", onBack = onBack) {
+    PageScaffold(title = SettingsNewsText.backupAndRestore, onBack = onBack) {
         // The sections are in the serif of an entry: at the size of the page title the three names stood side by side with the same weight.
-        QuranText("Back up", typography.entry, modifier = Modifier.semantics { heading() })
+        QuranText(PersonalBackupText.title, typography.entry, modifier = Modifier.semantics { heading() })
         QuranText(
-            "One text holds your saved ayat, highlights, notes, collections and reading goal, and no Quran text. Keep it where you keep important things, like a file in your cloud storage, a notes app or a message to yourself. Anyone who reads it can read your notes.",
+            PersonalBackupText.lead,
             typography.body,
             color = colors.textSecondary,
         )
         QuranText(summary, typography.body)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            if (files != null) PrimaryButton("Save as a file", onClick = {
+            if (files != null) PrimaryButton(PersonalBackupText.saveFile, onClick = {
                 scope.launch {
                     saveNote = saveMessage(files.save(fileName(), makeBackup()))
                 }
@@ -80,10 +83,10 @@ fun BackupScreen(
             if (shareText != null) {
                 val share: () -> Unit = { scope.launch { shareText(makeBackup()) } }
                 // The one main button of the row: saving a file where there is a file chooser, otherwise sharing.
-                if (files == null) PrimaryButton("Share my backup", onClick = share) else TextButton("Share my backup", onClick = share)
+                if (files == null) PrimaryButton(PersonalBackupText.share, onClick = share) else TextButton(PersonalBackupText.share, onClick = share)
             }
             // A text button that begins the row stands on the margin (it is pulled back by its room); one that follows another button is not.
-            TextButton(if (copied) "Copied" else "Copy my backup", atStart = files == null && shareText == null, onClick = {
+            TextButton(if (copied) SharedActionsText.copied else PersonalBackupText.copy, atStart = files == null && shareText == null, onClick = {
                 scope.launch {
                     clipboard.setText(AnnotatedString(makeBackup()))
                     copied = true
@@ -92,9 +95,9 @@ fun BackupScreen(
         }
         saveNote?.let { QuranText(it, typography.body) }
         HairlineDivider()
-        QuranText("Bring a backup back", typography.entry, modifier = Modifier.semantics { heading() })
+        QuranText(PersonalBackupText.bringBack, typography.entry, modifier = Modifier.semantics { heading() })
         QuranText(
-            "Open a backup file or paste its text here. It is merged with what you have: what you lack is added, and where both changed the same thing the newer change stays, a removal included.",
+            PersonalBackupText.bringBackLine,
             typography.body,
             color = colors.textSecondary,
         )
@@ -102,9 +105,9 @@ fun BackupScreen(
             WritingField(value = pasted, onValueChange = {
                 pasted = it
                 message = null
-            }, hint = "Paste your backup here", maxLines = PASTE_FIELD_LINES)
+            }, hint = PersonalBackupText.pasteHere, maxLines = PASTE_FIELD_LINES)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                if (files != null) TextButton("Open a backup file", atStart = true, onClick = {
+                if (files != null) TextButton(PersonalBackupText.openFile, atStart = true, onClick = {
                     scope.launch {
                         when (val opened = files.open()) {
                             is OpenResult.Opened -> message = restoreMessage(restore(opened.text))
@@ -113,13 +116,13 @@ fun BackupScreen(
                         }
                     }
                 })
-                TextButton("Paste from the clipboard", atStart = files == null, onClick = {
+                TextButton(PersonalBackupText.paste, atStart = files == null, onClick = {
                     clipboard.getText()?.text?.let {
                         pasted = TextFieldValue(it)
                         message = null
                     }
                 })
-                PrimaryButton("Restore", enabled = pasted.text.isNotBlank(), onClick = {
+                PrimaryButton(PersonalBackupText.restore, enabled = pasted.text.isNotBlank(), onClick = {
                     scope.launch {
                         val result = restore(pasted.text)
                         message = restoreMessage(result)
