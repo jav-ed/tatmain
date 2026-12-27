@@ -4,6 +4,7 @@ import com.example.quran.core.calendar.CalendarSettings
 import com.example.quran.core.calendar.count.HijriConverter
 import com.example.quran.core.calendar.count.HijriCount
 import com.example.quran.core.calendar.hijriOf
+import com.example.quran.core.language.words.PrayerReasonsText
 import com.example.quran.core.prayer.PolarChoice
 import com.example.quran.core.prayer.PrayerSettings
 import com.example.quran.core.prayer.model.CalculationMethod
@@ -101,7 +102,7 @@ internal fun timesOf(settings: PrayerSettings, method: CalculationMethod, coordi
         val times = try {
             PrayerTimes(parallel, day, parameters)
         } catch (second: PrayerTimesUnavailable) {
-            throw PrayerTimesUnavailable(second.message!!, "the sun does not rise or set here, and the times of the 48th parallel are not available either: ${second.reason}", sunDoesNotRiseOrSet = false)
+            throw PrayerTimesUnavailable(second.message!!, PrayerReasonsText.noParallelEither(second.reason), sunDoesNotRiseOrSet = false)
         }
         DayTimes(times, PARALLEL_LATITUDE, ramadanIsha)
     }

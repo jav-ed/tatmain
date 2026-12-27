@@ -38,6 +38,7 @@ import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.install.DownloadCenter
+import com.example.quran.core.language.words.PrayerCallText
 import com.example.quran.core.prayer.adhan.AdhanPlayback
 import com.example.quran.core.prayer.adhan.AdhanPlayer
 import com.example.quran.core.prayer.adhan.AdhanVoice
@@ -74,12 +75,12 @@ internal fun VoicePlayerBar(
     val action: @Composable () -> Unit = {
         if (canAssign) {
             PrimaryButton(
-                "Use this voice", onChoosePrayers, Modifier.fillMaxWidth(), enabled = !failed,
+                PrayerCallText.useThis, onChoosePrayers, Modifier.fillMaxWidth(), enabled = !failed,
                 containerColor = if (expanded) Dusk.ink.copy(alpha = .12f) else colors.foot,
                 contentColor = if (expanded) Dusk.gold else colors.onFoot,
             )
         } else {
-            QuranText("Already in use for all supported prayers", typography.label,
+            QuranText(PrayerCallText.usedForAll, typography.label,
                 color = if (expanded) Dusk.quiet else colors.textSecondary)
         }
     }
@@ -98,19 +99,19 @@ internal fun VoicePlayerBar(
     val toggle = Modifier.semantics { contentDescription = ringWords(voice, ring) }.clickable(role = Role.Button, onClick = onToggle)
     val heart: @Composable () -> Unit = {
         IconSymbolButton(if (favourite) LucideIcons.HeartFilled else LucideIcons.Heart,
-            if (favourite) "Remove ${voice.name} from saved voices" else "Save ${voice.name}", onFavourite,
+            if (favourite) PrayerCallText.unsave(voice.name) else PrayerCallText.saveVoice(voice.name), onFavourite,
             tint = if (favourite) colors.accent else colors.textSecondary)
     }
     val fit = fitWords(voice, context)
     HairlineDivider()
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         PlayRing(ring, toggle)
-        Column(Modifier.weight(1f).clickable(role = Role.Button, onClickLabel = "Open player") { onExpand(true) }
+        Column(Modifier.weight(1f).clickable(role = Role.Button, onClickLabel = PrayerCallText.openPlayer) { onExpand(true) }
             .heightIn(min = Spacing.touchTarget).padding(horizontal = Spacing.s), verticalArrangement = Arrangement.Center) {
             NameText(voice.name, typography.entry)
             val line = when {
-                failed -> "Could not play · Try again"
-                playback is AdhanPlayback.Loading -> "Preparing…"
+                failed -> PrayerCallText.couldNotPlay
+                playback is AdhanPlayback.Loading -> PrayerCallText.preparing
                 else -> "${adhanClock(shown)} / ${adhanClock(length)}"
             }
             QuranText(line, typography.caption, color = colors.textSecondary)
@@ -134,14 +135,14 @@ private fun FullScreenButton(open: () -> Unit) {
         cue.animateTo(0f, spec)
     }
     androidx.compose.foundation.layout.Box(Modifier.heightIn(min = Spacing.touchTarget).clip(CircleShape)
-        .semantics { contentDescription = "Open player" }.clickable(role = Role.Button, onClick = open),
+        .semantics { contentDescription = PrayerCallText.openPlayer }.clickable(role = Role.Button, onClick = open),
         contentAlignment = Alignment.Center) {
         Row(Modifier.background(colors.accent.copy(alpha = .11f), CircleShape).padding(horizontal = Spacing.s, vertical = Spacing.s),
             horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
             LucideIcon(LucideIcons.Maximize2, colors.accent, Modifier.graphicsLayer {
                 translationY = -3.dp.toPx() * cue.value
             }, size = IconSize.inline)
-            QuranText("Full screen", QuranTheme.typography.caption, color = colors.accent)
+            QuranText(PrayerCallText.fullScreen, QuranTheme.typography.caption, color = colors.accent)
         }
     }
 }

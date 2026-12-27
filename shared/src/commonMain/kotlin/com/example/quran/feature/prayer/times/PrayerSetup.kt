@@ -19,6 +19,7 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.motion.canvas.DawnLandscape
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerTimesText
 import com.example.quran.core.prayer.PrayerSettings
 import com.example.quran.core.prayer.model.CalculationMethod
 import com.example.quran.feature.prayer.PrayerControl
@@ -56,8 +57,8 @@ internal fun CompactPrayerSetup(settings: PrayerSettings, onOpenPlace: () -> Uni
 internal fun MethodRow(method: CalculationMethod, onOpenMethod: () -> Unit) {
     Column(Modifier.fillMaxWidth()) {
         HairlineDivider()
-        MenuRow("Calculation method", MethodWords.current(method), onOpenMethod, icon = LucideIcons.SlidersHorizontal, preview = {
-            if (!isLargeText()) QuranText("Change", QuranTheme.typography.label, color = QuranTheme.colors.accent)
+        MenuRow(PrayerTimesText.method, MethodWords.current(method), onOpenMethod, icon = LucideIcons.SlidersHorizontal, preview = {
+            if (!isLargeText()) QuranText(PrayerTimesText.change, QuranTheme.typography.label, color = QuranTheme.colors.accent)
         })
     }
 }

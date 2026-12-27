@@ -19,6 +19,7 @@ import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerCallText
 import com.example.quran.core.prayer.call.CallMoment
 import com.example.quran.core.prayer.call.CallOutlook
 import com.example.quran.core.prayer.call.CallSettings
@@ -45,7 +46,7 @@ internal fun CallOutlook.reminderPreview(clock: ZonedClock, zoneId: String?, now
         val wallTime = TimeText.clockText(clock.secondOfDayAt(zone, instant), use24)
         return when (val day = clock.dayAt(zone, instant)) {
             today -> wallTime
-            today.plusDays(1) -> "Tomorrow $wallTime"
+            today.plusDays(1) -> PrayerCallText.tomorrowAt(wallTime)
             else -> "${TimeText.shortDate(day)} $wallTime"
         }
     }
@@ -54,12 +55,12 @@ internal fun CallOutlook.reminderPreview(clock: ZonedClock, zoneId: String?, now
 
 @Composable
 internal fun ReminderTimeline(preview: ReminderPreview, allowed: Boolean) {
-    val label = if (allowed) "Next reminder" else "Preview"
+    val label = if (allowed) PrayerCallText.nextReminder else PrayerCallText.preview
     val end = if (LocalLayoutDirection.current == LayoutDirection.Rtl) TextAlign.Left else TextAlign.Right
     val colors = QuranTheme.colors
     val type = QuranTheme.typography
     Column(Modifier.fillMaxWidth().clearAndSetSemantics {
-        contentDescription = "$label, ${preview.reminder}, ${preview.minutes} minutes before ${preview.prayer}, ${preview.prayerTime}"
+        contentDescription = PrayerCallText.previewSpoken(label, preview.reminder, preview.minutes, preview.prayer, preview.prayerTime)
     }) {
         if (isLargeText()) {
             ReminderLine(label, preview.reminder, highlighted = true)

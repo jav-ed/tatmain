@@ -13,13 +13,14 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.countWords
 import com.example.quran.core.download.formatBytes
 import com.example.quran.core.download.model.AssetKind
+import com.example.quran.core.language.words.PrayerCallText
 import com.example.quran.core.prayer.adhan.AdhanVoice
 
 /** What the line says when voices are not on the phone: how many, in the words of the lists of downloads. */
-internal fun missingWords(count: Int): String = "${AssetKind.Adhan.countWords(count)} ${if (count == 1) "is" else "are"} not on this phone"
+internal fun missingWords(count: Int): String = PrayerCallText.missing(count)
 
 /** The one word that asks about getting all of them, with what they come to. */
-internal fun getAllWords(missing: List<AdhanVoice>): String = "Get all · ${formatBytes(missing.sumOf { it.pack.bytes })}"
+internal fun getAllWords(missing: List<AdhanVoice>): String = PrayerCallText.getAll(formatBytes(missing.sumOf { it.pack.bytes }))
 
 /**
  * The question above the list when several voices are not on the phone: how many, and the one word that asks about getting them all. The ask itself is the sheet every list of downloads uses

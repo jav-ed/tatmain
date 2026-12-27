@@ -27,13 +27,17 @@ import com.example.quran.core.design.scene.window.SceneView
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.download.model.PackState
+import com.example.quran.core.language.words.PrayerCallText
+import com.example.quran.core.language.words.PrayerNamesText
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.call.CallSettings
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.feature.prayer.call.CallPageWords
 
-internal enum class VoiceFilter(val label: String) {
-    All("All"), Fajr("Fajr"), Offline("On device"), Saved("Saved")
+internal enum class VoiceFilter(private val labelWords: () -> String) {
+    All({ PrayerCallText.all }), Fajr({ PrayerNamesText.fajr }), Offline({ PrayerCallText.onDevice }), Saved({ PrayerCallText.savedVoices });
+
+    val label: String get() = labelWords()
 }
 
 // A search and the Fajr chip should explain the same recordings. Neither selects a prayer.
@@ -45,7 +49,7 @@ internal val SheetState.browsingFajr: Boolean
 
 internal fun SheetState.voiceHint(voice: AdhanVoice, settings: CallSettings): String? = when {
     browsingFajr && voice.optionalForFajr(Prayer.FAJR) -> CallPageWords.FAJR_NOTE
-    voice.id == settings.defaultVoiceId -> "Default"
+    voice.id == settings.defaultVoiceId -> PrayerCallText.default
     else -> null
 }
 
@@ -83,13 +87,13 @@ internal fun LibraryHeader(sheets: SoundSheets, canSearch: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         if (sheets.library.searching) {
             val focus = remember { FocusRequester() }
-            IconSymbolButton(LucideIcons.ArrowLeft, "Close search", { sheets.search("", false) })
-            SearchField(sheets.library.query, { sheets.search(it) }, "Search voices", modifier = Modifier.weight(1f).focusRequester(focus))
+            IconSymbolButton(LucideIcons.ArrowLeft, PrayerCallText.closeSearch, { sheets.search("", false) })
+            SearchField(sheets.library.query, { sheets.search(it) }, PrayerCallText.search, modifier = Modifier.weight(1f).focusRequester(focus))
             LaunchedEffect(focus) { focus.requestFocus() }
         } else {
             QuranText(title, QuranTheme.typography.title, modifier = Modifier.weight(1f))
-            if (canSearch) IconSymbolButton(LucideIcons.Search, "Search voices", { sheets.search("") })
-            IconSymbolButton(LucideIcons.X, "Close the adhan voices", sheets::close)
+            if (canSearch) IconSymbolButton(LucideIcons.Search, PrayerCallText.search, { sheets.search("") })
+            IconSymbolButton(LucideIcons.X, PrayerCallText.closeVoices, sheets::close)
         }
     }
 }
@@ -108,8 +112,8 @@ internal fun VoiceLandscape(window: SceneView, ready: Boolean) {
     SceneBand(window, sides = 0.dp, top = 0.dp, land = Spacing.controlHeight, modifier = Modifier.clip(ControlStyle.featureCard), intoPaper = false) { ink ->
         Column(Modifier.fillMaxWidth().padding(start = Spacing.l, end = Spacing.l, top = Spacing.l),
             verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            QuranText("Listen and choose", QuranTheme.typography.entry, color = ink.ink)
-            val line = if (ready) "Listening won’t change your calls." else "Get a voice to hear it offline."
+            QuranText(PrayerCallText.listenAndChoose, QuranTheme.typography.entry, color = ink.ink)
+            val line = if (ready) PrayerCallText.listeningOnly else PrayerCallText.getToHear
             QuranText(line, QuranTheme.typography.caption, color = ink.inkQuiet)
         }
     }

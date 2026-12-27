@@ -6,6 +6,7 @@ import com.example.quran.core.calendar.SpecialDay
 import com.example.quran.core.calendar.SpecialDays
 import com.example.quran.core.calendar.count.HijriConverter
 import com.example.quran.core.calendar.count.HijriDate
+import com.example.quran.core.language.words.CalendarNoticesText
 import com.example.quran.core.time.CalendarDay
 import com.example.quran.core.time.TimeText
 import com.example.quran.core.time.ZonedClock
@@ -56,13 +57,13 @@ fun calendarNoticePlan(calendar: CalendarSettings, choices: CalendarNoticeSettin
         val details = entries.sortedBy { SpecialDays.idOf(it.second) }.joinToString("\n") { (target, day) ->
             buildString {
                 append("${day.name} · ${TimeText.shortDate(target)} ${target.year}.")
-                if (day.rule is SpecialDay.Rule.OneOf) append(" One of the source's possible dates.")
+                if (day.rule is SpecialDay.Rule.OneOf) append(" " + CalendarNoticesText.oneOfDates)
                 day.note?.let { append(" $it.") }
-                if (!HijriConverter.isConfirmed(HijriConverter.toHijri(target, calendar.count, calendar.adjustmentDays).date.year, calendar.count)) append(" Not confirmed for this year.")
+                if (!HijriConverter.isConfirmed(HijriConverter.toHijri(target, calendar.count, calendar.adjustmentDays).date.year, calendar.count)) append(" " + CalendarNoticesText.notConfirmed)
             }
         }
         CalendarNotice("calendar:${date.epochDay}", utc, utc + DELIVERY_WINDOW_SECONDS, date.epochDay, zone,
-            "From your calendar", "$details\n${CalendarNames.countLine(calendar)}. Communities may keep a different date.")
+            CalendarNoticesText.title, CalendarNoticesText.body(details, CalendarNames.countLine(calendar)))
     }.sortedBy { it.utcSeconds }
     return CalendarNoticeOutlook.Planned(notices, through)
 }

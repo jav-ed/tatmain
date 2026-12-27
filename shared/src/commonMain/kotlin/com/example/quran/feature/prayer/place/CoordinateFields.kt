@@ -12,16 +12,17 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.fields.ValueField
 import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.language.words.PrayerPlaceText
 
 /** Keep the established pair at normal sizes; large text gets full-width numbers rather than broken decimal hints. */
 @Composable
 internal fun CoordinateFields(input: PlaceInput, onLatitude: (String) -> Unit, onLongitude: (String) -> Unit) {
     val fontScale = LocalDensity.current.fontScale
     val latitude: @Composable (Modifier) -> Unit = { modifier ->
-        ValueField("Latitude", input.latitude, onLatitude, modifier, hint = "21.4225", problem = input.latitude.takeIf { it.isNotEmpty() }?.let { input.latitudeProblem }, keyboardType = KeyboardType.Decimal)
+        ValueField(PrayerPlaceText.latitude, input.latitude, onLatitude, modifier, hint = "21.4225", problem = input.latitude.takeIf { it.isNotEmpty() }?.let { input.latitudeProblem }, keyboardType = KeyboardType.Decimal)
     }
     val longitude: @Composable (Modifier) -> Unit = { modifier ->
-        ValueField("Longitude", input.longitude, onLongitude, modifier, hint = "39.8262", problem = input.longitude.takeIf { it.isNotEmpty() }?.let { input.longitudeProblem }, keyboardType = KeyboardType.Decimal)
+        ValueField(PrayerPlaceText.longitude, input.longitude, onLongitude, modifier, hint = "39.8262", problem = input.longitude.takeIf { it.isNotEmpty() }?.let { input.longitudeProblem }, keyboardType = KeyboardType.Decimal)
     }
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         if (maxWidth < 320.dp * fontScale) {

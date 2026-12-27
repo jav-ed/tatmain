@@ -26,6 +26,8 @@ import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.CalendarNoticesText
+import com.example.quran.core.language.words.CalendarSettingsText
 import com.example.quran.core.time.rememberNowSeconds
 
 /**
@@ -41,20 +43,20 @@ fun CalendarSettingsScreen(control: CalendarControl, onBack: () -> Unit, onOpenN
     val typography = QuranTheme.typography
     val now by rememberNowSeconds(control.clock)
     val today = remember(now) { control.todayAt(now) }
-    PageScaffold(title = "Calendar settings", onBack = onBack) {
-        PageSection("The calendar that comes first") {
+    PageScaffold(title = CalendarSettingsText.title, onBack = onBack) {
+        PageSection(CalendarSettingsText.first) {
             SegmentedTabs(DateLead.entries.map { it.label }, selected = settings.lead.ordinal, onSelect = { control.change { s -> s.copy(lead = DateLead.entries[it]) } })
-            QuranText("A date is written in this calendar first, with the other one beside it. It decides how the main menu, the prayer times and the month of prayer times read. The calendar page itself always follows the Hijri months.", typography.caption, color = colors.textSecondary)
+            QuranText(CalendarSettingsText.firstAbout, typography.caption, color = colors.textSecondary)
             // What the choice does, shown on today: the date that leads in the ink of the page, the other one under it.
             val today = settings.dateLines(control.todayAt(now))
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
-                QuranText("Today reads", typography.caption, color = colors.textSecondary)
+                QuranText(CalendarSettingsText.todayReads, typography.caption, color = colors.textSecondary)
                 QuranText(today.headline, typography.body, color = colors.text)
                 today.other?.let { QuranText(it, typography.caption, color = colors.textSecondary) }
             }
         }
 
-        PageSection("Way of counting") {
+        PageSection(CalendarSettingsText.counting) {
             // The chosen calculation explains its range directly below its name.
             ChoiceRows(HijriCount.entries) { count ->
                 val chosen = settings.count == count
@@ -66,9 +68,9 @@ fun CalendarSettingsScreen(control: CalendarControl, onBack: () -> Unit, onOpenN
             }
         }
 
-        PageSection("Adjust the dates") {
-            QuranText("Does your country or community begin the months earlier or later than this count?", typography.body)
-            QuranText("If it begins Ramadan a day after the count, move the dates a day later.", typography.caption, color = colors.textSecondary)
+        PageSection(CalendarSettingsText.adjust) {
+            QuranText(CalendarSettingsText.adjustAsk, typography.body)
+            QuranText(CalendarSettingsText.adjustHow, typography.caption, color = colors.textSecondary)
             // Earlier on the left and later on the right, so the buttons read from the left like a line of time. The sign of the setting is the converter's: +1 puts the date a day ahead, which is
             // a month that begins earlier. The value stops at the limit like the other steppers.
             val days = settings.adjustmentDays
@@ -79,8 +81,8 @@ fun CalendarSettingsScreen(control: CalendarControl, onBack: () -> Unit, onOpenN
                 onIncrease = { control.change { it.copy(adjustmentDays = days - 1) } },
                 canDecrease = days < limit,
                 canIncrease = days > -limit,
-                decreaseLabel = "One day earlier",
-                increaseLabel = "One day later",
+                decreaseLabel = CalendarSettingsText.dayEarlier,
+                increaseLabel = CalendarSettingsText.dayLater,
                 valueWidth = ADJUSTMENT_WIDTH,
                 atStart = true,
             )
@@ -90,24 +92,25 @@ fun CalendarSettingsScreen(control: CalendarControl, onBack: () -> Unit, onOpenN
             if (date == null) QuranText(CalendarView.todayLine(today, settings), typography.body, color = colors.text)
             else {
                 val quiet = SpanStyle(fontSize = typography.caption.fontSize, color = colors.textSecondary)
+                val line = CalendarView.todayLine(today, settings)
                 QuranText(buildAnnotatedString {
-                    withStyle(quiet) { append("Today is ") }
+                    withStyle(quiet) { append(line.substringBefore(date)) }
                     append(date)
-                    withStyle(quiet) { append(" in this count.") }
+                    withStyle(quiet) { append(line.substringAfter(date)) }
                 }, typography.body, color = colors.text)
             }
-            QuranText("The shift is the same for every month, and it moves the Hijri date only, never the Gregorian one. The date changes at midnight, like the date on your phone, and not at sunset.", typography.caption, color = colors.textSecondary)
+            QuranText(CalendarSettingsText.shiftAbout, typography.caption, color = colors.textSecondary)
         }
 
-        PageSection("The week begins on") {
+        PageSection(CalendarSettingsText.weekBegins) {
             SegmentedTabs(WeekStart.entries.map { it.label }, selected = settings.weekStart.ordinal, onSelect = { control.change { s -> s.copy(weekStart = WeekStart.entries[it]) } })
         }
-        PageSection("The moon") {
-            SwitchRow("A moon over every day", settings.dayMoons, { on -> control.change { it.copy(dayMoons = on) } }, description = "The month on the calendar page shows how the moon looks each night. It is calculated and does not say whether the new moon was sighted.")
+        PageSection(CalendarSettingsText.moon) {
+            SwitchRow(CalendarSettingsText.moonEveryDay, settings.dayMoons, { on -> control.change { it.copy(dayMoons = on) } }, description = CalendarSettingsText.moonAbout)
         }
-        if (onOpenNotices != null) PageSection("Calendar notices") {
-            TextButton("Choose days for a notice", onOpenNotices, atStart = true)
-            QuranText("A quiet reminder before the dates you choose. Off until you choose a day.", typography.caption, color = colors.textSecondary)
+        if (onOpenNotices != null) PageSection(CalendarNoticesText.name) {
+            TextButton(CalendarNoticesText.choose, onOpenNotices, atStart = true)
+            QuranText(CalendarNoticesText.about, typography.caption, color = colors.textSecondary)
         }
     }
 }

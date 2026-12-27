@@ -1,5 +1,6 @@
 package com.example.quran.core.prayer.place
 
+import com.example.quran.core.language.words.PrayerPlaceText
 import com.example.quran.core.prayer.model.Coordinates
 
 /**
@@ -15,5 +16,11 @@ data class PrayerPlace(val name: String, val country: String?, val coordinates: 
     }
 
     /** "Riyadh, Saudi Arabia", or the name alone for a place typed in. */
-    val title: String get() = if (country == null) name else "$name, $country"
+    /** The name as the reader sees it. */
+    val shownName: String get() = shownPlaceName(name)
+
+    val title: String get() = if (country == null) shownName else "$name, $country"
 }
+
+/** A place found by the phone has a name of ours ("My place"), said in the language of the app. Every other name stays as it is. */
+fun shownPlaceName(saved: String): String = if (saved == DevicePlace.NAME) PrayerPlaceText.mine else saved

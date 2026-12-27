@@ -1,5 +1,7 @@
 package com.example.quran.feature.prayer.adhan
 
+import com.example.quran.core.language.words.PrayerPlayerText
+import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.prayer.adhan.words.ours.AdhanPhrase
 import com.example.quran.core.prayer.adhan.words.ours.AdhanText
 import com.example.quran.core.prayer.adhan.words.ListeningTimeline
@@ -19,8 +21,8 @@ internal sealed interface AdhanShown {
 }
 
 object AdhanWords {
-    const val CALL = "The call to prayer"
-    const val STOP = "Stop and close"
-    const val CLOSE = "Done"
-    const val ENDED = "The call has ended"
+    val CALL: String get() = PrayerPlayerText.theCall
+    val STOP: String get() = PrayerPlayerText.stopAndClose
+    val CLOSE: String get() = SharedActionsText.done
+    val ENDED: String get() = PrayerPlayerText.ended
 }

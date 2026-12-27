@@ -3,6 +3,8 @@ package com.example.quran.feature.prayer
 import com.example.quran.core.calendar.CalendarNames
 import com.example.quran.core.calendar.CalendarSettings
 import com.example.quran.core.calendar.count.HijriDay
+import com.example.quran.core.download.model.joinedWithAnd
+import com.example.quran.core.language.words.PrayerTimesText
 import com.example.quran.core.prayer.schedule.PrayerOutlook
 import com.example.quran.core.prayer.schedule.RuleNote
 import com.example.quran.core.prayer.model.HighLatitudeRule
@@ -14,27 +16,27 @@ import com.example.quran.core.time.TimeText
  * carries inshallah inside the sentence. They say what the page knows and what it does not: the times are calculated from the sun, they are not an official timetable.
  */
 object PrayerWords {
-    const val CHOOSE_PLACE = "Choose your place"
+    val CHOOSE_PLACE: String get() = PrayerTimesText.choosePlace
 
     /** "Umm al-Qura · 1 day later": the count is named under the date wherever a date is shown, with a word when the year is not confirmed. */
-    fun hijriCount(hijri: HijriDay, calendar: CalendarSettings): String = CalendarNames.countLine(calendar) + if (hijri.confirmed) "" else " (not confirmed for this year)"
+    fun hijriCount(hijri: HijriDay, calendar: CalendarSettings): String = CalendarNames.countLine(calendar).let { if (hijri.confirmed) it else PrayerTimesText.countNotConfirmed(it) }
 
     fun methodLine(placeName: String, methodName: String): String =
-        "Calculated for $placeName by $methodName, from the position of the sun. It is not an official timetable, and an authority's own table can differ by a minute or more."
+        PrayerTimesText.calculatedFor(placeName, methodName)
 
     fun rule(rule: HighLatitudeRule): String = when (rule) {
-        HighLatitudeRule.TWILIGHT_ANGLE -> "by the angle"
-        HighLatitudeRule.SEVENTH_OF_THE_NIGHT -> "one seventh of the night"
-        HighLatitudeRule.MIDDLE_OF_THE_NIGHT -> "the middle of the night"
+        HighLatitudeRule.TWILIGHT_ANGLE -> PrayerTimesText.ruleAngle
+        HighLatitudeRule.SEVENTH_OF_THE_NIGHT -> PrayerTimesText.ruleSeventh
+        HighLatitudeRule.MIDDLE_OF_THE_NIGHT -> PrayerTimesText.ruleMiddle
     }
 
     fun note(note: RuleNote, methodName: String): String = when (note) {
         is RuleNote.LimitedByRule -> {
-            val which = note.prayers.joinToString(" and ") { PrayerNames.title(it) }
-            "The twilight is long compared with the night at your place today, so $which follow the rule for far north places (${rule(note.rule)}) and not the angle of $methodName alone."
+            val which = note.prayers.map { PrayerNames.title(it) }.joinedWithAnd()
+            PrayerTimesText.limitedByRule(which, rule(note.rule), methodName)
         }
-        is RuleNote.ParallelUsed -> "The sun does not rise or set at your place today. These are the times of the ${note.latitude.toInt()}th parallel at your longitude, as you chose."
-        is RuleNote.RamadanIsha -> "It is Ramadan: with this method Isha is ${note.minutes} minutes after Maghrib, and 90 on the other days."
+        is RuleNote.ParallelUsed -> PrayerTimesText.parallelUsed(note.latitude.toInt())
+        is RuleNote.RamadanIsha -> PrayerTimesText.ramadanIsha(note.minutes)
     }
 
     /** The title and the sentences of a day without times. */
@@ -42,21 +44,21 @@ object PrayerWords {
 
     fun noTimes(outlook: PrayerOutlook.Unavailable, methodName: String, parallelAlreadyChosen: Boolean): NoTimes = if (outlook.sunDoesNotRiseOrSet) {
         NoTimes(
-            "No times today at ${outlook.place.name}",
-            "Around this day the sun does not rise or set at ${outlook.place.name}, so Fajr and Isha cannot be found from the angles of $methodName. The app shows no time it cannot work out." +
-                if (parallelAlreadyChosen) " The times of the 48th parallel are not available either." else " You can ask for the times of the 48th parallel at your longitude instead. They are named as that wherever they show.",
+            PrayerTimesText.noTimesToday(outlook.place.shownName),
+            PrayerTimesText.noTimesTodayWhy(outlook.place.shownName, methodName) +
+                if (parallelAlreadyChosen) " " + PrayerTimesText.parallelNotEither else " " + PrayerTimesText.parallelOffered,
             offersParallel = !parallelAlreadyChosen,
         )
     } else {
-        NoTimes("No times for ${TimeText.dayText(outlook.day)}", "At ${outlook.place.name} the times are not available: ${outlook.reason}.", offersParallel = false)
+        NoTimes(PrayerTimesText.noTimesFor(TimeText.dayText(outlook.day)), PrayerTimesText.notAvailable(outlook.place.shownName, outlook.reason), offersParallel = false)
     }
 
     /** "Fajr ends at sunrise, 05:58": said while Fajr is the prayer that has begun. */
-    fun fajrEnds(sunriseTime: String): String = "Fajr time ends at sunrise, $sunriseTime."
+    fun fajrEnds(sunriseTime: String): String = PrayerTimesText.fajrEnds(sunriseTime)
 
     fun nightBasis(endsAtFajr: Boolean): String =
-        if (endsAtFajr) "The night is counted from Maghrib to Fajr, the way of this method." else "The night is counted from Maghrib to sunrise."
+        if (endsAtFajr) PrayerTimesText.nightToFajr else PrayerTimesText.nightToSunrise
 
     fun nextHeading(prayer: Prayer, tomorrow: Boolean, friday: Boolean): String =
-        PrayerNames.title(prayer, friday = friday && !tomorrow) + if (tomorrow) " tomorrow" else ""
+        PrayerNames.title(prayer, friday = friday && !tomorrow).let { if (tomorrow) PrayerTimesText.prayerTomorrow(it) else it }
 }

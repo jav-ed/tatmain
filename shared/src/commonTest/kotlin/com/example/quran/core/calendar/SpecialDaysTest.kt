@@ -64,7 +64,7 @@ class SpecialDaysTest {
 
     @Test
     fun aDateThatTheMonthDoesNotHaveIsLeftOut() {
-        val rule = SpecialDay("Test day", SpecialDay.Rule.OneOf(month = 1, days = listOf(29, 30)))
+        val rule = SpecialDay({ "Test day" }, SpecialDay.Rule.OneOf(month = 1, days = listOf(29, 30)))
         for (count in HijriCount.entries) {
             val expected = HijriConverter.monthLength(year, 1, count) - 28
             assertEquals(expected, rule.occurrences(year, count).size, "$count")

@@ -1,6 +1,7 @@
 package com.example.quran.entries.home
 
 import com.example.quran.core.language.words.HomeText
+import com.example.quran.core.language.words.PrayerTimesText
 import com.example.quran.core.prayer.schedule.PrayerOutlook
 import com.example.quran.core.time.TimeText
 import com.example.quran.feature.home.PrayerLineText
@@ -12,11 +13,11 @@ import com.example.quran.feature.prayer.PrayerWords
  */
 fun prayerLineOf(outlook: PrayerOutlook, use24Hours: Boolean): PrayerLineText = when (outlook) {
     is PrayerOutlook.NotSet -> PrayerLineText(HomeText.placeNeeded)
-    is PrayerOutlook.Unavailable -> PrayerLineText("No prayer times at ${outlook.place.name} today")
+    is PrayerOutlook.Unavailable -> PrayerLineText(PrayerTimesText.noTimesHome(outlook.place.shownName))
     is PrayerOutlook.Ready -> outlook.next?.let { next ->
         PrayerLineText(
             main = "${PrayerWords.nextHeading(next.prayer, next.tomorrow, outlook.friday)} ${TimeText.clockText(next.secondOfDay, use24Hours)}",
             rest = TimeText.timeLeftText(next.secondsLeft),
         )
-    } ?: PrayerLineText("The next prayer is not known")
+    } ?: PrayerLineText(PrayerTimesText.nextNotKnown)
 }

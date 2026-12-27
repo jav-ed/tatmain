@@ -1,6 +1,8 @@
 package com.example.quran.feature.prayer.call.voices
 
 import androidx.compose.foundation.layout.fillMaxSize
+import com.example.quran.core.language.words.PrayerCallText
+import com.example.quran.core.language.words.SharedStatesText
 import com.example.quran.core.prayer.model.Prayer
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -133,18 +135,18 @@ private fun ColumnScope.VoiceList(
             }
             if (voices.isEmpty()) {
                 val empty = when {
-                    library.searching -> "No voices match your search."
-                    library.filter == VoiceFilter.Saved -> "Tap the heart in the player to save a voice."
-                    library.filter == VoiceFilter.Offline -> "Get a voice from All to listen offline."
-                    else -> "No recordings are available for this prayer."
+                    library.searching -> PrayerCallText.noMatch
+                    library.filter == VoiceFilter.Saved -> PrayerCallText.noneSaved
+                    library.filter == VoiceFilter.Offline -> PrayerCallText.noneOffline
+                    else -> PrayerCallText.noneForPrayer
                 }
                 QuranText(empty, typography.body, Modifier.padding(vertical = Spacing.l))
             }
             if (prayer != null) {
-                ChoiceRow("Off", call.settings.kindOf(prayer) == CallKind.Off, { call.change { it.with(prayer, CallKind.Off) }; sheets.close() })
+                ChoiceRow(SharedStatesText.off, call.settings.kindOf(prayer) == CallKind.Off, { call.change { it.with(prayer, CallKind.Off) }; sheets.close() })
                 HairlineDivider()
-                ChoiceRow("Quiet notice", call.settings.kindOf(prayer) == CallKind.Notice, { change { it.with(prayer, CallKind.Notice) } }) {
-                    QuranText("A notice without the adhan recording", typography.caption, color = colors.textSecondary)
+                ChoiceRow(PrayerCallText.quietNotice, call.settings.kindOf(prayer) == CallKind.Notice, { change { it.with(prayer, CallKind.Notice) } }) {
+                    QuranText(PrayerCallText.quietAbout, typography.caption, color = colors.textSecondary)
                 }
                 HairlineDivider()
             }

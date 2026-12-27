@@ -21,6 +21,8 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.prayer.adhan.*
+import com.example.quran.core.language.words.PrayerCallText
+import com.example.quran.core.language.words.PrayerPlayerText
 import com.example.quran.core.prayer.adhan.words.ListeningTimeline
 import com.example.quran.core.design.scene.web.Dusk
 import com.example.quran.feature.prayer.call.voices.ringOf
@@ -38,8 +40,8 @@ internal fun ListeningTrack(
     val elapsed by remember { derivedStateOf { adhanClock(read()) } }
     val left by remember(length) { derivedStateOf { adhanClock((length - read()).coerceAtLeast(0)) } }
     val label = when (playback) {
-        is AdhanPlayback.Failed -> "Could not play · Try again"
-        is AdhanPlayback.Loading -> "Preparing…"
+        is AdhanPlayback.Failed -> PrayerCallText.couldNotPlay
+        is AdhanPlayback.Loading -> PrayerCallText.preparing
         else -> elapsed
     }
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
@@ -50,7 +52,7 @@ internal fun ListeningTrack(
             QuranText(label, type.caption, color = Dusk.ink)
             if (ready && !large) VoiceTrack(voice, position, length, Dusk.gold, Dusk.quiet, onDrag, seek, Modifier.weight(1f))
             else Spacer(Modifier.weight(1f))
-            QuranText("−$left", type.caption, color = Dusk.ink, modifier = Modifier.clearAndSetSemantics { contentDescription = "$left remaining" })
+            QuranText("−$left", type.caption, color = Dusk.ink, modifier = Modifier.clearAndSetSemantics { contentDescription = PrayerPlayerText.remaining(left) })
         }
     }
 }
@@ -75,7 +77,7 @@ internal fun ListeningControls(
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(Modifier.fillMaxWidth().padding(vertical = Spacing.xs), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceEvenly) {
-            SymbolButton("Playback speed ${options.rate.label}", { configure(options.copy(rate = options.rate.next())) },
+            SymbolButton(PrayerPlayerText.speed(options.rate.label), { configure(options.copy(rate = options.rate.next())) },
                 Modifier.size(Spacing.touchTarget), enabled = ready) {
                 FitText(options.rate.label, type.label, color = Dusk.quiet)
             }
@@ -95,7 +97,7 @@ internal fun ListeningControls(
             Step(1, timeline, index, position, length, ready, seek)
             val repeat = options.loop != null
             val canRepeat = ready && (repeat || timeline == null || index in timeline.cues.indices)
-            SymbolButton(if (timeline == null) "Repeat recording" else "Repeat phrase", {
+            SymbolButton(if (timeline == null) PrayerPlayerText.repeatRecording else PrayerPlayerText.repeatPhrase, {
                 val loop = if (repeat) null else timeline?.interval(index, length) ?: PreviewLoop(0, length)
                 configure(options.copy(loop = loop))
             }, Modifier.size(Spacing.touchTarget).semantics { selected = repeat }, enabled = canRepeat) {
@@ -116,8 +118,8 @@ private fun Step(
     val next = delta > 0
     val phrase = timeline?.cues?.getOrNull(index + delta)
     val label = if (timeline == null) {
-        if (next) "Forward 10 seconds" else "Back 10 seconds"
-    } else if (next) "Next phrase" else "Previous phrase"
+        if (next) PrayerPlayerText.forward else PrayerPlayerText.backward
+    } else if (next) PrayerPlayerText.nextPhrase else PrayerPlayerText.previousPhrase
     val enabled = ready && (timeline == null || phrase != null)
     SymbolButton(label, { seek(phrase?.startMs ?: (position() + delta * 10_000).coerceIn(0, length)) },
         Modifier.size(Spacing.touchTarget), enabled = enabled) {

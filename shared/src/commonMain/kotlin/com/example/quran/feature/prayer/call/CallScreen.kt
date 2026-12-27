@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.call
 
+import com.example.quran.core.language.words.PrayerCallText
 import com.example.quran.feature.prayer.call.voices.DefaultVoiceRow
 import com.example.quran.core.prayer.adhan.AdhanVoices
 import com.example.quran.core.download.model.PackState
@@ -95,9 +96,9 @@ fun CallScreen(prayer: PrayerControl, call: CallControl, window: SceneView, onOp
         }
 
         if (hasVoices) DefaultVoiceRow(call, sheets::chooseDefault)
-        MenuRow(TEST_TITLE, if (test is PrayerTest.Pending) "Test scheduled · View or cancel" else "Check permissions and try a notification",
+        MenuRow(TEST_TITLE, if (test is PrayerTest.Pending) PrayerCallText.testScheduled else PrayerCallText.testLine,
             { scheduler.refresh(); testing = true }, icon = LucideIcons.BellRing)
-        PageSection("Prayers") {
+        PageSection(PrayerCallText.prayers) {
             CallSettings.CALLED.forEach { called ->
                 val today = (outlook as? PrayerOutlook.Ready)?.let { TimeText.clockText(it.timeOf(called).secondOfDay, use24) }
                 val enabled = call.settings.kindOf(called) != CallKind.Off
@@ -134,15 +135,15 @@ fun CallScreen(prayer: PrayerControl, call: CallControl, window: SceneView, onOp
             AdhanVoicesRow(call) { sheets.show(null) }
             MenuRow(CallPageWords.LOOK_TITLE, CallPageWords.LOOK_LINE, onOpenAdhanLook, icon = LucideIcons.Palette)
             if (!sheets.open && sheets.pack == null && !sheets.asking) CallStatusLine(call.audio, withFailure = true)
-            if (call.settings.kinds.values.any { it == CallKind.Adhan }) PageSection("Adhan volume") {
+            if (call.settings.kinds.values.any { it == CallKind.Adhan }) PageSection(PrayerCallText.volume) {
                 UnderlineTabs(
                     AdhanVolume.entries.map { it.label }, call.settings.volume.ordinal,
                     { index -> call.change { it.copy(volume = AdhanVolume.entries[index]) } })
-                QuranText("Previews use media volume. Prayer-time playback uses the volume you choose here. Silent mode and Do Not Disturb still follow your phone's rules.", typography.caption, color = colors.textSecondary)
+                QuranText(PrayerCallText.volumeAbout, typography.caption, color = colors.textSecondary)
             }
         }
 
-        PageSection("Reminder before the prayer") {
+        PageSection(PrayerCallText.reminderBefore) {
             // The five minutes in one line, as chips the "30 min" was left alone on a second line. The settings hold only one of these (their init requires it), so the chosen one is always found.
             UnderlineTabs(
                 labels = CallSettings.REMINDER_CHOICES.map { CallPageWords.reminderChoice(it) },
@@ -159,7 +160,7 @@ fun CallScreen(prayer: PrayerControl, call: CallControl, window: SceneView, onOp
                 is CallOutlook.NotSet, is CallOutlook.NothingOn -> Unit
                 is CallOutlook.Planned -> {
                     if (permissions.all) {
-                        plan.calls.firstOrNull { it.voiceId == null || (permissions.adhanAllowed && installed?.get("adhan:${it.voiceId}") == com.example.quran.core.download.model.PackState.Ready) }?.let { QuranText("Next: ${CallWords.title(it)}, ${CallWords.text(it, prayer.settings.clock)}, ${TimeText.timeLeftText(it.utcSeconds - now)}.", typography.body) }
+                        plan.calls.firstOrNull { it.voiceId == null || (permissions.adhanAllowed && installed?.get("adhan:${it.voiceId}") == com.example.quran.core.download.model.PackState.Ready) }?.let { QuranText(PrayerCallText.nextCall(CallWords.title(it), CallWords.text(it, prayer.settings.clock), TimeText.timeLeftText(it.utcSeconds - now)), typography.body) }
                         if (plan.daysWithoutTimes.isNotEmpty()) QuranText(CallPageWords.daysWithoutTimes(plan.daysWithoutTimes.size), typography.caption, color = colors.textSecondary)
                         QuranText(CallPageWords.SET_NOTE, typography.caption, color = colors.textSecondary)
                     }

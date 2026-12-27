@@ -33,6 +33,7 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.forTextScale
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerPlayerText
 import com.example.quran.core.prayer.adhan.adhanClock
 import com.example.quran.core.prayer.adhan.words.ListeningTimeline
 
@@ -58,7 +59,7 @@ internal fun ListeningTitle(
             QuranText(name, type.brand, color = Dusk.ink, textAlign = TextAlign.Center)
             if (fit.isNotBlank()) QuranText(fit, type.body, color = Dusk.quiet, textAlign = TextAlign.Center)
         } else if (index == timeline.cues.size) {
-            QuranText("End of adhan", type.entry, color = Dusk.quiet, textAlign = TextAlign.Center)
+            QuranText(PrayerPlayerText.end, type.entry, color = Dusk.quiet, textAlign = TextAlign.Center)
         } else {
             Crossfade(index, animationSpec = motionSpec(), label = "Adhan phrase") { at ->
                 val cue = timeline.cues[at]

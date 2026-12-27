@@ -21,6 +21,7 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.endAtBaseline
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerTimesText
 import com.example.quran.core.prayer.schedule.PrayerOutlook
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.core.time.TimeText
@@ -49,14 +50,14 @@ internal fun NextPrayerFace(outlook: PrayerOutlook.Ready, use24Hours: Boolean, l
     val typography = QuranTheme.typography
     val next = outlook.next
     if (next == null) {
-        QuranText("The Fajr of tomorrow cannot be worked out, so the next prayer is not known.", typography.caption, color = look.quiet)
+        QuranText(PrayerTimesText.fajrTomorrowNotKnown, typography.caption, color = look.quiet)
         return
     }
     val fade = motionSpec<Float>()
     val heading = PrayerWords.nextHeading(next.prayer, next.tomorrow, outlook.friday)
     val time = TimeText.clockText(next.secondOfDay, use24Hours)
     Column(
-        Modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = "Next prayer: $heading at $time, ${TimeText.timeLeftSpoken(next.secondsLeft)}" },
+        Modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = PrayerTimesText.nextSpoken(heading, time, TimeText.timeLeftSpoken(next.secondsLeft)) },
         verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
         AnimatedContent(

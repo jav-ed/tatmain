@@ -20,6 +20,7 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.model.PackState
+import com.example.quran.core.language.words.PrayerLookText
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.AdhanVoices
 import com.example.quran.core.prayer.adhan.isCall
@@ -46,16 +47,16 @@ internal fun AdhanTabBody(
                 val allowed by access.allowed.collectAsState()
                 val display = control.look.display
                 Column(Modifier.padding(horizontal = Spacing.l)) {
-                    SwitchRow("Show on lock screen", display.locked, { on ->
+                    SwitchRow(PrayerLookText.lockScreen, display.locked, { on ->
                         control.change { it.copy(display = it.display.copy(locked = on)) }
-                    }, description = "Wake the screen when the Adhan starts.")
-                    if (display.locked && !allowed.locked) MenuRow("Allow full-screen alerts",
-                        "Until you allow this, the player stays in the notification.", access::openLockSettings)
-                    SwitchRow("Open over other apps", display.overApps, { on ->
+                    }, description = PrayerLookText.lockScreenAbout)
+                    if (display.locked && !allowed.locked) MenuRow(PrayerLookText.allowFullScreen,
+                        PrayerLookText.fullScreenAbout, access::openLockSettings)
+                    SwitchRow(PrayerLookText.overApps, display.overApps, { on ->
                         control.change { it.copy(display = it.display.copy(overApps = on)) }
-                    }, description = "Open the player automatically while the phone is unlocked.")
-                    if (display.overApps && !allowed.overApps) MenuRow("Allow Appear on top",
-                        "Choose Tatmain in Android settings. Until then, tap the notification to open the player.",
+                    }, description = PrayerLookText.overAppsAbout)
+                    if (display.overApps && !allowed.overApps) MenuRow(PrayerLookText.allowOverApps,
+                        PrayerLookText.allowOverAppsAbout,
                         access::openOverAppsSettings)
                 }
             }
@@ -106,8 +107,8 @@ private fun SoundBody(call: CallControl?, sheets: SoundSheets, tried: Prayer, vo
         if (voice != null && !playback.isCall) {
             val present = installed[voice.pack.id] == PackState.Ready
             val assigned = call.settings.kindOf(tried) == CallKind.Adhan
-            val context = if (assigned) PrayerNames.title(tried) else "Default voice"
-            MenuRow(if (present) "Preview adhan" else "Get voice to preview", "${voice.name} · $context",
+            val context = if (assigned) PrayerNames.title(tried) else PrayerLookText.defaultVoice
+            MenuRow(if (present) PrayerLookText.previewAdhan else PrayerLookText.getToPreview, "${voice.name} · $context",
                 { sheets.listen(voice, call) }, icon = LucideIcons.PlayFilled, titleStyle = if (com.example.quran.core.design.layout.isLargeText()) QuranTheme.typography.body else QuranTheme.typography.entry)
             HairlineDivider()
         }

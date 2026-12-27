@@ -1,5 +1,7 @@
 package com.example.quran.feature.prayer.call.voices
 
+import com.example.quran.core.language.words.PrayerCallText
+import com.example.quran.core.language.words.SharedStatesText
 import com.example.quran.feature.prayer.call.CallPageWords
 import com.example.quran.core.download.model.joinedWithAnd
 import com.example.quran.core.prayer.adhan.AdhanVoice
@@ -17,8 +19,8 @@ internal fun CallSettings.usingVoice(voice: AdhanVoice): List<Prayer> = voice.fi
 
 /** What a prayer has now, in the words of the choose step: Off, a quiet notice or the name of its voice. A saved voice that the catalogue does not know is a hard error, as it is everywhere else. */
 internal fun CallSettings.nowWords(prayer: Prayer, voices: List<AdhanVoice>): String = when (kindOf(prayer)) {
-    CallKind.Off -> "Off"
-    CallKind.Notice -> "Quiet notice"
+    CallKind.Off -> SharedStatesText.off
+    CallKind.Notice -> PrayerCallText.quietNotice
     CallKind.Adhan -> {
         val id = checkNotNull(voiceIds[prayer]) { "$prayer plays an adhan but has no voice, ${this}" }
         checkNotNull(voices.firstOrNull { it.id == id }) { "Saved adhan '$id' for $prayer is absent from the reviewed catalogue" }.name
@@ -34,10 +36,10 @@ internal fun CallSettings.useVoice(voice: AdhanVoice, prayers: Collection<Prayer
 
 /** What the voice in hand is for, said once above its buttons: the prayers it fits, and that the prayer in front of the reader is not one of them. */
 internal fun fitWords(voice: AdhanVoice, context: Prayer?): String {
-    if (voice.optionalForFajr(context)) return "Standard adhan · ${CallPageWords.FAJR_NOTE}"
+    if (voice.optionalForFajr(context)) return PrayerCallText.standardAdhan(CallPageWords.FAJR_NOTE)
     val fits = voice.reviewedPrayers()
     val names = fits.map { PrayerNames.title(it) }.joinedWithAnd()
-    return if (context != null && context !in fits) "For $names, not ${PrayerNames.title(context)}" else "For $names"
+    return if (context != null && context !in fits) PrayerCallText.forNot(names, PrayerNames.title(context)) else PrayerCallText.forPrayers(names)
 }
 
 /** Existing assignments stay checked. Only an unassigned prayer can be added in the picker. */
@@ -53,7 +55,7 @@ internal fun startingTicks(voice: AdhanVoice, context: Prayer?): Set<Prayer> = w
 
 /** The words of the foot of the step: what is chosen, and under it what that replaces. */
 internal fun chosenWords(chosen: List<Prayer>, settings: CallSettings, voices: List<AdhanVoice>): Pair<String, String> = when (chosen.size) {
-    0 -> "No prayer chosen" to "Tick the prayers this voice is for."
-    1 -> PrayerNames.title(chosen.single()) to "Now: ${settings.nowWords(chosen.single(), voices)}"
-    else -> "${chosen.size} prayers" to chosen.map { PrayerNames.title(it) }.joinedWithAnd()
+    0 -> PrayerCallText.noneChosen to PrayerCallText.tick
+    1 -> PrayerNames.title(chosen.single()) to PrayerCallText.now(settings.nowWords(chosen.single(), voices))
+    else -> PrayerCallText.prayerCount(chosen.size) to chosen.map { PrayerNames.title(it) }.joinedWithAnd()
 }

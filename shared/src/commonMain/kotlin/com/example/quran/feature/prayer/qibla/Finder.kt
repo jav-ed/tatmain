@@ -20,6 +20,7 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.motion.riseIn
+import com.example.quran.core.language.words.PrayerQiblaText
 import com.example.quran.core.prayer.qibla.CompassReading
 import com.example.quran.core.prayer.qibla.CompassReading.Issue
 import com.example.quran.core.prayer.qibla.QiblaBearing
@@ -56,26 +57,31 @@ private fun Instrument(bearing: QiblaBearing, reading: CompassReading?, viewport
     val aligned = rememberAlignment(live, near, degrees)
     val instruction = when {
         live == null -> directionName(bearing.degrees)
-        aligned -> "Facing the Qibla"
-        near -> "Close to the Qibla"
+        aligned -> PrayerQiblaText.facing
+        near -> PrayerQiblaText.close
         else -> {
-            val direction = if (checkNotNull(turn) < 0) "left" else "right"
-            if (live.errorDegrees == null) "Turn $direction about ${((degrees + 2) / 5) * 5}°" else "Turn $direction $degrees°"
+            val left = checkNotNull(turn) < 0
+            val rounded = ((degrees + 2) / 5) * 5
+            when {
+                live.errorDegrees != null -> if (left) PrayerQiblaText.left(degrees) else PrayerQiblaText.right(degrees)
+                left -> PrayerQiblaText.leftAbout(rounded)
+                else -> PrayerQiblaText.rightAbout(rounded)
+            }
         }
     }
     val detail = when {
         issue != null -> "${issue.advice()} $MAP_GUIDE"
         live == null -> MAP_GUIDE
-        aligned -> "The top of your phone points to the Kaaba."
-        near -> "The top edge points roughly toward the Kaaba."
-        else -> "Line up the gold needle with the top marker."
+        aligned -> PrayerQiblaText.topPoints
+        near -> PrayerQiblaText.topNear
+        else -> PrayerQiblaText.lineUp
     }
     val type = QuranTheme.typography
     val colors = QuranTheme.colors
     val mode = when {
         live == null -> FIXED_LABEL
-        live.errorDegrees == null -> "Live compass · Approximate direction"
-        else -> "Live compass"
+        live.errorDegrees == null -> PrayerQiblaText.liveApproximate
+        else -> PrayerQiblaText.live
     }
     val guidance = @Composable {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
@@ -149,9 +155,9 @@ private fun BearingLine(bearing: QiblaBearing) {
     val type = QuranTheme.typography
     val km = bearing.kilometres.roundToInt()
     val distance = when {
-        bearing.kilometres < 1 -> "Under 1 km"
-        km < 1000 -> "$km km"
-        else -> "${km / 1000},${(km % 1000).toString().padStart(3, '0')} km"
+        bearing.kilometres < 1 -> PrayerQiblaText.underKilometre
+        km < 1000 -> PrayerQiblaText.kilometres(km)
+        else -> PrayerQiblaText.kilometresLong(km / 1000, (km % 1000).toString().padStart(3, '0'))
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
@@ -161,9 +167,9 @@ private fun BearingLine(bearing: QiblaBearing) {
                     QuranText(label, type.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
                 }
             }
-            Figure(bearing.label, "From true north")
+            Figure(bearing.label, PrayerQiblaText.fromNorth)
             Box(Modifier.align(Alignment.CenterVertically).width(1.dp).height(Spacing.xxl).background(colors.divider))
-            Figure(distance, "To the Kaaba")
+            Figure(distance, PrayerQiblaText.toKaaba)
         }
     }
 }

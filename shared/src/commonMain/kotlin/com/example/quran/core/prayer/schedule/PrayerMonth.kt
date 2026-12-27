@@ -9,6 +9,7 @@ import com.example.quran.core.calendar.count.HijriDay
 import com.example.quran.core.calendar.HijriMonth
 import com.example.quran.core.calendar.MonthGrid
 import com.example.quran.core.calendar.hijriOf
+import com.example.quran.core.language.words.PrayerReasonsText
 import com.example.quran.core.prayer.PrayerSettings
 import com.example.quran.core.prayer.model.CalculationMethod
 import com.example.quran.core.prayer.model.Prayer
@@ -104,7 +105,7 @@ fun adjacentMonthStart(around: CalendarDay, calendar: CalendarSettings, step: In
 private const val MONTHS_PER_YEAR = 12
 
 private fun outside(count: HijriCount, what: String): String =
-    "The ${count.displayName} count has dates for the Hijri years ${HijriConverter.firstYear(count)} to ${HijriConverter.lastYear(count)}, so $what is not in it."
+    PrayerReasonsText.outsideCount(count.displayName, HijriConverter.firstYear(count), HijriConverter.lastYear(count), what)
 
 private fun monthOf(settings: PrayerSettings, clock: ZonedClock, lead: DateLead, year: Int, month: Int, days: List<CalendarDay>, hijriOfDay: (CalendarDay) -> HijriDay?): MonthOutlook {
     val place = settings.place ?: return MonthOutlook.NotSet

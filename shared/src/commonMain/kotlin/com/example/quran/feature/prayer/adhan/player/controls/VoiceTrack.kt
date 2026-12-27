@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.seek.bar.SeekBar
 import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.language.words.PrayerPlayerText
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.VoiceWaveform
 import com.example.quran.core.prayer.adhan.adhanClock
@@ -36,7 +37,7 @@ internal fun VoiceTrack(
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         SeekBar(
             value = position, min = 0, max = length, onSeek = onSeek, modifier = modifier.height(Spacing.touchTarget),
-            description = "Move through ${voice.name}", spokenStep = 1000, stateText = { "${adhanClock(it)} of ${adhanClock(length)}" },
+            description = PrayerPlayerText.moveThrough(voice.name), spokenStep = 1000, stateText = { PrayerPlayerText.position(adhanClock(it), adhanClock(length)) },
             onDrag = onDrag,
         ) { fraction ->
             Waveform(voice, played, ahead, fraction = fraction)

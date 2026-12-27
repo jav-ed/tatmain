@@ -23,6 +23,7 @@ import com.example.quran.core.design.components.loading.QuranTextPart
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.typography.NumberDigits
+import com.example.quran.core.language.words.PlayerLensText
 import com.example.quran.core.model.AyahRef
 import com.example.quran.feature.reader.ayah.rememberSavedAyahs
 import com.example.quran.core.settings.ReaderLayout
@@ -32,9 +33,11 @@ import com.example.quran.feature.reader.ayah.translation.shownTranslations
 import kotlin.math.roundToInt
 
 /** Where an ayah stands in the view: the one that is recited, or the one after it, which is only the context that follows. The face has no ayah before it: the controls and the doors come first (owner's pick "B tight", 2026-12-11). */
-private enum class LensRole(val description: String) {
-    Now("Reciting now"),
-    After("After the ayah that is recited"),
+private enum class LensRole(private val descriptionWords: () -> String) {
+    Now({ PlayerLensText.reciting }),
+    After({ PlayerLensText.afterThis });
+
+    val description: String get() = descriptionWords()
 }
 
 /**

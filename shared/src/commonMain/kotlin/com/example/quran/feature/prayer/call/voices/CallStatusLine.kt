@@ -13,6 +13,8 @@ import androidx.compose.ui.semantics.semantics
 import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerCallText
+import com.example.quran.core.language.words.PrayerTestText
 import com.example.quran.core.prayer.adhan.AdhanPlayback
 import com.example.quran.core.prayer.adhan.AdhanPlayer
 import com.example.quran.core.prayer.adhan.isCall
@@ -25,9 +27,9 @@ import com.example.quran.core.prayer.adhan.isCall
 internal fun CallStatusLine(player: AdhanPlayer, withFailure: Boolean) {
     val status by player.state.collectAsState()
     val (words, action) = when {
-        status.testing -> "Testing adhan sound" to "Stop test"
-        status.isCall -> (if (status is AdhanPlayback.Loading) "Preparing the adhan of a call…" else "The adhan of a call is playing") to "Stop adhan"
-        withFailure && status is AdhanPlayback.Failed -> (status as AdhanPlayback.Failed).reason to "Dismiss"
+        status.testing -> PrayerTestText.testing to PrayerCallText.stopTest
+        status.isCall -> (if (status is AdhanPlayback.Loading) PrayerCallText.preparingCall else PrayerCallText.callPlaying) to PrayerCallText.stopAdhan
+        withFailure && status is AdhanPlayback.Failed -> (status as AdhanPlayback.Failed).reason to PrayerCallText.dismiss
         else -> return
     }
     Row(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, verticalAlignment = Alignment.CenterVertically) {

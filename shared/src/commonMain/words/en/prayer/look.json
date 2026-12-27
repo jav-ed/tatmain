@@ -1,0 +1,21 @@
+{
+  "lockScreen": "Show on lock screen",
+  "lockScreenAbout": "Wake the screen when the Adhan starts.",
+  "allowFullScreen": "Allow full-screen alerts",
+  "fullScreenAbout": "Until you allow this, the player stays in the notification.",
+  "overApps": "Open over other apps",
+  "overAppsAbout": "Open the player automatically while the phone is unlocked.",
+  "allowOverApps": "Allow Appear on top",
+  "allowOverAppsAbout": "Choose Tatmain in Android settings. Until then, tap the notification to open the player.",
+  "defaultVoice": "Default voice",
+  "previewAdhan": "Preview adhan",
+  "getToPreview": "Get voice to preview",
+  "title": "Adhan screen",
+  "previewTitle": "How the adhan screen will look",
+  "followHome": "Follow Home",
+  "stillEffects": "Animations are removed on this phone, so the effects that move are not shown.",
+  "meaning": "Meaning under the phrase",
+  "noSoundHere": "This device cannot play the adhan, so its sound is chosen on your phone.",
+  "sound": "Sound",
+  "display": "Display"
+}

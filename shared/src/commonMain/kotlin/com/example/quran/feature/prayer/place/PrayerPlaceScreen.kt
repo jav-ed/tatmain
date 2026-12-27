@@ -30,6 +30,8 @@ import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerPlaceText
+import com.example.quran.core.language.words.PrayerSettingsText
 import com.example.quran.core.prayer.place.DevicePlace
 import com.example.quran.core.prayer.place.LocateResult
 import com.example.quran.core.prayer.place.PlaceIndex
@@ -42,7 +44,7 @@ import kotlinx.coroutines.launch
 /** Settings opens the same picker as first setup, then returns to the page that asked for a place. */
 @Composable
 fun PrayerPlaceScreen(control: PrayerControl, onBack: () -> Unit) {
-    PageScaffold(title = "Place", onBack = onBack) {
+    PageScaffold(title = PrayerSettingsText.place, onBack = onBack) {
         PlacePicker(control, onChosen = onBack)
     }
 }
@@ -68,7 +70,7 @@ internal fun PlacePicker(control: PrayerControl, onChosen: () -> Unit = {}) {
     val results = remember(query, index) { if (query.isBlank()) emptyList() else index?.search(query).orEmpty() }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         // Done dismisses the keyboard. An ambiguous search must never save the first matching city.
-        SearchField(query, { query = it }, hint = "Search by city or country", shortHint = "City or country")
+        SearchField(query, { query = it }, hint = PrayerPlaceText.search, shortHint = PrayerPlaceText.searchShort)
         if (query.isNotBlank()) {
             CityMatches(results, index == null, control, choose)
         } else if (!coordinates) {
@@ -76,7 +78,7 @@ internal fun PlacePicker(control: PrayerControl, onChosen: () -> Unit = {}) {
         }
         if (query.isBlank() || (index != null && results.isEmpty())) {
             TextButton(
-                if (coordinates) "Hide coordinates" else "Enter coordinates",
+                if (coordinates) PrayerPlaceText.hideCoordinates else PrayerPlaceText.enterCoordinates,
                 { coordinates = !coordinates },
                 modifier = Modifier.heightIn(min = Spacing.touchTarget), atStart = true,
             )
@@ -93,8 +95,8 @@ private fun CityMatches(results: List<PrayerPlace>, loading: Boolean, control: P
     val sameName = remember(results) { results.groupingBy { it.name to it.country }.eachCount() }
     val colors = QuranTheme.colors
     when {
-        loading -> QuranText("Searching…", QuranTheme.typography.caption, color = colors.textSecondary)
-        results.isEmpty() -> QuranText("No matching city. Try a nearby town or enter coordinates.", QuranTheme.typography.body)
+        loading -> QuranText(PrayerPlaceText.searching, QuranTheme.typography.caption, color = colors.textSecondary)
+        results.isEmpty() -> QuranText(PrayerPlaceText.noMatch, QuranTheme.typography.body)
         else -> Column(Modifier.fillMaxWidth()) {
             results.forEachIndexed { i, place ->
                 if (i > 0) HairlineDivider()
@@ -118,7 +120,7 @@ private fun UseMyPlace(locator: PlaceLocator, control: PrayerControl, choose: (P
     var looking by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf<String?>(null) }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        PrimaryButton(if (looking) "Looking for your place" else "Use my place", {
+        PrimaryButton(if (looking) PrayerPlaceText.looking else PrayerPlaceText.useMine, {
             scope.launch {
                 looking = true
                 problem = DevicePlace.zoneProblem(control.clock)
@@ -132,7 +134,7 @@ private fun UseMyPlace(locator: PlaceLocator, control: PrayerControl, choose: (P
             }
         }, modifier = Modifier.fillMaxWidth(), enabled = !looking, icon = LucideIcons.MapPin)
         QuranText(
-            "Your approximate location is checked once and stays on this phone.",
+            PrayerPlaceText.checkedOnce,
             QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary,
         )
         problem?.let { QuranText(it, QuranTheme.typography.caption, color = QuranTheme.colors.text) }
@@ -148,15 +150,15 @@ private fun CoordinateForm(control: PrayerControl, zones: List<String>, choose: 
     var longitude by rememberSaveable { mutableStateOf("") }
     var zone by rememberSaveable { mutableStateOf(control.clock.deviceZoneId) }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-        QuranText("Enter the latitude, longitude and time zone of your place.", typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = colors.textSecondary)
+        QuranText(PrayerPlaceText.enterAll, typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = colors.textSecondary)
         val input = PlaceInput(name, latitude, longitude, zone)
-        ValueField("Name of the place (optional)", name, { name = it }, hint = "Home")
+        ValueField(PrayerPlaceText.nameOptional, name, { name = it }, hint = PrayerPlaceText.homeHint)
         // The two degrees stay a pair when space allows and become full-width fields at large text sizes.
         CoordinateFields(input, { latitude = it }, { longitude = it })
-        ValueField("Time zone", zone, { zone = it }, hint = "Asia/Riyadh", problem = zone.takeIf { it.isNotEmpty() }?.let { input.zoneProblem(control.clock) })
+        ValueField(PrayerPlaceText.zone, zone, { zone = it }, hint = "Asia/Riyadh", problem = zone.takeIf { it.isNotEmpty() }?.let { input.zoneProblem(control.clock) })
         ZoneSuggestions(zone, zones) { zone = it }
         val problem = input.problem(control.clock)
-        PrimaryButton("Save and use this place", { choose(input.place(control.clock)) }, enabled = problem == null)
+        PrimaryButton(PrayerPlaceText.saveAndUse, { choose(input.place(control.clock)) }, enabled = problem == null)
         // Fields with input already explain their own errors. Only prompt for a missing value here.
         val missing = when {
             input.latitudeProblem != null -> latitude.isEmpty()

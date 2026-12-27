@@ -1,0 +1,20 @@
+{
+  "title": "Gebetsruf testen",
+  "testing": "Der Ton des Adhan wird getestet",
+  "soundFinished": "Der Tontest ist fertig. Hast du den Adhan gehört?",
+  "noticeSent": "Hinweis gesendet. Schau in deine Benachrichtigungen.",
+  "alarmReceived": "Der letzte Test-Wecker ist angekommen. Schau in deine Benachrichtigungen.",
+  "callsStay": "Deine Gebetsrufe bleiben, wie sie sind.",
+  "withSound": "Mit dem Ton des Adhan",
+  "soundLine": "{voice} · {seconds} Sekunden · {volume}",
+  "getDefault": "Lade die Standard-Stimme herunter, um den Test zu hören.",
+  "openVoices": "Adhan-Stimmen öffnen",
+  "finishFirst": "Beende den laufenden Adhan, bevor du den Ton testest.",
+  "inSeconds": "In {seconds} Sekunden testen",
+  "playNow": "Jetzt abspielen",
+  "testNow": "Jetzt testen",
+  "waiting": "Warten auf dein Telefon",
+  "left": "Test in {seconds} s",
+  "silent": "Leiser Hinweis",
+  "soundSeconds": "Ton des Adhan · {seconds} Sekunden"
+}

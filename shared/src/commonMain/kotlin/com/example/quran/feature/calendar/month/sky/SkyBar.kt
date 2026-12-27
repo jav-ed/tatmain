@@ -32,6 +32,8 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.CalendarSettingsText
+import com.example.quran.core.language.words.SharedPagesText
 
 /**
  * The bar over the sky: the way back, the name of the page, the way back to today while another day is selected ([onToday]) and the choices behind the dates. It stays while the page scrolls:
@@ -50,15 +52,15 @@ internal fun SkyBar(scrolled: () -> Int, overSky: Boolean, onBack: () -> Unit, o
         contentAlignment = Alignment.Center,
     ) {
         Row(Modifier.widthIn(max = Spacing.readingColumn).fillMaxWidth().height(SKY_BAR).padding(horizontal = Spacing.s), verticalAlignment = Alignment.CenterVertically) {
-            IconSymbolButton(LucideIcons.ChevronLeft, "Back", onBack, tint = ink)
+            IconSymbolButton(LucideIcons.ChevronLeft, SharedPagesText.back, onBack, tint = ink)
             // The title, "Today" and two symbols share one line, so their text grows only this much.
             AtMostTextScale(BAR_MAX_TEXT_SCALE) {
-                QuranText("Calendar", QuranTheme.typography.barTitle, Modifier.weight(1f).padding(horizontal = Spacing.s).semantics { heading() }, color = ink, maxLines = 1)
+                QuranText(SharedPagesText.calendar, QuranTheme.typography.barTitle, Modifier.weight(1f).padding(horizontal = Spacing.s).semantics { heading() }, color = ink, maxLines = 1)
                 if (onToday != null) Box(Modifier.clickable(role = Role.Button, onClick = onToday).heightIn(min = Spacing.compactTarget).padding(horizontal = Spacing.m), contentAlignment = Alignment.Center) {
-                    QuranText("Today", QuranTheme.typography.label, color = accent)
+                    QuranText(SharedPagesText.today, QuranTheme.typography.label, color = accent)
                 }
             }
-            IconSymbolButton(LucideIcons.SlidersHorizontal, "Calendar settings", onOpenSettings, tint = ink)
+            IconSymbolButton(LucideIcons.SlidersHorizontal, CalendarSettingsText.title, onOpenSettings, tint = ink)
         }
     }
 }

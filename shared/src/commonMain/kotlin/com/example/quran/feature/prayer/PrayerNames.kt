@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer
 
+import com.example.quran.core.language.words.PrayerNamesText
 import com.example.quran.core.prayer.model.Prayer
 
 /**
@@ -8,12 +9,12 @@ import com.example.quran.core.prayer.model.Prayer
  */
 object PrayerNames {
     fun title(prayer: Prayer, friday: Boolean = false): String = when (prayer) {
-        Prayer.FAJR -> "Fajr"
-        Prayer.SUNRISE -> "Sunrise"
-        Prayer.DHUHR -> if (friday) "Jumu'ah" else "Dhuhr"
-        Prayer.ASR -> "Asr"
-        Prayer.MAGHRIB -> "Maghrib"
-        Prayer.ISHA -> "Isha"
+        Prayer.FAJR -> PrayerNamesText.fajr
+        Prayer.SUNRISE -> PrayerNamesText.sunrise
+        Prayer.DHUHR -> if (friday) PrayerNamesText.jumuah else PrayerNamesText.dhuhr
+        Prayer.ASR -> PrayerNamesText.asr
+        Prayer.MAGHRIB -> PrayerNamesText.maghrib
+        Prayer.ISHA -> PrayerNamesText.isha
         Prayer.NONE -> error("Prayer.NONE is no time of the day and has no name")
     }
 

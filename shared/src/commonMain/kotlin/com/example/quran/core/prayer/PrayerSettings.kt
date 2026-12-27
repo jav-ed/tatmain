@@ -1,5 +1,7 @@
 package com.example.quran.core.prayer
 
+import com.example.quran.core.language.words.PrayerReasonsText
+import com.example.quran.core.language.words.PrayerSettingsText
 import com.example.quran.core.prayer.model.CalculationMethod
 import com.example.quran.core.prayer.model.HighLatitudeRule
 import com.example.quran.core.prayer.model.Madhab
@@ -8,18 +10,22 @@ import com.example.quran.core.prayer.model.Shafaq
 import com.example.quran.core.prayer.place.PrayerPlace
 
 /** How a time of day is written. */
-enum class ClockStyle(val label: String) {
-    Hours24("24-hour"),
-    Hours12("12-hour"),
+enum class ClockStyle(private val labelWords: () -> String) {
+    Hours24({ PrayerSettingsText.hours24 }),
+    Hours12({ PrayerSettingsText.hours12 });
+
+    val label: String get() = labelWords()
 }
 
 /** What the page does for a day on which the sun does not rise or set at the place, where the usual angles cannot give times. */
-enum class PolarChoice(val label: String) {
+enum class PolarChoice(private val labelWords: () -> String) {
     /** Say so, plainly, and show no times (the default: no made up times). */
-    Message("Tell me"),
+    Message({ PrayerSettingsText.tellMe }),
 
     /** Show the times of the 48th parallel at the same longitude, and say that they are. */
-    Parallel48("Use the 48th parallel"),
+    Parallel48({ PrayerReasonsText.useParallel });
+
+    val label: String get() = labelWords()
 }
 
 /**

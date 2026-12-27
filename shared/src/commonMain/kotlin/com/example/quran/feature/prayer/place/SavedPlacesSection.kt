@@ -22,14 +22,17 @@ import com.example.quran.core.design.components.rows.ChoiceRow
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerPlaceText
+import com.example.quran.core.language.words.SharedActionsText
 import com.example.quran.core.prayer.place.saved.SavedPrayerPlace
+import com.example.quran.core.prayer.place.shownPlaceName
 import com.example.quran.core.time.ZonedClock
 
 /** Reuses the current selection rows. Unusable time zones can still be renamed or removed. */
 @Composable
 internal fun SavedPlacesSection(control: SavedPlacesControl, selectedId: String?, clock: ZonedClock, onSelected: () -> Unit) {
     if (control.items.isEmpty()) return
-    PageSection("Saved places") {
+    PageSection(PrayerPlaceText.saved) {
         control.items.forEach { record ->
             key(record.id) {
                 SavedPlaceRow(record, record.id == selectedId, clock, control, onChoose = { control.select(record.id); onSelected() })
@@ -45,22 +48,22 @@ private fun SavedPlaceRow(record: SavedPrayerPlace, selected: Boolean, clock: Zo
     val colors = QuranTheme.colors
     val detail = PlaceWords.detail(record.place, clock, withPoint = true, withCountry = false)
     var renaming by rememberSaveable(record.id, selected) { mutableStateOf(false) }
-    var name by rememberSaveable(record.id, record.label) { mutableStateOf(record.label) }
+    var name by rememberSaveable(record.id, record.label) { mutableStateOf(shownPlaceName(record.label)) }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-        ChoiceRow(record.label, selected, onClick = onChoose, enabled = detail != null) {
-            if (record.label != record.place.title) QuranText(record.place.title, typography.caption, color = colors.textSecondary)
+        ChoiceRow(shownPlaceName(record.label), selected, onClick = onChoose, enabled = detail != null) {
+            if (shownPlaceName(record.label) != record.place.title) QuranText(record.place.title, typography.caption, color = colors.textSecondary)
             QuranText(detail ?: PlaceWords.ZONE_NOT_KNOWN, typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = colors.textSecondary)
         }
         if (renaming) {
-            ValueField("Name of saved place", name, { name = it })
+            ValueField(PrayerPlaceText.savedName, name, { name = it })
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                PrimaryButton("Save name", { control.rename(record.id, name); renaming = false }, enabled = name.isNotBlank() && '\n' !in name)
-                TextButton("Cancel", { name = record.label; renaming = false })
+                PrimaryButton(PrayerPlaceText.saveName, { control.rename(record.id, name); renaming = false }, enabled = name.isNotBlank() && '\n' !in name)
+                TextButton(SharedActionsText.cancel, { name = shownPlaceName(record.label); renaming = false })
             }
         } else {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                TextButton("Rename", { renaming = true }, atStart = true)
-                RemoveWithConfirm("Delete saved place ${record.label}", "Delete this saved place?", { control.remove(record.id) })
+                TextButton(SharedActionsText.rename, { renaming = true }, atStart = true)
+                RemoveWithConfirm(PrayerPlaceText.deleteSaved(shownPlaceName(record.label)), PrayerPlaceText.deleteSavedAsk, { control.remove(record.id) })
             }
         }
     }

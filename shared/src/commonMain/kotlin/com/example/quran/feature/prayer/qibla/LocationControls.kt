@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.key
+import com.example.quran.core.language.words.PrayerQiblaText
 import com.example.quran.core.prayer.model.Coordinates
 import com.example.quran.core.prayer.place.WorldPlaces
 import kotlinx.coroutines.Dispatchers
@@ -35,24 +36,24 @@ internal fun locationAction(
 ): LocationAction {
     val problem = (source as? Source.Failure)?.problem
     return when {
-        checking -> LocationAction("Checking your location", "One approximate reading. Your prayer times stay the same.")
+        checking -> LocationAction(PrayerQiblaText.checking, PrayerQiblaText.checkingAbout)
         expired || source == Source.Expired ->
-            LocationAction("Check your location again", "This reading is over five minutes old.")
+            LocationAction(PrayerQiblaText.checkAgain, PrayerQiblaText.old)
         source == Source.Interrupted ->
-            LocationAction("Choose your location", "Your last check is no longer available. Check again or choose a saved place.")
-        tooClose -> LocationAction("Direction unavailable", "This location is too uncertain for a reliable direction. Use more precise coordinates or follow local prayer markings.")
+            LocationAction(PrayerQiblaText.chooseYours, PrayerQiblaText.gone)
+        tooClose -> LocationAction(PrayerQiblaText.noDirection, PrayerQiblaText.tooUncertain)
         problem == LocateProblem.PermissionBlocked && switches?.permissionGranted != true ->
-            LocationAction("Location access is blocked", "Choose a place or allow location access in app settings.")
+            LocationAction(PrayerQiblaText.blocked, PrayerQiblaText.blockedAbout)
         problem == LocateProblem.PermissionDenied && switches?.permissionGranted != true ->
-            LocationAction("No location access", "Choose a place offline or allow Tatmain to check your approximate location.")
+            LocationAction(PrayerQiblaText.noAccess, PrayerQiblaText.noAccessAbout)
         switches?.locationEnabled == false || (problem == LocateProblem.LocationOff && switches?.locationEnabled != true) ->
-            LocationAction("Location is off", "Choose a place offline or turn on Location in Settings.")
+            LocationAction(PrayerQiblaText.off, PrayerQiblaText.offAbout)
         problem == LocateProblem.PermissionBlocked || problem == LocateProblem.PermissionDenied || problem == LocateProblem.LocationOff ->
-            LocationAction("Location available", "Check your current location or choose a saved place.")
+            LocationAction(PrayerQiblaText.available, PrayerQiblaText.availableAbout)
         problem == LocateProblem.TimedOut || problem == LocateProblem.NoSource ->
-            LocationAction("No location found", "Try again or choose a place offline.")
-        locator == null -> LocationAction("Find the Qibla", "Choose a city or enter coordinates to see the direction of the Kaaba.")
-        else -> LocationAction("Find the Qibla", "Choose a city offline or check your location once to see the direction of the Kaaba.")
+            LocationAction(PrayerQiblaText.notFound, PrayerQiblaText.notFoundAbout)
+        locator == null -> LocationAction(PrayerQiblaText.find, PrayerQiblaText.findAbout)
+        else -> LocationAction(PrayerQiblaText.find, PrayerQiblaText.findOrCheck)
     }
 }
 
@@ -65,34 +66,34 @@ internal fun LocationControls(
     val colors = QuranTheme.colors
     val initial = inline && saved == null && source == Source.Saved
     val offline = switches?.locationEnabled == false
-    val city = if (saved == null) "Choose a city" else "Change prayer place"
-    val check = if (source == Source.Saved) "Use my location" else "Check location again"
-    val cityNote = "Choose a city or coordinates for Qibla and prayer times."
+    val city = if (saved == null) PrayerQiblaText.chooseCity else PrayerQiblaText.changePlace
+    val check = if (source == Source.Saved) PrayerQiblaText.useMine else PrayerQiblaText.checkOnceMore
+    val cityNote = PrayerQiblaText.cityAbout
     val deviceNote = if (saved != null && source == Source.Saved)
-        "Travelling? Check once for Qibla without changing your prayer times."
-    else "One approximate check. Your prayer times stay the same."
+        PrayerQiblaText.travelling
+    else PrayerQiblaText.oneCheck
     if (initial && !offline && locator != null) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             PrimaryButton(check, onCheck, Modifier.fillMaxWidth(), icon = LucideIcons.Target)
             QuranText(deviceNote, type.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
             Spacer(Modifier.height(Spacing.xs))
             TextButton(city, onOpenPlace, Modifier.heightIn(min = Spacing.touchTarget))
-            QuranText("Works offline and sets your prayer times.", type.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
+            QuranText(PrayerQiblaText.worksOffline, type.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
         }
         return
     }
     Column(Modifier.fillMaxWidth()) {
         if (source != Source.Saved && saved != null) {
-            MenuRow("Use saved place", saved, onUseSaved, icon = LucideIcons.MapPin)
+            MenuRow(PrayerQiblaText.useSaved, saved, onUseSaved, icon = LucideIcons.MapPin)
         }
         if (inline) MenuRow(city, cityNote, onOpenPlace, icon = LucideIcons.MapPin)
         if (locator != null) {
             when {
                 blocked -> locator.openPermissionSettings?.let { open ->
-                    MenuRow("Open app settings", "Permissions · Location", open, icon = LucideIcons.Settings)
+                    MenuRow(PrayerQiblaText.openApp, PrayerQiblaText.openAppLine, open, icon = LucideIcons.Settings)
                 }
                 offline -> locator.openLocationSettings?.let { open ->
-                    MenuRow("Open location settings", "Turn on Location to check this device", open, icon = LucideIcons.Settings)
+                    MenuRow(PrayerQiblaText.openLocation, PrayerQiblaText.openLocationLine, open, icon = LucideIcons.Settings)
                 }
                 else -> MenuRow(check, deviceNote, onCheck, icon = LucideIcons.Target)
             }
@@ -100,7 +101,7 @@ internal fun LocationControls(
         if (!inline) MenuRow(city, cityNote, onOpenPlace, icon = LucideIcons.MapPin)
         val denied = source is Source.Failure && source.problem == LocateProblem.PermissionDenied
         if (inline && switches != null && !blocked && !(denied && switches.permissionGranted != true)) {
-            QuranText("Phone settings", type.label, Modifier.padding(top = Spacing.s), color = colors.textSecondary)
+            QuranText(PrayerQiblaText.phoneSettings, type.label, Modifier.padding(top = Spacing.s), color = colors.textSecondary)
             QuranText(switches.description(), type.caption, color = colors.textSecondary)
         }
     }
@@ -119,11 +120,11 @@ internal fun LocationPicker(place: String, onClick: () -> Unit) {
 }
 
 internal fun LocationSwitches.description(): String {
-    val location = if (locationEnabled) "Location on" else "Location off"
+    val location = if (locationEnabled) PrayerQiblaText.locationOn else PrayerQiblaText.locationOff
     val provider = when (gps) {
-        LocationSwitches.Gps.Enabled -> "GPS enabled"
-        LocationSwitches.Gps.Disabled -> "GPS off"
-        LocationSwitches.Gps.Unavailable -> "No GPS provider"
+        LocationSwitches.Gps.Enabled -> PrayerQiblaText.gpsOn
+        LocationSwitches.Gps.Disabled -> PrayerQiblaText.gpsOff
+        LocationSwitches.Gps.Unavailable -> PrayerQiblaText.gpsNone
     }
     return "$location  ·  $provider"
 }
@@ -131,10 +132,10 @@ internal fun LocationSwitches.description(): String {
 // A nearby city is a label only. Never replace the saved point or send it to a geocoder.
 @Composable
 internal fun devicePlaceLabel(point: Coordinates): String = key(point) {
-    produceState("Saved device location") {
+    produceState(PrayerQiblaText.savedDevice) {
         val near = withContext(Dispatchers.Default) {
             WorldPlaces.load().nearbyCity(point)
         }
-        if (near != null) value = "Near ${near.title}"
+        if (near != null) value = PrayerQiblaText.near(near.title)
     }.value
 }

@@ -11,6 +11,7 @@ import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.CalendarPageText
 import com.example.quran.core.time.CalendarDay
 import com.example.quran.feature.calendar.ComingView
 import com.example.quran.feature.calendar.days.SpecialDayRow
@@ -22,11 +23,11 @@ import com.example.quran.feature.calendar.days.rememberDayColumnWidth
  */
 @Composable
 fun ComingDaysSection(view: ComingView, today: CalendarDay, onPick: (CalendarDay) -> Unit) {
-    PageSection("Coming days") {
+    PageSection(CalendarPageText.coming) {
         when (view) {
             is ComingView.Unavailable -> QuranText(view.message, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
             is ComingView.Shown -> if (view.days.isEmpty()) {
-                QuranText("There is no day that matters after today in the years this count covers.", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+                QuranText(CalendarPageText.noneAfter, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
             } else Column {
                 val columnWidth = rememberDayColumnWidth(months = true)
                 view.days.forEachIndexed { index, entry ->

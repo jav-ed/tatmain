@@ -1,5 +1,7 @@
 package com.example.quran.core.download.model
 
+import com.example.quran.core.language.words.SharedStatesText
+
 /**
  * Someone who gave us data and is thanked for it: named in the install flow, on the credits page and in the catalog of what can be
  * downloaded. [gave] says in a few words what they gave, [address] is where it comes from and what the reader is shown as the source.
@@ -62,7 +64,7 @@ const val DUA_FOR_THEM = "May Ar-Rahman accept from them and reward them in this
 /** Names the way we say them: "A", "A and B", "A, B and C". An empty list is broken data, so this stops. */
 fun List<String>.joinedWithAnd(): String {
     require(isNotEmpty()) { "A list of names needs a name" }
-    return if (size == 1) this[0] else dropLast(1).joinToString(", ") + " and " + last()
+    return if (size == 1) this[0] else SharedStatesText.and(dropLast(1).reduce { first, second -> SharedStatesText.comma(first, second) }, last())
 }
 
 /** The thanks to one provider: with the du'a only if it is an Islamic institution. */

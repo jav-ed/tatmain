@@ -42,6 +42,7 @@ import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.CalendarPageText
 import com.example.quran.core.time.TimeText
 import com.example.quran.feature.calendar.month.sky.MoonDisc
 import com.example.quran.feature.calendar.month.sky.SkyInk
@@ -88,7 +89,7 @@ private fun Words(day: DayAhead) {
         if (day.daysLeft > 1) {
             QuranText("${day.daysLeft}", typography.display, color = SkyInk.text, maxLines = 1)
             QuranText(DaysAhead.underNumber(day), typography.entry, color = SkyInk.text, textAlign = TextAlign.Center)
-            QuranText("inshallah on ${TimeText.dayText(day.date)}", typography.caption, color = SkyInk.quiet, textAlign = TextAlign.Center)
+            QuranText(CalendarPageText.onDate(TimeText.dayText(day.date)), typography.caption, color = SkyInk.quiet, textAlign = TextAlign.Center)
         } else {
             QuranText(DaysAhead.sentence(day), typography.title, Modifier.widthIn(max = SENTENCE_WIDTH), color = SkyInk.text, textAlign = TextAlign.Center)
             QuranText(TimeText.dayText(day.date), typography.caption, color = SkyInk.quiet, textAlign = TextAlign.Center)

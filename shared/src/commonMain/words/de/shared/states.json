@@ -1,0 +1,9 @@
+{
+  "off": "Aus",
+  "on": "An",
+  "none": "Keine",
+  "and": "{first} und {second}",
+  "comma": "{first}, {second}",
+  "expanded": "Aufgeklappt",
+  "collapsed": "Zugeklappt"
+}

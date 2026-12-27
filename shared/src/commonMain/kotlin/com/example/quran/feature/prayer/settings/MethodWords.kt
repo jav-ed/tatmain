@@ -1,5 +1,7 @@
 package com.example.quran.feature.prayer.settings
 
+import com.example.quran.core.language.words.PrayerNamesText
+import com.example.quran.core.language.words.PrayerSettingsText
 import com.example.quran.core.prayer.PrayerSettings
 import com.example.quran.core.prayer.model.CalculationMethod
 
@@ -12,37 +14,37 @@ object MethodWords {
     /** Name the app default in every compact summary. It never depends on which city the reader chose. */
     fun current(method: CalculationMethod): String {
         val name = if (method == CalculationMethod.Karachi) "Karachi" else method.displayName
-        return if (method == PrayerSettings.DEFAULT_METHOD) "$name (default)" else name
+        return if (method == PrayerSettings.DEFAULT_METHOD) PrayerSettingsText.isDefault(name) else name
     }
 
     /** "Fajr 18°, Isha 17°": the angles, or the minutes after Maghrib, as the method holds them. */
     fun summary(method: CalculationMethod): String {
-        if (method == CalculationMethod.MoonsightingCommittee) return "Fajr and Isha from a seasonal formula of its own"
+        if (method == CalculationMethod.MoonsightingCommittee) return PrayerSettingsText.seasonal
         val p = method.parameters
-        val isha = if (p.ishaInterval > 0) "Isha ${p.ishaInterval} min after Maghrib" else "Isha ${degrees(p.ishaAngle)}"
-        return "Fajr ${degrees(p.fajrAngle)}, $isha"
+        val isha = if (p.ishaInterval > 0) PrayerSettingsText.ishaAfterShort(p.ishaInterval) else PrayerSettingsText.ishaAngle(degrees(p.ishaAngle))
+        return PrayerSettingsText.angles(degrees(p.fajrAngle), isha)
     }
 
     /** What the numbers mean in words, so the text under the chosen method says more than its name line does. */
     fun meaning(method: CalculationMethod): String {
         if (method == CalculationMethod.MoonsightingCommittee) {
-            return "Fajr and Isha come from the seasonal formula of the Moonsighting Committee (moonsighting.com). It depends on the latitude and the time of year, and for Isha on the twilight you choose."
+            return PrayerSettingsText.seasonalMeaning
         }
         val p = method.parameters
-        val isha = if (p.ishaInterval > 0) "Isha ${p.ishaInterval} minutes after Maghrib" else "Isha when it is ${degrees(p.ishaAngle)} below"
-        return "Fajr begins when the sun is ${degrees(p.fajrAngle)} below the horizon, $isha."
+        val isha = if (p.ishaInterval > 0) PrayerSettingsText.ishaAfter(p.ishaInterval) else PrayerSettingsText.ishaBelow(degrees(p.ishaAngle))
+        return PrayerSettingsText.fajrBelow(degrees(p.fajrAngle), isha)
     }
 
     /** What else the method holds, one sentence each: a Maghrib angle, built-in minutes, rounding, the Ramadan rule. */
     fun notes(method: CalculationMethod): List<String> {
         val p = method.parameters
         return buildList {
-            if (p.maghribAngle > 0) add("Maghrib when the sun is ${degrees(p.maghribAngle)} below the horizon.")
-            val built = with(p.methodAdjustments) { listOf("Fajr" to fajr, "sunrise" to sunrise, "Dhuhr" to dhuhr, "Asr" to asr, "Maghrib" to maghrib, "Isha" to isha) }.filter { it.second != 0 }
-            built.forEach { (name, minutes) -> add(if (minutes > 0) "It adds $minutes min to $name." else "It takes ${-minutes} min from $name.") }
-            if (method == CalculationMethod.UmmAlQura) add("Isha is 120 minutes after Maghrib in Ramadan.")
-            if (method == CalculationMethod.DiyanetEurope) add("In summer, from 44.5° north, Fajr and Isha follow the calendar's own share of the night, as its tables do. It is worked out up to 60° north.")
-            if (method == CalculationMethod.Singapore) add("Every time is rounded up to the next minute, as the Singapore timetable does.")
+            if (p.maghribAngle > 0) add(PrayerSettingsText.maghribBelow(degrees(p.maghribAngle)))
+            val built = with(p.methodAdjustments) { listOf(PrayerNamesText.fajr to fajr, PrayerNamesText.sunriseInSentence to sunrise, PrayerNamesText.dhuhr to dhuhr, PrayerNamesText.asr to asr, PrayerNamesText.maghrib to maghrib, PrayerNamesText.isha to isha) }.filter { it.second != 0 }
+            built.forEach { (name, minutes) -> add(if (minutes > 0) PrayerSettingsText.adds(minutes, name) else PrayerSettingsText.takes(-minutes, name)) }
+            if (method == CalculationMethod.UmmAlQura) add(PrayerSettingsText.makkahRamadan)
+            if (method == CalculationMethod.DiyanetEurope) add(PrayerSettingsText.europeSummer)
+            if (method == CalculationMethod.Singapore) add(PrayerSettingsText.roundedUp)
         }
     }
 
@@ -51,9 +53,7 @@ object MethodWords {
 
     /** The longer text behind "Read more", the same for every method. */
     val long: String =
-        "The angles say how far below the horizon the sun is at Fajr and at Isha, and the app works the times out from the sun for your place and day. " +
-            "A method is how an authority chose those angles, so the method of the authority closest to you, or the one your community follows, is the usual choice. " +
-            "An authority's own printed table can differ from a calculation by a minute or more, because it may add minutes of its own or round differently, so you can add or take away minutes on the settings page."
+        PrayerSettingsText.aboutMethods
 
     private fun degrees(angle: Double): String = (if (angle % 1.0 == 0.0) angle.toInt().toString() else angle.toString()) + "°"
 }

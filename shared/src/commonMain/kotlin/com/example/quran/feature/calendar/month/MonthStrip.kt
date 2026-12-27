@@ -26,6 +26,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerMonthText
 
 /**
  * The month the grid shows between the names of the one before and the one after, which lead there; a swipe on the grid does the same. [previous] and [next] are null at the ends of the count.
@@ -36,9 +37,9 @@ import com.example.quran.core.design.theme.QuranTheme
 internal fun MonthStrip(month: HijriMonth, previous: HijriMonth?, next: HijriMonth?, onMonth: (HijriMonth) -> Unit) {
     val named = LocalDensity.current.fontScale <= NAMES_UP_TO
     Row(Modifier.fillMaxWidth().heightIn(min = Spacing.touchTarget), verticalAlignment = Alignment.CenterVertically) {
-        Neighbour(previous, "Previous month", atStart = true, named, onMonth, if (named) Modifier.weight(1f) else Modifier.width(Spacing.touchTarget))
+        Neighbour(previous, PrayerMonthText.previous, atStart = true, named, onMonth, if (named) Modifier.weight(1f) else Modifier.width(Spacing.touchTarget))
         QuranText(month.name, QuranTheme.typography.barTitle, (if (named) Modifier else Modifier.weight(1f)).padding(horizontal = Spacing.xs).semantics { heading() }, textAlign = TextAlign.Center)
-        Neighbour(next, "Next month", atStart = false, named, onMonth, if (named) Modifier.weight(1f) else Modifier.width(Spacing.touchTarget))
+        Neighbour(next, PrayerMonthText.following, atStart = false, named, onMonth, if (named) Modifier.weight(1f) else Modifier.width(Spacing.touchTarget))
     }
 }
 

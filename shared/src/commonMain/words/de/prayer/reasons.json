@@ -1,0 +1,13 @@
+{
+  "useParallel": "Den 48. Breitengrad nehmen",
+  "outsideCount": "Die Zählung {count} hat Daten für die Hijri-Jahre {first} bis {last}, {what} gehört nicht dazu.",
+  "noParallelEither": "die Sonne geht hier nicht auf oder unter, und auch die Zeiten des 48. Breitengrads gibt es nicht: {reason}",
+  "polar": "die Sonne geht an diesem Tag auf diesem Breitengrad nicht auf oder unter (Polartag oder Polarnacht)",
+  "jointNeverMeets": "das wirkliche {prayer} kommt im Jahr {year} nie auf 20 Minuten an die Schätzung des gemeinsamen Kalenders heran, und das sehen seine Regeln nicht vor",
+  "angleNotReached": "die Sonne erreicht an diesem Tag den Winkel für {prayer} nicht, und die Schätzung des gemeinsamen Kalenders deckt ihn nicht ab",
+  "jointTooNorth": "der gemeinsame Kalender Europas ist bis {latitude}° Nord berechnet, dort stimmt er mit den Tabellen von Diyanet überein; weiter nördlich hält er Tag und Nacht nach einer Regel mindestens 5 Stunden lang, die die App noch nicht kennt, wähle deshalb bitte eine andere Methode",
+  "jointTooSouth": "der gemeinsame Kalender Europas richtet seinen Sommer nach dem 21. Juni, deshalb passt er so weit südlich des Äquators nicht; wähle bitte eine andere Methode",
+  "sunDoesNotReach": "die Sonne erreicht an diesem Tag nicht, was {times} braucht",
+  "tooClose": "{after} ist nur {gap} Min. nach {before}, und zwischen den Zeiten müssen mindestens {least} Min. liegen",
+  "noNextSunrise": "die Sonne geht am nächsten Tag nicht auf, deshalb hat die Nacht danach kein Ende, von dem aus sich Fajr bestimmen lässt"
+}

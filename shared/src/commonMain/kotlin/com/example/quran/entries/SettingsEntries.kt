@@ -1,5 +1,7 @@
 package com.example.quran.entries
 
+import com.example.quran.core.language.words.CalendarSettingsText
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.feature.settings.LanguageScreen
 import com.example.quran.navigation.LanguagePage
 import androidx.compose.ui.unit.dp
@@ -87,7 +89,7 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
                 appIcons = platform.appIcons,
                 settings = state.settings,
                 translations = state.translationChoices,
-                calendarSummary = "${calendar.settings.lead.label} first · ${CalendarNames.countLine(calendar.settings)}",
+                calendarSummary = CalendarSettingsText.summary(calendar.settings.lead.label, CalendarNames.countLine(calendar.settings)),
                 homeSummary = HomeWords.summaryOf(home.settings),
                 homePreview = { modifier -> HomeScenePreview(home.settings.scene, rememberHomeMoment(prayer, calendar).sky, modifier) },
                 prayerSummary = prayer.settings.place?.let { it.title + " · " + MethodWords.current(prayer.settings.method) } ?: PrayerWords.CHOOSE_PLACE,
@@ -255,7 +257,7 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
     }
     entry<SignaturePage> {
         with(wiring.value) {
-            QuranTextPage(state.text, "The name Tatmain", onBack = { back() }) { quran ->
+            QuranTextPage(state.text, SharedPagesText.theName, onBack = { back() }) { quran ->
                 SignatureScreen(state.settings.welcomeScene, quran,
                     onChoose = { scene -> actions.changeSettings { it.copy(welcomeScene = scene) } }, onBack = { back() })
             }

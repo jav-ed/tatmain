@@ -34,6 +34,8 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerNamesText
+import com.example.quran.core.language.words.PrayerTimesText
 import com.example.quran.core.prayer.schedule.RamadanDay
 import com.example.quran.core.time.TimeText
 
@@ -87,9 +89,9 @@ private fun FastLine(progress: Float, modifier: Modifier) {
 @Composable
 private fun TimesRow(day: RamadanDay, use24Hours: Boolean, modifier: Modifier) {
     val times = buildList {
-        if (day.imsak != null) add("Imsak" to day.imsak.secondOfDay)
-        add((if (day.imsak != null) "Fajr" else "The fast begins") to day.fajr.secondOfDay)
-        add("Iftar" to day.iftar.secondOfDay)
+        if (day.imsak != null) add(PrayerNamesText.imsak to day.imsak.secondOfDay)
+        add((if (day.imsak != null) PrayerNamesText.fajr else PrayerTimesText.fastBeginsLabel) to day.fajr.secondOfDay)
+        add(PrayerNamesText.iftar to day.iftar.secondOfDay)
     }
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
         times.forEachIndexed { index, (label, secondOfDay) ->

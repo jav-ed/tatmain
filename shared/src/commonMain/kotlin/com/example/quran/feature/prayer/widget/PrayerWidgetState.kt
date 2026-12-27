@@ -3,6 +3,9 @@ package com.example.quran.feature.prayer.widget
 import com.example.quran.core.calendar.CalendarSettings
 import com.example.quran.core.calendar.DateLines
 import com.example.quran.core.calendar.dateLines
+import com.example.quran.core.language.words.PrayerTimesText
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.SharedTimeText
 import com.example.quran.core.prayer.ClockStyle
 import com.example.quran.core.prayer.PrayerSettings
 import com.example.quran.core.prayer.model.Prayer
@@ -71,13 +74,13 @@ fun prayerWidgetState(settings: PrayerSettings, calendar: CalendarSettings, cloc
         is PrayerOutlook.NotSet -> PrayerWidgetState.Ask(TITLE, PrayerWords.CHOOSE_PLACE)
         is PrayerOutlook.Unavailable -> PrayerWidgetState.Quiet(
             // The outlook of a day without times carries no Hijri date, so it is made here, once, as the calendar pages make it.
-            "No times at this place today", outlook.place.shownName() ?: TITLE, calendar.dateLines(outlook.day, gregorianYear = false),
+            PrayerTimesText.noTimesHere, outlook.place.shownName() ?: TITLE, calendar.dateLines(outlook.day, gregorianYear = false),
             clock.midnightAfter(outlook.day, outlook.place.zoneId, nowUtcSeconds),
         )
         is PrayerOutlook.Ready -> readyState(outlook, settings, calendar, clock)
     }
 
-private const val TITLE = "Prayer times"
+private val TITLE: String get() = SharedPagesText.prayerTimes
 
 private fun PrayerPlace.shownName(): String? = name.takeIf { it != DevicePlace.NAME }
 
@@ -88,7 +91,7 @@ private fun readyState(outlook: PrayerOutlook.Ready, settings: PrayerSettings, c
     // Every one of the six times changes the picture (a time is passed, the next one moves on), and so does the new day at the place.
     val midnight = clock.midnightAfter(outlook.day, outlook.place.zoneId, now)
     val redraw = (outlook.times.map { it.utcSeconds }.filter { it > now } + midnight).min()
-    val next = outlook.next ?: return PrayerWidgetState.Quiet("The next prayer is not known", outlook.place.shownName() ?: TITLE, date, redraw)
+    val next = outlook.next ?: return PrayerWidgetState.Quiet(PrayerTimesText.nextNotKnown, outlook.place.shownName() ?: TITLE, date, redraw)
     val use24Hours = settings.clock == ClockStyle.Hours24
     val heading = PrayerWords.nextHeading(next.prayer, next.tomorrow, outlook.friday)
     val clockText = TimeText.clockText(next.secondOfDay, use24Hours)
@@ -96,11 +99,11 @@ private fun readyState(outlook: PrayerOutlook.Ready, settings: PrayerSettings, c
         next = WidgetNextPrayer(
             name = PrayerNames.title(next.prayer, friday = outlook.friday && !next.tomorrow),
             heading = heading,
-            label = if (next.tomorrow) "Tomorrow" else "Next prayer",
+            label = if (next.tomorrow) SharedTimeText.tomorrow else PrayerTimesText.next,
             arabic = PrayerNames.arabic(next.prayer, friday = outlook.friday && !next.tomorrow),
             clock = clockText,
             utcSeconds = next.utcSeconds,
-            spoken = "Next prayer: $heading at $clockText",
+            spoken = PrayerTimesText.nextAt(heading, clockText),
         ),
         times = outlook.times.map { time ->
             WidgetTime(

@@ -15,24 +15,26 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerQiblaText
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.core.prayer.place.LocationSwitches
 import com.example.quran.core.prayer.qibla.CompassReading
 import com.example.quran.core.prayer.qibla.CompassReading.Issue
 import kotlin.math.roundToInt
 
-internal const val FIXED_LABEL = "Fixed diagram · North at the top"
-internal const val MAP_GUIDE = "Line up N with north on a map. The gold line points from your selected place to the Kaaba."
-internal const val STATUS = "Compass and location"
-internal const val CHOOSE = "Choose location"
+internal val FIXED_LABEL: String get() = PrayerQiblaText.fixedNorthUp
+internal val MAP_GUIDE: String get() = PrayerQiblaText.mapGuide
+internal val STATUS: String get() = PrayerQiblaText.status
+internal val CHOOSE: String get() = PrayerQiblaText.chooseLocation
 
 internal fun compassSummary(reading: CompassReading?): String = when (reading) {
-    is CompassReading.Heading -> reading.errorDegrees?.let { "Compass accuracy about ±${it.roundToInt().coerceAtLeast(1)}°" }
-        ?: "Approximate direction"
-    Issue.Unavailable -> "No compass available"
-    Issue.StartFailed -> "Compass couldn’t start"
-    Issue.Starting -> "Finding north…"
-    is Issue -> "Compass paused"
-    null -> "Fixed diagram"
+    is CompassReading.Heading -> reading.errorDegrees?.let { PrayerQiblaText.accuracy(it.roundToInt().coerceAtLeast(1)) }
+        ?: PrayerQiblaText.approximate
+    Issue.Unavailable -> PrayerQiblaText.noCompass
+    Issue.StartFailed -> PrayerQiblaText.notStarted
+    Issue.Starting -> PrayerQiblaText.findingNorth
+    is Issue -> PrayerQiblaText.paused
+    null -> PrayerQiblaText.fixed
 }
 
 @Composable
@@ -41,30 +43,30 @@ internal fun CompassStatus(reading: CompassReading?, switches: LocationSwitches?
     val colors = QuranTheme.colors
     val explanation = when (reading) {
         is CompassReading.Heading -> if (reading.errorDegrees == null)
-            "Your phone hasn’t reported an accuracy estimate. Turns are rounded to the nearest 5°."
-        else "Hold the phone flat with the screen facing up. Turn until the gold needle reaches the top marker."
-        Issue.Interference -> "The magnetic field differs from what’s expected here. Move away from metal and magnetic cases."
-        Issue.Tilted -> "The phone is tilted too far to tell which way the top edge points."
-        Issue.Uncertain -> "The compass reading is uncertain. Move away from magnets and slowly trace a figure eight with the phone."
-        Issue.Starting -> "Waiting for the first compass reading."
-        Issue.StartFailed -> "The compass didn’t start. Close Details and tap Retry compass, or choose View diagram."
-        Issue.Stale -> "The compass stopped sending readings. Close Details and tap Retry compass."
-        Issue.Unavailable -> "This device lacks a required sensor. $MAP_GUIDE"
-        null -> "The diagram stays still as you turn your phone. $MAP_GUIDE"
+            PrayerQiblaText.noAccuracy
+        else PrayerQiblaText.holdFlat
+        Issue.Interference -> PrayerQiblaText.interference
+        Issue.Tilted -> PrayerQiblaText.tilted
+        Issue.Uncertain -> PrayerQiblaText.uncertain
+        Issue.Starting -> PrayerQiblaText.waiting
+        Issue.StartFailed -> PrayerQiblaText.startFailed
+        Issue.Stale -> PrayerQiblaText.stale
+        Issue.Unavailable -> PrayerQiblaText.lacksSensor(MAP_GUIDE)
+        null -> PrayerQiblaText.staysStill(MAP_GUIDE)
     }
     QuranText(compassSummary(reading), type.body)
     QuranText(explanation, type.caption, color = colors.textSecondary)
     if (reading == Issue.Interference || reading == Issue.Tilted || reading == Issue.Uncertain) {
-        QuranText("The live compass returns when readings are steady. Tap View diagram to use a map instead.", type.caption, color = colors.textSecondary)
+        QuranText(PrayerQiblaText.liveReturns, type.caption, color = colors.textSecondary)
     }
     HairlineDivider()
-    QuranText(if (temporary) "One-time location" else "Saved prayer place", type.body)
-    val source = if (temporary) "This approximate reading expires after five minutes. Your prayer times stay the same."
-        else "The direction uses your saved place, which may be different from where you are now."
+    QuranText(if (temporary) PrayerQiblaText.oneTime else PrayerQiblaText.savedPlace, type.body)
+    val source = if (temporary) PrayerQiblaText.expires
+        else PrayerQiblaText.usesSaved
     QuranText(source, type.caption, color = colors.textSecondary)
     if (switches != null) {
         QuranText(switches.description(), type.body)
-        QuranText("These are phone settings. They don’t tell you whether GPS has found your location.", type.caption, color = colors.textSecondary)
+        QuranText(PrayerQiblaText.phoneSettingsAbout, type.caption, color = colors.textSecondary)
     }
 }
 
@@ -76,7 +78,7 @@ internal fun BoxScope.FinderSheet(visible: Boolean, title: String, close: () -> 
             SheetSurface(Modifier.heightIn(max = (maxHeight - top).coerceAtLeast(Spacing.touchTarget)).semantics { paneTitle = title }) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     QuranText(title, QuranTheme.typography.entry, Modifier.weight(1f))
-                    IconSymbolButton(LucideIcons.X, "Close", close)
+                    IconSymbolButton(LucideIcons.X, SharedPagesText.close, close)
                 }
                 content()
             }

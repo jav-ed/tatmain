@@ -21,9 +21,11 @@ import com.example.quran.core.design.marks.MarkKind
 import com.example.quran.core.design.marks.drawMark
 import com.example.quran.core.design.marks.markOf
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.Words
+import com.example.quran.core.language.words.PrayerQiblaText
 import kotlin.math.roundToInt
 
-private val directions = listOf("North", "Northeast", "East", "Southeast", "South", "Southwest", "West", "Northwest")
+private val directions get() = listOf(PrayerQiblaText.north, PrayerQiblaText.northeast, PrayerQiblaText.east, PrayerQiblaText.southeast, PrayerQiblaText.south, PrayerQiblaText.southwest, PrayerQiblaText.west, PrayerQiblaText.northwest)
 
 internal fun directionName(degrees: Double): String = directions[(degrees / 45).roundToInt() % directions.size]
 
@@ -35,8 +37,8 @@ internal fun FixedDiagram(degrees: Double) {
     val mark = remember { markOf(MarkKind.Kaaba) }
     val measure = rememberTextMeasurer()
     val label = QuranTheme.typography.entry.copy(fontSize = 17.sp, lineHeight = 19.sp)
-    val letters = remember(measure, label, ink) {
-        listOf("N", "E", "S", "W").map { measure.measure(it, label.copy(color = if (it == "N") gold else ink.onHero)) }
+    val letters = remember(measure, label, ink, Words.language) {
+        PrayerQiblaText.letters.split(' ').mapIndexed { i, letter -> measure.measure(letter, label.copy(color = if (i == 0) gold else ink.onHero)) }
     }
     Canvas(Modifier.fillMaxWidth().aspectRatio(1f)) {
         val r = size.minDimension / 2f

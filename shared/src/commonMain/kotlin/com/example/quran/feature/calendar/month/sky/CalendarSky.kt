@@ -43,6 +43,7 @@ import com.example.quran.core.calendar.MoonPhase
 import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
+import com.example.quran.core.language.words.CalendarPageText
 import com.example.quran.core.time.CalendarDay
 import com.example.quran.feature.calendar.CalendarWords
 import com.example.quran.feature.calendar.month.ahead.DaysAhead
@@ -102,7 +103,7 @@ internal fun CalendarSky(cell: DayCell, today: CalendarDay, settings: CalendarSe
 // Where the reader is among the faces, and the other way between them for whoever does not swipe (a screen reader, a keyboard).
 @Composable
 private fun Faces(current: Int, count: Int, onNext: () -> Unit) {
-    val description = if (current == 0) "Show the days left" else "Show the selected day"
+    val description = if (current == 0) CalendarPageText.showDaysLeft else CalendarPageText.showDay
     Row(
         Modifier.height(Spacing.compactTarget).clip(ControlStyle.compact).clickable(role = Role.Button, onClick = onNext).semantics { contentDescription = description }.padding(horizontal = Spacing.xl),
         horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically,

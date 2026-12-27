@@ -31,6 +31,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerTimesText
 import com.example.quran.core.prayer.schedule.PrayerOutlook
 import com.example.quran.core.prayer.schedule.TimedPrayer
 import com.example.quran.core.prayer.model.Prayer
@@ -85,9 +86,9 @@ private fun TimeRow(timed: TimedPrayer, look: RowLook, friday: Boolean, use24Hou
     val weight = if (look == RowLook.Next || look == RowLook.Current) FontWeight.SemiBold else FontWeight.Normal
     val dot = colors.ornament
     val state = when (look) {
-        RowLook.Next -> "Next prayer"
-        RowLook.Current -> "Has begun"
-        RowLook.Passed -> "Has passed"
+        RowLook.Next -> PrayerTimesText.next
+        RowLook.Current -> PrayerTimesText.hasBegun
+        RowLook.Passed -> PrayerTimesText.hasPassed
         RowLook.Later -> null
     }
     // The row keeps one height whatever its content, and the three texts of it stand on one baseline (the Arabic line box is much taller than the other two).
@@ -108,7 +109,7 @@ private fun TimeRow(timed: TimedPrayer, look: RowLook, friday: Boolean, use24Hou
                     // The dot hangs in the margin of the page, level with the name, so the names of all the rows stay in one line.
                     modifier = Modifier.drawBehind { if (look == RowLook.Next) drawCircle(dot, NEXT_DOT_RADIUS.toPx(), Offset(-NEXT_DOT_OFFSET.toPx(), size.height / 2)) },
                 )
-                if (timed.prayer == Prayer.DHUHR && friday) QuranText("in place of Dhuhr", typography.caption, color = colors.textSecondary)
+                if (timed.prayer == Prayer.DHUHR && friday) QuranText(PrayerTimesText.inPlaceOfDhuhr, typography.caption, color = colors.textSecondary)
             }
             if (!large) QuranText(PrayerNames.arabic(timed.prayer, friday), typography.arabicWords.copy(fontSize = if (isSunrise) 18.sp else 22.sp, lineHeight = 32.sp), color = if (look == RowLook.Next) colors.accent else colors.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.width(ARABIC_WIDTH).alignByBaseline())
             QuranText(
@@ -129,10 +130,10 @@ fun NightBlock(outlook: PrayerOutlook.Ready, use24Hours: Boolean) {
         HairlineDivider()
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             LucideIcon(LucideIcons.Moon, colors.ornament, size = IconSize.inline)
-            QuranText("The night", typography.label, color = colors.ornamentText, modifier = Modifier.semantics { heading() })
+            QuranText(PrayerTimesText.theNight, typography.label, color = colors.ornamentText, modifier = Modifier.semantics { heading() })
         }
-        NightRow("Middle of the night", TimeText.clockText(night.middle.secondOfDay, use24Hours))
-        NightRow("Last third begins", TimeText.clockText(night.lastThird.secondOfDay, use24Hours))
+        NightRow(PrayerTimesText.middleOfNight, TimeText.clockText(night.middle.secondOfDay, use24Hours))
+        NightRow(PrayerTimesText.lastThird, TimeText.clockText(night.lastThird.secondOfDay, use24Hours))
         QuranText(PrayerWords.nightBasis(night.endsAtFajr), typography.caption, color = colors.textSecondary)
     }
 }

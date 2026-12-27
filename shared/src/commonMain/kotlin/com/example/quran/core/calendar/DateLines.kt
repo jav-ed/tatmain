@@ -3,6 +3,7 @@ package com.example.quran.core.calendar
 import com.example.quran.core.calendar.count.HijriConverter
 import com.example.quran.core.calendar.count.HijriDate
 import com.example.quran.core.calendar.count.HijriDay
+import com.example.quran.core.language.words.SharedTimeText
 import com.example.quran.core.time.CalendarDay
 import com.example.quran.core.time.TimeText
 
@@ -13,10 +14,10 @@ import com.example.quran.core.time.TimeText
  */
 class DateLines(val weekday: String, val leadDay: String, val leadRest: String, val other: String?) {
     /** "1 Jumada al-Ula 1448": the date that leads, in one piece. */
-    val lead: String get() = "$leadDay $leadRest"
+    val lead: String get() = SharedTimeText.shortDay(leadDay, leadRest)
 
     /** "Monday, 1 Jumada al-Ula 1448": the weekday and the date that leads, the way a line about today begins. */
-    val headline: String get() = "$weekday, $lead"
+    val headline: String get() = SharedTimeText.weekdayDate(weekday, lead)
 
     /** "1 Jumada al-Ula 1448 (12 October 2026)": the date that leads with the other one beside it in brackets, for a sentence that names a day. */
     val inBoth: String get() = if (other == null) lead else "$lead ($other)"
@@ -29,8 +30,8 @@ class DateLines(val weekday: String, val leadDay: String, val leadRest: String, 
             if (hijri == null) return DateLines(weekday, day.day.toString(), gregorianRest, null)
             val hijriRest = hijri.monthName + if (hijriYear) " ${hijri.year}" else ""
             return when (lead) {
-                DateLead.Hijri -> DateLines(weekday, hijri.day.toString(), hijriRest, "${day.day} $gregorianRest")
-                DateLead.Gregorian -> DateLines(weekday, day.day.toString(), gregorianRest, "${hijri.day} $hijriRest")
+                DateLead.Hijri -> DateLines(weekday, hijri.day.toString(), hijriRest, SharedTimeText.shortDay(day.day, gregorianRest))
+                DateLead.Gregorian -> DateLines(weekday, day.day.toString(), gregorianRest, SharedTimeText.shortDay(hijri.day, hijriRest))
             }
         }
     }

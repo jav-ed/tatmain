@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.place
 
+import com.example.quran.core.language.words.PrayerPlaceText
 import com.example.quran.core.prayer.model.Coordinates
 import com.example.quran.core.prayer.place.LocateProblem
 import com.example.quran.core.prayer.place.PrayerPlace
@@ -11,15 +12,15 @@ import kotlin.math.round
 /** What the pages say about a place under its name: the country, the point where two places read alike, and how far its clock is from the world's. Our own words around numbers. */
 object PlaceWords {
     /** Said where a place cannot be used because the phone's time zone data does not have its zone (an old phone and a new zone). The name of the zone is not said, it means nothing to the reader. */
-    const val ZONE_NOT_KNOWN = "This phone does not know the time zone of this place yet, so it cannot be used here. An update of the phone may bring it."
+    val ZONE_NOT_KNOWN: String get() = PrayerPlaceText.zoneNotKnown
 
     /** What the page says when one reading of the phone's place gave none, and what the reader can do about it. */
     fun locateProblem(problem: LocateProblem): String = when (problem) {
-        LocateProblem.PermissionDenied -> "Location permission was denied. Try again or search for a city."
-        LocateProblem.PermissionBlocked -> "Search for a city or allow location access in your phone’s settings."
-        LocateProblem.LocationOff -> "Location is off. Search for a city or turn on location and try again."
-        LocateProblem.NoSource -> "Approximate location is unavailable. Search for a city or enter coordinates."
-        LocateProblem.TimedOut -> "We couldn’t find your location. Try again or search for a city."
+        LocateProblem.PermissionDenied -> PrayerPlaceText.denied
+        LocateProblem.PermissionBlocked -> PrayerPlaceText.blocked
+        LocateProblem.LocationOff -> PrayerPlaceText.locationOff
+        LocateProblem.NoSource -> PrayerPlaceText.noSource
+        LocateProblem.TimedOut -> PrayerPlaceText.timedOut
     }
 
     /**

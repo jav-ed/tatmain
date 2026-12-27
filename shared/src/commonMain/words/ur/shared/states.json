@@ -1,0 +1,9 @@
+{
+  "off": "بند",
+  "on": "چالو",
+  "none": "کوئی نہیں",
+  "and": "{first} اور {second}",
+  "comma": "{first}، {second}",
+  "expanded": "کھلا",
+  "collapsed": "بند"
+}

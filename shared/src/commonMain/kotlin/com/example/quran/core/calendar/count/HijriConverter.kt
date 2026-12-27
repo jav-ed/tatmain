@@ -1,17 +1,20 @@
 package com.example.quran.core.calendar.count
 
+import com.example.quran.core.language.words.CalendarDaysText
 import com.example.quran.core.time.CalendarDay
 
 /** The ways of counting the Hijri months, named wherever a date is shown (Project_Manag/Docs/Calendar/calculations.md). */
-enum class HijriCount(val displayName: String) {
+enum class HijriCount(private val displayNameWords: () -> String) {
     /** The calendar of Saudi Arabia from a table of the month starts. Confirmed only for 1420 to 1450 AH (17 April 1999 to 13 May 2029). */
-    UmmAlQura("Umm al-Qura"),
+    UmmAlQura({ CalendarDaysText.ummAlQura }),
 
     /** The fixed rule of the 30 year cycle with the epoch on Friday, 16 July 622 (Julian). */
-    TabularCivil("Tabular, civil"),
+    TabularCivil({ CalendarDaysText.civil }),
 
     /** The same rule with the epoch a day earlier, Thursday 15 July 622. */
-    TabularAstronomical("Tabular, astronomical"),
+    TabularAstronomical({ CalendarDaysText.astronomical });
+
+    val displayName: String get() = displayNameWords()
 }
 
 /** A Hijri date and whether it can be trusted: `confirmed` is false for an Umm al-Qura year that two independent sources do not agree on, and the screen says so. */

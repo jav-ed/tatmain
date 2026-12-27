@@ -4,6 +4,7 @@ import com.example.quran.core.calendar.CalendarSettings
 import com.example.quran.core.calendar.count.HijriConverter
 import com.example.quran.core.calendar.count.HijriCount
 import com.example.quran.core.calendar.count.HijriDate
+import com.example.quran.core.language.words.CalendarPageText
 import com.example.quran.core.time.CalendarDay
 import com.example.quran.core.time.TimeText
 import com.example.quran.feature.calendar.CalendarWords
@@ -33,11 +34,11 @@ object DateConversion {
 
     /** What is wrong with the year the reader typed, in words, or null when it is a year the calendar can take. */
     fun yearProblem(fromHijri: Boolean, text: String, count: HijriCount): String? {
-        val year = yearOf(text) ?: return if (text.isBlank()) "Type the year." else "The year is a whole number, like 2026."
-        if (!fromHijri) return if (year in FIRST_GREGORIAN_YEAR..LAST_GREGORIAN_YEAR) null else "The year is from $FIRST_GREGORIAN_YEAR to $LAST_GREGORIAN_YEAR."
+        val year = yearOf(text) ?: return if (text.isBlank()) CalendarPageText.yearNeeded else CalendarPageText.yearWhole
+        if (!fromHijri) return if (year in FIRST_GREGORIAN_YEAR..LAST_GREGORIAN_YEAR) null else CalendarPageText.yearFrom(FIRST_GREGORIAN_YEAR, LAST_GREGORIAN_YEAR)
         val first = HijriConverter.firstYear(count)
         val last = HijriConverter.lastYear(count)
-        return if (year in first..last) null else "The ${count.displayName} count opens the Hijri years $first to $last."
+        return if (year in first..last) null else CalendarPageText.countOpens(count.displayName, first, last)
     }
 
     /** How many days the month of this entry has, so the day never goes past the end of it. A year that cannot be taken has no length: the caller checks [yearProblem] first. */
@@ -71,12 +72,12 @@ object DateConversion {
         if (!HijriConverter.canAnswer(day, settings.count, settings.adjustmentDays)) return Conversion.Problem(CalendarWords.outsideCount(day, settings))
         val hijri = HijriConverter.toHijri(day, settings.count, settings.adjustmentDays)
         val note = if (hijri.confirmed) null else CalendarWords.notConfirmed(settings.count)
-        return Conversion.Shown("Hijri date", hijri.date.toString(), CalendarWords.countLine(settings), note)
+        return Conversion.Shown(CalendarPageText.hijriDate, hijri.date.toString(), CalendarWords.countLine(settings), note)
     }
 
     private fun toGregorian(date: HijriDate, settings: CalendarSettings): Conversion {
         val day = HijriConverter.toGregorian(date, settings.count, settings.adjustmentDays)
         val note = if (HijriConverter.isConfirmed(date.year, settings.count)) null else CalendarWords.notConfirmed(settings.count)
-        return Conversion.Shown("Gregorian date", "${day.day} ${TimeText.monthName(day.month)} ${day.year}", "${TimeText.weekdayName(day.dayOfWeek)} · ${CalendarWords.countLine(settings)}", note)
+        return Conversion.Shown(CalendarPageText.gregorianDate, TimeText.dateText(day), "${TimeText.weekdayName(day.dayOfWeek)} · ${CalendarWords.countLine(settings)}", note)
     }
 }

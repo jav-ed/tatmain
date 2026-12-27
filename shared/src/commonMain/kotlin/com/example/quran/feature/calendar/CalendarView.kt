@@ -8,6 +8,7 @@ import com.example.quran.core.calendar.MonthGrid
 import com.example.quran.core.calendar.SpecialDay
 import com.example.quran.core.calendar.SpecialDayCalendar
 import com.example.quran.core.calendar.SpecialDayInYear
+import com.example.quran.core.language.words.CalendarSettingsText
 import com.example.quran.core.time.CalendarDay
 
 /**
@@ -93,7 +94,7 @@ object CalendarView {
     /** "Today is 30 Rabi' al-Thani 1448 in this count.", or the words that say why the count has no date for today, for the line of the settings page that shows what a choice does. */
     fun todayLine(today: CalendarDay, settings: CalendarSettings): String {
         val date = todayDate(today, settings) ?: return CalendarWords.outsideCount(today, settings)
-        return "Today is $date in this count."
+        return CalendarSettingsText.todayIs(date)
     }
 
     fun comingFrom(today: CalendarDay, settings: CalendarSettings): ComingView {

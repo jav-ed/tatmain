@@ -18,6 +18,7 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.scene.web.Dusk
+import com.example.quran.core.language.words.PrayerPlayerText
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.core.scene.painted.readyPlaces
@@ -52,22 +53,22 @@ internal fun ScheduledPlayer(
             voice = voice, position = position(), onStop = stop, quiet = quiet, withFlag = withFlag,
             onReplay = replay?.let { play -> { options = false; play() } })
         if (quiet || options) Box(Modifier.fillMaxSize().semantics {
-            contentDescription = if (quiet) "Show controls" else "Close options"
+            contentDescription = if (quiet) PrayerPlayerText.showControls else PrayerPlayerText.closeOptions
             if (calling) customActions = listOf(CustomAccessibilityAction(AdhanWords.STOP) { stop(); true })
         }.clickable(role = Role.Button, indication = null, interactionSource = null) { controls.reveal(); options = false })
         if (hide != null && !quiet && !options) {
-            SymbolButton("Hide player", hide, Modifier.align(Alignment.TopStart).safeDrawingPadding()
+            SymbolButton(PrayerPlayerText.hide, hide, Modifier.align(Alignment.TopStart).safeDrawingPadding()
                 .padding(top = Spacing.s, start = Spacing.l).size(Spacing.touchTarget)) {
                 LucideIcon(LucideIcons.ChevronDown, Dusk.ink, size = IconSize.action)
             }
         }
         PlayerDock(options, { options = !options; controls.reveal() },
             Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(top = Spacing.s, end = Spacing.l)) {
-            SymbolButton(if (meaning) "Hide meaning" else "Show meaning", { meaning = !meaning },
+            SymbolButton(if (meaning) PrayerPlayerText.hideMeaning else PrayerPlayerText.showMeaning, { meaning = !meaning },
                 Modifier.size(Spacing.touchTarget)) {
                 LucideIcon(LucideIcons.Languages, if (meaning) Dusk.gold else Dusk.ink, size = IconSize.action)
             }
-            SymbolButton(if (moving) "Still landscape" else "Animate landscape", { moving = !moving },
+            SymbolButton(if (moving) PrayerPlayerText.still else PrayerPlayerText.animate, { moving = !moving },
                 Modifier.size(Spacing.touchTarget)) {
                 LucideIcon(LucideIcons.Image, if (moving) Dusk.gold else Dusk.ink, size = IconSize.action)
             }

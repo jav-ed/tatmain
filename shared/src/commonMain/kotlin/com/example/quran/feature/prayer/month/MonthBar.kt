@@ -24,6 +24,7 @@ import com.example.quran.core.design.components.controls.Step
 import com.example.quran.core.design.components.controls.StepHeader
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerMonthText
 import com.example.quran.core.prayer.schedule.MonthOutlook
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.core.calendar.MonthNames
@@ -43,8 +44,8 @@ internal fun MonthBar(outlook: MonthOutlook.Ready, slide: Animatable<Float, Anim
     // The arrows sit level with the name of the month and not with the middle of the lines under it, as on the calendar page; the room above keeps the name off the line of the top bar.
     StepHeader(
         titleStyle = typography.entry,
-        previous = Step("Previous month", hasPrevious, onPrevious),
-        next = Step("Next month", hasNext, onNext),
+        previous = Step(PrayerMonthText.previous, hasPrevious, onPrevious),
+        next = Step(PrayerMonthText.following, hasNext, onNext),
         modifier = Modifier.padding(top = Spacing.m),
         contentModifier = Modifier.slidingIn(slide, TITLE_SLIDE),
         title = {
@@ -54,7 +55,7 @@ internal fun MonthBar(outlook: MonthOutlook.Ready, slide: Animatable<Float, Anim
     ) {
         if (hijriLead) {
             QuranText(MonthNames.arabic(outlook.month), typography.arabicWords.copy(fontSize = ARABIC_NAME_SIZE, lineHeight = ARABIC_NAME_LINE, fontWeight = FontWeight.Normal), color = colors.textSecondary, textAlign = TextAlign.Center)
-            QuranText("${outlook.place.name} · ${PrayerMonthWords.gregorianSpan(outlook.days)}", typography.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
+            QuranText("${outlook.place.shownName} · ${PrayerMonthWords.gregorianSpan(outlook.days)}", typography.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
         } else {
             PrayerMonthWords.hijriSpan(outlook.days)?.let { QuranText(it, typography.caption, color = colors.textSecondary, textAlign = TextAlign.Center) }
             QuranText(outlook.place.title, typography.caption, color = colors.textSecondary, textAlign = TextAlign.Center)

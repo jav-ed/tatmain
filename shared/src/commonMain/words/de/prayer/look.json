@@ -1,0 +1,21 @@
+{
+  "lockScreen": "Auf dem Sperrbildschirm zeigen",
+  "lockScreenAbout": "Den Bildschirm einschalten, wenn der Adhan beginnt.",
+  "allowFullScreen": "Vollbild-Hinweise erlauben",
+  "fullScreenAbout": "Bis du das erlaubst, bleibt der Player in der Benachrichtigung.",
+  "overApps": "Über anderen Apps öffnen",
+  "overAppsAbout": "Den Player von selbst öffnen, während das Telefon entsperrt ist.",
+  "allowOverApps": "„Über anderen Apps einblenden“ erlauben",
+  "allowOverAppsAbout": "Wähle Tatmain in den Android-Einstellungen. Bis dahin öffnet ein Tipp auf die Benachrichtigung den Player.",
+  "defaultVoice": "Standard-Stimme",
+  "previewAdhan": "Adhan ansehen und anhören",
+  "getToPreview": "Stimme für die Vorschau holen",
+  "title": "Adhan-Bildschirm",
+  "previewTitle": "So sieht der Adhan-Bildschirm aus",
+  "followHome": "Wie die Startseite",
+  "stillEffects": "Auf diesem Telefon sind Animationen ausgeschaltet, deshalb fehlen hier die Effekte, die sich bewegen.",
+  "meaning": "Bedeutung unter dem Satz",
+  "noSoundHere": "Dieses Gerät kann den Adhan nicht abspielen, deshalb wählst du seinen Ton auf deinem Telefon.",
+  "sound": "Ton",
+  "display": "Anzeige"
+}

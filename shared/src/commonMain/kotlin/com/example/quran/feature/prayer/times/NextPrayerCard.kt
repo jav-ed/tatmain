@@ -23,6 +23,7 @@ import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.scene.window.SceneBand
 import com.example.quran.core.design.scene.window.SceneView
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerTimesText
 import com.example.quran.core.prayer.schedule.PrayerOutlook
 import com.example.quran.feature.prayer.call.CallPageWords.SoundDoorWords
 
@@ -36,7 +37,7 @@ fun NextPrayerCard(outlook: PrayerOutlook.Ready, use24Hours: Boolean, window: Sc
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         SceneBand(window, sides = 0.dp, top = 0.dp, land = LAND, modifier = Modifier.clip(ControlStyle.featureCard), intoPaper = false) { ink ->
             Column(Modifier.fillMaxWidth().padding(start = Spacing.xl, top = Spacing.xl, end = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                if (outlook.next != null) QuranText("Next prayer", QuranTheme.typography.label, color = ink.inkQuiet)
+                if (outlook.next != null) QuranText(PrayerTimesText.next, QuranTheme.typography.label, color = ink.inkQuiet)
                 NextPrayerFace(outlook, use24Hours, HeroLook(name = ink.ink, time = ink.ink, quiet = ink.inkQuiet, tight = true))
                 if (outlook.next != null) DayLine(outlook, ink.ink, Modifier.padding(top = Spacing.m))
             }

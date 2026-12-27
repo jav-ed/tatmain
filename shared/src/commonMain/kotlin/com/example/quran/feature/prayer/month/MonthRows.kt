@@ -26,6 +26,7 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerMonthText
 import com.example.quran.core.prayer.schedule.MonthDay
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.core.time.TimeText
@@ -37,7 +38,6 @@ internal val HIJRI_WIDTH = 26.dp
 private val ROW_HEIGHT = 46.dp
 private val ROW_SLIDE = 24.dp
 private const val FRIDAY = 5
-private const val SHORT_MONTH_LENGTH = 3
 
 /**
  * How a month comes in when the reader moves to it: from the side it lies on (a later month from the right, an earlier one from the left), fading in as it settles.
@@ -63,8 +63,8 @@ internal fun DayRow(day: MonthDay, lead: DateLead, isToday: Boolean, next: Praye
     val spoken = buildString {
         append(TimeText.dayText(day.day))
         day.hijri?.let { append(", ${it.date}") }
-        if (isToday) append(", today")
-        if (day is MonthDay.Times) day.times.forEach { append(", ${PrayerNames.title(it.prayer, friday)} ${TimeText.clockText(it.secondOfDay, use24Hours)}") } else append(", no times")
+        if (isToday) append(PrayerMonthText.spokenToday)
+        if (day is MonthDay.Times) day.times.forEach { append(", ${PrayerNames.title(it.prayer, friday)} ${TimeText.clockText(it.secondOfDay, use24Hours)}") } else append(PrayerMonthText.spokenNoTimes)
     }
     Column(Modifier.fillMaxWidth().slidingIn(slide)) {
         val start = day.hijri?.date?.takeIf { it.day == 1 && lead == DateLead.Gregorian }
@@ -88,11 +88,11 @@ internal fun DayRow(day: MonthDay, lead: DateLead, isToday: Boolean, next: Praye
             Column(Modifier.width(HIJRI_WIDTH), horizontalAlignment = Alignment.CenterHorizontally) {
                 if (lead == DateLead.Hijri) {
                     QuranText(day.day.day.toString(), typography.caption, color = colors.textSecondary)
-                    if (day.day.day == 1) QuranText(TimeText.monthName(day.day.month).take(SHORT_MONTH_LENGTH), typography.caption.copy(fontSize = typography.smallCaption.fontSize), color = colors.textSecondary)
+                    if (day.day.day == 1) QuranText(TimeText.monthShort(day.day.month), typography.caption.copy(fontSize = typography.smallCaption.fontSize), color = colors.textSecondary)
                 } else day.hijri?.let { QuranText(it.date.day.toString(), typography.caption, color = colors.ornamentText) }
             }
             when (day) {
-                is MonthDay.NoTimes -> QuranText("No times", typography.caption, color = colors.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.weight(1f))
+                is MonthDay.NoTimes -> QuranText(PrayerMonthText.noTimes, typography.caption, color = colors.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.weight(1f))
                 is MonthDay.Times -> day.times.forEach { timed ->
                     val text = TimeText.clockText(timed.secondOfDay, use24Hours).substringBefore(' ') + if (timed.prayer in day.limited) "*" else ""
                     val stressed = (isToday && timed.prayer == next) || (friday && timed.prayer == Prayer.DHUHR)

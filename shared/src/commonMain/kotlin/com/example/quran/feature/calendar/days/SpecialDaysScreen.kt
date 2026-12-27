@@ -21,6 +21,8 @@ import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.CalendarPageText
+import com.example.quran.core.language.words.CalendarSettingsText
 import com.example.quran.core.time.TimeText
 import com.example.quran.core.time.rememberNowSeconds
 import com.example.quran.core.calendar.count.HijriDate
@@ -47,28 +49,27 @@ fun SpecialDaysScreen(control: CalendarControl, onOpenSettings: () -> Unit, onBa
     val typography = QuranTheme.typography
     // The count decides the dates of the year, so the choices behind it are the symbol of the top bar, as on the month page.
     PageScaffold(
-        title = "The days that matter",
+        title = CalendarPageText.daysThatMatter,
         onBack = onBack,
-        actions = { IconSymbolButton(LucideIcons.SlidersHorizontal, "Calendar settings", onOpenSettings, tint = colors.text) },
+        actions = { IconSymbolButton(LucideIcons.SlidersHorizontal, CalendarSettingsText.title, onOpenSettings, tint = colors.text) },
     ) {
         when (view) {
             is YearView.Unavailable -> {
                 QuranText(view.message, typography.body, color = colors.textSecondary)
-                TextButton("Change the way of counting", onOpenSettings, atStart = true)
+                TextButton(CalendarPageText.changeCount, onOpenSettings, atStart = true)
             }
             is YearView.Shown -> {
                 StepHeader(
                     titleStyle = typography.entry,
-                    previous = Step("Previous year", view.hasPrevious, onClick = { chosen = view.year - 1 }),
-                    next = Step("Next year", view.hasNext, onClick = { chosen = view.year + 1 }),
-                    title = { QuranText("${view.year} AH", typography.entry, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() }) },
+                    previous = Step(CalendarPageText.previousYear, view.hasPrevious, onClick = { chosen = view.year - 1 }),
+                    next = Step(CalendarPageText.nextYear, view.hasNext, onClick = { chosen = view.year + 1 }),
+                    title = { QuranText(CalendarPageText.hijriYear(view.year), typography.entry, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() }) },
                 ) {
                     QuranText(TimeText.monthSpan(view.first, view.last), typography.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
                 }
                 ExplainedText(
-                    short = "The days as the sources give them, in your count: ${CalendarWords.countLine(settings)}. Where the sources give more than one date for a day, every one of them is shown.",
-                    long = "Communities that begin a month by sighting the moon can keep a day a day earlier or later than a calendar that is counted. " +
-                        "To follow your own community, choose the adjustment under Calendar settings: it moves every Hijri date of the app by the same days.",
+                    short = CalendarPageText.daysAsGiven(CalendarWords.countLine(settings)),
+                    long = CalendarPageText.whyDaysDiffer,
                     textStyle = typography.caption,
                     shortColor = colors.textSecondary,
                 )

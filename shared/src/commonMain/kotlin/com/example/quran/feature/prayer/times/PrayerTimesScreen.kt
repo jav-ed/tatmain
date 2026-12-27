@@ -1,5 +1,8 @@
 package com.example.quran.feature.prayer.times
 
+import com.example.quran.core.language.words.PrayerReasonsText
+import com.example.quran.core.language.words.PrayerTimesText
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.feature.prayer.call.voices.DefaultVoiceRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -72,14 +75,14 @@ fun PrayerTimesScreen(
     val soundCall = control.call?.takeIf { it.audio != null && it.downloads != null }
     Box {
         PageScaffold(
-            title = "Prayer times",
+            title = SharedPagesText.prayerTimes,
             // A long search or coordinate form must not leave the next prayer scrolled off the top.
             panelKey = outlook is PrayerOutlook.NotSet,
             onBack = onBack,
             // The choices of the times are one touch away at the top, where a reader looks for them, and not a row at the end of a long page.
             actions = {
-                IconSymbolButton(LucideIcons.Compass, "Open Qibla", onOpenQibla, tint = QuranTheme.colors.accent)
-                if (outlook !is PrayerOutlook.NotSet) IconSymbolButton(LucideIcons.SlidersHorizontal, "Method and place", onOpenSettings, tint = QuranTheme.colors.text)
+                IconSymbolButton(LucideIcons.Compass, PrayerTimesText.openQibla, onOpenQibla, tint = QuranTheme.colors.accent)
+                if (outlook !is PrayerOutlook.NotSet) IconSymbolButton(LucideIcons.SlidersHorizontal, PrayerTimesText.methodAndPlace, onOpenSettings, tint = QuranTheme.colors.text)
             },
         ) {
             when (outlook) {
@@ -133,12 +136,12 @@ private fun ColumnScope.ReadyBlock(
     NightBlock(outlook, use24Hours)
     outlook.notes.forEach { QuranText(PrayerWords.note(it, outlook.method.displayName), typography.caption, color = colors.textSecondary) }
     HairlineDivider()
-    MenuRow("The month", PrayerMonthWords.rowLine(outlook.day, outlook.hijri?.date, calendar.lead), onOpenMonth, icon = LucideIcons.CalendarDays)
+    MenuRow(PrayerTimesText.theMonth, PrayerMonthWords.rowLine(outlook.day, outlook.hijri?.date, calendar.lead), onOpenMonth, icon = LucideIcons.CalendarDays)
     HairlineDivider()
     val direction = remember(outlook.place) { outlook.place.qiblaBearing() }
-    MenuRow("Qibla", direction?.let { "${it.label} clockwise from true north" } ?: "Choose a more precise place", onOpenQibla, icon = LucideIcons.Compass)
+    MenuRow(SharedPagesText.qibla, direction?.let { PrayerTimesText.clockwise(it.label) } ?: PrayerTimesText.morePrecisePlace, onOpenQibla, icon = LucideIcons.Compass)
     HairlineDivider()
-    QuranText(PrayerWords.methodLine(outlook.place.name, outlook.method.displayName), typography.caption, color = colors.textSecondary)
+    QuranText(PrayerWords.methodLine(outlook.place.shownName, outlook.method.displayName), typography.caption, color = colors.textSecondary)
 }
 
 // The place on one quiet line over the card. It says where the times are for; the way to change it is the sliders at the top of the page.
@@ -173,7 +176,7 @@ private fun NoTimesBlock(outlook: PrayerOutlook.Unavailable, control: PrayerCont
         LucideIcon(LucideIcons.Moon, QuranTheme.colors.ornament, size = 40.dp)
         QuranText(words.title, QuranTheme.typography.title, modifier = Modifier.semantics { heading() })
         QuranText(words.body, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
-        if (words.offersParallel) PrimaryButton("Use the 48th parallel", { control.change { it.copy(polar = PolarChoice.Parallel48) } })
-        TextButton("Choose another place", onOpenPlace)
+        if (words.offersParallel) PrimaryButton(PrayerReasonsText.useParallel, { control.change { it.copy(polar = PolarChoice.Parallel48) } })
+        TextButton(PrayerTimesText.anotherPlace, onOpenPlace)
     }
 }

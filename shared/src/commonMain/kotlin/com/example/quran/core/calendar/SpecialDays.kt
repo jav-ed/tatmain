@@ -3,10 +3,14 @@ package com.example.quran.core.calendar
 import com.example.quran.core.calendar.count.HijriConverter
 import com.example.quran.core.calendar.count.HijriCount
 import com.example.quran.core.calendar.count.HijriDate
+import com.example.quran.core.language.words.CalendarDaysText
 import com.example.quran.core.time.CalendarDay
 
 /** Who observes a day, in the source's own words, where it names one. A day with no note is not marked. */
-data class SpecialDay(val name: String, val rule: Rule, val note: String? = null) {
+data class SpecialDay(private val nameWords: () -> String, val rule: Rule, private val noteWords: (() -> String)? = null) {
+    val name: String get() = nameWords()
+    val note: String? get() = noteWords?.invoke()
+
     /** When in the Hijri year the day falls: one day, one of several the sources give, a stretch, or the last Friday of a month. */
     sealed interface Rule {
         /** The Hijri month the day falls in (1 Muharram to 12 Dhul Hijjah). */
@@ -58,22 +62,22 @@ object SpecialDays {
     private const val DHUL_HIJJAH = 12
 
     private val entries: List<Pair<String, SpecialDay>> = listOf(
-        "new_year" to SpecialDay("Islamic New Year", SpecialDay.Rule.OnDay(MUHARRAM, 1)),
-        "tasua" to SpecialDay("Tasu'a", SpecialDay.Rule.OnDay(MUHARRAM, 9), note = "Primarily Shia"),
-        "ashura" to SpecialDay("Ashura", SpecialDay.Rule.OnDay(MUHARRAM, 10)),
-        "arbaeen" to SpecialDay("Arba'een", SpecialDay.Rule.OneOf(SAFAR, listOf(20, 21)), note = "Primarily Shia"),
-        "eid_shuja" to SpecialDay("Eid-e-Shuja' (Eid-e-Zahra)", SpecialDay.Rule.OnDay(RABI_AL_AWWAL, 9), note = "Primarily Twelver Shia"),
-        "mawlid" to SpecialDay("Mawlid an-Nabi", SpecialDay.Rule.OnDay(RABI_AL_AWWAL, 12), note = "Not observed by Wahhabis, Deobandis or Ahl-i-Hadith"),
-        "raghaib" to SpecialDay("Laylat al-Raghaib", SpecialDay.Rule.OnDay(RAJAB, 2)),
-        "miraj" to SpecialDay("Laylat al-Mi'raj (Isra and Mi'raj)", SpecialDay.Rule.OneOf(RAJAB, listOf(26, 27)), note = "The date is disputed"),
-        "baraat" to SpecialDay("Laylat al-Bara'at (Mid-Sha'ban)", SpecialDay.Rule.OnDay(SHABAN, 15)),
-        "ramadan" to SpecialDay("Ramadan begins", SpecialDay.Rule.OnDay(RAMADAN, 1)),
-        "qadr" to SpecialDay("Laylat al-Qadr", SpecialDay.Rule.OneOf(RAMADAN, listOf(21, 23, 25, 27, 29)), note = "Most often 23 for Shia and 27 for Sunni"),
-        "last_friday" to SpecialDay("Jumu'atul-Wida", SpecialDay.Rule.LastFridayOf(RAMADAN)),
-        "fitr" to SpecialDay("Eid al-Fitr", SpecialDay.Rule.OnDay(SHAWWAL, 1)),
-        "arafah" to SpecialDay("Day of Arafah", SpecialDay.Rule.OnDay(DHUL_HIJJAH, 9)),
-        "adha" to SpecialDay("Eid al-Adha", SpecialDay.Rule.OnDay(DHUL_HIJJAH, 10)),
-        "hajj" to SpecialDay("Hajj", SpecialDay.Rule.Range(DHUL_HIJJAH, 8, 13)),
+        "new_year" to SpecialDay({ CalendarDaysText.newYear }, SpecialDay.Rule.OnDay(MUHARRAM, 1)),
+        "tasua" to SpecialDay({ CalendarDaysText.tasua }, SpecialDay.Rule.OnDay(MUHARRAM, 9), noteWords = { CalendarDaysText.shia }),
+        "ashura" to SpecialDay({ CalendarDaysText.ashura }, SpecialDay.Rule.OnDay(MUHARRAM, 10)),
+        "arbaeen" to SpecialDay({ CalendarDaysText.arbaeen }, SpecialDay.Rule.OneOf(SAFAR, listOf(20, 21)), noteWords = { CalendarDaysText.shia }),
+        "eid_shuja" to SpecialDay({ CalendarDaysText.eidShuja }, SpecialDay.Rule.OnDay(RABI_AL_AWWAL, 9), noteWords = { CalendarDaysText.twelver }),
+        "mawlid" to SpecialDay({ CalendarDaysText.mawlid }, SpecialDay.Rule.OnDay(RABI_AL_AWWAL, 12), noteWords = { CalendarDaysText.mawlidNote }),
+        "raghaib" to SpecialDay({ CalendarDaysText.raghaib }, SpecialDay.Rule.OnDay(RAJAB, 2)),
+        "miraj" to SpecialDay({ CalendarDaysText.miraj }, SpecialDay.Rule.OneOf(RAJAB, listOf(26, 27)), noteWords = { CalendarDaysText.disputed }),
+        "baraat" to SpecialDay({ CalendarDaysText.baraat }, SpecialDay.Rule.OnDay(SHABAN, 15)),
+        "ramadan" to SpecialDay({ CalendarDaysText.ramadanBegins }, SpecialDay.Rule.OnDay(RAMADAN, 1)),
+        "qadr" to SpecialDay({ CalendarDaysText.qadr }, SpecialDay.Rule.OneOf(RAMADAN, listOf(21, 23, 25, 27, 29)), noteWords = { CalendarDaysText.qadrNote }),
+        "last_friday" to SpecialDay({ CalendarDaysText.lastFriday }, SpecialDay.Rule.LastFridayOf(RAMADAN)),
+        "fitr" to SpecialDay({ CalendarDaysText.fitr }, SpecialDay.Rule.OnDay(SHAWWAL, 1)),
+        "arafah" to SpecialDay({ CalendarDaysText.arafah }, SpecialDay.Rule.OnDay(DHUL_HIJJAH, 9)),
+        "adha" to SpecialDay({ CalendarDaysText.adha }, SpecialDay.Rule.OnDay(DHUL_HIJJAH, 10)),
+        "hajj" to SpecialDay({ CalendarDaysText.hajj }, SpecialDay.Rule.Range(DHUL_HIJJAH, 8, 13)),
     )
 
     val all: List<SpecialDay> = entries.map { it.second }

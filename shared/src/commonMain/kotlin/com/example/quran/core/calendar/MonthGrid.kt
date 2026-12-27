@@ -3,6 +3,7 @@ package com.example.quran.core.calendar
 import com.example.quran.core.calendar.count.HijriConverter
 import com.example.quran.core.calendar.count.HijriCount
 import com.example.quran.core.calendar.count.HijriDate
+import com.example.quran.core.language.words.SharedTimeText
 import com.example.quran.core.time.CalendarDay
 
 /** A month of a Hijri year (month 1 Muharram to 12 Dhul Hijjah), the unit the calendar page shows. */
@@ -15,7 +16,7 @@ data class HijriMonth(val year: Int, val month: Int) : Comparable<HijriMonth> {
     val name: String get() = HijriDate.MONTH_NAMES[month - 1]
 
     /** "Rabi' al-Thani 1448". */
-    override fun toString(): String = "$name $year"
+    override fun toString(): String = SharedTimeText.monthOfYear(name, year)
 
     fun next(): HijriMonth = if (month == 12) HijriMonth(year + 1, 1) else HijriMonth(year, month + 1)
 

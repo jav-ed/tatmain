@@ -43,6 +43,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.theme.SystemBarsFor
+import com.example.quran.core.language.words.CalendarPageText
 import com.example.quran.core.time.CalendarDay
 import com.example.quran.core.time.rememberNowSeconds
 import com.example.quran.feature.calendar.CalendarControl
@@ -99,9 +100,9 @@ fun CalendarScreen(control: CalendarControl, onOpenDays: () -> Unit, onOpenConve
                     // When the day is outside the count and today is too, the page has said why once: the coming days would only say it again.
                     if (!(view is MonthView.Unavailable && coming is ComingView.Unavailable)) ComingDaysSection(coming, today, onPick = select)
                     // The whole year is the end of the list of the coming days, so it is a link under it and not a row of its own.
-                    TextButton("All the days that matter", onOpenDays, atStart = true)
+                    TextButton(CalendarPageText.allDays, onOpenDays, atStart = true)
                     HairlineDivider()
-                    MenuRow("Convert a date", "Gregorian to Hijri and back", onOpenConvert, icon = LucideIcons.ArrowLeftRight)
+                    MenuRow(CalendarPageText.convert, CalendarPageText.convertLine, onOpenConvert, icon = LucideIcons.ArrowLeftRight)
                 }
             }
         }
@@ -131,9 +132,9 @@ private const val SKY_LEFT = 0.72f
 private fun UnavailableBlock(message: String, onToday: () -> Unit, onOpenSettings: () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
         // An entry, not the size of the title of the page: at 28 sp the phrase broke and left "count" alone on a second line.
-        QuranText("This day is outside the count", QuranTheme.typography.entry, modifier = Modifier.semantics { heading() })
+        QuranText(CalendarPageText.dayOutside, QuranTheme.typography.entry, modifier = Modifier.semantics { heading() })
         QuranText(message, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
-        PrimaryButton("Back to today", onToday)
-        TextButton("Change the way of counting", onOpenSettings, atStart = true)
+        PrimaryButton(CalendarPageText.backToToday, onToday)
+        TextButton(CalendarPageText.changeCount, onOpenSettings, atStart = true)
     }
 }

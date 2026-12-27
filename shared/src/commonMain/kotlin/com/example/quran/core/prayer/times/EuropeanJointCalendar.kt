@@ -1,5 +1,7 @@
 package com.example.quran.core.prayer.times
 
+import com.example.quran.core.language.words.PrayerNamesText
+import com.example.quran.core.language.words.PrayerReasonsText
 import com.example.quran.core.prayer.model.CalculationParameters
 import com.example.quran.core.prayer.model.Coordinates
 import com.example.quran.core.prayer.solar.DaySun
@@ -47,10 +49,10 @@ internal class EuropeanJointCalendar private constructor(
     fun rawTimes(): RawTimes {
         val today = sun(day)
         if (today.sunrise.isNaN() || today.sunset.isNaN()) {
-            throw unavailable(coordinates, day, parameters, "the sun does not rise or set on this day at this latitude (a polar day or a polar night)", sunDoesNotRiseOrSet = true)
+            throw unavailable(coordinates, day, parameters, PrayerReasonsText.polar, sunDoesNotRiseOrSet = true)
         }
-        val fajr = season(isha = false).timeOn(day, realFajr(day), "Fajr")
-        val isha = season(isha = true).timeOn(day, realIsha(day), "Isha")
+        val fajr = season(isha = false).timeOn(day, realFajr(day), PrayerNamesText.fajr)
+        val isha = season(isha = true).timeOn(day, realIsha(day), PrayerNamesText.isha)
         val start = day.startUtcSeconds
         return RawTimes(
             fajr = utcSecondsAt(fajr, start),
@@ -101,7 +103,7 @@ internal class EuropeanJointCalendar private constructor(
         val springStart = firstTrue(first, spring, near(springAnchor))
         val autumnEnd = lastTrue(autumn, last, near(autumnAnchor))
         if (deepest != null && (springStart == null || autumnEnd == null)) {
-            throw unavailable(coordinates, day, parameters, "the real ${if (isha) "Isha" else "Fajr"} never comes within 20 minutes of the estimate of the joint calendar in $year, which its criteria do not foresee")
+            throw unavailable(coordinates, day, parameters, PrayerReasonsText.jointNeverMeets(if (isha) PrayerNamesText.isha else PrayerNamesText.fajr, year))
         }
         return Season(
             springRamp = springStart?.let { Ramp(it, spring, springAnchor + lead, springAnchor) },
@@ -126,7 +128,7 @@ internal class EuropeanJointCalendar private constructor(
             springRamp?.let { if (of >= it.from && of <= it.to) return it.at(of) }
             estimate?.let { if (of > it.from && of < it.to) return it.hours(of) }
             autumnRamp?.let { if (of >= it.from && of <= it.to) return it.at(of) }
-            return real ?: throw unavailable(coordinates, day, parameters, "the sun does not reach the angle of $name on this day, and the joint calendar's estimate does not cover it")
+            return real ?: throw unavailable(coordinates, day, parameters, PrayerReasonsText.angleNotReached(name))
         }
     }
 
@@ -139,10 +141,10 @@ internal class EuropeanJointCalendar private constructor(
 
         fun rawTimes(coordinates: Coordinates, day: CalendarDay, parameters: CalculationParameters): RawTimes {
             if (coordinates.latitude > CHECKED_UP_TO_LATITUDE) {
-                throw unavailable(coordinates, day, parameters, "the joint calendar of Europe is worked out up to ${CHECKED_UP_TO_LATITUDE.toInt()}° north, where it matches Diyanet's tables; further north it keeps day and night at least 5 hours long by a rule the app does not have yet, so please choose another method")
+                throw unavailable(coordinates, day, parameters, PrayerReasonsText.jointTooNorth(CHECKED_UP_TO_LATITUDE.toInt()))
             }
             if (coordinates.latitude < -ESTIMATE_FROM_LATITUDE) {
-                throw unavailable(coordinates, day, parameters, "the joint calendar of Europe sets its summer by 21 June, so it does not fit this far south of the equator; please choose another method")
+                throw unavailable(coordinates, day, parameters, PrayerReasonsText.jointTooSouth)
             }
             return EuropeanJointCalendar(coordinates, day, parameters).rawTimes()
         }

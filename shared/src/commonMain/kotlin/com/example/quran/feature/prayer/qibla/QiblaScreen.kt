@@ -8,6 +8,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import com.example.quran.core.language.words.PrayerQiblaText
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.core.prayer.qibla.CompassReading
 import kotlin.math.roundToInt
 import androidx.compose.ui.platform.LocalDensity
@@ -102,15 +104,15 @@ fun QiblaScreen(control: PrayerControl, compass: QiblaCompass?, onOpenPlace: () 
     } else null
     val savedName = if (savedLabel == DevicePlace.NAME && saved?.name == DevicePlace.NAME)
         devicePlaceLabel(saved.coordinates) else savedLabel
-    val place = if (reading != null) "Current location" else savedName
-    val locationLabel = if (reading == null) savedName?.let { "Saved · $it" } else "Current location · Checked once"
+    val place = if (reading != null) PrayerQiblaText.current else savedName
+    val locationLabel = if (reading == null) savedName?.let { PrayerQiblaText.savedAs(it) } else PrayerQiblaText.currentOnce
     val placeDetail = when {
-        reading == null -> "Saved prayer place"
-        reading.fix.radiusMetres == null -> "One-time check · Qibla only"
+        reading == null -> PrayerQiblaText.savedPlace
+        reading.fix.radiusMetres == null -> PrayerQiblaText.onceQiblaOnly
         else -> {
             val radius = checkNotNull(reading.fix.radiusMetres)
-            val distance = if (radius >= 1000) "${(radius / 1000).roundToInt()} km" else "${radius.roundToInt()} m"
-            "One-time check · ~${distance} radius"
+            val distance = if (radius >= 1000) PrayerQiblaText.kilometres((radius / 1000).roundToInt()) else PrayerQiblaText.metres(radius.roundToInt())
+            PrayerQiblaText.onceRadius(distance)
         }
     }
     fun checkLocation() {
@@ -131,9 +133,9 @@ fun QiblaScreen(control: PrayerControl, compass: QiblaCompass?, onOpenPlace: () 
     }
     Box(Modifier.fillMaxSize()) {
         Box(if (panel == null) Modifier else Modifier.clearAndSetSemantics { }) {
-            PageScaffold("Qibla", onBack, panelScroll = scroll,
+            PageScaffold(SharedPagesText.qibla, onBack, panelScroll = scroll,
                 panelModifier = Modifier.onSizeChanged { viewport = with(density) { it.height.toDp() } }, actions = {
-                    if (ready) TextButton("Details", { panel = Panel.Status }, Modifier.heightIn(min = Spacing.touchTarget))
+                    if (ready) TextButton(PrayerQiblaText.details, { panel = Panel.Status }, Modifier.heightIn(min = Spacing.touchTarget))
                 }) {
                 if (ready) {
                     key(point, compass) {

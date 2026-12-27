@@ -15,6 +15,8 @@ import com.example.quran.core.design.components.text.ExplainedText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerSettingsText
+import com.example.quran.core.language.words.PrayerTimesText
 import com.example.quran.core.prayer.PrayerSettings
 import com.example.quran.core.prayer.model.CalculationMethod
 import com.example.quran.core.prayer.model.Shafaq
@@ -30,9 +32,9 @@ fun PrayerMethodScreen(control: PrayerControl, onBack: () -> Unit) {
     // Pin the initial choice, not each new tap. Moving a row under the reader would lose their place.
     val initial = rememberSaveable { control.settings.method.name }
     val methods = remember(initial) { PrayerSettings.methods.sortedByDescending { it.name == initial } }
-    PageScaffold(title = "Calculation method", onBack = onBack) {
+    PageScaffold(title = PrayerTimesText.method, onBack = onBack) {
         QuranText(
-            "Choose the method your community follows. You can change it at any time.",
+            PrayerSettingsText.chooseMethod,
             QuranTheme.typography.caption,
             color = colors.textSecondary,
         )
@@ -55,9 +57,9 @@ fun PrayerMethodScreen(control: PrayerControl, onBack: () -> Unit) {
 // The twilight the Moonsighting Committee's Isha follows (Adhan's own words for the three): general is a mix of the two, red is the one of the Shafi'i, Maliki and Hanbali schools, white the Hanafi one.
 @Composable
 private fun ShafaqChoice(control: PrayerControl) {
-    val twilights = listOf(Shafaq.GENERAL to "General", Shafaq.AHMER to "Red glow", Shafaq.ABYAD to "White glow")
+    val twilights = listOf(Shafaq.GENERAL to PrayerSettingsText.general, Shafaq.AHMER to PrayerSettingsText.redGlow, Shafaq.ABYAD to PrayerSettingsText.whiteGlow)
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        TabsSection("Twilight for Isha", twilights.map { it.second }, selected = twilights.indexOfFirst { it.first == control.settings.shafaq }, onSelect = { control.change { s -> s.copy(shafaq = twilights[it].first) } })
-        QuranText("General mixes the two. The red glow is the twilight of the Shafi'i, Maliki and Hanbali schools, the white glow the Hanafi one.", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+        TabsSection(PrayerSettingsText.twilight, twilights.map { it.second }, selected = twilights.indexOfFirst { it.first == control.settings.shafaq }, onSelect = { control.change { s -> s.copy(shafaq = twilights[it].first) } })
+        QuranText(PrayerSettingsText.twilightAbout, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
     }
 }

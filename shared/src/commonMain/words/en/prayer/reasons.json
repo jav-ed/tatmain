@@ -1,0 +1,13 @@
+{
+  "useParallel": "Use the 48th parallel",
+  "outsideCount": "The {count} count has dates for the Hijri years {first} to {last}, so {what} is not in it.",
+  "noParallelEither": "the sun does not rise or set here, and the times of the 48th parallel are not available either: {reason}",
+  "polar": "the sun does not rise or set on this day at this latitude (a polar day or a polar night)",
+  "jointNeverMeets": "the real {prayer} never comes within 20 minutes of the estimate of the joint calendar in {year}, which its criteria do not foresee",
+  "angleNotReached": "the sun does not reach the angle of {prayer} on this day, and the joint calendar's estimate does not cover it",
+  "jointTooNorth": "the joint calendar of Europe is worked out up to {latitude}° north, where it matches Diyanet's tables; further north it keeps day and night at least 5 hours long by a rule the app does not have yet, so please choose another method",
+  "jointTooSouth": "the joint calendar of Europe sets its summer by 21 June, so it does not fit this far south of the equator; please choose another method",
+  "sunDoesNotReach": "the sun does not reach what {times} needs on this day",
+  "tooClose": "{after} is only {gap} min after {before}, and the times need at least {least} min between them",
+  "noNextSunrise": "the sun does not rise on the next day, so the night after this day has no end to measure Fajr from"
+}

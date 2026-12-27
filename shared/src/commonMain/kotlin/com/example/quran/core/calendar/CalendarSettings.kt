@@ -2,21 +2,27 @@ package com.example.quran.core.calendar
 
 import com.example.quran.core.calendar.count.HijriConverter
 import com.example.quran.core.calendar.count.HijriCount
+import com.example.quran.core.language.words.CalendarDaysText
+import com.example.quran.core.language.words.SharedTimeText
 
 /** The day a week begins on in the month grid. The reader chooses, because the weeks of a Muslim reader begin on a Saturday, a Sunday or a Monday (owner's rule: a setting beats a fixed taste). */
-enum class WeekStart(val label: String, val isoDay: Int) {
-    Saturday("Saturday", 6),
-    Sunday("Sunday", 7),
-    Monday("Monday", 1),
+enum class WeekStart(private val labelWords: () -> String, val isoDay: Int) {
+    Saturday({ SharedTimeText.saturday }, 6),
+    Sunday({ SharedTimeText.sunday }, 7),
+    Monday({ SharedTimeText.monday }, 1);
+
+    val label: String get() = labelWords()
 }
 
 /**
  * Which calendar a date is written in first, with the other one always beside it and never left out. The app is for Muslims, so the Hijri date leads until the reader chooses the
  * Gregorian one (owner's rule, 2026-10-12: a reader should not meet the Gregorian calendar pushed ahead of their own).
  */
-enum class DateLead(val label: String) {
-    Hijri("Hijri"),
-    Gregorian("Gregorian");
+enum class DateLead(private val labelWords: () -> String) {
+    Hijri({ CalendarDaysText.hijri }),
+    Gregorian({ CalendarDaysText.gregorian });
+
+    val label: String get() = labelWords()
 
     val other: DateLead get() = if (this == Hijri) Gregorian else Hijri
 }

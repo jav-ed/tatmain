@@ -8,6 +8,8 @@ import androidx.compose.ui.semantics.semantics
 import com.example.quran.core.design.components.cards.NoticeCard
 import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.language.words.PrayerPermissionsText
+import com.example.quran.core.language.words.PrayerTimesText
 import com.example.quran.core.notifications.NoticeAnswer
 import com.example.quran.core.prayer.call.CallKind
 import com.example.quran.core.prayer.call.CallPermissions
@@ -23,8 +25,8 @@ internal fun CallSettings.nextSetup(
     hasPlace: Boolean, permissions: CallPermissions, answer: NoticeAnswer?,
 ): CallSetup? = when {
     !anyOn -> null
-    !hasPlace -> CallSetup(SetupAction.Place, "Choose your place first",
-        "Tatmain needs your location to work out prayer times.", "Choose your place", "Choose your place")
+    !hasPlace -> CallSetup(SetupAction.Place, PrayerPermissionsText.placeFirst,
+        PrayerPermissionsText.placeWhy, PrayerTimesText.choosePlace, PrayerTimesText.choosePlace)
     else -> deliveryIssue(permissions, answer)
 }
 
@@ -35,24 +37,24 @@ internal fun CallSettings.deliveryIssue(permissions: CallPermissions, answer: No
 // A test has no place or enabled-prayer requirement. Share every Android permission decision with setup.
 internal fun permissionSetup(permissions: CallPermissions, answer: NoticeAnswer?, sound: Boolean): CallSetup? = when {
     !permissions.noticesAllowed && permissions.blockedCategory != null ->
-        CallSetup(SetupAction.Notifications, "Prayer calls are paused",
-            "Turn on “${permissions.blockedCategory}” in your notification settings.", "Open notification settings",
-            "“${permissions.blockedCategory}” notifications are off")
+        CallSetup(SetupAction.Notifications, PrayerPermissionsText.paused,
+            PrayerPermissionsText.turnOnCategory(permissions.blockedCategory), PrayerPermissionsText.openNotifications,
+            PrayerPermissionsText.categoryOff(permissions.blockedCategory))
     !permissions.noticesAllowed && answer == NoticeAnswer.Blocked ->
-        CallSetup(SetupAction.Notifications, "Prayer calls are paused",
-            "Turn on notifications for Tatmain in your phone’s settings. Your choices are saved.", "Open notification settings",
-            "Notifications are off")
-    !permissions.noticesAllowed -> CallSetup(SetupAction.Ask, "Prayer calls are paused", when {
-        answer == NoticeAnswer.Denied -> "Your choices are saved. Allow notifications when you’re ready to receive prayer calls."
-        !permissions.exactAlarmsAllowed -> "First allow notifications, then allow alarms so calls arrive on time."
-        else -> "Allow notifications so Tatmain can let you know when it’s time to pray."
-    }, "Allow notifications", "Notifications are off")
-    !permissions.exactAlarmsAllowed -> CallSetup(SetupAction.Alarms, "Prayer calls are paused",
-        "Turn on “Alarms & reminders” for Tatmain so calls arrive at the prayer time.", "Allow alarms",
-        "Alarms & reminders disabled")
-    !permissions.adhanAllowed && sound -> CallSetup(SetupAction.Playback, "Adhan playback is paused",
-        "Turn on “Adhan playback” so you can stop the adhan from its notification.", "Open playback settings",
-        "Playback notifications are off")
+        CallSetup(SetupAction.Notifications, PrayerPermissionsText.paused,
+            PrayerPermissionsText.turnOnApp, PrayerPermissionsText.openNotifications,
+            PrayerPermissionsText.notificationsOff)
+    !permissions.noticesAllowed -> CallSetup(SetupAction.Ask, PrayerPermissionsText.paused, when {
+        answer == NoticeAnswer.Denied -> PrayerPermissionsText.whenReady
+        !permissions.exactAlarmsAllowed -> PrayerPermissionsText.bothNeeded
+        else -> PrayerPermissionsText.noticesNeeded
+    }, PrayerPermissionsText.allowNotices, PrayerPermissionsText.notificationsOff)
+    !permissions.exactAlarmsAllowed -> CallSetup(SetupAction.Alarms, PrayerPermissionsText.paused,
+        PrayerPermissionsText.alarmsNeeded, PrayerPermissionsText.allowAlarms,
+        PrayerPermissionsText.alarmsOff)
+    !permissions.adhanAllowed && sound -> CallSetup(SetupAction.Playback, PrayerPermissionsText.playbackPaused,
+        PrayerPermissionsText.playbackNeeded, PrayerPermissionsText.openPlayback,
+        PrayerPermissionsText.playbackOff)
     else -> null
 }
 

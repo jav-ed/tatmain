@@ -1,0 +1,12 @@
+{
+  "fajr": "Fajr",
+  "dhuhr": "Dhuhr",
+  "asr": "Asr",
+  "maghrib": "Maghrib",
+  "isha": "Isha",
+  "sunrise": "Sonnenaufgang",
+  "sunriseInSentence": "Sonnenaufgang",
+  "jumuah": "Jumu'ah",
+  "imsak": "Imsak",
+  "iftar": "Iftar"
+}

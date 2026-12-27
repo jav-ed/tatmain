@@ -18,6 +18,7 @@ import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerPermissionsText
 import com.example.quran.feature.prayer.call.CallControl
 
 /** Both views of the next prayer lead to the same setup page. Only setup requests access. */
@@ -29,9 +30,9 @@ internal fun CallPermissionNotice(call: CallControl?, onReview: () -> Unit) {
     val colors = QuranTheme.colors
     val type = QuranTheme.typography
     val stack = isLargeText()
-    val review: @Composable () -> Unit = { QuranText("Review", type.label, color = colors.accent) }
+    val review: @Composable () -> Unit = { QuranText(PrayerPermissionsText.review, type.label, color = colors.accent) }
     Row(Modifier.fillMaxWidth().clip(ControlStyle.card).background(colors.surface)
-        .clickable(role = Role.Button, onClickLabel = "Review prayer permissions", onClick = onReview)
+        .clickable(role = Role.Button, onClickLabel = PrayerPermissionsText.reviewSpoken, onClick = onReview)
         .padding(Spacing.m), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
         LucideIcon(issue.icon, colors.ornamentText, size = IconSize.action)

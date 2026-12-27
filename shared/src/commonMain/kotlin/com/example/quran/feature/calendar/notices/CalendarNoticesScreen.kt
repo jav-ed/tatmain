@@ -22,6 +22,8 @@ import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.CalendarNoticesText
+import com.example.quran.core.language.words.CalendarSettingsText
 import com.example.quran.core.notifications.NoticeAnswer
 import com.example.quran.core.time.CalendarDay
 import com.example.quran.core.time.TimeText
@@ -53,45 +55,45 @@ fun CalendarNoticesScreen(calendar: CalendarControl, onOpenCalendarSettings: () 
         }
     }
 
-    PageScaffold(title = "Calendar notices", onBack = onBack) {
-        QuranText("A quiet reminder around noon on your phone, the day before each date you choose. Your phone may delay it; reminders more than six hours late are skipped.", prose, color = colors.textSecondary)
+    PageScaffold(title = CalendarNoticesText.name, onBack = onBack) {
+        QuranText(CalendarNoticesText.aboutLong, prose, color = colors.textSecondary)
         ExplainedText(
-            short = "Dates follow ${CalendarWords.countLine(calendar.settings)}. None are chosen for you.",
-            long = "These are the days and notes of the existing calendar list. Communities can keep different dates. Where the source gives several dates, a reminder is offered before each one; a run of days has a reminder before each date too. The list is not a recommendation to observe a day.",
+            short = CalendarNoticesText.follows(CalendarWords.countLine(calendar.settings)),
+            long = CalendarNoticesText.source,
             textStyle = prose,
             shortColor = colors.textSecondary,
         )
-        TextButton("Calendar settings", onOpenCalendarSettings, atStart = true)
+        TextButton(CalendarSettingsText.title, onOpenCalendarSettings, atStart = true)
 
         if (control.settings.enabledIds.isNotEmpty()) {
-            PageSection("Notices") {
+            PageSection(CalendarNoticesText.section) {
                 if (!allowed) {
                     QuranText(when (answer) {
-                        NoticeAnswer.Denied -> "You said no, so no calendar notice can appear. You can ask again."
-                        NoticeAnswer.Blocked -> "Open the phone's settings and allow this app and its Calendar notices channel."
-                        else -> "Your phone needs your permission to show calendar notices."
+                        NoticeAnswer.Denied -> CalendarNoticesText.denied
+                        NoticeAnswer.Blocked -> CalendarNoticesText.blocked
+                        else -> CalendarNoticesText.needed
                     }, type.body.copy(textDirection = TextDirection.ContentOrLtr))
-                    PrimaryButton(if (answer == NoticeAnswer.Blocked) "Open the phone's settings" else "Allow notices", {
+                    PrimaryButton(if (answer == NoticeAnswer.Blocked) CalendarNoticesText.openPhone else CalendarNoticesText.allow, {
                         if (answer == NoticeAnswer.Blocked) scheduler.openNoticeSettings() else ask()
                     })
                 }
                 when (plan) {
                     CalendarNoticeOutlook.Off -> Unit
-                    CalendarNoticeOutlook.OutsideCount -> QuranText("No notices fit the dates this way of counting covers. Choose another count in Calendar settings.", prose, color = colors.textSecondary)
+                    CalendarNoticeOutlook.OutsideCount -> QuranText(CalendarNoticesText.outside, prose, color = colors.textSecondary)
                     is CalendarNoticeOutlook.Planned -> {
                         val next = plan.notices.firstOrNull()
                         if (allowed) {
-                            QuranText(if (next == null) "No further chosen dates in this planning window." else "Next reminder day: ${TimeText.shortDate(CalendarDay.fromEpochDay(next.day))}, around noon.", type.body.copy(textDirection = TextDirection.ContentOrLtr))
+                            QuranText(if (next == null) CalendarNoticesText.noFurther else CalendarNoticesText.nextDay(TimeText.shortDate(CalendarDay.fromEpochDay(next.day))), type.body.copy(textDirection = TextDirection.ContentOrLtr))
                             if (next != null) QuranText(next.text, prose, color = colors.textSecondary)
-                            QuranText("Time zone: ${calendar.clock.deviceZoneId}. Planned through ${TimeText.shortDate(plan.through)} ${plan.through.year}. Opening the app refreshes the coming year.", prose, color = colors.textSecondary)
-                            if (next != null) TextButton("Show a notice now", { scheduler.showSample(next) }, atStart = true)
-                        } else QuranText("Your chosen dates stay saved while notices are blocked.", prose, color = colors.textSecondary)
+                            QuranText(CalendarNoticesText.planned(calendar.clock.deviceZoneId, TimeText.shortDate(plan.through), plan.through.year), prose, color = colors.textSecondary)
+                            if (next != null) TextButton(CalendarNoticesText.showNow, { scheduler.showSample(next) }, atStart = true)
+                        } else QuranText(CalendarNoticesText.stay, prose, color = colors.textSecondary)
                     }
                 }
-                TextButton("Turn all calendar notices off", { control.change { CalendarNoticeSettings() } }, atStart = true)
+                TextButton(CalendarNoticesText.allOff, { control.change { CalendarNoticeSettings() } }, atStart = true)
             }
         }
-        PageSection("Choose days") {
+        PageSection(CalendarNoticesText.chooseDays) {
             Column {
                 SpecialDays.byId.entries.forEachIndexed { index, (id, day) ->
                     if (index > 0) HairlineDivider()

@@ -1,5 +1,6 @@
 package com.example.quran.core.prayer.call
 
+import com.example.quran.core.language.words.PrayerPermissionsText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -107,7 +108,7 @@ class FixedCallScheduler(permissions: CallPermissions, private val askAnswer: No
     }
 
     override fun openExactAlarmSettings() {
-        settingsOpened = settingsOpened + "exact alarms"
+        settingsOpened = settingsOpened + PrayerPermissionsText.exactAlarms
     }
 
     override fun replace(notices: List<CallNotice>) {

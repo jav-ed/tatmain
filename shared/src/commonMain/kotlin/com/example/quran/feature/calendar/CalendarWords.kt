@@ -9,6 +9,11 @@ import com.example.quran.core.calendar.count.HijriDate
 import com.example.quran.core.calendar.SpecialDay
 import com.example.quran.core.calendar.SpecialDayInYear
 import com.example.quran.core.calendar.count.UmmAlQuraTable
+import com.example.quran.core.language.words.CalendarPageText
+import com.example.quran.core.language.words.CalendarSettingsText
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.SharedStatesText
+import com.example.quran.core.language.words.SharedTimeText
 import com.example.quran.core.time.CalendarDay
 import com.example.quran.core.time.TimeText
 
@@ -33,12 +38,11 @@ object CalendarWords {
     fun outsideCount(day: CalendarDay, settings: CalendarSettings): String {
         val count = settings.count
         val dayText = TimeText.dayText(day)
-        if (count != HijriCount.UmmAlQura) return "$dayText is before the first day of the ${count.displayName} count, which begins in July 622. A date after it can always be counted."
+        if (count != HijriCount.UmmAlQura) return CalendarPageText.beforeFirst(dayText, count.displayName)
         val first = HijriConverter.toGregorian(HijriDate(HijriConverter.firstYear(count), 1, 1), count)
         val lastYear = HijriConverter.lastYear(count)
         val last = HijriConverter.toGregorian(HijriDate(lastYear, 12, HijriConverter.monthLength(lastYear, 12, count)), count)
-        return "$dayText is outside the Umm al-Qura table. The table covers the Hijri years ${HijriConverter.firstYear(count)} to $lastYear AH, " +
-            "${TimeText.monthName(first.month)} ${first.year} to ${TimeText.monthName(last.month)} ${last.year}. The tabular counts have no such end: choose one of them under Calendar settings."
+        return CalendarPageText.outsideTable(dayText, HijriConverter.firstYear(count), lastYear, TimeText.monthName(first.month), first.year, TimeText.monthName(last.month), last.year)
     }
 
     /** What a screen reader says for a day of the grid: the day in both calendars, whether it is today and the days that matter on it. */
@@ -46,7 +50,7 @@ object CalendarWords {
         buildList {
             add(TimeText.dayText(gregorian))
             add(hijri.toString())
-            if (today) add("today")
+            if (today) add(CalendarPageText.todayInSentence)
             special.forEach { add(it.name) }
         }.joinToString(", ")
 
@@ -55,10 +59,10 @@ object CalendarWords {
         val rule = day.rule
         val month = HijriDate.MONTH_NAMES[rule.month - 1]
         return when (rule) {
-            is SpecialDay.Rule.OnDay -> "${rule.day} $month"
-            is SpecialDay.Rule.OneOf -> "${orList(rule.days.map { it.toString() })} $month"
-            is SpecialDay.Rule.Range -> "${rule.firstDay} to ${rule.lastDay} $month"
-            is SpecialDay.Rule.LastFridayOf -> "The last Friday of $month"
+            is SpecialDay.Rule.OnDay -> SharedTimeText.shortDay(rule.day, month)
+            is SpecialDay.Rule.OneOf -> SharedTimeText.shortDay(orList(rule.days.map { it.toString() }), month)
+            is SpecialDay.Rule.Range -> CalendarPageText.daysOfMonth(rule.firstDay, rule.lastDay, month)
+            is SpecialDay.Rule.LastFridayOf -> CalendarPageText.lastFridayOf(month)
         }
     }
 
@@ -70,7 +74,7 @@ object CalendarWords {
         val dates = entry.dates
         if (entry.day.rule is SpecialDay.Rule.Range) {
             val from = if (entry.first.month == entry.last.month) "${entry.first.day}" else TimeText.shortDate(entry.first)
-            return "$from to ${TimeText.shortDate(entry.last)}"
+            return CalendarPageText.stretch(from, TimeText.shortDate(entry.last))
         }
         return orList(dates.mapIndexed { index, date -> if (dates.getOrNull(index + 1)?.month == date.month) "${date.day}" else TimeText.shortDate(date) })
     }
@@ -84,66 +88,60 @@ object CalendarWords {
         is SpecialDay.Rule.OneOf -> {
             val days = orList(rule.days.map { it.toString() })
             // The days first and the note after, in every kind of rule: the notes are the sources' own words and only framed.
-            listOfNotNull(if (rule.days.size == 2) days else "One of $days", day.note).joinToString(". ")
+            listOfNotNull(if (rule.days.size == 2) days else CalendarPageText.oneOf(days), day.note).joinToString(". ")
         }
-        is SpecialDay.Rule.Range -> listOfNotNull("Days ${rule.firstDay} to ${rule.lastDay}", day.note).joinToString(". ")
-        is SpecialDay.Rule.LastFridayOf -> listOfNotNull("The last Friday of the month", day.note).joinToString(". ")
+        is SpecialDay.Rule.Range -> listOfNotNull(CalendarPageText.daysTo(rule.firstDay, rule.lastDay), day.note).joinToString(". ")
+        is SpecialDay.Rule.LastFridayOf -> listOfNotNull(CalendarPageText.lastFriday, day.note).joinToString(". ")
     }
 
     /** "Today", "Tomorrow", the weekday within the coming week ("Thursday"), "in 12 days" beyond it, or "Over". */
     fun timing(timing: DayTiming, today: CalendarDay): String = when (timing) {
-        DayTiming.Today -> "Today"
-        DayTiming.Passed -> "Over"
+        DayTiming.Today -> SharedPagesText.today
+        DayTiming.Passed -> CalendarPageText.over
         is DayTiming.Upcoming -> when {
-            timing.daysLeft == 1 -> "Tomorrow"
+            timing.daysLeft == 1 -> SharedTimeText.tomorrow
             // A week from today has the same weekday as today, so from there on the days are counted.
             timing.daysLeft < DAYS_OF_A_WEEK -> TimeText.weekdayName(today.plusDays(timing.daysLeft).dayOfWeek)
-            else -> "in ${timing.daysLeft} days"
+            else -> CalendarPageText.inDays(timing.daysLeft)
         }
     }
 
     /** The line that says a date is not backed by two sources, with the range that is. */
     fun notConfirmed(count: HijriCount): String? {
         if (count != HijriCount.UmmAlQura) return null
-        return "Not confirmed for this year. The two tables the app can compare agree only for ${UmmAlQuraTable.FIRST_CONFIRMED_YEAR} to ${UmmAlQuraTable.LAST_CONFIRMED_YEAR} AH, so every date outside it is a calculation to take with care."
+        return CalendarPageText.notConfirmed(UmmAlQuraTable.FIRST_CONFIRMED_YEAR, UmmAlQuraTable.LAST_CONFIRMED_YEAR)
     }
 
     /** What the reader can read under a special day on the calendar: that the date follows the count and the adjustment, and why a day can be a day away. */
     fun dayExplanation(day: SpecialDay, settings: CalendarSettings): Pair<String, String> {
-        val short = "The date follows your count, ${countLine(settings)}."
-        val several = if (day.rule is SpecialDay.Rule.OneOf) "The sources give more than one date for this day, so every one of them is shown. " else ""
-        val long = several + "Communities that begin a month by sighting the moon can keep this day a day earlier or later than a calendar that is counted. " +
-            "To follow your own community, choose the adjustment under Calendar settings: it moves every Hijri date of the app by the same days."
+        val short = CalendarPageText.followsCount(countLine(settings))
+        val several = if (day.rule is SpecialDay.Rule.OneOf) CalendarPageText.severalDates + " " else ""
+        val long = several + CalendarPageText.whyDiffers
         return short to long
     }
 
     /** The three ways of counting in two sizes: a short text and a longer one behind "Read more". The facts are from Project_Manag/Docs/Calendar/calculations.md. */
     fun countShort(count: HijriCount): String = when (count) {
-        HijriCount.UmmAlQura -> "The calendar Saudi Arabia uses for its dates, from a table of the day each month begins."
-        HijriCount.TabularCivil -> "A fixed rule with no table: months of 30 and 29 days in turn, and a cycle of 30 years with 11 leap years."
-        HijriCount.TabularAstronomical -> "The same fixed rule, with the first year beginning a day earlier: every date is a day further on than in the civil count."
+        HijriCount.UmmAlQura -> CalendarSettingsText.aboutUmmAlQura
+        HijriCount.TabularCivil -> CalendarSettingsText.aboutCivil
+        HijriCount.TabularAstronomical -> CalendarSettingsText.aboutAstronomical
     }
 
     fun countLong(count: HijriCount): String = when (count) {
         HijriCount.UmmAlQura ->
-            "Since 1423 AH a month begins when the conjunction comes before sunset and the moon sets after the sun at Makkah. The app holds the table of month starts. " +
-                "Two independent copies of that table agree for ${UmmAlQuraTable.FIRST_CONFIRMED_YEAR} to ${UmmAlQuraTable.LAST_CONFIRMED_YEAR} AH (April 1999 to May 2029) and not outside it, " +
-                "so the app states Umm al-Qura only for those years and marks every other date as not confirmed. The table itself reaches ${UmmAlQuraTable.FIRST_YEAR} to ${UmmAlQuraTable.LAST_YEAR} AH. " +
-                "A community that begins its months by sighting the moon can be a day away from it: use the adjustment for that."
+            CalendarSettingsText.moreUmmAlQura(UmmAlQuraTable.FIRST_CONFIRMED_YEAR, UmmAlQuraTable.LAST_CONFIRMED_YEAR, UmmAlQuraTable.FIRST_YEAR, UmmAlQuraTable.LAST_YEAR)
         HijriCount.TabularCivil ->
-            "It works for every year, in the past and in the future, and always gives the same date. It can differ from the months seen with the moon by up to two days, " +
-                "so it is the way to count when a date is far away or the table of Umm al-Qura does not reach it. The civil count begins the first year on Friday, 16 July 622 (Julian)."
+            CalendarSettingsText.moreCivil
         HijriCount.TabularAstronomical ->
-            "Some references begin the first year on Thursday, 15 July 622 (Julian), a day before the civil count, so every date comes a day further on. " +
-                "It is a fixed rule like the civil count, with no table, and works for every year."
+            CalendarSettingsText.moreAstronomical
     }
 
     /** The range the chosen count can state, said plainly. */
     fun rangeLine(count: HijriCount): String = when (count) {
-        HijriCount.UmmAlQura -> "The app states ${UmmAlQuraTable.FIRST_CONFIRMED_YEAR} to ${UmmAlQuraTable.LAST_CONFIRMED_YEAR} AH. The pages open ${HijriConverter.firstYear(count)} to ${HijriConverter.lastYear(count)} AH, and dates outside the stated years say so."
-        HijriCount.TabularCivil, HijriCount.TabularAstronomical -> "Every date is exact to the rule. The pages open ${HijriConverter.firstYear(count)} to ${HijriConverter.lastYear(count)} AH."
+        HijriCount.UmmAlQura -> CalendarSettingsText.rangeUmmAlQura(UmmAlQuraTable.FIRST_CONFIRMED_YEAR, UmmAlQuraTable.LAST_CONFIRMED_YEAR, HijriConverter.firstYear(count), HijriConverter.lastYear(count))
+        HijriCount.TabularCivil, HijriCount.TabularAstronomical -> CalendarSettingsText.rangeTabular(HijriConverter.firstYear(count), HijriConverter.lastYear(count))
     }
 
     /** "a", "a or b", "a, b or c". */
-    private fun orList(items: List<String>): String = if (items.size == 1) items.first() else items.dropLast(1).joinToString(", ") + " or " + items.last()
+    private fun orList(items: List<String>): String = if (items.size == 1) items.first() else SharedTimeText.or(items.dropLast(1).reduce { first, second -> SharedStatesText.comma(first, second) }, items.last())
 }

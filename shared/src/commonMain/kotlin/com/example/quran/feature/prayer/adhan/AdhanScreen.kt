@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.adhan
 
+import com.example.quran.core.language.words.PrayerPlayerText
 import com.example.quran.feature.prayer.adhan.player.controls.CallControls
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -66,7 +67,7 @@ internal fun AdhanScreen(
         }
         Column(Modifier.widthIn(max = Spacing.readingColumn).fillMaxSize().align(Alignment.TopCenter)
             .padding(horizontal = Spacing.l), horizontalAlignment = Alignment.CenterHorizontally) {
-            val pageName = if (prayer == null) "Adhan test" else PrayerNames.title(prayer)
+            val pageName = if (prayer == null) PrayerPlayerText.test else PrayerNames.title(prayer)
             if (onStop == null) Row(Modifier.heightIn(min = Spacing.controlHeight)
                 .onGloballyPositioned { editorFlag?.headingBottom = it.boundsInRoot().bottom }
                 .padding(vertical = Spacing.s),

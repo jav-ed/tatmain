@@ -35,6 +35,10 @@ import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerMonthText
+import com.example.quran.core.language.words.PrayerReasonsText
+import com.example.quran.core.language.words.PrayerTimesText
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.core.prayer.ClockStyle
 import com.example.quran.core.prayer.schedule.MonthDay
 import com.example.quran.core.prayer.schedule.MonthOutlook
@@ -85,18 +89,18 @@ fun PrayerMonthScreen(control: PrayerControl, onOpenPlace: () -> Unit, onOpenMet
         onSwapLead()
     }
 
-    val swapDescription = if (calendar.lead == DateLead.Hijri) "Put the Gregorian month first" else "Put the Hijri month first"
+    val swapDescription = if (calendar.lead == DateLead.Hijri) PrayerMonthText.gregorianFirst else PrayerMonthText.hijriFirst
     val swap: @Composable RowScope.() -> Unit = { IconSymbolButton(LucideIcons.ArrowLeftRight, swapDescription, ::swapLead) }
     when (outlook) {
-        is MonthOutlook.NotSet -> PageScaffold(title = "The month", onBack = onBack) {
+        is MonthOutlook.NotSet -> PageScaffold(title = PrayerTimesText.theMonth, onBack = onBack) {
             CompactPrayerSetup(settings, onOpenPlace, onOpenMethod)
         }
         // The count has no Hijri month here: the page says where the count ends and offers the way to today and the other calendar, and shows no table of guesses.
-        is MonthOutlook.OutsideCount -> PageScaffold(title = "The month", onBack = onBack, actions = swap) {
+        is MonthOutlook.OutsideCount -> PageScaffold(title = PrayerTimesText.theMonth, onBack = onBack, actions = swap) {
             Column(Modifier.fillMaxWidth().padding(top = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-                QuranText("No month to show here", QuranTheme.typography.title, modifier = Modifier.semantics { heading() })
+                QuranText(PrayerMonthText.nothingHere, QuranTheme.typography.title, modifier = Modifier.semantics { heading() })
                 QuranText(outlook.reason, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
-                PrimaryButton("Go to today", { moveTo(today) })
+                PrimaryButton(PrayerMonthText.goToToday, { moveTo(today) })
             }
         }
         is MonthOutlook.Ready -> {
@@ -114,12 +118,12 @@ fun PrayerMonthScreen(control: PrayerControl, onOpenPlace: () -> Unit, onOpenMet
             OpenAtItsPlace(list, outlook, start)
 
             LazyPageScaffold(
-                title = "The month",
+                title = PrayerTimesText.theMonth,
                 onBack = onBack,
                 state = list,
                 // The way back to the month of today, only where the reader has left it, and the swap of the calendars. The line ends in nothing else, so nothing moves when "Today" comes.
                 actions = {
-                    if (!inTodaysMonth) TextButton("Today", { moveTo(today) })
+                    if (!inTodaysMonth) TextButton(SharedPagesText.today, { moveTo(today) })
                     swap()
                 },
                 above = {
@@ -133,7 +137,7 @@ fun PrayerMonthScreen(control: PrayerControl, onOpenPlace: () -> Unit, onOpenMet
                     Column(Modifier.fillMaxWidth().padding(vertical = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                         noTimes.forEach { QuranText(it, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary) }
                         if (settings.polar != PolarChoice.Parallel48 && outlook.days.any { it is MonthDay.NoTimes && it.sunDoesNotRiseOrSet }) {
-                            PrimaryButton("Use the 48th parallel", { control.change { it.copy(polar = PolarChoice.Parallel48) } })
+                            PrimaryButton(PrayerReasonsText.useParallel, { control.change { it.copy(polar = PolarChoice.Parallel48) } })
                         }
                     }
                 }
@@ -145,8 +149,8 @@ fun PrayerMonthScreen(control: PrayerControl, onOpenPlace: () -> Unit, onOpenMet
                         PrayerMonthWords.marks(outlook.days, outlook.method.displayName, settings.highLatitudeRule).forEach {
                             QuranText(it, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
                         }
-                        if (settings.clock == ClockStyle.Hours12) QuranText("The times are on the 12-hour clock with AM and PM left out: Fajr and sunrise are in the morning, Dhuhr is around noon, Asr, Maghrib and Isha are in the afternoon and evening.", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
-                        QuranText(PrayerWords.methodLine(outlook.place.name, outlook.method.displayName), QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+                        if (settings.clock == ClockStyle.Hours12) QuranText(PrayerMonthText.twelveHours, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+                        QuranText(PrayerWords.methodLine(outlook.place.shownName, outlook.method.displayName), QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
                     }
                 }
             }

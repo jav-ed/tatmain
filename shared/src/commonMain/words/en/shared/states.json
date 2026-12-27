@@ -1,0 +1,9 @@
+{
+  "off": "Off",
+  "on": "On",
+  "none": "None",
+  "and": "{first} and {second}",
+  "comma": "{first}, {second}",
+  "expanded": "Expanded",
+  "collapsed": "Collapsed"
+}

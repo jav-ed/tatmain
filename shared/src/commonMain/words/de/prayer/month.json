@@ -1,0 +1,20 @@
+{
+  "previous": "Voriger Monat",
+  "following": "Nächster Monat",
+  "spokenToday": ", heute",
+  "spokenNoTimes": ", keine Zeiten",
+  "noTimes": "Keine Zeiten",
+  "gregorianFirst": "Den gregorianischen Monat nach vorn",
+  "hijriFirst": "Den Hijri-Monat nach vorn",
+  "nothingHere": "Hier gibt es keinen Monat zu zeigen",
+  "goToToday": "Zu heute",
+  "twelveHours": "Die Zeiten stehen in der 12-Stunden-Uhr ohne AM und PM: Fajr und der Sonnenaufgang sind am Morgen, Dhuhr ist gegen Mittag, Asr, Maghrib und Isha sind am Nachmittag und Abend.",
+  "spanInYear": "{first} bis {last} {year}",
+  "span": "{first} {firstYear} bis {last} {lastYear}",
+  "everyDay": "Jeder Tag im {month} mit seinen sechs Zeiten",
+  "asterisk": "Für eine Zeit mit Sternchen gilt die Regel für Orte weit im Norden ({rule}), weil die Dämmerung dort lang ist im Vergleich zur Nacht. Die anderen Zeiten folgen dem Winkel von {method}.",
+  "dagger": "An einem Tag mit Kreuz geht die Sonne am Ort nicht auf oder unter. Seine Zeiten sind deshalb die des {latitude}. Breitengrads auf deinem Längengrad, wie du es gewählt hast.",
+  "ramadanIsha": "Im Ramadan ist Isha bei dieser Methode {minutes} Minuten nach Maghrib, an den anderen Tagen 90.",
+  "oneWithout": "Ein Tag hat keine Zeiten: {reason}.",
+  "manyWithout": "{days} Tage haben keine Zeiten: {reason}."
+}

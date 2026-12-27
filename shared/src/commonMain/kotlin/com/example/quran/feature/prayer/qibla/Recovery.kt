@@ -15,20 +15,22 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.PrayerPlayerText
+import com.example.quran.core.language.words.PrayerQiblaText
 import com.example.quran.core.prayer.qibla.CompassReading.Issue
 import com.example.quran.core.prayer.qibla.QiblaBearing
 
-internal const val DIAGRAM = "View diagram"
-internal const val RETURN = "Live compass"
+internal val DIAGRAM: String get() = PrayerQiblaText.viewDiagram
+internal val RETURN: String get() = PrayerQiblaText.live
 
 internal fun Issue.advice(): String = when (this) {
-    Issue.Starting -> "Keep your phone flat, screen facing up."
-    Issue.Tilted -> "Hold your phone flat, screen facing up."
-    Issue.Interference -> "Move away from magnets and metal, then lay your phone flat."
-    Issue.Uncertain -> "Slowly trace a figure eight in the air. Turn your wrist gently, then lay the phone flat."
-    Issue.StartFailed -> "Try again, or use the diagram with a map."
-    Issue.Stale -> "Your device stopped sending compass readings."
-    Issue.Unavailable -> "This device lacks a sensor needed for live guidance."
+    Issue.Starting -> PrayerQiblaText.keepFlat
+    Issue.Tilted -> PrayerQiblaText.layFlat
+    Issue.Interference -> PrayerQiblaText.moveAway
+    Issue.Uncertain -> PrayerQiblaText.figureEight
+    Issue.StartFailed -> PrayerQiblaText.tryOrDiagram
+    Issue.Stale -> PrayerQiblaText.stoppedSending
+    Issue.Unavailable -> PrayerQiblaText.lacksLive
 }
 
 @Composable
@@ -48,23 +50,23 @@ internal fun Recovery(issue: Issue, bearing: QiblaBearing, viewport: Dp, onDiagr
     }
     val instruction = if (lesson == Lesson.Eight) Issue.Uncertain.advice() else issue.advice()
     val title = when {
-        issue == Issue.Starting -> "Finding north…"
-        issue == Issue.StartFailed -> "Compass couldn’t start"
-        lesson == Lesson.Eight -> "Calibrate the compass"
-        lesson == Lesson.Flat -> "Phone tilted"
-        else -> "Compass paused"
+        issue == Issue.Starting -> PrayerQiblaText.findingNorth
+        issue == Issue.StartFailed -> PrayerQiblaText.notStarted
+        lesson == Lesson.Eight -> PrayerQiblaText.calibrate
+        lesson == Lesson.Flat -> PrayerQiblaText.phoneTilted
+        else -> PrayerQiblaText.paused
     }
     val help = @Composable {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             QuranText(title, type.title, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, textAlign = TextAlign.Center)
             QuranText(instruction, type.body, textAlign = TextAlign.Center)
             if (lesson != null) {
-                QuranText("The compass resumes when readings settle.", type.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
+                QuranText(PrayerQiblaText.resumes, type.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
             }
             when {
-                retryable -> TextButton("Retry compass", onRetry, Modifier.heightIn(min = Spacing.touchTarget))
-                lesson == Lesson.Away -> TextButton("Show calibration", { calibrating = true }, Modifier.heightIn(min = Spacing.touchTarget))
-                lesson != null && !reduced -> TextButton("Replay", { replay++ }, Modifier.heightIn(min = Spacing.touchTarget))
+                retryable -> TextButton(PrayerQiblaText.retry, onRetry, Modifier.heightIn(min = Spacing.touchTarget))
+                lesson == Lesson.Away -> TextButton(PrayerQiblaText.showCalibration, { calibrating = true }, Modifier.heightIn(min = Spacing.touchTarget))
+                lesson != null && !reduced -> TextButton(PrayerPlayerText.replay, { replay++ }, Modifier.heightIn(min = Spacing.touchTarget))
             }
         }
     }
@@ -91,7 +93,7 @@ internal fun Recovery(issue: Issue, bearing: QiblaBearing, viewport: Dp, onDiagr
                 horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
                 Box(Modifier.width(100.dp)) { FixedDiagram(bearing.degrees) }
                 Column(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                    QuranText("Fixed diagram", type.caption, color = colors.textSecondary)
+                    QuranText(PrayerQiblaText.fixed, type.caption, color = colors.textSecondary)
                     QuranText("${directionName(bearing.degrees)} · ${bearing.label}", type.entry)
                     QuranText(DIAGRAM, type.label, color = colors.accent)
                 }

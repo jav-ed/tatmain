@@ -42,6 +42,7 @@ import com.example.quran.core.design.scene.choice.gallery.rememberBackgroundSele
 import com.example.quran.core.design.scene.choice.PictureTab
 import com.example.quran.core.design.scene.choice.TabBody
 import com.example.quran.core.home.HomeSettings
+import com.example.quran.core.language.words.SharedPagesText
 import com.example.quran.core.prayer.ClockStyle
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.AdhanVoices
@@ -136,7 +137,7 @@ internal fun AdhanLookEntry(wiring: ScreenWiring, onBack: () -> Unit) = Atmosphe
             }
             Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { gallery.dismiss(); expanded = !expanded } })
         }
-        IconSymbolButton(LucideIcons.ChevronLeft, "Back", onBack, Modifier.align(Alignment.TopStart).windowInsetsPadding(WindowInsets.safeDrawing).padding(Spacing.xs), tint = Dusk.ink)
+        IconSymbolButton(LucideIcons.ChevronLeft, SharedPagesText.back, onBack, Modifier.align(Alignment.TopStart).windowInsetsPadding(WindowInsets.safeDrawing).padding(Spacing.xs), tint = Dusk.ink)
         ChoicesSheet(tabs, tabs.indexOf(selectedTab), onSelect = { gallery.dismiss(); tabName = tabs[it] }, expanded, { if (!it) gallery.dismiss(); expanded = it }, onPeekHeight = {}, short = short, modifier = if (gallery.expanded.value) Modifier.clearAndSetSemantics {} else Modifier, onCardTop = { cardTop = it }) { index ->
             val picture = PictureTab.entries.firstOrNull { it.label == tabs[index] }
             if (picture != null) {

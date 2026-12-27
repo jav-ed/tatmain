@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer
 
+import com.example.quran.core.language.words.PrayerTimesText
 import com.example.quran.core.model.words.Glance
 import com.example.quran.core.prayer.ClockStyle
 import com.example.quran.core.prayer.schedule.PrayerOutlook
@@ -13,11 +14,11 @@ import com.example.quran.core.time.TimeText
 fun prayerGlance(control: PrayerControl, nowUtcSeconds: Long): Glance =
     when (val outlook = prayerOutlook(control.settings, control.clock, nowUtcSeconds, control.calendar)) {
         is PrayerOutlook.NotSet -> Glance(caption = PrayerWords.CHOOSE_PLACE)
-        is PrayerOutlook.Unavailable -> Glance(caption = "No times at this place today")
+        is PrayerOutlook.Unavailable -> Glance(caption = PrayerTimesText.noTimesHere)
         is PrayerOutlook.Ready -> {
             val next = outlook.next
             if (next == null) {
-                Glance(caption = "The next prayer is not known")
+                Glance(caption = PrayerTimesText.nextNotKnown)
             } else {
                 Glance(
                     caption = "${PrayerWords.nextHeading(next.prayer, next.tomorrow, outlook.friday)} ${TimeText.timeLeftText(next.secondsLeft)}",

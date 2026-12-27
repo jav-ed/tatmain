@@ -19,6 +19,7 @@ import com.example.quran.core.design.components.downloads.pack.PackSheetLayer
 import com.example.quran.core.design.components.downloads.pick.PickSheetLayer
 import com.example.quran.core.design.components.downloads.isOffline
 import com.example.quran.core.design.components.sheets.SheetHost
+import com.example.quran.core.language.words.PrayerCallText
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.AdhanVoices
 import com.example.quran.core.prayer.adhan.isCall
@@ -146,7 +147,7 @@ fun BoxScope.SoundSheetLayers(call: CallControl, sheets: SoundSheets, window: Sc
             sheets.hear(voice.id)
             if (!player.state.value.isCall) player.preview(voice.id)
         },
-        useWords = "Hear it",
+        useWords = PrayerCallText.hear,
     )
     // The ask for the voices that are missing is the one every list of downloads shows: the count, the size, where they come from and under which terms, before anything starts.
     val missing = visible?.let { voicesToGet(it, states, removing?.ids.orEmpty()) }.orEmpty().map { it.pack }
@@ -156,7 +157,7 @@ fun BoxScope.SoundSheetLayers(call: CallControl, sheets: SoundSheets, window: Sc
     PickSheetLayer(
         sheets.asking && missing.isNotEmpty(), missing, center.isOffline(), onClose = sheets::stopAsking,
         onGet = { center.getAll(missing.map { it.id }); sheets.stopAsking() },
-        heading = { "${it.size} voices" },
-        getWords = { "Get ${it.size}" },
+        heading = { PrayerCallText.voiceCount(it.size) },
+        getWords = { PrayerCallText.get(it.size) },
     )
 }

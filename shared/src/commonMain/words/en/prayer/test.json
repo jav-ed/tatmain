@@ -1,0 +1,20 @@
+{
+  "title": "Test prayer notifications",
+  "testing": "Testing adhan sound",
+  "soundFinished": "Sound test finished. Did you hear the adhan?",
+  "noticeSent": "Notification sent. Check your notification panel.",
+  "alarmReceived": "Last test alarm received. Check your notification panel.",
+  "callsStay": "Your regular prayer calls stay as they are.",
+  "withSound": "Include adhan sound",
+  "soundLine": "{voice} · {seconds} seconds · {volume}",
+  "getDefault": "Download the default voice to hear the test.",
+  "openVoices": "Open adhan voices",
+  "finishFirst": "Finish the current adhan before testing sound.",
+  "inSeconds": "Test in {seconds} seconds",
+  "playNow": "Play now",
+  "testNow": "Test now",
+  "waiting": "Waiting for your phone",
+  "left": "Test in {seconds} s",
+  "silent": "Silent notification",
+  "soundSeconds": "Adhan sound · {seconds} seconds"
+}

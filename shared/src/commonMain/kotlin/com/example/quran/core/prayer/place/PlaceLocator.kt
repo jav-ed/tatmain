@@ -1,5 +1,6 @@
 package com.example.quran.core.prayer.place
 
+import com.example.quran.core.language.words.PrayerPlaceText
 import com.example.quran.core.prayer.model.Coordinates
 import com.example.quran.core.time.ZonedClock
 import kotlin.math.round
@@ -60,6 +61,7 @@ class FixedPlaceLocator(
 
 /** The place the app makes of one reading. */
 object DevicePlace {
+    /** Kept in the file in every language, so the place is known again; the reader sees [shownPlaceName]. */
     const val NAME = "My place"
 
     // The point is kept to two decimals, about a kilometre: the times differ by a few seconds over that, and the place that stays in the file tells less about the reader.
@@ -67,7 +69,7 @@ object DevicePlace {
 
     /** The text of a problem with the time zone of the phone, or null when it has a named one: the times are set in that zone, so a phone without one cannot be used. */
     fun zoneProblem(clock: ZonedClock): String? =
-        if (clock.isKnown(clock.deviceZoneId)) null else "The time zone of this phone (${clock.deviceZoneId}) is not a named one, so the app cannot set the times for it. Choose a city or type the coordinates."
+        if (clock.isKnown(clock.deviceZoneId)) null else PrayerPlaceText.zoneNotNamed(clock.deviceZoneId)
 
     /** The place of a reading: the point rounded, with the zone the phone is set to. Stops when the phone has no named zone, check [zoneProblem] first. */
     fun placeOf(reading: Coordinates, clock: ZonedClock): PrayerPlace {

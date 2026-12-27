@@ -1,10 +1,14 @@
 package com.example.quran.core.prayer.adhan
 
+import com.example.quran.core.language.words.PrayerCallText
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.core.prayer.call.CallNotice
 import kotlinx.coroutines.flow.StateFlow
 
-enum class AdhanVolume(val label: String) { Alarm("Alarm volume"), Media("Media volume") }
+enum class AdhanVolume(private val labelWords: () -> String) { Alarm({ PrayerCallText.alarmVolume }), Media({ PrayerCallText.mediaVolume });
+
+    val label: String get() = labelWords()
+}
 
 sealed interface AdhanPlayback {
     /** Only an active scheduled call has a prayer. Never infer it from the time or the chosen recording. */

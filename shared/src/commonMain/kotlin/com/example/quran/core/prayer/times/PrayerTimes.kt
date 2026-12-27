@@ -5,6 +5,8 @@
 // for far north places (fajrLimitedByRule), so the screen can tell the reader; the joint calendar of Europe (EuropeanJointCalendar.kt). The order of the steps and the numbers are Adhan's.
 package com.example.quran.core.prayer.times
 
+import com.example.quran.core.language.words.PrayerNamesText
+import com.example.quran.core.language.words.PrayerReasonsText
 import com.example.quran.core.prayer.model.CalculationMethod
 import com.example.quran.core.prayer.model.CalculationParameters
 import com.example.quran.core.prayer.model.Coordinates
@@ -96,13 +98,13 @@ internal class RawTimes(
 ) {
     /** Every time is there and each is at least five minutes after the one before it, or this stops and says which one is not. */
     fun requireComplete(coordinates: Coordinates, day: CalendarDay, parameters: CalculationParameters) {
-        val named = listOf("Fajr" to fajr, "sunrise" to sunrise, "Dhuhr" to dhuhr, "Asr" to asr, "Maghrib" to maghrib, "Isha" to isha)
+        val named = listOf(PrayerNamesText.fajr to fajr, PrayerNamesText.sunriseInSentence to sunrise, PrayerNamesText.dhuhr to dhuhr, PrayerNamesText.asr to asr, PrayerNamesText.maghrib to maghrib, PrayerNamesText.isha to isha)
         val missing = named.filter { it.second == null }.map { it.first }
-        if (missing.isNotEmpty()) throw unavailable(coordinates, day, parameters, "the sun does not reach what ${missing.joinToString(", ")} needs on this day")
+        if (missing.isNotEmpty()) throw unavailable(coordinates, day, parameters, PrayerReasonsText.sunDoesNotReach(missing.joinToString(", ")))
         for ((before, after) in named.zipWithNext()) {
             val gap = after.second!! - before.second!!
             if (gap < MIN_PRAYER_GAP_SECONDS) {
-                throw unavailable(coordinates, day, parameters, "${after.first} is only ${gap / SECONDS_PER_MINUTE} min after ${before.first}, and the times need at least ${MIN_PRAYER_GAP_SECONDS / SECONDS_PER_MINUTE} min between them")
+                throw unavailable(coordinates, day, parameters, PrayerReasonsText.tooClose(after.first, gap / SECONDS_PER_MINUTE, before.first, MIN_PRAYER_GAP_SECONDS / SECONDS_PER_MINUTE))
             }
         }
     }
@@ -123,10 +125,10 @@ internal class RawTimes(
             val tomorrowSunrise = utcSecondsAt(SolarTime(tomorrow, coordinates).sunrise, tomorrow.startUtcSeconds)
             // The sun does not rise or set (a polar day or night), so there is nothing to find Fajr or Isha from. Adhan throws here without a word, we say why.
             if (transit == null || sunrise == null || sunset == null) {
-                throw unavailable(coordinates, day, parameters, "the sun does not rise or set on this day at this latitude (a polar day or a polar night)", sunDoesNotRiseOrSet = true)
+                throw unavailable(coordinates, day, parameters, PrayerReasonsText.polar, sunDoesNotRiseOrSet = true)
             }
             if (tomorrowSunrise == null) {
-                throw unavailable(coordinates, day, parameters, "the sun does not rise on the next day, so the night after this day has no end to measure Fajr from", sunDoesNotRiseOrSet = true)
+                throw unavailable(coordinates, day, parameters, PrayerReasonsText.noNextSunrise, sunDoesNotRiseOrSet = true)
             }
 
             val asr = utcSecondsAt(solarTime.afternoon(parameters.madhab.shadowLength), dayStart)

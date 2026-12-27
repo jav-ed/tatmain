@@ -19,6 +19,8 @@ import com.example.quran.core.design.marks.tatmain.TatmainDrop
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.scene.web.Dusk
+import com.example.quran.core.language.words.PrayerPlayerText
+import com.example.quran.core.language.words.SharedStatesText
 
 /** Tatmain Web's phone layout. Anchor the drop, unfold toward the start edge and keep each target full size. */
 @Composable
@@ -31,10 +33,10 @@ internal fun PlayerOptions(
         SymbolButton(saveLabel, onSave, Modifier.size(Spacing.touchTarget)) {
             LucideIcon(if (saved) LucideIcons.HeartFilled else LucideIcons.Heart, Dusk.gold, size = IconSize.action)
         }
-        if (phrases != null) SymbolButton("Phrases", phrases, Modifier.size(Spacing.touchTarget)) {
+        if (phrases != null) SymbolButton(PrayerPlayerText.phrases, phrases, Modifier.size(Spacing.touchTarget)) {
             LucideIcon(LucideIcons.ListChecks, ink, size = IconSize.action)
         }
-        if (backgrounds != null) SymbolButton("Backgrounds", backgrounds, Modifier.size(Spacing.touchTarget)) {
+        if (backgrounds != null) SymbolButton(PrayerPlayerText.backgrounds, backgrounds, Modifier.size(Spacing.touchTarget)) {
             LucideIcon(LucideIcons.Image, ink, size = IconSize.action)
         }
     }
@@ -48,8 +50,8 @@ internal fun PlayerDock(open: Boolean, toggle: () -> Unit, modifier: Modifier, t
             exit = shrinkHorizontally(motionSpec(), shrinkTowards = Alignment.End) + fadeOut(motionSpec(Motion.QUICK_MILLIS))) {
             Row(Modifier.background(Dusk.lake.copy(alpha = .73f), CircleShape), content = tools)
         }
-        SymbolButton("Player options", toggle, Modifier.size(Spacing.touchTarget)
-            .semantics { stateDescription = if (open) "Expanded" else "Collapsed" }) {
+        SymbolButton(PrayerPlayerText.options, toggle, Modifier.size(Spacing.touchTarget)
+            .semantics { stateDescription = if (open) SharedStatesText.expanded else SharedStatesText.collapsed }) {
             TatmainDrop(Dusk.gold, Modifier.size(24.dp))
         }
     }

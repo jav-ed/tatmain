@@ -3,6 +3,9 @@ package com.example.quran.feature.calendar.month.ahead
 import com.example.quran.core.calendar.CalendarSettings
 import com.example.quran.core.calendar.SpecialDays
 import com.example.quran.core.calendar.count.HijriConverter
+import com.example.quran.core.language.Words
+import com.example.quran.core.language.words.CalendarDaysText
+import com.example.quran.core.language.words.CalendarPageText
 import com.example.quran.core.time.CalendarDay
 
 /** A day the calendar counts to: its [name] as a reader says it, the next [date] of it and how many days are left (0 is today). */
@@ -23,7 +26,7 @@ object DaysAhead {
     private const val RAMADAN = "ramadan"
     private const val FITR = "fitr"
     private const val RAMADAN_MONTH = 9
-    private val NAMES = mapOf(RAMADAN to "Ramadan", FITR to "Eid al-Fitr", "adha" to "Eid al-Adha")
+    private val NAMES get() = mapOf(RAMADAN to CalendarDaysText.ramadan, FITR to CalendarDaysText.fitr, "adha" to CalendarDaysText.adha)
 
     /** Nearest first. A day the count has no date for any more (the end of the Umm al-Qura table) is left out, and so are all of them where it has none for today. */
     fun from(today: CalendarDay, settings: CalendarSettings): List<DayAhead> {
@@ -47,19 +50,25 @@ object DaysAhead {
     }
 
     /** The words under the number of days left: "days until Ramadan". The day itself and the one before it are said in words and not as a number ([sentence]). */
-    fun underNumber(day: DayAhead): String = "days until ${day.name}"
+    fun underNumber(day: DayAhead): String = CalendarPageText.daysUntil(day.name)
 
-    /** The part of the sentence that is the answer: "46 days", "tomorrow", "today". */
-    fun answer(day: DayAhead): String = when (day.daysLeft) {
-        0 -> "today"
-        1 -> "tomorrow"
-        else -> "${day.daysLeft} days"
+    /** Where the answer stands in [sentence], "46 days", "tomorrow", "today": from the number to the end, or the one word. */
+    fun answer(day: DayAhead): IntRange {
+        val words = sentence(day)
+        val answer = when (day.daysLeft) {
+            0 -> CalendarPageText.todayInSentence
+            1 -> CalendarPageText.tomorrowInSentence
+            else -> words.substring(words.indexOf(day.daysLeft.toString()))
+        }
+        val at = words.lastIndexOf(answer)
+        check(at >= 0) { "The sentence of the days ahead does not hold its answer '$answer' in ${Words.language}: $words. Write both the same way in words/${Words.language.tag}/calendar/page.json." }
+        return at until at + answer.length
     }
 
     /** "Ramadan inshallah in 46 days", "Eid al-Fitr inshallah tomorrow", "Ramadan begins today", "Eid al-Fitr is today". */
     fun sentence(day: DayAhead): String = when (day.daysLeft) {
-        0 -> "${day.name} ${if (day.id == RAMADAN) "begins" else "is"} ${answer(day)}"
-        1 -> "${day.name} inshallah ${answer(day)}"
-        else -> "${day.name} inshallah in ${answer(day)}"
+        0 -> if (day.id == RAMADAN) CalendarPageText.beginsToday(day.name) else CalendarPageText.isToday(day.name)
+        1 -> CalendarPageText.isTomorrow(day.name)
+        else -> CalendarPageText.isIn(day.daysLeft, day.name)
     }
 }

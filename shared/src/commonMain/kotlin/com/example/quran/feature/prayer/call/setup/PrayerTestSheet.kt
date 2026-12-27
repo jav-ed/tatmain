@@ -24,6 +24,11 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.model.PackState
+import com.example.quran.core.language.words.PrayerPermissionsText
+import com.example.quran.core.language.words.PrayerTestText
+import com.example.quran.core.language.words.SharedActionsText
+import com.example.quran.core.language.words.SharedPagesText
+import com.example.quran.core.language.words.SharedStatesText
 import com.example.quran.core.notifications.NoticeAnswer
 import com.example.quran.core.prayer.adhan.AdhanPlayback
 import com.example.quran.core.prayer.adhan.AdhanVoice
@@ -34,7 +39,7 @@ import com.example.quran.feature.prayer.call.CallControl
 import kotlinx.coroutines.delay
 import kotlin.time.Clock
 
-internal const val TEST_TITLE = "Test prayer notifications"
+internal val TEST_TITLE: String get() = PrayerTestText.title
 
 @Composable
 internal fun BoxScope.PrayerTestSheet(
@@ -52,13 +57,13 @@ internal fun BoxScope.PrayerTestSheet(
             SheetSurface(Modifier.heightIn(max = room).semantics { paneTitle = TEST_TITLE }) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     QuranText(TEST_TITLE, QuranTheme.typography.title, Modifier.weight(1f).semantics { heading() })
-                    IconSymbolButton(LucideIcons.X, "Close", onClose)
+                    IconSymbolButton(LucideIcons.X, SharedPagesText.close, onClose)
                 }
                 val pending = status as? PrayerTest.Pending
                 when {
                     pending != null -> Countdown(pending, test)
                     // The full-screen player owns Stop while a sound check is playing.
-                    playback?.testing == true -> Result("Testing adhan sound")
+                    playback?.testing == true -> Result(PrayerTestText.testing)
                     else -> Options(call, voices, answer, status, playback, resolve, onVoices)
                 }
             }
@@ -86,19 +91,19 @@ private fun ColumnScope.Options(
     when {
         status is PrayerTest.Failed -> Result(status.message)
         status is PrayerTest.Sent && status.sound && playback is AdhanPlayback.Failed -> Result(playback.reason)
-        status is PrayerTest.Sent && status.sound -> Result("Sound test finished. Did you hear the adhan?")
-        status is PrayerTest.Sent && !status.scheduled -> Result("Notification sent. Check your notification panel.")
-        status is PrayerTest.Sent -> Result("Last test alarm received. Check your notification panel.")
-        else -> QuranText("Your regular prayer calls stay as they are.", type.body, color = colors.textSecondary)
+        status is PrayerTest.Sent && status.sound -> Result(PrayerTestText.soundFinished)
+        status is PrayerTest.Sent && !status.scheduled -> Result(PrayerTestText.noticeSent)
+        status is PrayerTest.Sent -> Result(PrayerTestText.alarmReceived)
+        else -> QuranText(PrayerTestText.callsStay, type.body, color = colors.textSecondary)
     }
     Spacer(Modifier.height(Spacing.xs))
-    PermissionLine(LucideIcons.Bell, permissions.blockedCategory ?: "Notifications", permissions.noticesAllowed)
-    PermissionLine(LucideIcons.Clock, "Alarms & reminders", permissions.exactAlarmsAllowed)
+    PermissionLine(LucideIcons.Bell, permissions.blockedCategory ?: PrayerPermissionsText.notifications, permissions.noticesAllowed)
+    PermissionLine(LucideIcons.Clock, PrayerPermissionsText.alarms, permissions.exactAlarmsAllowed)
     if (call.audio != null && call.downloads != null) {
         HairlineDivider()
-        SwitchRow("Include adhan sound", sound, { sound = it },
-            description = if (sound && voice != null) "${voice.name} · ${PrayerTest.SOUND_SECONDS} seconds · ${call.settings.volume.label}" else null)
-        if (sound) PermissionLine(LucideIcons.Volume2, "Adhan playback", permissions.adhanAllowed)
+        SwitchRow(PrayerTestText.withSound, sound, { sound = it },
+            description = if (sound && voice != null) PrayerTestText.soundLine(voice.name, PrayerTest.SOUND_SECONDS, call.settings.volume.label) else null)
+        if (sound) PermissionLine(LucideIcons.Volume2, PrayerPermissionsText.playback, permissions.adhanAllowed)
     }
     fun send(scheduled: Boolean) {
         scheduler.refresh()
@@ -114,16 +119,16 @@ private fun ColumnScope.Options(
             }
         }
         sound && !ready -> {
-            QuranText("Download the default voice to hear the test.", type.caption)
-            PrimaryButton("Open adhan voices", onVoices, Modifier.fillMaxWidth())
+            QuranText(PrayerTestText.getDefault, type.caption)
+            PrimaryButton(PrayerTestText.openVoices, onVoices, Modifier.fillMaxWidth())
         }
-        sound && busy -> Result("Finish the current adhan before testing sound.")
-        else -> TestActions(sound, "Test in ${PrayerTest.DELAY_SECONDS} seconds",
+        sound && busy -> Result(PrayerTestText.finishFirst)
+        else -> TestActions(sound, PrayerTestText.inSeconds(PrayerTest.DELAY_SECONDS),
             onSecondary = { send(scheduled = true) }, onNow = { send(scheduled = false) })
     }
 }
 
-private fun nowLabel(sound: Boolean) = if (sound) "Play now" else "Test now"
+private fun nowLabel(sound: Boolean) = if (sound) PrayerTestText.playNow else PrayerTestText.testNow
 
 @Composable
 private fun TestActions(sound: Boolean, secondary: String, onSecondary: () -> Unit, onNow: () -> Unit) {
@@ -138,7 +143,7 @@ private fun PermissionLine(icon: ImageVector, label: String, allowed: Boolean) {
     Row(Modifier.fillMaxWidth().heightIn(min = Spacing.compactTarget).semantics(mergeDescendants = true) {},
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
         LucideIcon(icon, colors.textSecondary)
-        val status = if (allowed) "Allowed" else "Off"
+        val status = if (allowed) PrayerPermissionsText.allowed else SharedStatesText.off
         val ink = if (allowed) colors.accent else colors.textSecondary
         if (isLargeText()) Column(Modifier.weight(1f)) {
             QuranText(label, type.body)
@@ -164,12 +169,12 @@ private fun Countdown(pending: PrayerTest.Pending, test: PrayerTestControl) {
         }
     }
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        QuranText(if (left == 0) "Waiting for your phone" else "Test in $left s",
+        QuranText(if (left == 0) PrayerTestText.waiting else PrayerTestText.left(left),
             QuranTheme.typography.title, color = QuranTheme.colors.accent, textAlign = TextAlign.Center)
-        QuranText(if (pending.voiceId == null) "Silent notification" else "Adhan sound · ${PrayerTest.SOUND_SECONDS} seconds",
+        QuranText(if (pending.voiceId == null) PrayerTestText.silent else PrayerTestText.soundSeconds(PrayerTest.SOUND_SECONDS),
             QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
         Spacer(Modifier.height(Spacing.l))
-        TestActions(pending.voiceId != null, "Cancel",
+        TestActions(pending.voiceId != null, SharedActionsText.cancel,
             onSecondary = { test.cancel(pending.id) }, onNow = { test.runNow(pending.id) })
     }
 }

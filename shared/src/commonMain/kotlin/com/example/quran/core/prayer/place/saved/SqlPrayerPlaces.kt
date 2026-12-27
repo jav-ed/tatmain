@@ -25,7 +25,7 @@ class SqlPrayerPlaces(
     }
 
     override suspend fun create(place: PrayerPlace, adjustments: PrayerAdjustments, id: String?): SavedPrayerPlace = withContext(dispatcher) {
-        val record = SavedPrayerPlace(id ?: newId(), place.title, place, adjustments)
+        val record = SavedPrayerPlace(id ?: newId(), if (place.country == null) place.name else place.title, place, adjustments)
         database.transaction {
             check(queries.selectOne(record.id).executeAsOneOrNull() == null) { "Prayer place ID already exists: ${record.id}" }
             write(record, now())

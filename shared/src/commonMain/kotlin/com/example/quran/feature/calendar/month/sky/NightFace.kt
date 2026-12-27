@@ -36,6 +36,7 @@ import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.CalendarPageText
 import com.example.quran.feature.calendar.month.ahead.DayAhead
 import com.example.quran.feature.calendar.month.ahead.DaysAhead
 
@@ -49,7 +50,7 @@ internal fun NightFace(lines: DateLines, isToday: Boolean, arabicMonth: String?,
     // At large text the number and the moon leave no room for a word of the Arabic name, and an Arabic word must never be broken: there it has a line of its own.
     val large = isLargeText()
     val arabicStyle = typography.arabicWords.copy(fontSize = ARABIC_SIZE, lineHeight = ARABIC_LINE, fontWeight = FontWeight.Normal)
-    val weekday = if (isToday) "Today, ${lines.weekday}" else lines.weekday
+    val weekday = if (isToday) CalendarPageText.todayWeekday(lines.weekday) else lines.weekday
     // The other calendar, and the name of the count: a reader never takes it for the only way to count.
     val under = listOfNotNull(lines.other, countLine).joinToString(" · ")
     Column(modifier.fillMaxWidth()) {
@@ -77,15 +78,16 @@ internal fun NightFace(lines: DateLines, isToday: Boolean, arabicMonth: String?,
 @Composable
 private fun AheadLine(day: DayAhead, onOpen: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = "Show the days left", onClick = onOpen).heightIn(min = Spacing.controlHeight).padding(vertical = Spacing.s),
+        Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = CalendarPageText.showDaysLeft, onClick = onOpen).heightIn(min = Spacing.controlHeight).padding(vertical = Spacing.s),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         val answer = DaysAhead.answer(day)
         val sentence = DaysAhead.sentence(day)
         QuranText(buildAnnotatedString {
-            append(sentence.removeSuffix(answer))
+            append(sentence.substring(0, answer.first))
             // "46 days" stays one piece: at larger text the line broke between the number and its word. The glue is only for the eye, a screen reader gets the plain sentence.
-            withStyle(SpanStyle(color = SkyInk.gold, fontWeight = FontWeight.Medium)) { append(answer.replace(' ', NO_BREAK_SPACE)) }
+            withStyle(SpanStyle(color = SkyInk.gold, fontWeight = FontWeight.Medium)) { append(sentence.substring(answer).replace(' ', NO_BREAK_SPACE)) }
+            append(sentence.substring(answer.last + 1))
         }, QuranTheme.typography.entry, Modifier.weight(1f).semantics { contentDescription = sentence }, color = SkyInk.text)
         LucideIcon(LucideIcons.ChevronRight, SkyInk.quiet, size = IconSize.inline)
     }

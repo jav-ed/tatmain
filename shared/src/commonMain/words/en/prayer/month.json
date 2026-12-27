@@ -1,0 +1,20 @@
+{
+  "previous": "Previous month",
+  "following": "Next month",
+  "spokenToday": ", today",
+  "spokenNoTimes": ", no times",
+  "noTimes": "No times",
+  "gregorianFirst": "Put the Gregorian month first",
+  "hijriFirst": "Put the Hijri month first",
+  "nothingHere": "No month to show here",
+  "goToToday": "Go to today",
+  "twelveHours": "The times are on the 12-hour clock with AM and PM left out: Fajr and sunrise are in the morning, Dhuhr is around noon, Asr, Maghrib and Isha are in the afternoon and evening.",
+  "spanInYear": "{first} to {last} {year}",
+  "span": "{first} {firstYear} to {last} {lastYear}",
+  "everyDay": "Every day of {month} with its six times",
+  "asterisk": "A time with an asterisk follows the rule for far north places ({rule}), because the twilight is long compared with the night there. The other times follow the angle of {method}.",
+  "dagger": "A day with a dagger has no sunrise or sunset at the place, so its times are those of the {latitude}th parallel at your longitude, as you chose.",
+  "ramadanIsha": "In Ramadan Isha of this method is {minutes} minutes after Maghrib, and 90 on the other days.",
+  "oneWithout": "One day has no times: {reason}.",
+  "manyWithout": "{days} days have no times: {reason}."
+}

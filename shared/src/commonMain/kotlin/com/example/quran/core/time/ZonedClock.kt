@@ -1,5 +1,7 @@
 package com.example.quran.core.time
 
+import com.example.quran.core.language.words.PrayerPlaceText
+
 /**
  * What the prayer times need from the phone about time: the moment it is now, how far a time zone is ahead of UTC at a moment (by the zone's own rules, daylight
  * saving included), and the zone the phone is in. A platform brings it ([deviceZonedClock]) and a test or a tool hands in its own, so the time zone is never guessed
@@ -36,7 +38,7 @@ fun ZonedClock.midnightAfter(day: CalendarDay, zoneId: String, nowUtcSeconds: Lo
 fun ZonedClock.secondOfDayAt(zoneId: String, utcSeconds: Long): Int = (utcSeconds + offsetSeconds(zoneId, utcSeconds)).mod(CalendarDay.SECONDS_PER_DAY).toInt()
 
 /** The message of a zone that does not exist, one wording for every platform. */
-fun unknownZoneMessage(zoneId: String): String = "The time zone '$zoneId' is not in the time zone database of this phone. A zone is named like Asia/Riyadh or Europe/London."
+fun unknownZoneMessage(zoneId: String): String = PrayerPlaceText.zoneUnknown(zoneId)
 
 /** The clock of this phone: its own time, its own zone and the time zone database of the platform. */
 expect fun deviceZonedClock(): ZonedClock

@@ -34,6 +34,8 @@ import com.example.quran.core.design.components.pickers.TabsSection
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.language.words.CalendarPageText
+import com.example.quran.core.language.words.CalendarSettingsText
 import com.example.quran.core.time.TimeText
 import com.example.quran.core.time.rememberNowSeconds
 import com.example.quran.feature.calendar.CalendarControl
@@ -84,14 +86,14 @@ fun ConvertScreen(control: CalendarControl, onOpenSettings: () -> Unit, onBack: 
 
     // The count decides what a date is, so the choices behind it are the symbol of the top bar, as on the month page; the answer under the date says which count it is in.
     PageScaffold(
-        title = "Convert a date",
+        title = CalendarPageText.convert,
         onBack = onBack,
-        actions = { IconSymbolButton(LucideIcons.SlidersHorizontal, "Calendar settings", onOpenSettings, tint = QuranTheme.colors.text) },
+        actions = { IconSymbolButton(LucideIcons.SlidersHorizontal, CalendarSettingsText.title, onOpenSettings, tint = QuranTheme.colors.text) },
     ) {
         // The calendar the reader put first comes first.
         val calendars = listOf(settings.lead, settings.lead.other)
         TabsSection(
-            title = "From",
+            title = CalendarPageText.from,
             labels = calendars.map { it.label },
             selected = calendars.indexOfFirst { (it == DateLead.Hijri) == fromHijri },
             onSelect = { if (calendars[it] == DateLead.Hijri) chooseHijri() else chooseGregorian() },
@@ -99,14 +101,14 @@ fun ConvertScreen(control: CalendarControl, onOpenSettings: () -> Unit, onBack: 
 
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                QuranText("The date", QuranTheme.typography.label, color = QuranTheme.colors.ornamentText, modifier = Modifier.semantics { heading() })
+                QuranText(CalendarPageText.theDate, QuranTheme.typography.label, color = QuranTheme.colors.ornamentText, modifier = Modifier.semantics { heading() })
                 TextButton("Today", { DateConversion.entryOf(today, fromHijri, settings)?.let(::load) ?: error(NO_HIJRI_TODAY) })
             }
-            DateRow("Day", shownDay.toString(), shownDay, daysInMonth, "Day earlier", "Day later") { day = it }
+            DateRow(CalendarPageText.day, shownDay.toString(), shownDay, daysInMonth, CalendarPageText.dayEarlier, CalendarPageText.dayLater) { day = it }
             HairlineDivider()
-            DateRow("Month", monthName(fromHijri, month), month, 12, "Month earlier", "Month later") { month = it }
+            DateRow(CalendarPageText.month, monthName(fromHijri, month), month, 12, CalendarPageText.monthEarlier, CalendarPageText.monthLater) { month = it }
             ValueField(
-                label = if (fromHijri) "Year (AH)" else "Year",
+                label = if (fromHijri) CalendarPageText.yearHijri else CalendarPageText.year,
                 value = year,
                 onValueChange = { typed -> year = typed.filter(Char::isDigit).take(MAX_YEAR_DIGITS) },
                 modifier = Modifier.padding(top = Spacing.s),
@@ -156,6 +158,6 @@ private fun AnswerCard(answer: Conversion.Shown) {
 private fun monthName(hijri: Boolean, month: Int): String = if (hijri) HijriDate.MONTH_NAMES[month - 1] else TimeText.monthName(month)
 
 private const val MAX_YEAR_DIGITS = 4
-private const val NO_HIJRI_TODAY = "The count has no Hijri date for today, so the converter has nowhere to start. Choose another way of counting under Calendar settings."
+private val NO_HIJRI_TODAY: String get() = CalendarPageText.noHijriToday
 
 private val DATE_VALUE_WIDTH = 132.dp
